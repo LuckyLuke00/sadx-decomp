@@ -98,7 +98,20 @@ def check_shared_names() -> list[str]:
     return [] if found == wanted else [f"known_globals names {found}, not {wanted}"]
 
 
+def check_used_declarations() -> list[str]:
+    """A generated global or stub stays when a source file uses its name, a class member by its last part too. One
+    that only the generated files name, or that a source names inside a longer word, goes."""
+    generated = {0x501000: "int DAT_00501000[8]", 0x502000: "float Speed", 0x503000: "int Task::count",
+                 0x504000: "char Name[4]", 0x405000: "int __cdecl FUN_00405000(int a)", 0x406000: "void Draw(void)"}
+    sources = {"src/a.cpp": "void f() { DAT_00501000[1] = FUN_00405000(2); }",
+               "src/b.cpp": "int g() { return count + NameX + Drawn; }"}
+    found = sorted(dossier.used_declarations(generated, sources))
+    wanted = [0x405000, 0x501000, 0x503000]
+    return [] if found == wanted else [f"used_declarations keeps {list(map(hex, found))}, not {list(map(hex, wanted))}"]
+
+
 def run() -> list[str]:
     """Every check of this module, in order."""
-    checks = [check_global_size, check_member_path, check_operand_notes, check_draft_names, check_shared_names]
+    checks = [check_global_size, check_member_path, check_operand_notes, check_draft_names, check_shared_names,
+              check_used_declarations]
     return [failure for check in checks for failure in check()]

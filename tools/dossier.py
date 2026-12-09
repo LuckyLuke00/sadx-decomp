@@ -118,6 +118,15 @@ def known_globals(tables: Path | None, sources: dict[str, str], before: names.Pr
     return sorted(found.values())
 
 
+def used_declarations(generated: dict[int, str], sources: dict[str, str]) -> dict[int, str]:
+    """The GENERATED declarations (globals or stubs), by address, whose name some file of SOURCES uses. decls writes
+    one only while a file uses it, so the generated files of a tree where the function is decompiled can hold ones
+    that only that function used."""
+    words = {word for text in sources.values() for word in re.findall(r"\w+", text)}
+    return {address: definition for address, definition in generated.items()
+            if (names.declared_name(definition) or "").split("::")[-1] in words}
+
+
 def member_path(g: Global, offset: int, types: names.Types) -> str | None:
     """The element and member of G that OFFSET falls in, such as name[2].speed or name[0].pos+0x4, or None when G is
     no array and its type has no known layout."""
@@ -330,7 +339,7 @@ def ghidra_c(address: int, drafts: Path, functions: dict[int, Function], namer: 
 
 def show(game: Path, addresses: list[int], draft: bool, callers: bool, tables: Path | None,
          drafts: Path | None, access: bool = False, facts: Callable[..., list[str]] | None = None,
-         context: Path | None = None, hide_own: bool = False) -> int:
+         context: Path | None = None, hide_own: bool = False, used_decls_only: bool = False) -> int:
     sources = names.read_sources(ROOT)
     added = names.context_sources(context, sources)  # a lane holds only its item's files
     sources |= added
@@ -339,6 +348,9 @@ def show(game: Path, addresses: list[int], draft: bool, callers: bool, tables: P
         theirs = names.previous(context)
         before = names.Previous(theirs.stubs | before.stubs, theirs.globals | before.globals,
                                 theirs.externs | before.externs)
+    if used_decls_only:
+        before = before._replace(globals=used_declarations(before.globals, sources),
+                                 stubs=used_declarations(before.stubs, sources))
     types = names.Types(tables / "types.h" if tables else ROOT / names.TYPES_H)
     functions = known_functions(tables, sources, before, frozenset(addresses) if hide_own else frozenset())
     globals_ = known_globals(tables, sources, before, types)

@@ -111,8 +111,8 @@ def solved(tries, too_long, reply="no code", size=SIZE, **flags) -> Run:
     settings = {**llmclient.DEFAULTS, "tables": None, "context": None, "temperature": 0.2, "think_on": None,
                 "max_tokens": MAX_TOKENS}
     options = dict(settings=settings, system="", tries=tries, seed=SEED, structs=False, accesses=False, facts=False,
-                   idioms=False, tree_wins=False, stale_built_only=False, max_repeats=None, give_up=False,
-                   stop_below=None, stop_first=None, try_tokens=None, think_max=None,
+                   idioms=False, used_decls_only=False, tree_wins=False, stale_built_only=False, max_repeats=None,
+                   give_up=False, stop_below=None, stop_first=None, try_tokens=None, think_max=None,
                    think_after=None, similar_examples=False, feedback_from=None, fence_prefill=False,
                    prefix_feedback=False, refuse_fakematch=False, recipes=None, twins=None, replies=None)
     args = argparse.Namespace(**{**options, **flags})

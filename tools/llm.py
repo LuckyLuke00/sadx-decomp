@@ -793,9 +793,10 @@ def dossier(config, address, *flags):
 
 
 def dossier_flags(args):
-    """The dossier flags that the --accesses, --facts and --idioms options of ARGS turn on."""
+    """The dossier flags that the --accesses, --facts, --idioms and --used-decls-only options of ARGS turn on."""
     return tuple(flag for flag, on in (("--accesses", args.accesses), ("--facts", args.facts),
-                                       ("--idioms", args.idioms)) if on)
+                                       ("--idioms", args.idioms),
+                                       ("--used-decls-only", args.used_decls_only)) if on)
 
 
 def tree_warnings(config):
@@ -2129,6 +2130,9 @@ def parse_args():
                            "structs without members")
     runs.add_argument("--idioms", action="store_true",
                       help="add --facts and the compiler idioms each dossier's code shows, such as a switch")
+    runs.add_argument("--used-decls-only", action="store_true",
+                      help="leave out the generated globals and stubs that no source file uses, as before the "
+                           "function was decompiled: a bench snapshot holds some that only the answer used")
     for sampler, kind in (("--top-k", int), ("--top-p", float), ("--min-p", float)):
         runs.add_argument(sampler, type=kind, help="sent with every request (default: the server's own)")
     runs.add_argument("--tree-wins", action="store_true",
