@@ -317,10 +317,16 @@ private:
 	int field_0x4;
 };
 
+struct FUN_00402dc0_0
+{
+	virtual ~FUN_00402dc0_0();
+};
+
 class SOCSystem
 {
 public:
 	SOCSystem();
+	bool FUN_00403820(FUN_00402dc0_0*);
 	void* FUN_004035e0(const std::string&);
 	void* GetFuncAddress(void*, char*);
 };

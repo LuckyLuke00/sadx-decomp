@@ -130,9 +130,17 @@
    "library": false
   },
   {
+   "address": "0x00403820",
+   "name": "SOCSystem::FUN_00403820",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x00403840",
    "name": "SOCSystem::GetFuncAddress",
-   "accuracy": 0.08823529411764706,
+   "accuracy": 0.06451612903225806,
    "effective": false,
    "stub": true,
    "library": false
@@ -105586,5 +105594,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "7c7cdb3b6018dc32111f1b494e42b924d19882d2ea4b23adc1f7486b8a676f2c"
+ "inputs_sha256": "9de44c755f24d79dddb6481309ba0279903a8a4b1cf40fbdb9152e7b089b3166"
 }
