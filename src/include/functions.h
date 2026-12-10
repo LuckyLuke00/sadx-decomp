@@ -2,6 +2,13 @@
 
 #pragma once
 
+void FUN_00401040();
+void FUN_00401770();
+void FUN_00401ae0();
+void FUN_00401fd0();
+void FUN_00402440();
+void FUN_004027b0();
+void LoadBosschaos0models(void *param);
 void FUN_00402d00();
 void ___OutputDebugString(char *str, ...);
 void CalcScreenRaito_SPR2D_CR(struct NJS_SPRITE *spr);

@@ -2,6 +2,36 @@
 
 #include "decls.h"
 
+// STUB: SADX 0x00401040
+void FUN_00401040()
+{
+}
+
+// STUB: SADX 0x00401770
+void FUN_00401770()
+{
+}
+
+// STUB: SADX 0x00401ae0
+void FUN_00401ae0()
+{
+}
+
+// STUB: SADX 0x00401fd0
+void FUN_00401fd0()
+{
+}
+
+// STUB: SADX 0x00402440
+void FUN_00402440()
+{
+}
+
+// STUB: SADX 0x004027b0
+void FUN_004027b0()
+{
+}
+
 // STUB: SADX 0x00402d00
 void FUN_00402d00()
 {
