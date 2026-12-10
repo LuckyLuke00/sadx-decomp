@@ -2,6 +2,54 @@
  "target": "SADX",
  "functions": [
   {
+   "address": "0x00401040",
+   "name": "FUN_00401040",
+   "accuracy": 0.003676470588235294,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00401770",
+   "name": "FUN_00401770",
+   "accuracy": 0.007722007722007722,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00401ae0",
+   "name": "FUN_00401ae0",
+   "accuracy": 0.005361930294906166,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00401fd0",
+   "name": "FUN_00401fd0",
+   "accuracy": 0.005970149253731343,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00402440",
+   "name": "FUN_00402440",
+   "accuracy": 0.007722007722007722,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x004027b0",
+   "name": "FUN_004027b0",
+   "accuracy": 0.00904977375565611,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x00402aa0",
    "name": "LoadBosschaos0models",
    "accuracy": 0.6451612903225806,
@@ -12,9 +60,9 @@
   {
    "address": "0x00402cd0",
    "name": "LoadModules",
-   "accuracy": 0.0,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -105594,5 +105642,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "9de44c755f24d79dddb6481309ba0279903a8a4b1cf40fbdb9152e7b089b3166"
+ "inputs_sha256": "d882161f465f883d31ec4e0ac8037d7a0e3d4f539faeb0e3743e9d9cd9eb5702"
 }
