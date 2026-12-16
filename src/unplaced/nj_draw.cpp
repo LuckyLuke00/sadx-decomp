@@ -57,10 +57,12 @@ void njDrawLine2D(struct NJS_POINT2COL *param_1, int param_2, float param_3, uns
 	_gjRender2DReset();
 }
 
+#pragma optimize("", off)
 // STUB: SADX 0x00421740
 void njDrawPolygon2D(struct NJS_POINT2COL *param_1, int param_2, float param_3, unsigned long param_4)
 {
 }
+#pragma optimize("", on)
 
 // FUNCTION: SADX 0x00421ff0
 void njDrawLine3D(struct NJS_POINT3COL *param_1, int param_2, unsigned long param_3)
@@ -93,7 +95,41 @@ void njDrawQuadTexture(struct NJS_QUAD_TEXTURE *param_1, float param_2)
 {
 }
 
-// STUB: SADX 0x004220c0
-void njDrawTriangle2D(NJS_POINT2COL *param_1, Int param_2, Float param_3, Uint32 param_4)
+// FUNCTION: SADX 0x004220c0
+void njDrawTriangle2D(struct NJS_POINT2COL *param_1, int param_2, float param_3, unsigned long param_4)
 {
+	struct NJS_POINT2COL local_14;
+
+	if ((param_4 & 1) != 0)
+	{
+		njDrawPolygon2D(param_1, param_2 + 2, param_3, param_4);
+		return;
+	}
+	param_3 = -1.0 / param_3;
+	local_14.p = param_1->p;
+	local_14.col = param_1->col;
+	local_14.tex = param_1->tex;
+	local_14.num = param_1->num;
+	if (1.0 < param_3)
+	{
+		param_3 = 1.0;
+	}
+	if ((int)param_4 >= 0)
+	{
+		local_14.tex = 0;
+	}
+	_gjTrans2D((int)param_4 & 0x40);
+	stResetTexture();
+	_gjRender2DSet();
+	if ((param_4 & 2) != 0)
+	{
+		local_14.num = (unsigned long)(param_2 + 2);
+		stDrawTriangleStrip2D(&local_14, param_3);
+	}
+	else
+	{
+		local_14.num = (unsigned long)(param_2 * 3);
+		stDrawTriangleList2D(&local_14, param_3);
+	}
+	_gjRender2DReset();
 }

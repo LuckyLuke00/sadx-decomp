@@ -503,6 +503,9 @@ struct obj object_sssikake_keyblock_keyblock[1];
 // GLOBAL: SADX 0x01cac108
 struct obj object_sikake_powerbox_powerbox[1];
 
+// GLOBAL: SADX 0x01cac56c
+struct obj object_ssobj_pass_pass[1];
+
 // GLOBAL: SADX 0x01cad0c4
 struct obj object_ssobj_chaocard_chaocard[1];
 
@@ -8795,6 +8798,9 @@ struct NJS_POINT3 *DAT_060bb8cc;
 // GLOBAL: SADX 0x060bb918
 void *DAT_060bb918;
 
+// GLOBAL: SADX 0x060bba24
+int DAT_060bba24;
+
 // GLOBAL: SADX 0x060bbe34
 int DAT_060bbe34;
 
@@ -9166,6 +9172,9 @@ int DAT_060c6134;
 
 // GLOBAL: SADX 0x060ca138
 struct al_status DAT_060ca138[8];
+
+// GLOBAL: SADX 0x060cae20
+int DAT_060cae20;
 
 // GLOBAL: SADX 0x060cae24
 int DAT_060cae24;

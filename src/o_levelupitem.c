@@ -181,9 +181,34 @@ void init_tubu()
 {
 }
 
-// STUB: SADX 0x005e7430
+// FUNCTION: SADX 0x005e7430
 void tikalManager(struct task *tp)
 {
+	struct task *local_8;
+
+	*(int *)((char *)DAT_05edd6e0 + 0x40) = *(int *)((char *)DAT_05edd6e0 + 0x40) + 1;
+	switch (*(int *)((char *)DAT_05edd6e0 + 0x3c))
+	{
+	case 0:
+		if (*(int *)((char *)DAT_05edd6e0 + 0x40) > 0x5a)
+		{
+			*(int *)((char *)DAT_05edd6e0 + 0x3c) = 1;
+			if (*(int *)((char *)DAT_05edd6e0 + 4) >= 0xd)
+			{
+				local_8 = CreateElementalTask(2, 6, messagechecker);
+				*(char *)local_8->twp = 0;
+				*((char *)local_8->twp + 3) = 0;
+			}
+		}
+		break;
+	case 1:
+		if (*(int *)((char *)DAT_05edd6e0 + 0x40) > 0xb4)
+		{
+			*(char *)tp->twp = 5;
+			*(int *)DAT_05edd6e0 = *(int *)DAT_05edd6e0 & ~0x2;
+		}
+		break;
+	}
 }
 
 // STUB: SADX 0x005e74e0

@@ -1,4 +1,5 @@
 #include "decls.h"
+extern int DAT_060bba24;
 extern char DAT_0286c84c[0x10];
 extern float DAT_0286c85c;
 extern struct WIDELINE_TEXDATA wline_thunder[];
@@ -90,12 +91,28 @@ void FUN_006dcd30(struct task *param_1)
 {
 }
 
-#pragma optimize("", off)
-// STUB: SADX 0x006dce00
+// FUNCTION: SADX 0x006dce00
 void exec_Emission(struct task *pTask)
 {
+	if (DAT_060bbe38 == 0)
+	{
+		struct task *var1;
+		struct anywk *var2;
+		var1 = CreateElementalTask(2, 4, FUN_006dcd30);
+		if (var1 != 0)
+		{
+			DAT_060bbe38 = var1;
+			var2 = (struct anywk *)MAlloc(0x14);
+			var1->awp = var2;
+			*(int *)var2 = DAT_060bba24 + 0xf50;
+			*(int *)((char *)var2 + 4) = (int)pTask;
+			*(float *)((char *)var2 + 0x10) = 0.0f;
+			*(int *)((char *)var2 + 8) = 0;
+			*(int *)((char *)var2 + 0xc) = 0;
+			var1->disp = disp_Emission;
+		}
+	}
 }
-#pragma optimize("", on)
 
 // FUNCTION: SADX 0x006dce70
 void disp_ElectSegment(struct task *pTask)

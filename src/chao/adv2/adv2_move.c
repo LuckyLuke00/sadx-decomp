@@ -1,10 +1,24 @@
 #include "decls.h"
 extern struct taskwk *DAT_05baf368[8];
 
-// STUB: SADX 0x00458120
+// FUNCTION: SADX 0x00458120
 struct MOVE_WORK *MOV_Init(struct task *tp)
 {
-	return (struct MOVE_WORK *)0;
+	struct MOVE_WORK *var1;
+
+	var1 = (struct MOVE_WORK *)syCalloc(0x26c, 1);
+	tp->mwp = (struct motionwk *)var1;
+	*(float *)((char *)var1 + 0xb4) = 3.0f;
+	*(float *)((char *)var1 + 0xb8) = 2.2f;
+	*(int *)((char *)var1 + 0x2c) = 0x100;
+	*(float *)((char *)var1 + 0xbc) = -3.0f;
+	*(float *)((char *)var1 + 0xc0) = 40.0f;
+	*(float *)((char *)var1 + 0xc4) = 0.8f;
+	*(float *)((char *)var1 + 0xc8) = 0.9f;
+	*(float *)((char *)var1 + 0xcc) = 0.2f;
+	*(float *)((char *)var1 + 0xd0) = 0.8f;
+	*(float *)((char *)var1 + 0xac) = 3.0f;
+	return var1;
 }
 
 // STUB: SADX 0x004582c0

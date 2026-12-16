@@ -1,4 +1,5 @@
 #include "decls.h"
+void FUN_0090cc80(int, int);
 extern unsigned char FUN_0090ccb0(int);
 extern void FUN_0090ccf0(int, int);
 extern unsigned char FUN_0090cc60(int param_1);
@@ -3495,9 +3496,11 @@ void out_c_b()
 {
 }
 
-// STUB: SADX 0x009134e0
+// FUNCTION: SADX 0x009134e0
 void out_c_c()
 {
+	FUN_0090cc80(*(unsigned char *)((char *)DAT_060ee5b8 + 4), *(unsigned char *)((char *)DAT_060ee5b8 + 4));
+	*(int *)((char *)DAT_060ee5b8 + 0x50) = 0xc;
 }
 
 // STUB: SADX 0x00913510
@@ -6931,9 +6934,20 @@ void rr_iyl()
 {
 }
 
-// STUB: SADX 0x009197a0
+// FUNCTION: SADX 0x009197a0
 void sla_ixh()
 {
+	char *var1;
+	unsigned char var2;
+	int var3;
+
+	var1 = DAT_060ee5b8;
+	var2 = *(unsigned char *)(var1 + 0x29);
+	var3 = (int)*(unsigned char *)(var1 + 0x29);
+	var3 >>= 7;
+	*(unsigned char *)(var1 + 0x29) = (char)(var2 << 1);
+	*(unsigned char *)var1 = (char)((var3 ? 1 : 0) | (char)DAT_060ee5c0[*(unsigned char *)(var1 + 0x29)]);
+	*(int *)(var1 + 0x50) = 9;
 }
 
 // STUB: SADX 0x009197d0

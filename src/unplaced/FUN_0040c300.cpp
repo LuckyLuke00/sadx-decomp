@@ -13,9 +13,25 @@ void __fastcall FUN_0040c340(int *param_1)
 {
 }
 
-// STUB: SADX 0x0040c3a0
-void FUN_0040c3a0(int param_1)
+// FUNCTION: SADX 0x0040c3a0
+void __fastcall FUN_0040c3a0(int *param_1)
 {
+	int *piVar1;
+	int *piVar2;
+
+	piVar1 = (int *)*param_1;
+	piVar2 = (int *)*piVar1;
+	*piVar1 = (int)piVar1;
+	*(int *)(*param_1 + 4) = *param_1;
+	param_1[1] = 0;
+	if (piVar2 != (int *)*param_1) {
+		do {
+			piVar1 = (int *)*piVar2;
+			operator delete((void *)piVar2);
+			piVar2 = piVar1;
+		} while (piVar1 != (int *)*param_1);
+	}
+	operator delete((void *)*param_1);
 }
 
 // STUB: SADX 0x0040c3e0

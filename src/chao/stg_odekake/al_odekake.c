@@ -1,4 +1,7 @@
 #include "decls.h"
+extern int DAT_05b3ebbc;
+extern int DAT_060cae20;
+int FUN_0043ef70();
 void FUN_007d21b0(...);
 extern struct NJS_TEXLIST texlist_al_odekake_menu;
 extern struct taskwk *DAT_05baf368[8];
@@ -71,9 +74,41 @@ void FUN_0047a8a0()
 	CameraSetCollisionCameraFunc(CameraFunc, 1, 2);
 }
 
-// STUB: SADX 0x0047a8c0
+// FUNCTION: SADX 0x0047a8c0
 void AL_OdekakeStage(struct task *tp)
 {
+	BGM_Stop();
+	AL_LoadTex("AL_TEX_COMMON", &texlist_al_tex_common, 1);
+	AL_LoadTex("AL_OBJECT", &texlist_al_object, 1);
+	if (DAT_05b3ebbc != 0)
+	{
+		AL_LoadTex("AL_TEX_ODEKAKE_MENU_EN", &texlist_al_odekake_menu, 1);
+	}
+	else
+	{
+		AL_LoadTex("AL_TEX_ODEKAKE_MENU_JP", &texlist_al_odekake_menu, 1);
+	}
+	FUN_004b6460(&texlist_al_odekake_menu, "odekake_menu");
+	ADXTaskInit();
+	BGM_Play(0x72);
+	ALW_Create();
+	tp->exec = AL_OdekakeStageExecutor;
+	tp->disp = (void (__cdecl *)(struct task *))FUN_007d21b0;
+	tp->dest = AL_OdekakeStageDestructor;
+	tp->twp->btimer = 0x10;
+	AL_PlayerDisable();
+	AL_LoadMessageTable("ChaoDX_Message_Odekake");
+	FUN_0044daf0();
+	AlMsgFontColorSet(0, -1);
+	AlMsgWarnInit();
+	AlMsgSelectInit();
+	ALCAM_CreateCameraManager();
+	ALCAM_ClearCameraWork();
+	FUN_0047a8a0();
+	CreateOdekakeMenuMaster();
+	DAT_060cae20 = 1;
+	DAT_05b33088 = FUN_0043ef70();
+	FUN_00711c50((int)&texlist_al_odekake_menu, 6, 5, -1);
 }
 
 // FUNCTION: SADX 0x0047a9c0

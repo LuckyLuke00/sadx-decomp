@@ -1,11 +1,11 @@
 #include "decls.h"
 #include "advertise.h"
-void FUN_00401040();
-void FUN_00401770();
-void FUN_00401ae0();
-void FUN_00401fd0();
+void LoadChrmodels();
+void LoadAdv00models();
+void LoadAdv01models();
+void LoadAdv01Cmodels();
+void LoadAdv03models();
 void FUN_00402440();
-void FUN_004027b0();
 void FUN_00402d00();
 extern int DAT_06299468;
 
@@ -33,12 +33,12 @@ void LoadBosschaos0models(void *param)
 // FUNCTION: SADX 0x00402cd0
 void LoadModules(void *param)
 {
-	FUN_00401040();
-	FUN_00401770();
-	FUN_00401ae0();
-	FUN_00401fd0();
+	LoadChrmodels();
+	LoadAdv00models();
+	LoadAdv01models();
+	LoadAdv01Cmodels();
 	FUN_00402440();
-	FUN_004027b0();
+	LoadAdv03models();
 	LoadBosschaos0models(param);
 }
 

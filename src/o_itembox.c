@@ -1,4 +1,5 @@
 #include "decls.h"
+static void Dead_ItemBox(struct task *tp);
 extern struct ITEM_INFOMATION item_info[1];
 extern int DAT_05edd2a0;
 void ef_random_ring(struct taskwk *twp);
@@ -142,9 +143,16 @@ void FUN_005de120(struct taskwk *param_1)
 	CreateSnow(&local_14, &DAT_009c610c, 1.0f);
 }
 
-// STUB: SADX 0x005de180
-void Dead_ItemBox(struct task *tp)
+// FUNCTION: SADX 0x005de180
+static void Dead_ItemBox(struct task *tp)
 {
+	if (tp->ocp && 0 < tp->ocp->scUserFlag)
+	{
+		if (FUN_00551570((int)tp) || 3 == tp->twp->mode || 4 == tp->twp->mode)
+		{
+			*(short *)(GetPlayerNumber() * 0xe + (char *)&DAT_05ccc67c + tp->ocp->scUserFlag * 2 + 2) = 4;
+		}
+	}
 }
 
 // STUB: SADX 0x005de1f0

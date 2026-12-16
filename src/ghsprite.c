@@ -30,10 +30,21 @@ int ghSpriteAnim(struct GHSPRITE_ANIM *pAnim, struct GHSPRITE_ANIM_TABLE *pAnimT
 	return (int)0;
 }
 
-// STUB: SADX 0x0060f060
+// FUNCTION: SADX 0x0060f060
 int ghSpriteExec(struct GHSPRITE *pSpr)
 {
-	return (int)0;
+	int local_8;
+
+	if (*(int *)pSpr != 0)
+	{
+		local_8 = ((int (*)(struct GHSPRITE *))*(int *)pSpr)(pSpr);
+	}
+	else
+	{
+		ghParticleMove((struct GHPARTICLE_UNIT *)((char *)pSpr + 8), (struct GHPARTICLE_INFO *)((char *)pSpr + 0x28));
+		local_8 = ghSpriteAnim((GHSPRITE_ANIM *)((struct GHSPRITE_ANIM_TABLE *)((char *)pSpr + 0x34)), *(struct GHSPRITE_ANIM_TABLE **)((char *)pSpr + 0x30));
+	}
+	return local_8;
 }
 
 // FUNCTION: SADX 0x0060f550

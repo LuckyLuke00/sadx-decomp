@@ -3,7 +3,7 @@
  "functions": [
   {
    "address": "0x00401040",
-   "name": "FUN_00401040",
+   "name": "LoadChrmodels",
    "accuracy": 0.003676470588235294,
    "effective": false,
    "stub": true,
@@ -11,7 +11,7 @@
   },
   {
    "address": "0x00401770",
-   "name": "FUN_00401770",
+   "name": "LoadAdv00models",
    "accuracy": 0.007722007722007722,
    "effective": false,
    "stub": true,
@@ -19,7 +19,7 @@
   },
   {
    "address": "0x00401ae0",
-   "name": "FUN_00401ae0",
+   "name": "LoadAdv01models",
    "accuracy": 0.005361930294906166,
    "effective": false,
    "stub": true,
@@ -27,7 +27,7 @@
   },
   {
    "address": "0x00401fd0",
-   "name": "FUN_00401fd0",
+   "name": "LoadAdv01Cmodels",
    "accuracy": 0.005970149253731343,
    "effective": false,
    "stub": true,
@@ -43,7 +43,7 @@
   },
   {
    "address": "0x004027b0",
-   "name": "FUN_004027b0",
+   "name": "LoadAdv03models",
    "accuracy": 0.00904977375565611,
    "effective": false,
    "stub": true,
@@ -372,9 +372,9 @@
   {
    "address": "0x00406760",
    "name": "FUN_00406760",
-   "accuracy": 0.0,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -1012,9 +1012,9 @@
   {
    "address": "0x0040c3a0",
    "name": "FUN_0040c3a0",
-   "accuracy": 0.07407407407407407,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -2116,7 +2116,7 @@
   {
    "address": "0x00421740",
    "name": "njDrawPolygon2D",
-   "accuracy": 0.043478260869565216,
+   "accuracy": 0.16326530612244897,
    "effective": false,
    "stub": true,
    "library": false
@@ -2156,9 +2156,9 @@
   {
    "address": "0x004220c0",
    "name": "njDrawTriangle2D",
-   "accuracy": 0.024096385542168676,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -3242,9 +3242,33 @@
    "library": false
   },
   {
+   "address": "0x00429830",
+   "name": "stDrawTriangleList2D",
+   "accuracy": 0.06896551724137931,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00429ac0",
+   "name": "stDrawTriangleStrip2D",
+   "accuracy": 0.07079646017699115,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x00429d40",
    "name": "FUN_00429d40",
    "accuracy": 0.0,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00429e30",
+   "name": "stResetTexture",
+   "accuracy": 0.14285714285714285,
    "effective": false,
    "stub": true,
    "library": false
@@ -5906,6 +5930,14 @@
    "library": false
   },
   {
+   "address": "0x0043ef70",
+   "name": "FUN_0043ef70",
+   "accuracy": 0.15384615384615385,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x0043ef90",
    "name": "FUN_0043ef90",
    "accuracy": 0.04081632653061224,
@@ -8460,9 +8492,9 @@
   {
    "address": "0x00458120",
    "name": "MOV_Init",
-   "accuracy": 0.07692307692307693,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -10748,9 +10780,9 @@
   {
    "address": "0x0047a8c0",
    "name": "AL_OdekakeStage",
-   "accuracy": 0.03571428571428571,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -28708,9 +28740,9 @@
   {
    "address": "0x00571c00",
    "name": "MirenObjSetObjectMatrix",
-   "accuracy": 0.25806451612903225,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -38132,9 +38164,9 @@
   {
    "address": "0x005de180",
    "name": "Dead_ItemBox",
-   "accuracy": 0.20512820512820512,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -38956,9 +38988,9 @@
   {
    "address": "0x005e7430",
    "name": "tikalManager",
-   "accuracy": 0.14545454545454545,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -41524,9 +41556,9 @@
   {
    "address": "0x0060f060",
    "name": "ghSpriteExec",
-   "accuracy": 0.2,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -43780,9 +43812,9 @@
   {
    "address": "0x00687ba0",
    "name": "disp(3)",
-   "accuracy": 0.030303030303030304,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -48908,9 +48940,9 @@
   {
    "address": "0x006dce00",
    "name": "exec_Emission",
-   "accuracy": 0.0625,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -79274,6 +79306,14 @@
    "library": false
   },
   {
+   "address": "0x0090cc80",
+   "name": "FUN_0090cc80",
+   "accuracy": 0.10526315789473684,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x0090ccb0",
    "name": "FUN_0090ccb0",
    "accuracy": 0.18181818181818182,
@@ -82148,9 +82188,9 @@
   {
    "address": "0x009134e0",
    "name": "out_c_c",
-   "accuracy": 0.2,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -85660,9 +85700,9 @@
   {
    "address": "0x009197a0",
    "name": "sla_ixh",
-   "accuracy": 0.14285714285714285,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -93084,6 +93124,13 @@
   {
    "address": "0x01cac108",
    "name": "object_sikake_powerbox_powerbox",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x01cac56c",
+   "name": "object_ssobj_pass_pass",
    "size": 52,
    "match": false,
    "library": false
@@ -105642,5 +105689,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "d882161f465f883d31ec4e0ac8037d7a0e3d4f539faeb0e3743e9d9cd9eb5702"
+ "inputs_sha256": "d0486aeba8338d8d213809224391ac92a41abcd169df0daa91ea8844e832ad9f"
 }

@@ -16,9 +16,28 @@ static long SeqCheck()
 }
 #pragma optimize("", on)
 
-// STUB: SADX 0x00687ba0
-static void disp(struct task *tp)
+// FUNCTION: SADX 0x00687ba0
+void disp(struct task *tp)
 {
+	struct taskwk *var1 = tp->twp;
+	if (GetPlayerTaskPointer(0)->exec != 0)
+	{
+		SetObjectTexture();
+		SaveConstantAttr();
+		OnConstantAttr(0, 0x100000);
+		SetMaterial(var1->value.f, 0.0f, 0.0f, 0.0f);
+		njPushMatrix(NULL);
+		njTranslateV(NULL, &var1->pos);
+		if (var1->ang.y != 0)
+		{
+			njRotateY(NULL, (unsigned short)var1->ang.y);
+		}
+		FUN_0067d2d0((float *)0, 1.0f, var1->scl.y, 1.0f);
+		ds_DrawObjectClip((struct obj *)&object_ssobj_pass_pass, var1->scl.y > 1.0f ? var1->scl.y : 1.0f);
+		njPopMatrix(1);
+		ResetMaterial();
+		LoadConstantAttr();
+	}
 }
 
 // FUNCTION: SADX 0x00687c80

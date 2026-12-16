@@ -3,22 +3,22 @@
 #include "decls.h"
 
 // STUB: SADX 0x00401040
-void FUN_00401040()
+void LoadChrmodels()
 {
 }
 
 // STUB: SADX 0x00401770
-void FUN_00401770()
+void LoadAdv00models()
 {
 }
 
 // STUB: SADX 0x00401ae0
-void FUN_00401ae0()
+void LoadAdv01models()
 {
 }
 
 // STUB: SADX 0x00401fd0
-void FUN_00401fd0()
+void LoadAdv01Cmodels()
 {
 }
 
@@ -28,7 +28,7 @@ void FUN_00402440()
 }
 
 // STUB: SADX 0x004027b0
-void FUN_004027b0()
+void LoadAdv03models()
 {
 }
 
@@ -172,8 +172,23 @@ void stDrawLine2D(struct NJS_POINT2COL *,float)
 {
 }
 
+// STUB: SADX 0x00429830
+void stDrawTriangleList2D(struct NJS_POINT2COL *,float)
+{
+}
+
+// STUB: SADX 0x00429ac0
+void stDrawTriangleStrip2D(struct NJS_POINT2COL *,float)
+{
+}
+
 // STUB: SADX 0x00429d40
 void FUN_00429d40(void)
+{
+}
+
+// STUB: SADX 0x00429e30
+void stResetTexture(void)
 {
 }
 
@@ -398,6 +413,12 @@ long AL_EmotionGetValue(struct task *tp, unsigned long EmotionNum)
 // STUB: SADX 0x0043ea30
 void AL__EditCancelMode(struct task *)
 {
+}
+
+// STUB: SADX 0x0043ef70
+int FUN_0043ef70()
+{
+	return (int)0;
 }
 
 // STUB: SADX 0x0043ef90
@@ -4173,6 +4194,11 @@ void FUN_0090b5e0(int, int, int, int, int)
 extern unsigned char FUN_0090cc60(int)
 {
 	return (unsigned char)0;
+}
+
+// STUB: SADX 0x0090cc80
+void FUN_0090cc80(int, int)
+{
 }
 
 // STUB: SADX 0x0090ccb0

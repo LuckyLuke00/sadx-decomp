@@ -63,9 +63,12 @@ struct obj *MirenObjAllocMobileLandObject(const struct obj *orgObj_p)
 	return local_8;
 }
 
-// STUB: SADX 0x00571c00
+// FUNCTION: SADX 0x00571c00
 void MirenObjSetObjectMatrix(struct obj *obj_p, const struct taskwk *taskWk_p, float scale)
 {
+	FUN_00572080(obj_p->pos, (float *)&taskWk_p->pos);
+	FUN_005720b0((int *)obj_p->ang, (int *)&taskWk_p->ang);
+	FUN_005720e0((struct obj *)obj_p->scl, scale);
 }
 
 // STUB: SADX 0x00571c50
