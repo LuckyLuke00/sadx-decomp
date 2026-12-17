@@ -298,7 +298,8 @@ static void InitATask(struct task *tp)
 	var2->child = 0;
 	var2->sibling = 0;
 	RegisterCollisionEntry(0x20000000, tp, var2);
-	var1->counter.w[0] = 0;
+	var1->counter.b[0] = 0;
+	var1->counter.b[1] = 0;
 	var1->mode = 1;
 }
 
