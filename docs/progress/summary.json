@@ -69180,7 +69180,7 @@
   {
    "address": "0x008af6f0",
    "name": "InitATask(8)",
-   "accuracy": 0.9770992366412213,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -69284,7 +69284,7 @@
   {
    "address": "0x008b0c10",
    "name": "InitATask(9)",
-   "accuracy": 0.7654320987654321,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -69388,7 +69388,7 @@
   {
    "address": "0x008b1910",
    "name": "InitATask(10)",
-   "accuracy": 0.7654320987654321,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -105689,5 +105689,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "d0486aeba8338d8d213809224391ac92a41abcd169df0daa91ea8844e832ad9f"
+ "inputs_sha256": "2dae279923988d10ae03e5ca36c7514b563647c51d7a83919b499e8b379979c4"
 }
