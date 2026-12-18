@@ -790,23 +790,27 @@ static void destTgt(struct task *pTask)
 	BSetMotion(var1, var2);
 }
 
-// DIFF: code: this code stores and reloads the motion frame before the CalcMMMatrix call.
+// DIFF: code: the original stores the boss pointer to the global before the CalcMMMatrix call; this code stores it after the call.
 // FUNCTION: SADX 0x00706460
 static void dispTgt(struct task *pTask)
 {
 	float local_88[2][16];
 	float local_108[2][16];
 	float local_148[16];
-	struct NJS_POINT3 local_154;
 	struct taskwk *var1 = pTask->twp;
+	struct NJS_POINT3 local_154;
 	struct bosswk *var2 = (struct bosswk *)pTask->awp;
 	struct NJS_ACTION *var3;
-	float var4;
-	struct obj *var5;
-	var3 = (var2->mtnmode != 2) ? var2->plactptr[var2->action].actptr : var2->actwkptr;
-	const float local_158 = var2->nframe;
+	if ((var2->mtnmode != 2))
+	{
+		var3 = var2->plactptr[var2->action].actptr;
+	}
+	else
+	{
+		var3 = var2->actwkptr;
+	}
+	CalcMMMatrix(&_nj_unit_matrix_, var3, (float)var2->nframe, 0x2d, &local_108[0]);
 	DAT_060c451c = var2;
-	CalcMMMatrix(&_nj_unit_matrix_, var3, local_158, 0x2d, &local_108[0]);
 	GetMMMatrix(0x24, local_108[1]);
 	GetMMMatrix(0x1e, local_148);
 	GetMMMatrix(0x1f, local_88[1]);
@@ -818,7 +822,7 @@ static void dispTgt(struct task *pTask)
 	SetMaterial(1.0f, 1.0f, 1.0f, 1.0f);
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	if (var1->ang.z)
+	if (var1->ang.z != 0)
 	{
 		njRotateX(0, (Uint16)var1->ang.z);
 	}
@@ -830,7 +834,7 @@ static void dispTgt(struct task *pTask)
 	{
 		njRotateZ(0, (Uint16)var1->ang.x);
 	}
-	if (DAT_05b9d838 == 0)
+	if (0 == DAT_05b9d838)
 	{
 		___dsSetPalette(6);
 		njSetMotionCallback(callbackTgt);
@@ -839,17 +843,14 @@ static void dispTgt(struct task *pTask)
 		njPushMatrix(0);
 		njMultiMatrix(0, &local_148);
 		njRotateZ(0, 0x8000);
-		var4 = *(float *)((char *)var2 + 0xd8) + 5.0;
-		FUN_0067d830(0, 5.0f, var4, 0.0f);
+		FUN_0067d830(0, 5.0f, *(float *)((char *)var2 + 0xd8) + 5.0, 0.0f);
 		___dsDrawObject(object_e101_fun_e101_fun_e101_fun);
 		___dsSetPalette(0);
 		if (*(int *)((char *)var2 + 0x44) & 1)
 		{
 			___njSetTexture(&texlist_e102_effect);
-			var5 = *(struct obj **)((char *)DAT_06276b18 + 0x34);
-			var5->model->mats->attr_texId = ((*(int *)((char *)var2 + 0x3c) >> 1) & 3) + 8;
-			var5 = *(struct obj **)((char *)DAT_06276b18 + 0x34);
-			late_DrawObject(var5, 4);
+			(*(struct obj **)((char *)DAT_06276b18 + 0x34))->model->mats->attr_texId = ((*(int *)((char *)var2 + 0x3c) >> 1) & 3) + 8;
+			late_DrawObject(*(struct obj **)((char *)DAT_06276b18 + 0x34), 4);
 		}
 		njPopMatrix(1);
 	}
@@ -858,11 +859,11 @@ static void dispTgt(struct task *pTask)
 	local_154.y = 0.0f;
 	local_154.z = 0.0f;
 	njTranslateV(0, &var1->pos);
-	if (var1->ang.z)
+	if (0 != var1->ang.z)
 	{
 		njRotateX(0, (Uint16)var1->ang.z);
 	}
-	if (var1->ang.y)
+	if (var1->ang.y != 0)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}

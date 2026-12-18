@@ -51372,8 +51372,8 @@
   {
    "address": "0x00706460",
    "name": "dispTgt",
-   "accuracy": 0.9965156794425087,
-   "effective": false,
+   "accuracy": 0.9965034965034965,
+   "effective": true,
    "stub": false,
    "library": false
   },
@@ -105689,5 +105689,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "2dae279923988d10ae03e5ca36c7514b563647c51d7a83919b499e8b379979c4"
+ "inputs_sha256": "5cb30efb6a4acca65646986d7a6bac475eb04180e90929c55cce3ec7e91af922"
 }
