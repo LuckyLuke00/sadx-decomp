@@ -1,7 +1,6 @@
 #include "decls.h"
 #include <new>
 void * __fastcall FUN_0040cf10(unsigned int param_1);
-void FUN_0040c3a0(int param_1);
 
 // STUB: SADX 0x0040c300
 void __fastcall FUN_0040c300(void *param_1, int param_2, int param_3)

@@ -17,7 +17,7 @@ static long SeqCheck()
 #pragma optimize("", on)
 
 // FUNCTION: SADX 0x00687ba0
-void disp(struct task *tp)
+static void disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	if (GetPlayerTaskPointer(0)->exec != 0)

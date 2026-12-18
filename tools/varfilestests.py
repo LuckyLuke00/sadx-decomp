@@ -110,9 +110,40 @@ def check_match_own_files() -> list[str]:
     return failures
 
 
+def check_match_library_statics() -> list[str]:
+    """A library.csv row pairs with the one function static of its name. A name that two rows or two statics share,
+    a GLOBAL annotation and a variable that is no function static stay unpaired, and a pair stays as it was."""
+    db = EntityDb()
+    db.bulk_insert(ImageId.ORIG, [(0x800100, {"type": EntityType.DATA, "name": "outmsg"}),
+                                  (0x800200, {"type": EntityType.DATA, "name": "first_time"}),
+                                  (0x800300, {"type": EntityType.DATA, "name": "first_time"}),
+                                  (0x800400, {"type": EntityType.DATA, "name": "flag",
+                                              "annotation_file": SOURCES + "src/a.c"}),
+                                  (0x800500, {"type": EntityType.DATA, "name": "_iob"}),
+                                  (0x800600, {"type": EntityType.DATA, "name": "nomem"}),
+                                  (0x800700, {"type": EntityType.DATA, "name": "_names"})])
+    static = {"type": EntityType.DATA, "static_var": True}
+    db.bulk_insert(ImageId.RECOMP, [(0x403100, {**static, "name": "outmsg"}),
+                                    (0x403200, {**static, "name": "first_time"}),
+                                    (0x403300, {**static, "name": "flag"}),
+                                    (0x403400, {"type": EntityType.DATA, "name": "_iob"}),
+                                    (0x403500, {**static, "name": "nomem"}),
+                                    (0x403600, {**static, "name": "nomem"}),
+                                    (0x403700, {**static, "name": "_names"}),
+                                    (0x403800, {**static, "name": "_names"})])
+    with db.batch() as batch:
+        batch.match(0x800700, 0x403800)
+    varfiles.match_library_statics(db)
+    found = {match.orig_addr: match.recomp_addr for match in db.get_matches()}
+    wanted = {0x800100: 0x403100, 0x800700: 0x403800}
+    given = "a row, a name of two rows, an annotation, no static, a name of two statics and a pair"
+    return [] if found == wanted else [failure("match_library_statics", found, given, wanted)]
+
+
 def run() -> list[str]:
-    """Every check of the own-file pairing, in order: the failures of all."""
+    """Every check of the variable pairing, in order: the failures of all."""
     failures = []
-    for check in (check_object_source, check_mark_objects, check_mark_files, check_match_own_files):
+    for check in (check_object_source, check_mark_objects, check_mark_files, check_match_own_files,
+                  check_match_library_statics):
         failures += check()
     return failures
