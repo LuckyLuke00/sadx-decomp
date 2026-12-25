@@ -3,6 +3,7 @@
 #include <cctype>
 #include <new>
 #include <exception>
+#include <guiddef.h>
 #include "../advertise.h"
 extern void __cdecl operator delete(void *param_1);
 extern char DAT_05ab16d8[44][0x30];
@@ -121,7 +122,7 @@ char *FUN_00412260(char *param_1)
 }
 
 // STUB: SADX 0x00412290
-int FUN_00412290_0::FUN_00412290(struct NJS_ARGB param_1)
+int FUN_00412290_0::FUN_00412290(struct _GUID param_1)
 {
 	return (int)0;
 }

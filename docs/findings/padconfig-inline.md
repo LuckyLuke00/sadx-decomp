@@ -2,12 +2,20 @@
 
 Status: **open**. Written 2026-11-12. Read this before any new work on `padconfig`.
 
-Newest result (2026-11-14, sixth part, near the end): the tree's inline candidate list of `padconfig` is
+Newest result (2026-12-24, third part, right before "The full record"): the tree now has 68 candidates and a score of
+95.89%. Only stack offsets differ, because the frame is 8 bytes short. The compiler's count is at least 199 nodes too
+high at the deciding call, and the source cause is unknown. One node less in the constructor of
+`std::_List_unchecked_const_iterator` is enough to give the game's bytes. That is one sufficient change, not the
+known cause: smaller sizes of several other callees fit too, and so does the `const` access.
+The tests without `!= 0` rest on the counts and on the style of `DisplayPauseMenu`, not on proof. A `const` access
+of the list gives 100% but rests on the counts only, so it stays out of `src/`.
+
+Older result (2026-11-14, sixth part): the tree's inline candidate list of `padconfig` is
 wrong by two functions. With the right list the stock `<list>` gives the game's bytes, when `padconfig`'s
 own source has about 490 nodes fewer. The sections before the sixth part assume the wrong list.
 
-Tree state since the eighth part (2026-11-14): the right list is in `src/`. `padconfig` now has 66 candidates,
-a frame of 0x9cc and a score of 81.48% (before: 82.63%). The byte counts and the frame in "The difference"
+Tree state from the eighth part (2026-11-14) to 2026-12-24: `padconfig` had 66 candidates, a frame of 0x9cc and a
+score of 81.48% (before: 82.63%). The byte counts and the frame in "The difference"
 below describe the tree before that fix.
 
 ## The difference
@@ -20,6 +28,8 @@ below describe the tree before that fix.
 [PORTING.md](../PORTING.md#traps) explains the node count, the cap and the budget.
 
 ## What is proven
+
+Items 2 to 4 are from 2026-11-12 and use a wrong candidate count. The results of 2026-12-24 replace them.
 
 1. **The stock compiler gives the game's bytes.** VS2010 SP1 `c2.dll` needs no patch and no other build.
 2. **One small constructor decides.** `_List_unchecked_const_iterator(node, list)` has 41 nodes with the stock
@@ -45,7 +55,7 @@ below describe the tree before that fix.
 | Flags `-Os`, `-Oi` | Other code (21366 and 22008 bytes). |
 | No debug info | 22072 bytes but 10351 differences, frame 0x9e4. |
 | `/GL` | The `-GL` build is further from the game than the normal build (sixth part, item 1). |
-| Headers with no `_Adopt` call at all | The game keeps the vector iterator constructor as a function (0x004bab50), and 0x004ba3f0 calls it twice. A callee of 40 nodes or fewer is never refused, so that constructor has over 40 nodes in the game. |
+| Headers with no `_Adopt` call at all | The game keeps the vector iterator constructor as a function (0x004bab50), and 0x004ba3f0 calls it twice. Without the call in `<vector>`, `InitStaff` no longer equals the game (3417 differences, tested 2026-12-24). |
 | A smaller `list::clear` | The game's copy (0x005fb840, 129 bytes) equals ours. |
 | A compiler rule "a refused callee costs nothing the next time" | It fits the numbers of `padconfig`. `InitStaff2` rejects it. |
 | Source rewrites | 44 source forms, 165 body rewrites with equal bytes and 80 declaration variants all miss. |
@@ -75,6 +85,8 @@ Do not apply it. Decision of 2026-11-12:
 The same holds for any other form that only moves the compiler's counters.
 
 ## The open question
+
+This is the question of 2026-11-12. The open question now is in item 10 of the second part of 2026-12-24.
 
 What gave the game's build a cheaper list iterator constructor? Three guesses, best first:
 
@@ -332,7 +344,7 @@ What is left, with no order of likelihood:
 
 - The game's build had other text for the list constructor alone. Its `<vector>` is stock (item 1). The fifth
   part below shows a second text that fits, and finds no build setting that gives either text.
-- The game's compiler revision counts this one case in another way. The five hotfix builds after .404 are not
+- The game's compiler revision counts this one case in another way. The six hotfix builds after .404 are not
   obtainable. The third part below tests changed counting rules in real compiles: none fits.
 - A source form of the three `begin()` lines that nobody has thought of. Every form tested changes the bytes.
 - Added 2026-11-14: the candidate list was wrong. The sixth part below replaces this list with one open
@@ -462,8 +474,8 @@ diagnosis and never a build step.
    first at instruction 1283. The `-GL` build differs in 99 places, the first at instruction 426 (other
    exception state numbers). An optimized first `-GL` module makes it worse (frame 0x9d8).
 2. **`SOCRender::FUN_00419cf0` is not an inline function.** `FUN_00501ce0` (472 bytes, group F) calls it, and
-   so do `FUN_004c5390` (4 calls) and `FUN_004c9e40`. A callee of 40 nodes or fewer is never refused under
-   the cap, and this setter has 21 nodes. The tree defines it in the class. That gives `padconfig` 6 inline
+   so do `FUN_004c5390` (4 calls) and `FUN_004c9e40`. This setter has 21 nodes, and a callee that small is
+   refused under the cap only for its arguments (second part of 2026-12-24, item 9). The tree defines it in the class. That gives `padconfig` 6 inline
    candidates too many, all after the deciding constructor.
 3. **`FUN_00582ad0` is `floorf` of `<math.h>`.** Its body is `(float)floor((double)x)`. Its only caller in the
    game is `padconfig` (3 calls, all after the deciding constructor), and it sits right after `padconfig`.
@@ -933,6 +945,319 @@ A count of the source forms that carry nodes and make no code, per function, as 
    class. So these calls hold 21 nodes at most. No control has this call, so the price is not tested there.
 
 Local tool for this part: `build/witness/ctl/formcount.py`.
+
+### Result of 2026-12-24: 68 candidates, and a source that equals the game with nothing changed
+
+Tests are scratch compiles with the stock compiler and headers. "Equal" means 0 differing bytes outside
+relocations and frame 0x9f8. The scripts are in `build/witness/dec24/` (local).
+
+1. **`FUN_0040b010` is the SDK's GUID `operator==`, and `FUN_0040afa0` is its `IsEqualGUID`.** The evidence does
+   not use the counters:
+   - 0x0040afa0 is `!memcmp(a, b, 16)` with an `int` result. 0x0040b010 only passes its two arguments on to it.
+     `guiddef.h` has these two inline functions, one calling the other.
+   - The game fills 0x05ad9654 from a virtual function that returns a 16-byte structure (0x00424fa4).
+   - `FUN_004b5ad0` compares the same global with inlined 16-byte `memcmp` calls, in the `==` and `!=` forms.
+
+   `padconfig` compares it twice (0x0057fe62 and 0x0057fe86). Inline functions are candidates, so `padconfig` has
+   68 candidates. Both new ones sit after the cap (numbers 51 and 52).
+2. **The candidate count moves the window of the own count by 184 for each candidate.** Three fits exist. The
+   sixth part of 2026-11-14 found no other candidate count because it kept the running count unchanged:
+
+   | Candidates | Own count when equal | Change of the running count when equal |
+   | --- | --- | --- |
+   | 66 | 10332 to 10352 | none needed |
+   | 67 | 10526 (one value tested) | 40 to 200 lower (20 and 250 lower fail) |
+   | 68 | 10700 to 10720 | 210 to 390 lower (200 and 400 lower fail) |
+
+   Superseded for 68 candidates: item 15 of the third part has the window in single steps, 34458 to 34642 at
+   candidate 43. The steps in this table were coarse and are relative to the test's own baseline. All four values
+   fit a baseline of 10710 own nodes (an inference), where 200 lower is 34648. They do not apply to 34841.
+
+3. **The own count is no longer a problem.** The plainest source has 10440 nodes with the GUID compares, and the
+   tree's text has 10794. The window lies between the two. So the "missing" 92 to 112 nodes came from the
+   wrong candidate count.
+4. **The open part is now the running count before the deciding call** (exact window: third part, item 15). The game's own inline
+   code cannot give it:
+   - `GetSubject` defined below its class is no candidate. The count then fits (239 differences), but the frame
+     is 16 bytes too small: the game's frame holds the two refused attempts.
+   - `AngleUniform` defined below its class: the frame is 16 bytes too small, for the same reason.
+   - `atanf`, `AngleUniform` and the `SOCIniFile` constructor and destructor add 188 in total.
+5. **A `const` access of the list fits.** `begin() const` returns a `const_iterator`, so one constructor level
+   is missing: 246 in place of 323, and 231 less for the three lines. The code is the same. With
+   `DAT_05cd2820` as a `const_iterator` and `((const std::list<LBOnData>&)DAT_05cd2828).begin()`, `padconfig` is
+   equal at 10702 to 10722 own nodes with the stock cap (10698 and 10726 fail; 10699 is equal in item 6).
+6. **Source that equals the game with no changed counter.** The tree's text with the GUID compares and the
+   `const` access has 10794 own nodes, 74 to 94 too many. Its 38 lines with a `!= 0` or `== 0` test were a form
+   that `DisplayPauseMenu`, a pinned function of the same file, does not use (it has 19 `!x` tests and no `!= 0`).
+   Without that form the calculated count is 10703. The compile gives 10703 and 0 differences, and all 25
+   annotated functions of the file equal the game. This does not prove the form: other mixes of braces, casts
+   and tests with 10699 to 10714 nodes are equal too. The project's own check, in a scratch checkout:
+
+   | Change | `padconfig` |
+   | --- | --- |
+   | The tree before | 81.48% |
+   | GUID compares | 81.62% |
+   | GUID compares, tests without `!= 0` | 95.89% (only stack offsets differ) |
+   | GUID compares, tests without `!= 0`, `const` access | 100% |
+
+   No other score falls except `FUN_0040b010` (100% to 33.33%). Only `advertise.c`, which is not optimized,
+   emits the operator in our build. The game kept an optimized copy.
+7. **What the bytes say about the `const` access.** They neither prove it nor rule it out:
+   - With a `const_iterator` global, `InitLBOn` must use the `const` access too. With the plain `begin()` it has
+     47 differences and frame 0x3b4 (game 0x3b0).
+   - In `title_menu_sub_LB.c`, which has the same leaderboard code, all 9 annotated functions equal the game
+     with both forms.
+   - A cast is an unusual thing to write. The natural spelling, `cbegin()`, does not fit: see item 3 of the
+     second part. A `const_iterator` global with the plain `begin()` does not lower the count (219 differences).
+8. **No build setting gives the lower count.** Repeated with 68 candidates and 10710 own nodes: 25 compiler
+   options, 12 defines, the RTM headers and three precompiled header layouts. The list constructor keeps its
+   41 nodes and nothing is equal. `/MTd`, `/MDd`, `_SECURE_SCL=1` and `_ITERATOR_DEBUG_LEVEL=1` did not compile
+   and are not tested.
+9. **Why `delete p` weighs 8 nodes more for a derived class.** The front end writes every conversion from a
+   derived class to its base as a helper call of 7 or 8 nodes, also for base methods, base fields and
+   arguments. 15 class shapes give the same weight.
+10. **The `Texture` classes in the tree miss two virtual functions.** The vtable of `Texture` (0x00a5ce08) has
+    three entries: the deleting destructor, 0x009227b0 (returns the field at 0x50) and 0x009227a0 (tests the
+    field at 0xc). The vtable of `Resource` (0x00a5cfc0) has the destructor and two pure virtual functions. The
+    tree declares only the destructor. This does not change any weight in `padconfig`.
+
+### Result of 2026-12-24, second part: more natural forms tested, none gives the lower count
+
+All tests start from the honest source (GUID compares, tests without `!= 0`, plain list access): 10703 own
+nodes, 219 differences, frame 0x9f0. The running count before the deciding call (candidate 43) is 34841. The
+game needs 34458 to 34642, so 199 to 383 nodes less (single steps in real compiles: third part, item 15).
+
+1. **Where the 24138 nodes before the deciding call come from:**
+
+   | Callee | Calls | Nodes |
+   | --- | --- | --- |
+   | `std::string` constructor | 15 | 13619 |
+   | `std::string` destructor | 15 | 8218 |
+   | `list::begin` | 3 | 969 |
+   | `list::clear` (refused) | 3 | 822 |
+   | getter `FUN_00405f00` with the refused `GetSubject` | 2 | 322 |
+   | `AngleUniform` (refused) | 1 | 85 |
+   | `SOCIniFile` constructor and destructor | 1 each | 81 |
+   | `atanf` | 1 | 22 |
+
+2. **The GUID operator holds in normal use.** In three test files with `a == b`, every optimized flag set keeps
+   `_IsEqualGUID` and `operator==` as own functions, next to each other in that order. The game has this pair
+   at 0x0040afa0 and 0x0040b010. `padconfig` is the only caller of the second one. The reading as an ordinary
+   wrapper function, with 66 candidates, is rejected.
+3. **`cbegin()` does not fit.** The header block that turns C++0x off hides it. Without the block it compiles,
+   but it adds a call level: the running count rises to 34979 and `padconfig` has 10351 differences. Of the
+   forms tested, only the cast to `const` gives the game's bytes, and nothing outside the counts supports it.
+4. **A `Create()` helper in the singleton class is neutral.** `GetSubject` with `if (!p) Create();` saves 102
+   nodes. The optimized copies at 0x00405f00, 0x00405f80, 0x00406000, 0x0041a400, 0x0041a800 and 0x0041b450
+   equal the game with this form, with `!p` and with the present one. So these six copies do not tell them apart.
+   The present form stays.
+5. **`GetSubject` defined below its class** behind an accessor (`operator->`, a conversion, `operator*`, a
+   method, a static method): 239 differences and frame 0x9e8 each. The game's frame needs the refused attempt.
+6. **Small forms, each 219 differences:** `fmodf` in `AngleUniform` (24 less), `IniFile` as a member of
+   `SOCIniFile` in place of a base (33 less), a generated constructor or destructor of `SOCIniFile` (0). With
+   the `Create()` helper, `fmodf` and the member together the count is 34682, and it still does not fit.
+7. **The getter is right.** `Singleton<SOCInput>::s_Instance.GetSubject()` in its place on the two stick lines
+   gives more than 12000 differences.
+8. **The list header without the `_Adopt` call no longer fits.** On 2026-11-12 this gave the game's bytes, with the
+   wrong candidate count. With 68 candidates and the honest source the count is 34376, which is too low, and
+   `padconfig` has 10352 differences. So "What is proven", items 2 to 4, holds only for the old source text, and
+   the forcing specialization below it does not work with the right source.
+9. **Correction: in a function that is not optimized, small callees can be refused too.** `AngleUniform` has 36
+   nodes and is refused because of its arguments. The node count plays no part in that test. The two places
+   above that said "never refused" are corrected.
+10. **What is left.** The source form that saves 199 to 383 nodes before candidate 43 is unknown. The next
+   evidence can come from the string calls, which make 90% of the count, or from a function that the tree does
+   not have yet. `LoadGameDDS` has an open gap too: 40 nodes, which is 2 for each of its 20 calls or literals.
+
+### Result of 2026-12-24, third part: one node less in one library constructor is enough, but not proven
+
+All tests start from the honest source (10703 own nodes, 219 differences, frame 0x9f0). "Changed in memory" means
+that the test tool changes a number inside the running compiler. Such a run is a diagnosis, not a match.
+
+1. **The smallest sufficient change found.** It does not identify the cause. The constructor of `std::_List_unchecked_const_iterator` has 41
+   nodes. A callee over 40 nodes is charged again at every level above it, so each `begin()` pays for it four
+   times. With 40, 39 or 38 nodes (changed in memory) `padconfig` has 0 differences and frame 0x9f8, at the
+   natural 10703 own nodes. Nothing else has to change.
+   - It is the only callee over 40 nodes that can change. In the emulator, `_Tidy`, the string constructor and the
+     string destructor also have fits, but each of them breaks a matched control.
+   - Callees of 40 nodes or fewer have fits too: one of them with at least 5 nodes less, or all of them with one
+     node less. No control can test their size.
+   - No natural cause is known. The stock headers give 41 in every context tried: 38 source contexts, 22 class
+     shapes, 1006 macros, an extern template and list elements with members of class type. An explicit
+     instantiation of the list does not compile for plain data.
+2. **No other function can confirm it.** The game has one `list::clear` that is not optimized (0x005fb840, by a
+   byte search). Its callers are all in the tree and match, `padconfig` excepted. `InitLBOn` is equal with 40 and
+   with 41. `DrawLBOn`, `DrawLB` and `title_menu_sub_lb_exec` are equal with every value tried (-10 to +12).
+3. **Where the 8 missing bytes sit.** The frame is equal down to ebp-0x865 and is 8 bytes off from ebp-0x878.
+   The last inline slot before the gap belongs to candidate 43. Item 18 names the two calls that own them.
+4. **The count of 68 candidates holds.** A log of the compiler's own test gives 108 calls to functions of the
+   file or its headers: 68 are candidates, 40 are functions without the inline flag, and no call is excluded for
+   another reason. The timer getter is inline: other unoptimized functions of the game have it expanded.
+5. **A count of 67 is rejected.** The windows for 67 and 66 in the first part drop calls after candidate 43. Each
+   such callee is an inline function by item 4. To drop the `SOCIniFile` constructor (candidate 1) does not
+   help: the own count must still be 10676 to 10700 and the running count 125 to 325 lower.
+   - `AngleUniform` defined below its class: 252 differences, frame 0x9d4. With the own count for 67: 10356.
+   - `(float)atan((double)x)` in place of `atanf(x)`: 12169 differences. `atan(x)` with a float: 221.
+6. **The `clear` lead is closed.** `clear` is a normal candidate (flags 0x8c8), so its inner calls are explored.
+7. **Mixes of ordinary helper forms, 24 of them, give no match.** Six forms of `GetSubject` (with and without a
+   `Create()` helper), `fmod` or `fmodf` in `AngleUniform`, and `IniFile` as base or member of `SOCIniFile`. The
+   nearest one still counts 24 nodes too many (34666, the limit is 34642). `AngleUniform` compiles to the game's
+   0x0058a420 with both calls, and three controls accept both `Create()` forms that were tested. So nothing
+   outside the counts tells these forms apart, and a mix of them must not be used to reach the number.
+8. **`LoadGameDDS` does not share the cause.** No change of one string callee, and no pair of changes that keeps the
+   five controls, explains its 39 to 41 missing nodes.
+9. **State.** The honest source is in `src/`, with 95.89% in the project's check. The code is the game's and the frame is 8
+   bytes short. The `const` access gives 100% but has no support outside the counts, so it stays out.
+
+10. **An outside review (2026-12-25) gave three leads.**
+   - *Switch order.* The compiler visits candidates in text order. In four orders of a small `switch` with the
+     game's flags, the machine code moves with the text. `padconfig` already has the game's instruction order, so no
+     `clear` call can come after candidate 43.
+   - *Read-only cursor.* The technique is documented in WG21 papers N1674 and N1865, so it is not absurd. That
+     does not show that the game used it, and item 7 of the first part still holds: the bytes fit both forms.
+   - *The GUID operator.* An optimized file that compares GUIDs with `==` or `!=` emits its own copy of the
+     operator, also when every call is inlined. That copy is equal to the game's 0x0040b010.
+11. **The scorer picks the optimized copy when its file links before `advertise.c`.** Tested in a scratch checkout with
+    the project's scorer and link order, and a probe function that only compares two GUIDs. The probe is a
+    diagnosis and must not go into `src/`.
+
+    | Probe in | `IsEqualGUID` at 0x0040afa0 | `FUN_0040b010` | `padconfig` |
+    | --- | --- | --- | --- |
+    | no file | stub | 33.33% | 95.89% |
+    | the file of 0x004248c0, linked before `advertise.c` | stub | 75.00% | 95.89% |
+    | the same file | named as library code | 100% (0x0040afa0 too) | 95.89% |
+    | the file of 0x00922d50, linked after `advertise.c` | named as library code | 33.33% | 95.89% |
+
+    - The operator only jumps to `IsEqualGUID`, so 0x0040afa0 must have its SDK name for the 100%.
+    - Of the three optimized functions that call 0x0040afa0, only 0x00424be0 comes before `advertise.c`. The other
+      two (0x00924550, 0x009250b0) link after it and cannot end the drop.
+    - The bytes of an optimized caller are the same with `==` and with `IsEqualGUID`, and only `==` emits the
+      operator. So a match of 0x00424be0 does not prove that its source used `==`.
+    - The game's copy sits between 0x0040af90 and 0x0040b020, and the linker keeps the first copy. So the owner is
+      probably an earlier file than the one of 0x00424be0. No function there calls 0x0040afa0. Its user may have been
+      removed by the linker (an inference).
+12. **`FUN_004b5ad0` supports the SDK operators, but cannot supply the copy.** It is in the tree at 97.17%, and its
+    file is not optimized (`/Od /Ob1 /GS`). Every compare in it is inlined, and its object emits neither the operator
+    nor `IsEqualGUID`. With `==` and `!=` it has 7 differing bytes, all from the known stack order. With
+    `IsEqualGUID` it has 598, and with `memcmp` 620.
+13. **The declarations of the stream class do not explain the count.** All 16 mixes of the two `SOCFileStream`
+    getters were compiled: `char*` or `void*`, `const` or not, `unsigned int` or `unsigned long`. Each mix ran on the
+    seven functions that use the class.
+    - `const` and `unsigned long` change no count and no byte.
+    - `void*` lowers `padconfig` to 10694 own nodes and 34716 at candidate 43. That is still 74 over the limit, and
+      the frame gets worse (231 differences, 0x9f4). It also breaks three matched functions: `InitLBOn` (47
+      differences), `InitLB` (48) and `DisplayPauseMenu` (108). `InitStaff2` stays equal.
+    - `void*` with a `Texture::Load` that takes `const void*` gives the same results as the tree in all seven. So the
+      bytes do not settle the type names. They only say that each `Load` call converts the buffer pointer.
+    - Forcing the tree's `shinobi.h` and `ninja.h` in as first headers, with `SOC_FILE` defined, changes nothing.
+14. **0x00424be0 is the best next step for the GUID operator.** It is the only one of the three callers of item 11 that
+    uses the GUID at 0x05ad9654, the one that `padconfig` compares. It also writes it. This does not change item 11: a
+    match of it cannot prove `==`.
+15. **The exact window for the honest source.** Real compiles in single steps. The results hold for this baseline:
+    68 candidates, plain list access and the callee sizes of the stock headers.
+    - The running count at candidate 43 must be 34458 to 34642. 34457 gives 10303 differences and 34643 gives 217.
+    - With the running count moved into the window, own counts 10699, 10700 and 10724 are equal, and 10725 gives 235
+      differences. The lower edge is not closed by a compile of this source: 10698 failed with the `const` access of
+      the first part. For the plain access only the emulator puts the edge there.
+    - The lower own edge is one nested decision. With 9 own nodes less (the `void*` getter of item 13), the string
+      constructor of candidate 17 has a budget of 19218 in place of 19236. Then one `_Myptr` call (58 nodes), inside
+      `_Eos` inside `_Tidy`, is refused. It counts twice, so the running count falls by 116 more. The other 41
+      candidates before 43 cost the same.
+    - In this baseline the game's bytes need that call accepted: with the running count inside the window, the `void*` form
+      still has 231 differences and frame 0x9fc. With the 9 nodes put back it equals the tree's result.
+    - Each of the 15 nearest such flips (budget changes up to 700, at 13 candidates) was forced alone, with the
+      running count inside the window. Each one changes the bytes. Combinations of flips were not tested,
+      except the ones that a lower own count makes (next point).
+    - Own counts of about 10569 to 10624 bring the running count into the window with no other change, but they flip
+      candidates 16, 17 and 41. Real compiles: 10575 gives 241 differences, 10600 and 10620 give 231. So in this
+      baseline fewer own nodes alone did not work in any tested case. The 199 to 383 nodes then have to come from the
+      cost of the callees before candidate 43. Their source cause is unknown.
+16. **Compiler revisions and header sets, checked again with the honest source.** Stock `cl` with `-B2` or `-Bx`,
+    no counter changed. A wrong DLL path fails with D8027, so the switch works.
+    - Tested, all with the same result as the stock compiler (219 differences, frame 0x9f0): `c2.dll` .01, .349, .381,
+      .402, .404 and RTM 30319.01; `c1xx.dll` .01, .400 and RTM; the RTM headers.
+    - Not tested, because no copy is at hand: `c2.dll` .419 (KB2740362), .428 (KB2756426), .436 (KB2718436), .443
+      (KB2820057), .444 (KB2802711) and .449 (KB2836024), and the x86 file of .397 (KB2685649). KB2802711 was missing
+      from the earlier list.
+    - Active text after the preprocessor, RTM against SP1, for `<list>`, `<string>` and `<vector>`: `list`, `xutility`,
+      `xmemory` and `yvals.h` are equal. `xstring` differs in the move assignment only (`_Assign_rv`), `vector` in one
+      return of `erase`, `immintrin.h` in new declarations. So `_Iterator_base0`, `_Adopt`, the list iterators and the
+      string helpers are the same. The headers of KB2519277 are byte-equal to SP1.
+    - One more `xutility` exists: 94068 bytes, 10 June 2011, in the public update KB2565057 (signed by Microsoft).
+      KB2545588 lists a file with the same size. It differs from the SP1 file (93797 bytes) only in `operator=` and
+      `_Adopt` of `_Iterator_base12`. A release build uses `_Iterator_base0`, which is the same. `padconfig` compiled
+      with it has the same result: 219 differences, frame 0x9f0. The update has no `c2.dll`, `c1xx.dll`, `list`,
+      `xstring` or `xmemory`.
+17. **The exception records do not tell the candidates apart.** The handler at 0x0092f064 names the `FuncInfo` at
+    0x00a618b0: 49 states, no try block. Its unwind map at 0x00a618d4 names the 49 cleanup funclets at 0x0092ee40 to
+    0x0092f056. The score does not cover these records: funclets are in a library range, and the tables are data.
+    - The `const` access, the 40-node iterator constructor and the lower running count (item 15) give the same
+      records, and all equal the game: states, order, funclet code, targets, stack offsets and handler.
+    - The honest source has the same 49 states and funclets. Only the handler differs: it reads the cookie at 0x9f4
+      in place of 0x9fc. That is the known frame difference of 8 bytes.
+    - The targets are `~basic_string` (0x00402fd0), the empty `~_String_val` (0x007d21b0), `operator delete`
+      (0x008e25cb), `~SOCIniFile` (0x00582af0) and `~SOCFileStream` (0x0042b430).
+    - States 37 and 38 have the string cleanups in the other recorded order. This is candidate 43: its constructor is inlined
+      and its destructor is not. In the five groups before it, it is the reverse. So the records confirm the outcome
+      of candidate 43. Runs that refuse it give 48 states and 12 different records.
+    - They show the result of the top-level decisions only. The forms with a wrong nested decision that were tested
+      (item 15) have the same 49 states and funclets, so the records do not separate those.
+18. **The two calls that own the 8 missing bytes.** Traces of every nested decision in ten compiles. In candidate 43 the
+    compiler expands `_Tidy` as a trial and then rejects it: the code calls `_Tidy` (0x004030e0). The stack of the calls
+    already expanded inside the trial stays reserved. The cap of 35000 decides how many of them were expanded:
+
+    | Running count at candidate 43 | Expanded inside the rejected `_Tidy` | Frame | Differences |
+    | --- | --- | --- | --- |
+    | 34841 (the source in the tree), 34694 | none | 0x9f0 | 219 |
+    | 34693, 34666 | `char_traits::copy` | 0x9f0 | 219 |
+    | 34665, 34643 | `copy`, `allocator::deallocate` | 0x9f4 | 217 |
+    | 34642 | `copy`, `deallocate`, `_Eos` | 0x9f8 | 0 |
+
+    - So `deallocate` reserves 4 bytes and `_Eos` reserves 4 more. The game needs the count to be 35000 or less right
+      before `_Eos`. The tree has 35148 there.
+    - The lower running count (34541), the 40-node iterator constructor (34469) and the `const` access (34610) all get
+      the 8 bytes from these two calls. With the lower counts `_Myptr`, or `_Myptr` and `assign`, expand inside `_Eos`
+      too, with no change of the frame.
+    - The other candidates have the same decisions in all of them. Only the three `begin()` calls of the `const` access
+      expand other functions.
+    - No instruction of the game names an address between ebp-0x878 and ebp-0x865, the place of the bytes. Which value
+      each 4-byte slot was meant for is not traced.
+19. **Leads of an outside review (2026-12-25) that do not separate the explanations.**
+    - *Record sizes.* The game's `_Allocate` copies multiply by 0x88 (0x0058aa10) and 0x74 (0x005fba70), and `_Insert`
+      (0x005fb8d0) has the limit for 106-byte records. The declarations in the tree give 128 and 106 bytes. These
+      functions, the list constructors, `clear`, `DrawLBOn` and `DrawLB` all score 100%. So the sizes hold.
+    - *The startup code of the list iterator.* `iterator` and `const_iterator` give the same 15 bytes as 0x009425d0. The
+      relocation differs only in the type inside our own symbol name, which the game's file does not hold.
+    - *Three functions with the same load of six files.* 0x004c79b0, 0x005f4780 and `LoadGameDDS` have 211 bytes where
+      `padconfig` has 246. The 35 bytes are the inlined constructor (+43) and the called destructor (-8) of candidate
+      43. The first two are stubs, so they were never controls. They have no list code, and with 1808 and 1728 bytes they
+      are far too small to come near the cap. They could only test the string helpers, as `InitLBOn` does already.
+20. **The size searches used a fixed window. Checked again without it (2026-12-25).** The window of item 15 holds only for
+    the stock sizes of the string helpers. A smaller helper also lowers the count inside candidate 43, so it moves the
+    window. Two search scripts (`pfit.py`, `adv1.py`) replayed only candidates 1 to 42 and then used a fixed 34451 to 34642.
+    - The two real conditions are inside candidate 43: at most 35000 right before `_Eos`, and more than 35000 right after
+      the rejected `_Tidy`. At 34457 the count after `_Tidy` is exactly 35000. The one-argument `assign` then
+      expands, and the compiler rejects the whole constructor. That is the 10303 differences.
+    - The searches now replay every decision. The same callees fit as before, and only the edges move. Real compiles
+      agree at six edges. Example: `allocator<char>()` with 13 nodes less has 34646 at candidate 43 and 0 differences,
+      which the old filter refused. `copy` with 8 nodes less passed the old filter and has 10303 differences.
+    - With two callees changed at once, 90 more combinations fit and keep the five controls. All of these are sizes changed
+      in memory. No source form is known for any of them.
+      Another 1779 combinations could not be decided, because they need a decision that no trace has shown.
+    - The filter hid no source form. The mixes of item 7 were compiled and compared by bytes. In 511 kept logs, a string
+      helper has another size only in the runs above, with the debug settings of the library, and with `return` defined as
+      nothing. None of these is a possible build of the game.
+    - `-Oi` does not change the size of any string helper (`copy` stays at 28). It gives 11948 differences. The wide `_Tidy`
+      (0x00588e00) scores 100% with the stock headers and settings, so it shows no other setting either.
+
+Local tools for this part, in `build/witness/dec24/`: `em2.py` (an emulator of the inline rules; it repeats all
+decisions of 8 traced functions), `pfit.py` and `adv1.py` (searches with it), `rule3.py` (`rule2.py` with the
+log of item 4), `szscan.py` (callee sizes in real compiles), `combo.py` (item 7), `ctlwin.py` (windows of the
+controls), `clearlike.py` (item 2), `lw/sw.py`, `swlay.py`, `guid.py` and `guser.py` (item 10), `guidform.py`
+and `guidobj.py` (items 11 and 12), `stream.py` and `stream2.py` (item 13), `cmp2.py`,
+`flip.py`, `edge.sh` and `low.sh` (item 15), `c2rev.py` and `hdrcmp.py` (item 16),
+`ehmeta.py`, `ehcmp.py` and `ehctl.py` (item 17), `who8.sh`, `who8b.sh` and `rev3.py` (item 18), `rev.py` and
+`rev2.py` (item 19), `fit43.py` and `low57.sh` (item 20).
 
 ## The full record
 

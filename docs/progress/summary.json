@@ -908,18 +908,18 @@
   {
    "address": "0x0040afa0",
    "name": "FUN_0040afa0",
-   "accuracy": 0.19230769230769232,
+   "accuracy": 0.08163265306122448,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x0040b010",
-   "name": "FUN_0040b010",
-   "accuracy": 1.0,
+   "name": "==",
+   "accuracy": 0.3333333333333333,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": true
   },
   {
    "address": "0x0040b020",
@@ -29780,7 +29780,7 @@
   {
    "address": "0x0057d490",
    "name": "padconfig",
-   "accuracy": 0.814843598212551,
+   "accuracy": 0.9588589171356492,
    "effective": false,
    "stub": false,
    "library": false
@@ -94224,14 +94224,14 @@
    "address": "0x025adbd8",
    "name": "DAT_025adbd8",
    "size": 16,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x025adbf8",
    "name": "DAT_025adbf8",
    "size": 16,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -95197,7 +95197,7 @@
    "address": "0x026054e8",
    "name": "DAT_026054e8",
    "size": 16,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -105710,5 +105710,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "9613ff8560fe0a9c2f62164933d776be26da9703914c10f62c55a8d57dd6f09d"
+ "inputs_sha256": "30bd23619921c490a7fa70a7546023ea1f2393f33d5490374e8ac1a742675ebf"
 }

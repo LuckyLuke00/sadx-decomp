@@ -2,12 +2,13 @@
 #include <string.h>
 #include <new>
 #include <vector>
+#include <windows.h>
 #include "../advertise.h"
 extern char DAT_05b42418[0x104];
 void FUN_004b1cb0(int param_1, int param_2, int param_3, int param_4);
 struct FUN_004b6590_0
 {
-	struct NJS_ARGB field_0x0;
+	GUID field_0x0;
 	Magic::RenderCore::Texture *field_0x10;
 };
 struct FUN_004b2330_0
@@ -63,11 +64,16 @@ std::vector<FUN_004b2330_0 *> DAT_05b422dc;
 
 extern unsigned int DAT_05b42414;
 extern int DAT_05b42400;
-extern struct NJS_ARGB DAT_05b42404;
-extern struct NJS_ARGB DAT_025adbd8;
-extern struct NJS_ARGB DAT_05ad9654;
-extern struct NJS_ARGB DAT_05b40a4c;
-extern struct NJS_ARGB DAT_025adbf8;
+// GLOBAL: SADX 0x05b42404
+struct _GUID DAT_05b42404;
+// GLOBAL: SADX 0x025adbd8
+struct _GUID DAT_025adbd8 = {0x01010101, 0x0101, 0x0101, {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01}};
+// GLOBAL: SADX 0x05ad9654
+struct _GUID DAT_05ad9654;
+// GLOBAL: SADX 0x05b40a4c
+struct _GUID DAT_05b40a4c;
+// GLOBAL: SADX 0x025adbf8
+struct _GUID DAT_025adbf8 = {0x11111111, 0x1111, 0x1111, {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11}};
 extern unsigned char DAT_025addd8;
 extern unsigned char DAT_05b423fc;
 extern char DAT_025adde0[0x20e][0x12c];
@@ -139,7 +145,7 @@ void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned 
 			{
 				local_9c = new FUN_004b6590_0;
 				FUN_0040efd0();
-				local_9c->field_0x0 = *(NJS_ARGB *)(DAT_0629948c + local_a0 * 0x94);
+				local_9c->field_0x0 = *(GUID *)(DAT_0629948c + local_a0 * 0x94);
 				local_9c->field_0x10 = new Magic::RenderCore::Texture;
 				local_9c->field_0x10->Load(param_2, 1, param_3, 2, 1, 0);
 				local_dc->field_0x11c.push_back(local_9c);
@@ -619,14 +625,14 @@ void FUN_004b5ad0(void)
 		DAT_05b42414 |= 1;
 		DAT_05b42404 = DAT_025adbd8;
 	}
-	if (((int)!(int)!memcmp(&DAT_05b42404, &DAT_05ad9654, 0x10) || DAT_05b42400 != DAT_05b422dc.size()) && DAT_025addd8)
+	if ((DAT_05b42404 != DAT_05ad9654 || DAT_05b42400 != DAT_05b422dc.size()) && DAT_025addd8)
 	{
 		if (DAT_05b423fc)
 		{
 			DAT_05b42404 = DAT_05ad9654;
 			DAT_05b42400 = DAT_05b422dc.size();
 		}
-		if ((int)!(int)!memcmp(&DAT_05ad9654, &DAT_05b40a4c, 0x10) && (int)!(int)!memcmp(&DAT_05ad9654, &DAT_025adbf8, 0x10))
+		if (DAT_05ad9654 != DAT_05b40a4c && DAT_05ad9654 != DAT_025adbf8)
 		{
 			local_8gk = 0;
 			for (local_ci = 0; local_ci < DAT_05b422dc.size(); local_ci++)
@@ -636,7 +642,7 @@ void FUN_004b5ad0(void)
 				{
 					FUN_004b6590_0 **local_30 = &local_10hk->field_0x11c[local_14k];
 					FUN_004b6590_0 *local_34g = *local_30;
-					if ((int)!memcmp(local_34g, &DAT_05ad9654, 0x10))
+					if (local_34g->field_0x0 == DAT_05ad9654)
 					{
 						local_8gk = local_14k;
 					}
@@ -657,7 +663,7 @@ void FUN_004b5ad0(void)
 		}
 		else
 		{
-			if ((int)!memcmp(&DAT_05ad9654, &DAT_025adbf8, 0x10))
+			if (DAT_05ad9654 == DAT_025adbf8)
 			{
 				for (local_20go = 0; local_20go < DAT_05b422dc.size(); local_20go++)
 				{

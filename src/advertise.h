@@ -270,7 +270,7 @@ struct FUN_00412290_1
 
 struct FUN_00412290_0
 {
-	int FUN_00412290(struct NJS_ARGB param_1);
+	int FUN_00412290(struct _GUID param_1);
 	int field_0x0;
 	int field_0x4;
 	char field_0x8[8];

@@ -52,6 +52,9 @@
 // LIBRARY: SADX 0x00408240
 // std::locale::~locale
 
+// LIBRARY: SADX 0x0040b010
+// ==
+
 // LIBRARY: SADX 0x0092b960
 // ??1IniFile@Base@Magic@@QAE@XZ
 

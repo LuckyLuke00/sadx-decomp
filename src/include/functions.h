@@ -21,8 +21,6 @@ void FUN_00406150(void *param_1);
 int FUN_00407e30();
 void FUN_004086c0(void *param_1, void *param_2);
 bool FUN_0040ae00();
-int FUN_0040afa0(char *param_1, char *param_2);
-int FUN_0040b010(const void *param_1, const void *param_2);
 void * __stdcall FUN_0040c470(void *param_1, void *param_2, void *param_3);
 void * __fastcall FUN_0040cf10(unsigned int param_1);
 void *FUN_0040efd0();

@@ -827,7 +827,6 @@ extern unsigned int DAT_01c6e428;
 extern unsigned int DAT_01c6e42c;
 extern short DAT_01c6e868[13];
 extern struct NJS_TEXLIST DAT_025ddb78;
-extern unsigned int DAT_026054e8[4];
 extern int DAT_02605538;
 extern unsigned char DAT_0260553c;
 extern unsigned char DAT_0260553d;
@@ -843,7 +842,7 @@ extern char* DAT_02606b78[5];
 extern char* DAT_02606b8c[5];
 extern char* DAT_02606ba0[5];
 extern class SOCRender* DAT_05ab39ac;
-extern struct NJS_ARGB DAT_05ad9654;
+extern struct _GUID DAT_05ad9654;
 extern int DAT_05b3e05c;
 extern Magic::RenderCore::Texture* DAT_05b3e36c;
 extern int DAT_05b3e388;
@@ -851,7 +850,6 @@ extern int DAT_05b3ebbc;
 extern int DAT_05b42a90;
 extern char DAT_05b42c1c;
 extern int DAT_05b92e44;
-extern unsigned int DAT_05cd26f0[4];
 extern Magic::RenderCore::Texture* DAT_05cd2700;
 extern Magic::RenderCore::Texture* DAT_05cd2704;
 extern Magic::RenderCore::Texture* DAT_05cd2708;
@@ -892,6 +890,10 @@ std::vector<std::wstring> DAT_05cd27f4;
 // GLOBAL: SADX 0x05cd2820
 std::list<LBOnData>::iterator DAT_05cd2820;
 extern float DAT_05cd2824;
+// GLOBAL: SADX 0x026054e8
+struct _GUID DAT_026054e8 = {0x11111111, 0x1111, 0x1111, {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11}};
+// GLOBAL: SADX 0x05cd26f0
+struct _GUID DAT_05cd26f0;
 // GLOBAL: SADX 0x05cd2828
 std::list<LBOnData> DAT_05cd2828;
 extern float DAT_05cd2854;
@@ -906,7 +908,6 @@ extern int DAT_05cd2904;
 extern int DAT_05cd2908;
 
 bool FUN_0040ae00();
-int FUN_0040b010(const void*, const void*);
 void FUN_004208c0(int, int, const wchar_t*, int, float, float);
 void FUN_004b23e0(Magic::RenderCore::Texture**, char*, unsigned int, const char*, int);
 void FUN_004f3470();
@@ -1127,7 +1128,7 @@ int cameramodechange(int sw)
 	return 0;
 }
 
-// DIFF: code: the original inlines the std::string constructor of the default-case ReadFile call; the cause is unknown (docs/findings/padconfig-inline.md).
+// DIFF: frame: the original frame has 8 more bytes; their source is unknown.
 // FUNCTION: SADX 0x0057d490
 int padconfig(int sw)
 {
@@ -1380,7 +1381,7 @@ int padconfig(int sw)
         local_35dh = false;
         local_35cr = FUN_00405f00()->FUN_00424b40()->FUN_00431e50(SOCController::AXIS_LX);
         local_364m = FUN_00405f00()->FUN_00424b40()->FUN_00431e50(SOCController::AXIS_LY);
-        if (local_35cr != 0.0f) {
+        if (local_35cr) {
             if (local_35cr < -0.5 || local_35cr > 0.5) {
                 local_368i = Magic::MATH::Math::AngleUniform<float>(atanf(local_364m / local_35cr));
                 local_36c = DAT_0098fa14 * local_368i;
@@ -1477,7 +1478,7 @@ int padconfig(int sw)
         }
     }
     local_358r = FUN_00583720();
-    if (local_358r == 0 || local_358r == 2) {
+    if (!local_358r || local_358r == 2) {
         DAT_05cd2784 = 0;
         DAT_05cd2790 = 0;
         DAT_05cd2768 = 0;
@@ -1562,7 +1563,7 @@ int padconfig(int sw)
 			SetMaterial(1.0f,1.0f,1.0f,1.0f);
 			printPause(0.0f);
 			local_22ci = 0;
-			printMenu2((PAUSE_TEXTURE_ID)((GetFreeCamera() != 0) + 11),0xf0,0x62,DAT_05cd2900 == 0);
+			printMenu2((PAUSE_TEXTURE_ID)((GetFreeCamera() != 0) + 11),0xf0,0x62,!DAT_05cd2900);
 			for (local_22ci = 1; local_22ci < 4; local_22ci++)
 			{
 				printMenu2((PAUSE_TEXTURE_ID)(local_22ci + 0x15),0xf0,(long)(50.0 * local_22ci + 70.0 - 7.0 + 42.0 - 7.0),DAT_05cd2900 == local_22ci);
@@ -1586,7 +1587,7 @@ int padconfig(int sw)
 			default:
 			DrawTexture(0, (int)(local_270k * 500.0), (int)(local_270k * 920.0), (int)(local_270k * 52.0), 0.01f, DAT_05cd2744, 0.0f, 0.21875f, 0.8984375f, 0.26953125f, -1);
 			}
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1650,7 +1651,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if (IsSOCAVAPress(0,2) != 0)
+				if (IsSOCAVAPress(0,2))
 				{
 					dsPlay_oneshot(3,0,0,0);
 					DAT_05cd2908 = 0;
@@ -1661,7 +1662,7 @@ int padconfig(int sw)
 				}
 				else
 				{
-				if ((DAT_05b92e44 & 0x20) != 0)
+				if (DAT_05b92e44 & 0x20)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -1675,7 +1676,7 @@ int padconfig(int sw)
 
 			}
 
-			if ((DAT_05b92e44 & 0x10) != 0)
+			if (DAT_05b92e44 & 0x10)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -1727,7 +1728,7 @@ int padconfig(int sw)
 			default:
 			DrawTexture(0, 0x182, (int)(local_270k * 920.0), (int)(local_270k * 52.0), 0.01f, DAT_05cd2744, 0.0f, 0.21875f, 0.8984375f, 0.26953125f, -1);
 			}
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1804,7 +1805,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1817,7 +1818,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x20) != 0)
+				if (DAT_05b92e44 & 0x20)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -1827,7 +1828,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x10) != 0)
+			if (DAT_05b92e44 & 0x10)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -1845,11 +1846,11 @@ int padconfig(int sw)
 	float local_3a0m;
 	float local_3a4x;
 			local_39cj = DAT_05cd2700;
-			if (FUN_0040b010(&DAT_05ad9654,&DAT_05cd26f0) != 0)
+			if (DAT_05ad9654 == DAT_05cd26f0)
 			{
 				local_39cj = DAT_05cd2708;
 			}
-			else if (FUN_0040b010(&DAT_05ad9654,&DAT_026054e8) != 0)
+			else if (DAT_05ad9654 == DAT_026054e8)
 			{
 				local_39cj = DAT_05cd2700;
 			}
@@ -1865,7 +1866,7 @@ int padconfig(int sw)
 			DrawTexture((int)(local_3a0m * 360.0), (int)((460.0 - DAT_05cd273c[2].Height) * local_3a4x), (int)(DAT_05cd273c[2].Windth * local_3a0m), (int)(DAT_05cd273c[2].Height * local_3a4x), 0.01f, DAT_05b3e36c, DAT_05cd273c[2].PosX / 512.0, DAT_05cd273c[2].PosY / 512.0, (DAT_05cd273c[2].PosX + DAT_05cd273c[2].Windth) / 512.0, (DAT_05cd273c[2].PosY + DAT_05cd273c[2].Height) / 512.0, -1);
 			DrawTexture((int)((340.0 - DAT_05cd273c[13].Windth) * local_3a0m), (int)((460.0 - DAT_05cd273c[2].Height) * local_3a4x), (int)(DAT_05cd273c[13].Windth * local_3a0m), (int)(DAT_05cd273c[13].Height * local_3a4x), 0.01f, DAT_05b3e36c, DAT_05cd273c[13].PosX / 512.0, DAT_05cd273c[13].PosY / 512.0, (DAT_05cd273c[13].PosX + DAT_05cd273c[13].Windth) / 512.0, (DAT_05cd273c[13].PosY + DAT_05cd273c[13].Height) / 512.0, -1);
 			}
-			if (IsSOCAVAPress(0,2) != 0)
+			if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1919,7 +1920,7 @@ int padconfig(int sw)
 				DrawTexture(0, (int)(local_270k * 393.0), (int)(local_270k * 920.0), (int)(local_270k * 52.0), 0.01f, DAT_05cd2744, 0.0f, 0.21875f, 0.8984375f, 0.26953125f, -1);
 				break;
 			}
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1938,7 +1939,7 @@ int padconfig(int sw)
 					DAT_05cd2904 = 0x13;
 					break;
 				case 1:
-					if (AvaGetOnseiSettei() == 0)
+					if (!AvaGetOnseiSettei())
 					{
 						DAT_05cd2900 = 0;
 					}
@@ -1961,7 +1962,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -1974,7 +1975,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x20) != 0)
+				if (DAT_05b92e44 & 0x20)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -1984,7 +1985,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x10) != 0)
+			if (DAT_05b92e44 & 0x10)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -2029,12 +2030,12 @@ int padconfig(int sw)
 					}
 					local_3c8o = floorf((float)((int)(local_3b4x - 1) * 32.0 + 20.0) * ScreenRaitoY + DAT_05cd2824);
 					local_3c4 = floorf((float)((DAT_01c6e428 - local_3bcr) / 2.0));
-					if (*local_3b8n == 0)
+					if (!*local_3b8n)
 					{
 						DAT_02606b18 = '\0';
 						continue;
 					}
-					else if (DAT_02606b18 == '\0' && local_3b4x != 0)
+					else if (DAT_02606b18 == '\0' && local_3b4x)
 					{
 						if (local_3c8o + 19.0 < 0.0)
 						{
@@ -2165,7 +2166,7 @@ int padconfig(int sw)
 			DrawTexture(0, (int)(local_3acq * 629.0), (int)(local_3b0o * 920.0), (int)(local_3acq * 64.0), 0.01f, DAT_05cd2754, 0.0f, 0.0f, 0.8984375f, 0.125f, -1);
 				break;
 }
-			if (IsSOCAVAPress(0,2) != 0)
+			if (IsSOCAVAPress(0,2))
 			{
 				FUN_00579960(&DAT_05cd28b8,&DAT_05cd2904,&DAT_05cd2900);
 				break;
@@ -2197,7 +2198,7 @@ int padconfig(int sw)
 			}
 			ResetMaterial();
 			DrawButtonACBB();
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2230,7 +2231,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2243,7 +2244,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x80) != 0)
+				if (DAT_05b92e44 & 0x80)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -2253,7 +2254,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x40) != 0)
+			if (DAT_05b92e44 & 0x40)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -2280,7 +2281,7 @@ int padconfig(int sw)
 			}
 			printMenu2((PAUSE_TEXTURE_ID)0x15,0xf0,(long)(40.0 * local_22ci + 70.0 + 100.0),DAT_05cd2900 == local_22ci);
 			DrawButtonACBB();
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2318,7 +2319,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2331,7 +2332,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x20) != 0)
+				if (DAT_05b92e44 & 0x20)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -2341,7 +2342,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x10) != 0)
+			if (DAT_05b92e44 & 0x10)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -2377,7 +2378,7 @@ int padconfig(int sw)
 			}
 			ResetMaterial();
 			DrawButtonACBB();
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2409,7 +2410,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2422,7 +2423,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x80) != 0)
+				if (DAT_05b92e44 & 0x80)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -2432,7 +2433,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x40) != 0)
+			if (DAT_05b92e44 & 0x40)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;
@@ -2452,7 +2453,7 @@ int padconfig(int sw)
 			local_3d4y = (float)(DAT_01c6e428 / 920.0);
 			local_3d0i = (float)(DAT_01c6e42c / 690.0);
 			local_3ccg = 2;
-			if (IsSOCAVAPress(0,2) != 0)
+			if (IsSOCAVAPress(0,2))
 			{
 				if (DAT_05cd2864 <= 0)
 				{
@@ -2522,7 +2523,7 @@ int padconfig(int sw)
 				DrawTexture(0, 0, 0x280, 0x1e0, 0.01f, DAT_05cd2758, 0.0f, 0.0f, 0.8984375f, 0.6738281f, -1);
 				DrawButtonXUBB();
 			}
-			if (IsSOCAVAPress(0,2) != 0)
+			if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2570,7 +2571,7 @@ int padconfig(int sw)
 				DrawTexture(0, 0x182, (int)(local_270k * 920.0), (int)(local_270k * 52.0), 0.01f, DAT_05cd2744, 0.0f, 0.21875f, 0.8984375f, 0.26953125f, -1);
 				break;
 			}
-			if (IsSOCAVAPress(0,4) != 0 || IsSOCAVAPress(0,8) != 0)
+			if (IsSOCAVAPress(0,4) || IsSOCAVAPress(0,8))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2607,7 +2608,7 @@ int padconfig(int sw)
 				SpLoopOnlyDisplay();
 				break;
 			}
-			else if (IsSOCAVAPress(0,2) != 0)
+			else if (IsSOCAVAPress(0,2))
 			{
 				MSG_Close(&DAT_05cd28b8);
 				FUN_004c1c20();
@@ -2620,7 +2621,7 @@ int padconfig(int sw)
 			}
 			else
 			{
-				if ((DAT_05b92e44 & 0x20) != 0)
+				if (DAT_05b92e44 & 0x20)
 				{
 					dsPlay_oneshot(1,0,0,0);
 					DAT_05cd2900++;
@@ -2630,7 +2631,7 @@ int padconfig(int sw)
 					}
 				}
 			}
-			if ((DAT_05b92e44 & 0x10) != 0)
+			if (DAT_05b92e44 & 0x10)
 			{
 				dsPlay_oneshot(1,0,0,0);
 				DAT_05cd2900--;

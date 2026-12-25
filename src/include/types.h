@@ -12,6 +12,7 @@ struct _camcontwk;
 struct _CameraSystemWork;
 struct _emtnjvwk;
 struct _eventobjwk;
+struct _GUID;
 struct _OBJ_ADJUSTPARAM;
 struct _OBJ_CAMERAENTRY;
 struct _OBJ_CAMERAENTRYTABLE;

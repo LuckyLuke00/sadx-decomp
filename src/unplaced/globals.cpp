@@ -950,12 +950,6 @@ int banktbl[128];
 // GLOBAL: SADX 0x025adbd0
 int DAT_025adbd0;
 
-// GLOBAL: SADX 0x025adbd8
-struct NJS_ARGB DAT_025adbd8;
-
-// GLOBAL: SADX 0x025adbf8
-struct NJS_ARGB DAT_025adbf8;
-
 // GLOBAL: SADX 0x025adc50
 struct NJS_TEXLIST texlist_m_chnam;
 
@@ -1354,9 +1348,6 @@ struct ButtonInfo DAT_026052a8[17];
 
 // GLOBAL: SADX 0x026053b8
 struct ButtonInfo DAT_026053b8[17];
-
-// GLOBAL: SADX 0x026054e8
-unsigned int DAT_026054e8[4];
 
 // GLOBAL: SADX 0x02605538
 int DAT_02605538;
@@ -5186,9 +5177,6 @@ int DAT_05ad9634;
 // GLOBAL: SADX 0x05ad9640
 void *DAT_05ad9640;
 
-// GLOBAL: SADX 0x05ad9654
-struct NJS_ARGB DAT_05ad9654;
-
 // GLOBAL: SADX 0x05ad966c
 unsigned int DAT_05ad966c;
 
@@ -6110,9 +6098,6 @@ unsigned int DAT_05b40a40[2];
 // GLOBAL: SADX 0x05b40a48
 int DAT_05b40a48;
 
-// GLOBAL: SADX 0x05b40a4c
-struct NJS_ARGB DAT_05b40a4c;
-
 // GLOBAL: SADX 0x05b422ec
 int DAT_05b422ec;
 
@@ -6121,9 +6106,6 @@ unsigned char DAT_05b423fc;
 
 // GLOBAL: SADX 0x05b42400
 int DAT_05b42400;
-
-// GLOBAL: SADX 0x05b42404
-struct NJS_ARGB DAT_05b42404;
 
 // GLOBAL: SADX 0x05b42414
 unsigned int DAT_05b42414;
@@ -7603,9 +7585,6 @@ Magic::RenderCore::Texture* DAT_05cd2660;
 
 // GLOBAL: SADX 0x05cd2664
 struct NJS_TEXLIST DAT_05cd2664;
-
-// GLOBAL: SADX 0x05cd26f0
-unsigned int DAT_05cd26f0[4];
 
 // GLOBAL: SADX 0x05cd2700
 Magic::RenderCore::Texture* DAT_05cd2700;
