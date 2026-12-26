@@ -59,7 +59,7 @@ Items 2 to 4 are from 2026-11-12 and use a wrong candidate count. The results of
 | A smaller `list::clear` | The game's copy (0x005fb840, 129 bytes) equals ours. |
 | A compiler rule "a refused callee costs nothing the next time" | It fits the numbers of `padconfig`. `InitStaff2` rejects it. |
 | Source rewrites | 44 source forms, 165 body rewrites with equal bytes and 80 declaration variants all miss. |
-| Other releases | The 2004 PC release has no such code. The September 2014 Steam exe has the same bytes. The console releases use other compilers. |
+| Other releases | The 2004 PC release has no such code. The September 2014 Steam exe has the same bytes. The Steam exe before that is a build of April 2011 with another compiler (item 21). The console releases use other compilers. |
 
 ## A form that forces the match, and why the tree does not have it
 
@@ -1249,6 +1249,74 @@ that the test tool changes a number inside the running compiler. Such a run is a
       nothing. None of these is a possible build of the game.
     - `-Oi` does not change the size of any string helper (`copy` stays at 28). It gives 11948 differences. The wide `_Tidy`
       (0x00588e00) scores 100% with the stock headers and settings, so it shows no other setting either.
+21. **An older Steam build has another `padconfig` (2026-12-25).** Depot 71251, manifest 9102900518483215743 (seen in
+    July 2014) has an exe built on 2011-04-08 with VS2008 SP1 (linker 9.0, compiler build 30729).
+    - `padconfig` is at 0x0057ed40 there: 23680 bytes, frame 0xaf4, 683 direct calls (the 2014 build: 22072, 0x9f8, 647).
+      It reads 12 button files instead of 9, so the source is not the same.
+    - The compiler and its library differ, so the counts of the 2014 build do not carry over, and this build does not
+      explain the 8 bytes.
+    - It has 3 calls of the checked-iterator error function (0x0067f9e4). All 3 are in the inlined code of
+      `DAT_05cd2820 = DAT_05cd2828.begin();`, so this line is easy to see there.
+    - **It cannot tell `iterator` from `const_iterator`.** The line was compiled with VS2008 SP1 (cl 15.00.30729.01, `/Od`
+      `/Ob1`) in 3 forms: `iterator`, `const_iterator` from a const list, and `const_iterator` from a plain list. All 3
+      give the same instructions, and the same instruction sequence as the game. A named `const` reference to the list
+      gives other code, so the game does not have it.
+    - The sequence has a small empty loop from `__analysis_assume`. The Windows SDK makes it: with `<windows.h>` before
+      `<list>`, all 3 forms give the game's sequence and no macro is set by hand. With `<list>` first there is no loop.
+      So the 2011 source most likely read `<windows.h>` first. The test used the project's SDK headers, not the SDK of 2011.
+    - The same SDK macro has no effect on `padconfig` in the 2014 build. In this file only 3 library functions hold it
+      (`operator*` of the string and the vector iterator, and one number formatter), and `padconfig` uses none. With the
+      macro and with an empty one, all 68 inline decisions, the sizes and the 219 differences are the same.
+    - **The later uses of the list position do not help either.** `DrawLBOn` (0x00585530 there, 16903 bytes) uses `--`,
+      `++` and `!= end()` on `DAT_05cd2820`. In small test functions, both types give the same instructions for each.
+    - Its drawing loop has a local list position. There the start tells some forms apart: the game calls `begin()`
+      (0x0058b3f0) straight into the local. That fits `iterator` from the plain list and `const_iterator` from a const
+      list, and both versions of `begin()` have the same code. A `const_iterator` from the plain list, and an assignment
+      after the declaration, give other code.
+    - This closes the second-build check. The cause of the 8 bytes stays unknown.
+22. **A list header with one other parameter type gives the game's bytes (2026-12-25).** Test headers only, on the text
+    of today with 68 candidates and 10703 own nodes. The stock line is
+    `_List_unchecked_const_iterator(_Nodeptr _Pnode, const _Mylist *_Plist)`, and `_Adopt` takes a `const void *`.
+
+    | `_Plist` in the test header | Constructor | Its caller | One `begin()` | Count at 43 | `padconfig` |
+    | --- | --- | --- | --- | --- | --- |
+    | `const _Mylist *` (stock) | 41 | 37 | 323 | 34841 | 219 differences |
+    | stock, but `_Adopt(0)` | 40 | 37 | 199 | 34469 | equal |
+    | `const void *`, inner constructor only | 40 | 38 | 200 | 34472 | equal |
+    | `const void *`, all 4 constructors | 40 | 37 | 192 | 34448 | 10303 differences |
+    | `const _Container_base *`, inner constructor only | 41 | 45 | 421 | 35146 | 10350 differences |
+    | `const _Container_base *`, all 4 constructors | 41 | 37 | 323 | 34841 | 219 differences |
+
+    - So the one node is the pointer conversion for `_Adopt`. In the equal test with `const void *` the call and the
+      pointer stay, and no other function of the file changes.
+    - **It is not a fix.** The RTM and the SP1 `<list>` both have the stock line, and no known header has the other one.
+      The same constructor also serves checked builds, where `_Adopt` takes a `const _Container_base12 *`. A
+      `const void *` does not convert to that, so this one edit cannot be a general library change. An outside search of
+      public copies from VS2005 to VS2019 (2026-12-25) found no list iterator constructor with a `const void *` list.
+    - **The SDK macro of item 21 is in the 2014 build.** The game's `vector::_Assign_rv` (0x00588ea0) has the empty loop.
+      The stock build is equal there. With an empty `__analysis_assume` it is 4 bytes too short. `__analysis_assert`
+      changes nothing. It has no effect on `padconfig` (item 21).
+23. **The 2011 build could tell the list forms apart in theory (2026-12-25). The full test did not (item 24).** The 2008 compiler
+    makes the same code for both forms at the three list lines, but it charges them differently. That shows later, in
+    the string helpers around the `ReadFile` calls. In the 2011 `padconfig`, reads 1 and 2 clean up with a call to
+    `_Tidy`, read 3 has its string constructor expanded, and reads 3 to 12 clean up with a call to the destructor.
+    - The test is the text of today, built with the 2008 compiler, with 12 reads (the last three written twice) and extra
+      statements at the start, in steps of 1 from 0 to 260. Two statements were tested. On the 2010 compiler they cost 6
+      and 4 units. With those costs, both give the same ranges.
+
+      | Cursor and expression | Extra units for the 2011 pattern |
+      | --- | --- |
+      | `iterator`, `begin()` | 474 to 500 |
+      | `const_iterator`, `begin()` | 450 to 476 |
+      | `const_iterator`, `const` access | 876 to 900 |
+
+    - With 9 reads, only the `const` access gives the pattern (856 to 882). The ranges belong to this test text and move
+      with it.
+    - The size of the 2011 function in the compiler's count is not known, so this does not pick a form. Item 24
+      has the test with a full source. The 2011 result is evidence about that port, not proof for 2014.
+    - **The extra 11 in the 35146 of item 22** comes from candidate 41, a string constructor that both builds reject. At
+      the higher count, one nested call in it is refused and another one is accepted. In the lower-count test of item 22,
+      only `begin()` and candidate 43 change their cost. So the 11 says nothing about a cheaper form.
 
 Local tools for this part, in `build/witness/dec24/`: `em2.py` (an emulator of the inline rules; it repeats all
 decisions of 8 traced functions), `pfit.py` and `adv1.py` (searches with it), `rule3.py` (`rule2.py` with the
@@ -1270,3 +1338,17 @@ the repo root:
 .venv/Scripts/python.exe -I work/research/inline-1103/fable-1111/refs.py calls 0x005fb840 0x004bab50
 .venv/Scripts/python.exe -I work/research/inline-1103/fable-1111/intree.py plain spec
 ```
+24. **The 2011 build does not show which list form it used (2026-12-26).** I rebuilt the source of the 2011 `padconfig` and
+    compared it with the game in all three forms of item 23. The compiler settings are assumed. My check of them on other
+    functions of that build failed, so this is an experiment and not proof.
+    - All code outside the string helpers equals the game, apart from stack places. That was reached before the forms were
+      compared.
+    - 28 other spellings of the same code went into 6654 combinations, each built in all three forms: 19962 builds. **None
+      equals the game.** The combinations are a small sample, so this rules out no form.
+    - Both `begin()` forms get the frame size right in some builds (517 and 750), but never the third `ReadFile` call. The
+      `const` access gets that call right in 623 builds, but its frame is always 12 to 36 bytes too large.
+    - The exception tables have the same order and cleanups in every form, so they do not help.
+    - Three locals of the staff roll have another order on the stack in 2011. The rebuilt source has them wrong, so no form
+      could be equal. A new order should not change the inline decisions, so it was not run again.
+    - **Open:** in those 623 builds only stack places and the frame size differ. The frame has 32 unused bytes too many. The
+      cause is not known.
