@@ -1703,6 +1703,9 @@ struct NJS_ACTION action_reon2_kihon_reon2[1];
 // GLOBAL: SADX 0x02658f14
 struct NJS_ACTION action_reon2_walk2_reon2[1];
 
+// GLOBAL: SADX 0x0265d030
+struct obj object_saru_air[1];
+
 // GLOBAL: SADX 0x02660324
 struct obj object_sky_obj_lift_a_obj_lift_a;
 
@@ -5434,6 +5437,9 @@ int DAT_05b314c8;
 
 // GLOBAL: SADX 0x05b314d8
 struct task *DAT_05b314d8;
+
+// GLOBAL: SADX 0x05b32d88
+short DAT_05b32d88;
 
 // GLOBAL: SADX 0x05b32e4c
 struct NJS_POINT3 *DAT_05b32e4c;

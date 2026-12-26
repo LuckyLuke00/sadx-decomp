@@ -158,9 +158,24 @@ void AlrReal_controlMode(struct AlrReal *___this)
 {
 }
 
-// STUB: SADX 0x00483070
+// FUNCTION: SADX 0x00483070
 static void AlrReal_changeAct_for_Race(struct AlrReal *___this)
 {
+	int current;
+
+	___this->stimer = 0;
+	AlrRank_Clear(&___this->alrrank);
+	AlrRoot_Clear(&___this->alrroot, alrdata.endpathpos[AL_GetCourseNum()]);
+	AlrObjFreeManageTask();
+	for (current = 0; current < 8; current++)
+	{
+		Alr_Kill(&___this->alr[current]);
+	}
+	for (current = 0; current < 8; current++)
+	{
+	}
+	AlrReal_onSonic(___this);
+	___this->flag |= 4;
 }
 
 // STUB: SADX 0x00483140

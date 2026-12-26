@@ -325,9 +325,20 @@ void FUN_005c40f0(struct task *param_1)
 {
 }
 
-// STUB: SADX 0x005c42c0
-void FUN_005c42c0(struct obj *param_1)
+// FUNCTION: SADX 0x005c42c0
+void FUN_005c42c0(struct taskwk *param_1)
 {
+	if (DAT_05b9d838)
+	{
+		return;
+	}
+	___njSetTexture(&texlist_e_aircraft);
+	njPushMatrix(0);
+	njTranslateV(0, &param_1->pos);
+	UNKNOWN_ROTATE_Y_MACRO(0, param_1->ang.y);
+	UNKNOWN_ROTATE_Y_MACRO(0, 0x8000);
+	___dsDrawObject(&object_saru_air[0]);
+	njPopMatrix(1);
 }
 
 // FUNCTION: SADX 0x005c4350

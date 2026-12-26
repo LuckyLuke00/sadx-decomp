@@ -226,9 +226,23 @@ void SetPlayerPinball(struct task *tp)
 	}
 }
 
-// STUB: SADX 0x0086a3b0
+// FUNCTION: SADX 0x0086a3b0
 void SetObjectTexture2(long No)
 {
+	if (No == 0xc)
+	{
+		___njSetTexture(&texlist_obj_casino9);
+	}
+	else if (No == 0x22)
+	{
+		___njSetTexture(&texlist_obj_casino);
+	}
+	else
+	{
+		while (1)
+		{
+		}
+	}
 }
 
 // FUNCTION: SADX 0x0086a550

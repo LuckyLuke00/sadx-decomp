@@ -681,6 +681,11 @@ void WcConvFromCStr(unsigned short *, const char *, long)
 {
 }
 
+// STUB: SADX 0x00464380
+void AL_BuyoBuyoObject(struct task *tp, struct al_object *pObject)
+{
+}
+
 // STUB: SADX 0x00466c20
 long ALBHV_PostureChangeStand(struct task *tp)
 {

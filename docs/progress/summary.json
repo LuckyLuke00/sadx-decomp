@@ -9188,7 +9188,7 @@
   {
    "address": "0x004638a0",
    "name": "AL_InitCalcMotionMatrix",
-   "accuracy": 0.08333333333333333,
+   "accuracy": 0.07407407407407407,
    "effective": false,
    "stub": true,
    "library": false
@@ -9218,11 +9218,19 @@
    "library": false
   },
   {
-   "address": "0x004649b0",
-   "name": "AL_BuyoBuyoControl",
-   "accuracy": 0.0,
+   "address": "0x00464380",
+   "name": "AL_BuyoBuyoObject",
+   "accuracy": 0.012371134020618556,
    "effective": false,
    "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x004649b0",
+   "name": "AL_BuyoBuyoControl",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -11324,9 +11332,9 @@
   {
    "address": "0x00483070",
    "name": "AlrReal_changeAct_for_Race",
-   "accuracy": 0.13114754098360656,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -17572,9 +17580,9 @@
   {
    "address": "0x004c1790",
    "name": "FPpCalcProp",
-   "accuracy": 0.17777777777777778,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -23348,9 +23356,9 @@
   {
    "address": "0x0050ccd0",
    "name": "FUN_0050ccd0",
-   "accuracy": 0.1702127659574468,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -35548,9 +35556,9 @@
   {
    "address": "0x005bcd10",
    "name": "RoboBeamDisplayer",
-   "accuracy": 0.09195402298850575,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36156,9 +36164,9 @@
   {
    "address": "0x005c42c0",
    "name": "FUN_005c42c0",
-   "accuracy": 0.17777777777777778,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -38180,9 +38188,9 @@
   {
    "address": "0x005de260",
    "name": "ef_5ring",
-   "accuracy": 0.2857142857142857,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -64780,9 +64788,9 @@
   {
    "address": "0x0086a3b0",
    "name": "SetObjectTexture2",
-   "accuracy": 0.0,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -82180,9 +82188,9 @@
   {
    "address": "0x009134b0",
    "name": "out_c_b",
-   "accuracy": 0.18181818181818182,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -96048,6 +96056,13 @@
    "library": false
   },
   {
+   "address": "0x0265d030",
+   "name": "object_saru_air",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x02660324",
    "name": "object_sky_obj_lift_a_obj_lift_a",
    "size": 52,
@@ -105710,5 +105725,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "30bd23619921c490a7fa70a7546023ea1f2393f33d5490374e8ac1a742675ebf"
+ "inputs_sha256": "f9d23b7f7c1588386ca3bbc4dddc5cc50663bc91b682d501d1827f09872d7100"
 }

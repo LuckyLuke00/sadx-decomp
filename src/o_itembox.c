@@ -160,9 +160,12 @@ void ef_speed(struct taskwk *twp)
 {
 }
 
-// STUB: SADX 0x005de260
+// FUNCTION: SADX 0x005de260
 void ef_5ring(struct taskwk *twp)
 {
+	AddNumRing(5);
+	UNKNOWN_ONESHOT_MACRO();
+	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
 // FUNCTION: SADX 0x005de2a0
