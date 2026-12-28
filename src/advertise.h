@@ -87,8 +87,20 @@ private:
 class SOCAudioSystem
 {
 public:
+	bool FUN_00425ac0();
+	bool FUN_00425ad0(int param_1);
+	void FUN_00425b00(int param_1);
+	void FUN_00425b50();
+	void FUN_00425ba0();
+	void FUN_00425bd0(int param_1, int param_2);
+	bool FUN_00425c10(int param_1, float param_2, float param_3, float param_4);
+	bool FUN_00425c50(int param_1, float param_2, float param_3);
+	void FUN_00425cb0(int param_1, float param_2);
 	void FUN_00425db0();
 	void FUN_00425e30();
+	bool FUN_00425f20(int param_1, void *param_2, int param_3, int param_4);
+	bool FUN_00426020(int param_1, void *param_2, int param_3, int param_4);
+	void FUN_00426130(int param_1, int param_2);
 private:
 	friend class Magic::Base::Singleton<SOCAudioSystem>;
 	SOCAudioSystem();
@@ -161,6 +173,10 @@ public:
 		if (m_pSubject == 0)
 			m_pSubject = new T;
 		return m_pSubject;
+	}
+	T* operator->()
+	{
+		return GetSubject();
 	}
 	static Singleton s_Instance;
 private:
@@ -290,10 +306,17 @@ public:
 class SOCAudio
 {
 public:
+	SOCAudio();
 	void Stop();
+	void FUN_00425a60();
+	void FUN_00425a70();
+	void FUN_00425a80(float param_1);
+	int FUN_00425aa0();
 	~SOCAudio();
 	bool Open(const std::string& param_1);
 	void Play(float param_1, int param_2);
+private:
+	void* field_0x0;
 };
 
 class SOCIniFile : public Magic::Base::IniFile

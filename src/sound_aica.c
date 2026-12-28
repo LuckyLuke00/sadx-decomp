@@ -27,7 +27,7 @@ extern struct MDHANDLE *DAT_05b3e3a0[51];
 extern char DAT_06276b20[260];
 bool FUN_004ab0b0();
 void FUN_004ade40();
-void FUN_004ab120(int param_1, int param_2);
+bool FUN_004ab120(int param_1, int param_2);
 void FUN_004ae9c0(int param_1, int param_2);
 
 // FUNCTION: SADX 0x004ade40
