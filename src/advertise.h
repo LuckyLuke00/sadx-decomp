@@ -84,6 +84,52 @@ private:
 	int field_0x48;
 };
 
+struct FUN_0040b860_0
+{
+	virtual ~FUN_0040b860_0();
+	virtual void FUN_00923cc0() = 0;
+	virtual void FUN_00923a10() = 0;
+	virtual void FUN_00923bd0() = 0;
+	virtual bool FUN_00924190(const std::string& param_1, int param_2, int param_3) = 0;
+	virtual void FUN_00923af0(int param_1, int param_2, int param_3) = 0;
+	virtual void FUN_009240d0() = 0;
+	virtual bool FUN_00923f30(int param_1) = 0;
+	virtual void FUN_00923ab0() = 0;
+	virtual void FUN_00923a80() = 0;
+	virtual void FUN_00923a60() = 0;
+	virtual void FUN_009239a0() = 0;
+	virtual void FUN_00923910() = 0;
+	virtual float FUN_00923900() = 0;
+	virtual void FUN_00924020(float param_1) = 0;
+	virtual void FUN_009238b0(float param_1) = 0;
+	virtual float FUN_009238a0() = 0;
+	virtual void FUN_00923eb0(float param_1) = 0;
+	virtual bool FUN_00923d00(float param_1, float param_2, float param_3) = 0;
+	virtual bool FUN_00923880(float param_1) = 0;
+	virtual bool FUN_00923860(float param_1) = 0;
+	virtual void FUN_00923840(float param_1) = 0;
+	virtual int FUN_009237c0() = 0;
+	virtual void FUN_0040b8a0() = 0;
+};
+
+struct FUN_0040b100_0
+{
+	virtual void FUN_0092c4c0(int param_1, int param_2) = 0;
+	virtual void FUN_0092c6b0() = 0;
+	virtual void FUN_0092c530() = 0;
+	virtual void FUN_0092c7f0(int param_1, int param_2) = 0;
+	virtual FUN_0040b860_0* FUN_0092c910() = 0;
+	virtual FUN_0040b860_0* FUN_0092c6d0(void* param_1, int param_2, int* param_3) = 0;
+	virtual int FUN_0092c480(FUN_0040b860_0* param_1) = 0;
+	virtual ~FUN_0040b100_0();
+};
+
+struct FUN_004261d0_0
+{
+	void FUN_009247c0(FUN_0040b100_0* param_1);
+	FUN_0040b100_0* FUN_009247e0(int* param_1, int param_2);
+};
+
 class SOCAudioSystem
 {
 public:
@@ -98,17 +144,20 @@ public:
 	void FUN_00425cb0(int param_1, float param_2);
 	void FUN_00425db0();
 	void FUN_00425e30();
+	void FUN_00425ec0();
 	bool FUN_00425f20(int param_1, void *param_2, int param_3, int param_4);
 	bool FUN_00426020(int param_1, void *param_2, int param_3, int param_4);
 	void FUN_00426130(int param_1, int param_2);
 private:
 	friend class Magic::Base::Singleton<SOCAudioSystem>;
+	friend class SOCAudio;
 	SOCAudioSystem();
+	~SOCAudioSystem();
 	bool field_0x0;
-	char field_0x4[0x90];
-	char field_0x94[0x90];
-	char field_0x124[0x90];
-	void* field_0x1b4;
+	FUN_0040b860_0* field_0x4[36];
+	void* field_0x94[36];
+	int field_0x124[36];
+	FUN_0040b100_0* field_0x1b4;
 };
 
 struct LBOnData
@@ -316,7 +365,7 @@ public:
 	bool Open(const std::string& param_1);
 	void Play(float param_1, int param_2);
 private:
-	void* field_0x0;
+	FUN_0040b860_0* field_0x0;
 };
 
 class SOCIniFile : public Magic::Base::IniFile

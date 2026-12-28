@@ -84,5 +84,6 @@ namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; clas
 namespace Magic { namespace Base { template<class T> class Singleton; } }
 class SOCSystem;
 class SOCTimer;
+struct FUN_004261d0_0;
 #include "functions.h"
 #include "globals.h"

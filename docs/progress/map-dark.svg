@@ -3,7 +3,7 @@
 <rect x="0.5" y="0.5" width="999" height="1427" rx="6" fill="#161b22" stroke="#30363d"/>
 <text x="16" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#e6edf3">Sonic Adventure DX.exe</text>
 <text x="984" y="28" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">one square per function, shares in code bytes</text>
-<text x="16" y="50" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">6,480 of 16,474 game functions done (39.33%), accuracy 99.89%</text>
+<text x="16" y="50" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">6,505 of 16,474 game functions done (39.48%), accuracy 99.88%</text>
 <defs><pattern id="todo" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0d1117"/></pattern></defs>
 <polygon points="591.8,1182.5 598.2,1182.5 599.9,1184 601,1185.6 595,1192.5 589,1185.6 590.1,1184" fill="#4e32f3"/>
 <polygon points="591.8,1182.5 598.2,1182.5 599.9,1184 601,1185.6 589,1185.6 590.1,1184" fill="#ffffff" fill-opacity="0.4"/>
@@ -4677,7 +4677,7 @@
 <polygon points="506,72.6 509.8,72.6 512,79.5" fill="#ffffff" fill-opacity="0.15"/>
 <polygon points="514.2,72.6 518,72.6 512,79.5" fill="#000000" fill-opacity="0.25"/>
 <polygon points="508.8,69.5 515.2,69.5 516.9,71 518,72.6 512,79.5 506,72.6 507.1,71" fill="none" stroke="#8b949e" stroke-width="0.75" stroke-linejoin="round"/>
-<text x="522" y="79" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Shared code <tspan font-weight="400" fill="#8b949e">42%</tspan></text>
+<text x="522" y="79" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Shared code <tspan font-weight="400" fill="#8b949e">43%</tspan></text>
 <rect x="879" y="384" width="101" height="178" rx="3" fill="#21262d" stroke="#30363d"><title>Objects: 43 of 234 functions done</title></rect>
 <text x="882" y="398" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Objects <tspan font-weight="400" fill="#8b949e">7%</tspan></text>
 <g transform="translate(882,402)">
@@ -6259,8 +6259,8 @@
 <rect x="21" y="252" width="6" height="6" fill="#ffd700"><title>0x008e1c90 CollisionSceneChanger: 100%</title></rect>
 <rect x="28" y="252" width="6" height="6" fill="#ffd700"><title>0x008e1dc0 CollisionSceneChangerRegular: 100%</title></rect>
 </g>
-<rect x="507" y="384" width="248" height="178" rx="3" fill="#21262d" stroke="#30363d"><title>Ninja graphics: 198 of 685 functions done</title></rect>
-<text x="510" y="398" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Ninja graphics <tspan font-weight="400" fill="#8b949e">9%</tspan></text>
+<rect x="507" y="384" width="248" height="178" rx="3" fill="#21262d" stroke="#30363d"><title>Ninja graphics: 223 of 685 functions done</title></rect>
+<text x="510" y="398" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Ninja graphics <tspan font-weight="400" fill="#8b949e">10%</tspan></text>
 <g transform="translate(510,402)">
 <rect y="0" width="238" height="140" fill="url(#todo)"/>
 <rect y="140" width="35" height="7" fill="url(#todo)"/>
@@ -6365,7 +6365,33 @@
 <rect x="63" y="56" width="6" height="6" fill="#ffd700"><title>0x00425470 njStartMotionLink: 100%</title></rect>
 <rect x="70" y="56" width="6" height="6" fill="#ffd700"><title>0x004254c0 njInitShape: 100%</title></rect>
 <rect x="84" y="56" width="6" height="6" fill="#ffd700"><title>0x00425610 njStartMotionObj: 100%</title></rect>
+<rect x="133" y="56" width="6" height="6" fill="#ffd700"><title>0x00425a40 SOCAudio::SOCAudio: 100%</title></rect>
+<rect x="140" y="56" width="6" height="6" fill="#ffd700"><title>0x00425a50 SOCAudio::Stop: 100%</title></rect>
+<rect x="147" y="56" width="6" height="6" fill="#ffd700"><title>0x00425a60 SOCAudio::FUN_00425a60: 100%</title></rect>
+<rect x="154" y="56" width="6" height="6" fill="#ffd700"><title>0x00425a70 SOCAudio::FUN_00425a70: 100%</title></rect>
+<rect x="161" y="56" width="6" height="6" fill="#ffd700"><title>0x00425a80 SOCAudio::FUN_00425a80: 100%</title></rect>
+<rect x="168" y="56" width="6" height="6" fill="#ffd700"><title>0x00425aa0 SOCAudio::FUN_00425aa0: 100%</title></rect>
 <rect x="175" y="56" width="6" height="6" fill="#ffd700"><title>0x00425ac0 SOCAudioSystem::FUN_00425ac0: 100%</title></rect>
+<rect x="182" y="56" width="6" height="6" fill="#ffd700"><title>0x00425ad0 SOCAudioSystem::FUN_00425ad0: 100%</title></rect>
+<rect x="189" y="56" width="6" height="6" fill="#ffd700"><title>0x00425b00 SOCAudioSystem::FUN_00425b00: 100%</title></rect>
+<rect x="196" y="56" width="6" height="6" fill="#ffd700"><title>0x00425b50 SOCAudioSystem::FUN_00425b50: 100%</title></rect>
+<rect x="203" y="56" width="6" height="6" fill="#ffd700"><title>0x00425ba0 SOCAudioSystem::FUN_00425ba0: 100%</title></rect>
+<rect x="210" y="56" width="6" height="6" fill="#ffd700"><title>0x00425bd0 SOCAudioSystem::FUN_00425bd0: 100%</title></rect>
+<rect x="217" y="56" width="6" height="6" fill="#ffd700"><title>0x00425c10 SOCAudioSystem::FUN_00425c10: 100%</title></rect>
+<rect x="224" y="56" width="6" height="6" fill="#ffd700"><title>0x00425c50 SOCAudioSystem::FUN_00425c50: 100%</title></rect>
+<rect x="231" y="56" width="6" height="6" fill="#ffd700"><title>0x00425cb0 SOCAudioSystem::FUN_00425cb0: 100%</title></rect>
+<rect x="0" y="63" width="6" height="6" fill="#ffd700"><title>0x00425ce0 FUN_00425ce0: 100%</title></rect>
+<rect x="7" y="63" width="6" height="6" fill="#ffd700"><title>0x00425d70 SOCAudio::Play: 100%</title></rect>
+<rect x="14" y="63" width="6" height="6" fill="#ffd700"><title>0x00425db0 SOCAudioSystem::FUN_00425db0: 100%</title></rect>
+<rect x="21" y="63" width="6" height="6" fill="#ffd700"><title>0x00425e30 SOCAudioSystem::FUN_00425e30: 100%</title></rect>
+<rect x="28" y="63" width="6" height="6" fill="#ffd700"><title>0x00425ec0 SOCAudioSystem::FUN_00425ec0: 100%</title></rect>
+<rect x="35" y="63" width="6" height="6" fill="#ffd700"><title>0x00425f20 SOCAudioSystem::FUN_00425f20: 100%</title></rect>
+<rect x="42" y="63" width="6" height="6" fill="#ffd700"><title>0x00426020 SOCAudioSystem::FUN_00426020: 100%</title></rect>
+<rect x="49" y="63" width="6" height="6" fill="#b3b38c"><title>0x00426130 SOCAudioSystem::FUN_00426130: 66.7%</title></rect>
+<rect x="56" y="63" width="6" height="6" fill="#ffd700"><title>0x004261d0 SOCAudioSystem::SOCAudioSystem: 100%</title></rect>
+<rect x="63" y="63" width="6" height="6" fill="#ffd700"><title>0x00426240 SOCAudioSystem::~SOCAudioSystem: 100%</title></rect>
+<rect x="70" y="63" width="6" height="6" fill="#ffd700"><title>0x004262b0 SOCAudio::~SOCAudio: 100%</title></rect>
+<rect x="77" y="63" width="6" height="6" fill="#ffd700"><title>0x00426350 SOCAudio::Open: 100%</title></rect>
 <rect x="84" y="63" width="6" height="6" fill="#ffd700"><title>0x00426470 njInit3D: 100%</title></rect>
 <rect x="42" y="77" width="6" height="6" fill="#ffd700"><title>0x0042a7b0 FUN_0042a7b0: 100%</title></rect>
 <rect x="119" y="77" width="6" height="6" fill="#ffd700"><title>0x0042b010 stSetPaletteBank: 100%</title></rect>

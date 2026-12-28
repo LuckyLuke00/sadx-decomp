@@ -2972,49 +2972,49 @@
   {
    "address": "0x00425a40",
    "name": "SOCAudio::SOCAudio",
-   "accuracy": 0.18181818181818182,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425a50",
    "name": "SOCAudio::Stop",
-   "accuracy": 0.25,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425a60",
    "name": "SOCAudio::FUN_00425a60",
-   "accuracy": 0.25,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425a70",
    "name": "SOCAudio::FUN_00425a70",
-   "accuracy": 0.25,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425a80",
    "name": "SOCAudio::FUN_00425a80",
-   "accuracy": 0.14285714285714285,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425aa0",
    "name": "SOCAudio::FUN_00425aa0",
-   "accuracy": 0.2,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -3028,145 +3028,161 @@
   {
    "address": "0x00425ad0",
    "name": "SOCAudioSystem::FUN_00425ad0",
-   "accuracy": 0.10526315789473684,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425b00",
    "name": "SOCAudioSystem::FUN_00425b00",
-   "accuracy": 0.06060606060606061,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425b50",
    "name": "SOCAudioSystem::FUN_00425b50",
-   "accuracy": 0.0625,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425ba0",
    "name": "SOCAudioSystem::FUN_00425ba0",
-   "accuracy": 0.1111111111111111,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425bd0",
    "name": "SOCAudioSystem::FUN_00425bd0",
-   "accuracy": 0.1,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425c10",
    "name": "SOCAudioSystem::FUN_00425c10",
-   "accuracy": 0.08,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425c50",
    "name": "SOCAudioSystem::FUN_00425c50",
-   "accuracy": 0.044444444444444446,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425cb0",
    "name": "SOCAudioSystem::FUN_00425cb0",
-   "accuracy": 0.10526315789473684,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425ce0",
    "name": "FUN_00425ce0",
-   "accuracy": 0.02857142857142857,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425d70",
    "name": "SOCAudio::Play",
-   "accuracy": 0.08,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425db0",
    "name": "SOCAudioSystem::FUN_00425db0",
-   "accuracy": 0.05128205128205128,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425e30",
    "name": "SOCAudioSystem::FUN_00425e30",
-   "accuracy": 0.04,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00425ec0",
+   "name": "SOCAudioSystem::FUN_00425ec0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00425f20",
    "name": "SOCAudioSystem::FUN_00425f20",
-   "accuracy": 0.021505376344086023,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00426020",
    "name": "SOCAudioSystem::FUN_00426020",
-   "accuracy": 0.021052631578947368,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00426130",
    "name": "SOCAudioSystem::FUN_00426130",
-   "accuracy": 0.038461538461538464,
+   "accuracy": 0.6666666666666666,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004261d0",
    "name": "SOCAudioSystem::SOCAudioSystem",
-   "accuracy": 0.05555555555555555,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00426240",
+   "name": "SOCAudioSystem::~SOCAudioSystem",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004262b0",
    "name": "SOCAudio::~SOCAudio",
-   "accuracy": 0.21818181818181817,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00426350",
    "name": "SOCAudio::Open",
-   "accuracy": 0.041666666666666664,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -4293,6 +4309,14 @@
    "address": "0x00433c20",
    "name": "SOCFile::Open",
    "accuracy": 0.0821917808219178,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00433df0",
+   "name": "FUN_00433df0",
+   "accuracy": 0.25806451612903225,
    "effective": false,
    "stub": true,
    "library": false
@@ -88394,8 +88418,16 @@
    "library": false
   },
   {
+   "address": "0x009247c0",
+   "name": "FUN_004261d0_0::FUN_009247c0",
+   "accuracy": 0.16666666666666666,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x009247e0",
-   "name": "FUN_009247e0",
+   "name": "FUN_004261d0_0::FUN_009247e0",
    "accuracy": 0.06451612903225806,
    "effective": false,
    "stub": true,
@@ -94370,6 +94402,13 @@
   {
    "address": "0x025acd74",
    "name": "DAT_025acd74",
+   "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025acd78",
+   "name": "DAT_025acd78",
    "size": 4,
    "match": false,
    "library": false
@@ -105913,5 +105952,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "18a977411eee9cebd77929c1c8843396c9ab7636ce6cdff0ce29a0e1459783ba"
+ "inputs_sha256": "fa897c36bfb24b182a0e9d25adec446671d2f1463c826d596339bef0c6c7a958"
 }
