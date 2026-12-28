@@ -944,6 +944,9 @@ int VOICE_VOLUME;
 // GLOBAL: SADX 0x025acd74
 float DAT_025acd74;
 
+// GLOBAL: SADX 0x025acd78
+float DAT_025acd78;
+
 // GLOBAL: SADX 0x025acd7c
 float DAT_025acd7c;
 
@@ -5792,29 +5795,14 @@ unsigned char DAT_05b3df51;
 // GLOBAL: SADX 0x05b3df52
 unsigned char DAT_05b3df52;
 
-// GLOBAL: SADX 0x05b3df70
-float DAT_05b3df70[20];
-
 // GLOBAL: SADX 0x05b3df53
 unsigned char DAT_05b3df53;
 
 // GLOBAL: SADX 0x05b3df54
 int DAT_05b3df54;
 
-// GLOBAL: SADX 0x05b3dfc8
-class SOCAudio *DAT_05b3dfc8;
-
-// GLOBAL: SADX 0x05b3dfcc
-class SOCAudio *DAT_05b3dfcc;
-
 // GLOBAL: SADX 0x05b3df5c
 int DAT_05b3df5c;
-
-// GLOBAL: SADX 0x05b3dfd4
-class SOCAudio *DAT_05b3dfd4;
-
-// GLOBAL: SADX 0x05b3dfd8
-class SOCAudio *DAT_05b3dfd8;
 
 // GLOBAL: SADX 0x05b3df64
 int DAT_05b3df64;
@@ -5822,20 +5810,29 @@ int DAT_05b3df64;
 // GLOBAL: SADX 0x05b3df68
 int DAT_05b3df68;
 
+// GLOBAL: SADX 0x05b3df70
+float DAT_05b3df70[20];
+
 // GLOBAL: SADX 0x05b3dfc0
 int DAT_05b3dfc0;
-
-// GLOBAL: SADX 0x05b3dfe8
-int DAT_05b3dfe8;
 
 // GLOBAL: SADX 0x05b3dfc4
 int DAT_05b3dfc4;
 
-// GLOBAL: SADX 0x05b3dff0
-int DAT_05b3dff0;
+// GLOBAL: SADX 0x05b3dfc8
+class SOCAudio *DAT_05b3dfc8;
+
+// GLOBAL: SADX 0x05b3dfcc
+class SOCAudio *DAT_05b3dfcc;
 
 // GLOBAL: SADX 0x05b3dfd0
 int DAT_05b3dfd0;
+
+// GLOBAL: SADX 0x05b3dfd4
+class SOCAudio *DAT_05b3dfd4;
+
+// GLOBAL: SADX 0x05b3dfd8
+class SOCAudio *DAT_05b3dfd8;
 
 // GLOBAL: SADX 0x05b3dfdc
 class SOCAudio *DAT_05b3dfdc;
@@ -5846,8 +5843,14 @@ int DAT_05b3dfe0;
 // GLOBAL: SADX 0x05b3dfe4
 int DAT_05b3dfe4;
 
+// GLOBAL: SADX 0x05b3dfe8
+int DAT_05b3dfe8;
+
 // GLOBAL: SADX 0x05b3dfec
 int DAT_05b3dfec;
+
+// GLOBAL: SADX 0x05b3dff0
+int DAT_05b3dff0;
 
 // GLOBAL: SADX 0x05b3dff4
 int DAT_05b3dff4;
