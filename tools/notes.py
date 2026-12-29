@@ -15,7 +15,7 @@ DIFF_FORM = re.compile(r"// DIFF: (?:code|type): [a-z0-9_][^\n]*\.")
 PLACEHOLDER_FORM = re.compile(r"// PLACEHOLDER: ([A-Za-z_]\w*): [a-z0-9_][^\n]*\.")
 ANNOTATION = re.compile(r"^// (?:FUNCTION|STUB|LIBRARY|TEMPLATE|SYNTHETIC|GLOBAL|VTABLE|STRING|LINE): ")
 FUNCTION_ANNOTATION = re.compile(r"^// (?:FUNCTION|STUB): \w+ (0x[0-9a-fA-F]+)\s*$")
-STATIC = re.compile(r"static\s")
+DEFINITION = re.compile(r"[A-Za-z_][^;=]*\([^;]*$")  # the first line of a function definition
 DECORATED = re.compile(r"^//\s*\?")  # a decorated-name line, such as `// ?name@@YAXXZ`
 TRIGGER = re.compile(r"\b(?:original\w*|differ\w*|unmatched|unknown|likely|placeholder\w*|folded|reserves)\b", re.I)
 PLACEHOLDER_REACH = 5  # lines below a PLACEHOLDER note that may name its placeholder
@@ -31,7 +31,7 @@ FRAME_FORM = form(FRAME_NOTE, r"([1-9]\d*)")
 FOLD_FORM = form(FOLD_NOTE, r"[\w.]+", r"0x[0-9a-f]{8}")
 PLACES = ((FRAME_FORM, FUNCTION_ANNOTATION, "a frame note must sit above a FUNCTION or STUB annotation"),
           (DIFF_FORM, ANNOTATION, "a DIFF note must sit above an annotation"),
-          (FOLD_FORM, STATIC, "a FOLD note must sit right above the copy's static definition"))
+          (FOLD_FORM, DEFINITION, "a FOLD note must sit right above the copy's definition"))
 
 
 def note_target(lines, k):
@@ -61,11 +61,11 @@ def tagged_problem(line, target, below):
     if not placeholder:
         return "a note not in one of the exact forms"
     name = placeholder.group(1)
-    defines_it = re.match(rf"#define {name}\b", target)
+    defines_it = re.match(rf"#define {name}\b|static __inline [^;(]*\b{name}\([^;]*$", target)
     annotates_it = ANNOTATION.match(target) and re.search(rf"\b{name}\b", below)
     if defines_it or annotates_it:
         return None
-    return f"a PLACEHOLDER note must sit above the #define or the annotation of {name}"
+    return f"a PLACEHOLDER note must sit above the definition or the annotation of {name}"
 
 
 def untagged_problems(text):

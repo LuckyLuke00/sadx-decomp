@@ -5887,7 +5887,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0043e620",
@@ -6695,7 +6696,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x00442520",
@@ -14143,7 +14145,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0049ea10",
@@ -14151,7 +14154,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0049ec90",
@@ -26327,7 +26331,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055a030",
@@ -26335,7 +26340,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055a0c0",
@@ -26343,7 +26349,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055a160",
@@ -26351,7 +26358,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055af20",
@@ -26415,7 +26423,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055b710",
@@ -26423,7 +26432,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055b7c0",
@@ -26431,7 +26441,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055b870",
@@ -26439,7 +26450,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055b940",
@@ -26447,7 +26459,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055c250",
@@ -26463,7 +26476,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055c640",
@@ -26471,7 +26485,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055c6d0",
@@ -26479,7 +26494,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055c760",
@@ -26487,7 +26503,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055c7f0",
@@ -26511,7 +26528,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055cf70",
@@ -26519,7 +26537,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0055d510",
@@ -38359,7 +38378,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x005de1f0",
@@ -50519,7 +50539,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x006f95e0",
@@ -52119,7 +52140,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x0070fbb0",
@@ -65780,7 +65802,7 @@
   {
    "address": "0x008769f0",
    "name": "Disp(42)",
-   "accuracy": 0.9818181818181818,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -66767,7 +66789,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x00882510",
@@ -78999,7 +79022,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x00903c70",
@@ -79007,7 +79031,8 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
-   "library": false
+   "library": false,
+   "trick": true
   },
   {
    "address": "0x00904010",
@@ -105945,5 +105970,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "2aab350a5147f2939242bdf6a70a3bd050eacf5df5d85d5de2a0aadd1f69089f"
+ "inputs_sha256": "7027d5029a8b6cd3e628c029c2fe4451ef4ba916adb4ec7ab1a019821e363d62"
 }

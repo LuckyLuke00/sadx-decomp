@@ -11,9 +11,18 @@ The kinds:
   neighbor_address a variable's address moved by a number, such as *(&p + 1) or (&p)[1], or a tree global's address
                    cast and moved out of its bytes, such as (char *)&p + i * 4 with p an int: it reaches what the build
                    stores next to the variable. A move inside the bytes, such as (char *)&p + 2, reads a part of p.
+                   Also the last element of a tree global's array, or one past it, with an index added, such as
+                   &p[3] + i with p an int [4]: the index walks what comes after p
+  foreign_step     a tree global's array walked in steps that are longer than its elements and no number of them, such
+                   as (char *)p + i * 0x3c with elements of 0x30 bytes: the steps are those of another array, so the
+                   source named that one and p only holds the address
   address_pun      a variable read through a pointer of another type, such as *(int *)&x, *(int *)(void *)&x or
-                   reinterpret_cast<int *>(&x)
+                   reinterpret_cast<int *>(&x). Also a tree global's array read so at a number, such as
+                   *(float *)(p + 12) with p a char []: p is a struct, or p + 12 is another variable
   cast_call        a call through a cast function type, such as ((void (*)(int))f)(a) or (*(void (*)(int))f)(a)
+  forced_call      a local function pointer that only ever holds one function and is only called, such as
+                   void (*f)(int) = Foo; f(a): the compiler calls Foo either way, so the pointer only stops it from
+                   inlining Foo
   constant_test    if (0), if (1) or while (0); while (1) is a plain loop
   empty_statement  a lone ;, or an if, for or while (not the end of a do) with an empty body
   empty_block      { then } inside a function body, on one line or on two
@@ -33,6 +42,7 @@ The kinds:
                    puts the source's literals there, so the source wrote a literal
 
 In a function that builds with /Od (Tree.is_debug), self_assignment is plain C: x = x; loads and stores there. So is
+forced_call: /Od stores the pointer and calls through it. So is
 the empty body of an if, for or while: /Od keeps the test and the jump, so the code shows it. An
 unused_local still counts at /Od: it gets a stack slot, but the code cannot show that the source declared it, so it only
 fills the frame. One with a start value, such as float x = 0.0f;, does not count there: /Od keeps the store, so the
@@ -97,13 +107,27 @@ PATTERNS = {
     "self_assignment": re.compile(r"^\s*((?:\*\s*)*[A-Za-z_](?:\w|\.|->|\[[^\]]*\])*)\s*=\s*\1\s*;\s*$"),
     "address_number": re.compile(r"\(\s*(?:unsigned\s+)?(?:int|long)\s*\)\s*&\s*DAT_[0-9a-fA-F]{7}[^\W048cC]\b"),
 }
-# A cast on the address of a variable or of a member of one, then + or -, as in (char *)&x + i or (char *)&x.y.z + i:
-# group 1 is the cast's type words, 2 its stars, 3 the variable, 4 the members and 5 the sign. An element, as in
-# (char *)&x[1] + i, is left out.
+# A cast on the address of a variable or of a member of one, then +, - or the end of the sum, as in (char *)&x + i,
+# (char *)&x.y.z + i or i + (char *)&x: group 1 is the cast's type words, 2 its stars, 3 the variable, 4 the members and
+# 5 the sign. An element, as in (char *)&x[1] + i, is left out.
+SUM_NEXT = r"\s*(?:([-+])(?![-+=>])|(?=[)\],;]))"
 CAST_ADDRESS = re.compile(r"\(\s*((?:[A-Za-z_]\w*\s+)*[A-Za-z_]\w*)\s*((?:\*\s*)*)\)\s*&\s*([A-Za-z_]\w*)"
-                          r"((?:\s*\.\s*[A-Za-z_]\w*)*)\s*([-+])(?![-+=>])")
+                          r"((?:\s*\.\s*[A-Za-z_]\w*)*)" + SUM_NEXT)
+# The same on an array, on an element of one or on a member of an element, as in (char *)x + i or (char *)&x[0].y + i:
+# groups as in CAST_ADDRESS, with the index in 4.
+CAST_ELEMENT = re.compile(r"\(\s*((?:[A-Za-z_]\w*\s+)*[A-Za-z_]\w*)\s*((?:\*\s*)*)\)\s*"
+                          r"(?:&\s*(?=[A-Za-z_])|(?=[A-Za-z_]\w*\s*[-+)\],;]))([A-Za-z_]\w*)"
+                          r"((?:\s*\[[^\[\]]*\])*(?:\s*\.\s*[A-Za-z_]\w*)*)" + SUM_NEXT)
+# The address of an element of an array at literal indexes, then +, as in &x[4][2] + i: group 1 is the array, 2 the
+# indexes.
+ELEMENT_ADDRESS = re.compile(r"&\s*([A-Za-z_]\w*)((?:\s*\[\s*(?:0[xX][0-9a-fA-F]+|\d+)\s*\])+)\s*\+(?![+=])")
+# A read of an array at a number through another pointer type, as in *(int *)(x + 4): group 1 is the type words, 2 the
+# stars, 3 the array.
+ARRAY_PUN = re.compile(r"\*\s*\(\s*((?:[A-Za-z_]\w*\s+)*[A-Za-z_]\w*)\s*((?:\*\s*)+)\)\s*"
+                       r"\(\s*([A-Za-z_]\w*)\s*\+\s*(?:0[xX][0-9a-fA-F]+|\d+)\s*\)")
 INTEGER_CASTS = (set(names.SCALAR_SIZES) - {"float", "double", "bool"}) | {"unsigned", "signed"}
 OFFSET_END = set(")]},;?:=<>&|^!")  # what ends an offset: a closing bracket, or an operator that binds less than +
+OFFSET_START = set("([{,;?:=<>&|^!")  # what an offset before an address starts after, as OFFSET_END ends one after it
 ADDED_TO = re.compile(r"(?<![\w.])([A-Za-z_]\w*)\s*\)?\s*[-+]\s*$")  # a name, maybe in parentheses, then + or -
 NUMBER = re.compile(r"(?<![\w.])(0[xX][0-9a-fA-F]+|[1-9]\d*|0)[uUlL]*(?![\w.])")  # an integer, not part of a float
 LABEL = re.compile(r"^\s*([A-Za-z_]\w*)\s*:\s*;?\s*$")
@@ -114,7 +138,10 @@ EMPTY_BLOCK = re.compile(r"\{\s*\}")
 # element of an element, as in &x[1][2], is left out.
 ELEMENT_NUMBER = re.compile(r"\(\s*(?:unsigned\s+)?(?:int|long)\s*\)\s*&\s*([A-Za-z_]\w*)\s*\[\s*"
                             r"(0[xX][0-9a-fA-F]+|[1-9]\d*)\s*\](?!\s*\[)")
-DEBUG_PLAIN = {"self_assignment"}  # the kinds that are plain C at /Od
+DEBUG_PLAIN = {"self_assignment", "forced_call"}  # the kinds that are plain C at /Od
+# a local function pointer's declaration: group 1 is its name, 2 its start value when that is a plain name
+FUNCTION_POINTER = re.compile(r"^\s*[A-Za-z_][\w\s*:]*\(\s*(?:__\w+\s*)?\*\s*([A-Za-z_]\w*)\s*\)\s*\([^;=]*\)"
+                              r"\s*(?:=\s*&?\s*([A-Za-z_][\w:]*)\s*)?;")
 DAT_NAME = re.compile(r"DAT_([0-9a-f]{8})")  # a global's placeholder name, which holds its address
 FLOAT_GLOBAL = re.compile(r"^\s*(?:extern\s+)?(?:const\s+)?(float|double)\s+(?:const\s+)?DAT_([0-9a-fA-F]{8})\s*;\s*$")
 ARITHMETIC_BEFORE = re.compile(r"(?:[-+*/%<>]|[-+*/%<>=!]=)$")  # an operator or a compound assignment
@@ -345,6 +372,30 @@ def offset_text(line: str, start: int) -> str:
     return line[start:]
 
 
+def text_before(line: str, end: int) -> str:
+    """What LINE adds up before END: its text back to an opening bracket or an operator of OFFSET_START outside
+    brackets, or to the line's start, without the + at its end. Empty when no + stands right before END."""
+    text = line[:end].rstrip()
+    if not text.endswith("+"):
+        return ""
+    depth = 0
+    for i in range(len(text) - 1, -1, -1):
+        if text[i] in ")]}":
+            depth += 1
+        elif depth == 0 and text[i] in OFFSET_START and text[i - 1:i + 1] != "->":
+            return text[i + 1:-1]
+        elif text[i] in "([{":
+            depth -= 1
+    return text[:-1]
+
+
+def offset_terms(m: re.Match, line: str) -> list[str]:
+    """The terms that LINE adds to the address that M matches: those after it, and those before it as in
+    i * 4 + (char *)&x."""
+    after = offset_text(line, m.end()) if m[5] else ""
+    return [term for text in (text_before(line, m.start()), after) for term in split_top(text, "+") if term.strip()]
+
+
 def term_bytes(term: str, unit: int) -> int:
     """The bytes that TERM, a term of an offset in steps of UNIT bytes, moves for one step of its index: UNIT times
     its value for a number, times the product of its numbers for a product such as i * 4, else UNIT."""
@@ -368,7 +419,44 @@ def past_bytes(m: re.Match, line: str, tree: Tree) -> bool:
     size, unit = tree.size(m[3], re.findall(r"\w+", m[4])), cast_unit(m[1], m[2], tree.types)
     if not size or unit is None:
         return False
-    return m[5] == "-" or any(term_bytes(term, unit) >= size for term in split_top(offset_text(line, m.end()), "+"))
+    return m[5] == "-" or any(term_bytes(term, unit) >= size for term in offset_terms(m, line))
+
+
+def foreign_step(m: re.Match, line: str, tree: Tree) -> bool:
+    """Whether the CAST_ELEMENT match M on LINE walks a tree global's array with an index whose step
+    is longer than an element and no number of elements. A number alone is no index. An array or a cast step of
+    unknown size is not judged."""
+    definition, unit = tree.definitions.get(m[3]), cast_unit(m[1], m[2], tree.types)
+    if not definition or unit is None:
+        return False
+    _, element, counts = names.element_layout(definition, m[3], tree.types)
+    if not element or not counts:
+        return False
+    steps = [term_bytes(term, unit) for term in offset_terms(m, line)
+             if number_value(term) is None and "*" in term]
+    return any(step > element and step % element for step in steps)
+
+
+def past_last(m: re.Match, line: str, tree: Tree) -> bool:
+    """Whether the ELEMENT_ADDRESS match M on LINE adds an index to the address of the last element of a tree global's
+    array, or of one past it: a number alone is no index."""
+    definition = tree.definitions.get(m[1])
+    if not definition:
+        return False
+    counts = names.element_layout(definition, m[1], tree.types)[2]
+    at = [int(index, 0) for index in re.findall(r"\w+", m[2])]
+    last = len(at) == len(counts) and None not in counts and all(i >= n - 1 for i, n in zip(at, counts))
+    return last and any(number_value(term) is None for term in split_top(offset_text(line, m.end()), "+"))
+
+
+def array_pun(m: re.Match, tree: Tree) -> bool:
+    """Whether the ARRAY_PUN match M reads a tree global's array as another type than that of its elements."""
+    definition = tree.definitions.get(m[3])
+    if not definition:
+        return False
+    element, _, counts = names.element_layout(definition, m[3], tree.types)
+    read = m[1] + m[2].replace(" ", "")[1:]
+    return bool(counts) and "".join(read.split()) != "".join(re.sub(r"\bconst\b", "", element).split())
 
 
 def flag_element(m: re.Match, tree: Tree) -> bool:
@@ -376,6 +464,32 @@ def flag_element(m: re.Match, tree: Tree) -> bool:
     is a flag, so the source wrote it as a number."""
     address = tree.element_address(m[1], int(m[2], 0))
     return address is not None and address.bit_count() == 1
+
+
+def forced_calls(lines: list[str], signature: str, tree: Tree) -> list[int]:
+    """The index in LINES, the blanked lines of a function's body, of each local function pointer that only ever holds
+    one function and is only called. A pointer that takes the value of a variable is left out: SIGNATURE, the locals or
+    the TREE's globals declare that one."""
+    text = "\n".join(lines)
+    found = []
+    for i, line in enumerate(lines):
+        if not (m := FUNCTION_POINTER.match(line)) or line.split()[0] in KEYWORDS:
+            continue
+        name = re.escape(m[1])
+        rest = "\n".join([*lines[:i], line[m.end():], *lines[i + 1:]])
+        values = re.findall(rf"(?<![\w.>]){name}\s*=(?!=)\s*&?\s*([^;]*?)\s*;", rest) + ([m[2]] if m[2] else [])
+        calls = re.findall(rf"(?<![\w.>]){name}\s*\(|\(\s*\*\s*{name}\s*\)\s*\(", rest)
+        uses = re.findall(rf"(?<!\.)(?<!->)\b{name}\b", rest)
+        if len(values) != 1 or not calls or len(uses) != len(calls) + len(values) - bool(m[2]):
+            continue
+        value = values[0]
+        if not re.fullmatch(r"[A-Za-z_][\w:]*", value) or value in tree.definitions:
+            continue
+        is_variable = re.compile(rf"\*\s*{re.escape(value)}\s*\)\s*\("
+                                 rf"|\b[A-Za-z_]\w*[\s*]+{re.escape(value)}\s*[;=,)\[]")
+        if not is_variable.search(signature) and not is_variable.search(text):
+            found.append(i)
+    return found
 
 
 def added_to_pointer(before: str, variables: dict[str, str], tree: Tree) -> bool:
@@ -408,6 +522,12 @@ def found(func: list[str], at: int, in_image: Callable[[int], bool], tree: Tree)
                     hits.append((kind, source))
         if any(m[3] not in variables and past_bytes(m, line, tree) for m in CAST_ADDRESS.finditer(line)):
             hits.append(("neighbor_address", source))
+        if any(m[1] not in variables and past_last(m, line, tree) for m in ELEMENT_ADDRESS.finditer(line)):
+            hits.append(("neighbor_address", source))
+        if any(m[3] not in variables and foreign_step(m, line, tree) for m in CAST_ELEMENT.finditer(line)):
+            hits.append(("foreign_step", source))
+        if any(m[3] not in variables and array_pun(m, tree) for m in ARRAY_PUN.finditer(line)):
+            hits.append(("address_pun", source))
         if any(flag_element(m, tree) for m in ELEMENT_NUMBER.finditer(line)):
             hits.append(("address_number", source))
         if any(tree.is_address(int(m[1], 0)) for m in NUMBER.finditer(line)):
@@ -433,6 +553,7 @@ def found(func: list[str], at: int, in_image: Callable[[int], bool], tree: Tree)
         label = LABEL.match(line)
         if label and label[1] != "default" and not re.search(rf"\bgoto\s+{label[1]}\b", text):
             hits.append(("unused_label", source))
+    hits += [("forced_call", func[at + 1 + i].strip()) for i in forced_calls(clean[at + 1:], clean[at], tree)]
     for name, _ in locals_:
         # p->name and p.name are members, not uses. The group holds the = of a start value.
         uses = re.findall(rf"(?<!\.)(?<!->)\b{name}\b(\s*=(?!=))?", text)

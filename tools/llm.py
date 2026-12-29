@@ -130,6 +130,7 @@ PLAIN_FORMS = {  # what to write in place of each fakematch kind, for --refuse-f
     "raw_address": "use the global or function at that address by its name, and declare it",
     "index_game": "index the member or element at that offset",
     "neighbor_address": "declare the parameter, local or global that it reaches, and use it by its name",
+    "foreign_step": "declare the array whose elements are as long as the steps, and index it",
     "address_pun": "declare the variable with the type that the code reads it as",
     "cast_call": "call the function as the tree declares it",
     "constant_test": "write the code that runs, without the test",
@@ -139,6 +140,7 @@ PLAIN_FORMS = {  # what to write in place of each fakematch kind, for --refuse-f
     "lone_conditional": "write an if in its place, or the delete that it stands for",
     "unused_local": "leave it out",
     "unused_label": "leave it out: no goto names it",
+    "forced_call": "call the function by its name",
     "address_number": "write the number itself: the exe uses it as a flag or a count, not as a global's address",
     "constant_global": "drop the declaration and write `{literal}` in its place: the compiler puts the source's "
                        "literals in read-only data",

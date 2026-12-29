@@ -1,15 +1,20 @@
-"""The operands just past the end of a global array, or one element before its start, for reccmp.
+"""The operands just past the end of a global array, or whole elements before its start, for reccmp.
 
 A loop over a global array can end on a compare with the address just past the array. An index with count - 1
-can fold the - 1 into the address, one element before the array. reccmp names an address after the global that
-holds it, and the game and our build put other globals next to the array. So the same operand gets another name
-on each side, or none, and the function can't match.
+can fold the - 1 into the address, one element before the array. An index such as (row - 1) * 3 folds a whole row,
+three elements before it. reccmp names an address after the global that holds it, and the game and our build put
+other globals next to the array. So the same operand gets another name on each side, or none, and the function can't
+match.
 
-renaming() gives such an operand the array's name with its offset, on both sides. An operand counts only when
-both sides have it at the same place next to the same matched array: past the end as an immediate, before the
-start as an index scaled by the element size. A pointer that walks one field of each element ends past the end
-plus the field offset; that counts when both sides also start the pointer at the array plus the same offset. A function that matches stays as it is. Any other function is
-compared again with the names, and the better result counts.
+renaming() gives such an operand the array's name with its offset, on both sides. An operand counts only when both
+sides have it at the same place next to the same matched array: past the end as an immediate, before the start as a
+scaled index. A scale of the element size takes one element, also of the innermost array: a[row][n - 1] starts one
+element of a row before a. For another scale, the array is the nearest one after the operand that holds the distance as
+a number of its elements, and the game has no global that starts at the operand. A scale of the element size may start
+further away: a table that starts at type 32 is indexed with type - 32. A pointer that walks one field of each element
+ends past the end plus the field offset; that counts when both sides also start the pointer at the array plus the same
+offset. A function that matches stays as it is. Any other function is compared again with the names, and the better
+result counts.
 
 install() makes reccmp compare each function through renaming(). Needs reccmp and capstone, so it runs in .venv.
 """
@@ -26,6 +31,9 @@ from reccmp.cvdump.types import TypeKind
 from reccmp.types import EntityType, ImageId
 
 
+MAX_BEFORE = 0x400  # how far before an array row_before looks
+
+
 class Operands(NamedTuple):
     immediates: set[int]
     indexed: set[tuple[int, int]]  # (address, scale) of each memory operand with an index register
@@ -33,21 +41,21 @@ class Operands(NamedTuple):
 
 class Layout(NamedTuple):
     size: int
-    element: int | None  # the size of one element
+    element: int | None  # the size of one element: a row of an array of arrays
+    item: int | None  # the size of one element of the innermost array
 
 
 @functools.cache
 def operands(code: bytes, start: int) -> Operands:
-    """The immediates and scaled indexes in CODE at START, without the targets of calls and jumps. Cached:
+    """The immediates and scaled indexes in CODE at START; the target of a direct call or jump is no immediate. Cached:
     immediates.py reads them again for the same function."""
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     md.detail = True
     found = Operands(set(), set())
     for ins in md.disasm(code, start):
-        if ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP):
-            continue
+        branches = ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP)
         for op in ins.operands:
-            if op.type == capstone.x86.X86_OP_IMM:
+            if op.type == capstone.x86.X86_OP_IMM and not branches:
                 found.immediates.add(op.imm & 0xFFFFFFFF)
             elif op.type == capstone.x86.X86_OP_MEM and op.mem.index:
                 found.indexed.add((op.mem.disp & 0xFFFFFFFF, op.mem.scale))
@@ -64,11 +72,29 @@ def array_layout(entity, types) -> Layout | None:
     key = CvdumpTypeKey(entity.get("data_type"))
     if types.get(key).kind != TypeKind.ARRAY:
         return None
-    return Layout(size, types.get(types.element_type(key)).size)
+    item = element = types.get(types.element_type(key))
+    while item.kind == TypeKind.ARRAY:
+        item = types.get(types.element_type(item.key))
+    return Layout(size, element.size, item.size)
+
+
+def row_before(db, types, value: int, scale: int):
+    """The matched array that the index at VALUE with SCALE in the game starts whole elements before, else None: the
+    nearest array after VALUE that can be meant. A global that starts at VALUE is what the operand means. With a SCALE
+    that is no element, the distance is at most the array, so a smaller array in between is not meant."""
+    if db.get(ImageId.ORIG, value) is not None:
+        return None
+    for before in range(scale, MAX_BEFORE + 1, scale):
+        array = db.get(ImageId.ORIG, value + before)
+        layout = array_layout(array, types)
+        if (layout and layout.element and before % layout.element == 0
+                and (layout.element == scale or before <= layout.size)):
+            return array
+    return None
 
 
 def renames(db, types, orig: Operands, recomp: Operands) -> tuple[dict[int, str], dict[int, str]]:
-    """The names of the operands just past the end or one element before the start of a matched array, on each side:
+    """The names of the operands just past the end or whole elements before the start of a matched array, on each side:
     ({game address: name}, {our address: name}). ORIG and RECOMP are the operands of the function on each side."""
     orig_names, recomp_names = {}, {}
     for value in orig.immediates:
@@ -79,8 +105,12 @@ def renames(db, types, orig: Operands, recomp: Operands) -> tuple[dict[int, str]
     for value, scale in orig.indexed:
         array = db.get(ImageId.ORIG, value + scale)
         layout = array_layout(array, types)
-        if layout and layout.element == scale and (array.recomp_addr - scale, scale) in recomp.indexed:
+        if layout and scale in (layout.element, layout.item) and (array.recomp_addr - scale, scale) in recomp.indexed:
             orig_names[value] = recomp_names[array.recomp_addr - scale] = array.match_name(f"-{scale}")
+        elif array := row_before(db, types, value, scale):
+            before = array.orig_addr - value
+            if (array.recomp_addr - before, scale) in recomp.indexed:
+                orig_names[value] = recomp_names[array.recomp_addr - before] = array.match_name(f"-{before}")
     for start in orig.immediates:
         array = db.get(ImageId.ORIG, start, exact=False)
         layout = array_layout(array, types)
@@ -106,17 +136,23 @@ def code(compare, match) -> tuple[bytes, bytes]:
 
 
 def with_names(parser: ParseAsm, names: dict[int, str]) -> ParseAsm:
-    """A copy of PARSER that takes each address of NAMES for an address and gives it its name there."""
+    """A copy of PARSER that takes each address of NAMES for an address and gives it its name there. An operand that
+    reads or writes the address itself means the global that is there, so it keeps that global's name."""
     renamed = copy.copy(parser)
-    is_address, lookup = parser.addr_test, parser.name_lookup
+    is_address, lookup, replace_pointer = parser.addr_test, parser.name_lookup, renamed.hex_replace_always
 
     def name_lookup(address: int, exact: bool = False, indirect: bool = False) -> str | None:
         if address in names:
             return names[address]
         return lookup(address, exact=exact, indirect=indirect)
 
+    def pointer(match) -> str:
+        address = int(match.group(1), 16)
+        return (lookup(address) or match.group(0)) if address in names else replace_pointer(match)
+
     renamed.addr_test = lambda address, operand: address in names or is_address(address, operand)
     renamed.name_lookup = name_lookup
+    renamed.hex_replace_always = pointer
     return renamed
 
 

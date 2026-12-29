@@ -410,8 +410,9 @@ def check_decls_trees() -> list[str]:
     other one fails, also when that file is in the context, unless it defines its own static. A function here that a
     context file declares another way and calls fails. A global function that the original made static may share its
     name with static ones while only its definition names it, as when its caller is not ported: functions.h then
-    leaves it out, also when either file is the context's, and beside a folded copy of it in a third file. Once its
-    own file calls it, they share the name."""
+    leaves it out, also when either file is the context's, and beside a folded copy of it in a third file. Two such
+    global ones may share it when their parameters differ, and one that keeps its address name shares nothing. Once
+    its own file calls it, they share the name."""
     target = project.game_config().target
     exec_here = f"// FUNCTION: {target} 0x00401000\nstatic void Exec(struct task *tp)\n{{\n}}\n"
     exec_there = f"// FUNCTION: {target} 0x00402000\nvoid Exec(struct task *tp)\n{{\n}}\n"
@@ -439,6 +440,7 @@ def check_decls_trees() -> list[str]:
     kill_here = (f"// FUNCTION: {target} 0x00407000\nstatic void Kill(struct task *tp)\n{{\n}}\n\n"
                  f"// FUNCTION: {target} 0x00403000\nvoid DispX(struct task *tp)\n{{\n\tKill(tp);\n}}\n")
     kill_there = f"// FUNCTION: {target} 0x00408000\nvoid Kill(struct task *tp)\n{{\n}}\n"
+    kill_global = f"// FUNCTION: {target} 0x00407000\nvoid Kill(int mode)\n{{\n}}\n"
     kill_called = kill_there + f"\n// FUNCTION: {target} 0x00404000\nvoid DispY(struct task *tp)\n{{\n\tKill(tp);\n}}\n"
     kill_copy = "static void Kill(struct task *tp)\n{\n}\n"
     sized ="extern char DAT_00503000[8];\n\n"
@@ -456,6 +458,19 @@ def check_decls_trees() -> list[str]:
              ("a static function with no context", {"src/x.c": exec_here}, {}, 0, "", []),
              ("a static function and a file-local global one that only its definition names",
               {"src/x.c": kill_here, "src/y.c": kill_there}, {}, 0, "", []),
+             ("two file-local global functions with other parameters",
+              {"src/x.c": kill_global, "src/y.c": kill_there}, {}, 0, "", []),
+             ("a file-local global function that keeps its address name",
+              {"src/x.c": kill_global.replace("Kill", "FUN_00407000"),
+               "src/y.c": kill_called.replace("void Kill", "static void Kill")}, {}, 0, "", []),
+             ("two file-local global functions, one with its address name",
+              {"src/x.c": kill_there.replace("0x00408000", "0x00407000").replace("Kill", "FUN_00407000"),
+               "src/y.c": kill_there}, {}, 0, "", []),
+             ("an interface slot with an address name",
+              {"src/x.cpp": "class Device\n{\npublic:\n\tvirtual void FUN_00406000() = 0;\n};\n"}, {}, 0, "", []),
+             ("two file-local global functions with the same parameters",
+              {"src/x.c": kill_global.replace("int mode", "struct task *tp"), "src/y.c": kill_there}, {}, 2,
+              "share the name", None),
              ("a static function and a file-local global one beside a folded copy",
               {"src/x.c": kill_here, "src/y.c": kill_there, "src/z.c": kill_copy}, {}, 0, "", []),
              ("a static function and a file-local global one beside a folded copy in the context",
@@ -564,6 +579,9 @@ def check_nested_globals() -> list[str]:
     cases = [("a global inside a struct global", fog("DAT_05b3e04c"), holder, 1,
               "decls: DAT_05b3e04c: inside DAT_05b3e040 (0x05b3e040, struct NJS_ARGB) at +12."),
              ("a global behind a struct global", fog("DAT_05b3e050"), holder, 0, "decls: 0 functions"),
+             ("a global behind a pointer to a longer array",
+              fog("DAT_05b3e04c") | {"src/rd.c": "extern float (*DAT_05b3e048)[16];\nvoid Rd(void)\n{\n"
+                                                 "\tDAT_05b3e048 = 0;\n}\n"}, {}, 0, "decls: 0 functions"),
              ("a pair that the context's layout had", fog("DAT_05b3e04c"),
               holder | {"src/unplaced/globals.cpp": layout}, 0,
               "decls: DAT_05b3e040 (struct NJS_ARGB) holds 1 other globals, as in the last layout: DAT_05b3e04c at +12"),
@@ -1007,6 +1025,7 @@ def check_units() -> list[str]:
     import bytetests
     import casttests
     import cloudpacktests
+    import constanttests
     import ctexttests
     import decltests
     import dossiertests
@@ -1027,7 +1046,7 @@ def check_units() -> list[str]:
     import varfilestests
     modules = (ctexttests, bytetests, casttests, decltests, dossiertests, benchtests, solvetests, facttests, tricktests,
                sitetests, progresstests, linktests, recipetests, retypetests, permutetests, stackargtests, foldtests,
-               endrefstests, groupstests, varfilestests, immediatestests, cloudpacktests)
+               endrefstests, groupstests, varfilestests, immediatestests, constanttests, cloudpacktests)
     failures = [failure for module in modules for failure in module.run()]
     # each evidence test runs on its own, as docs/EVIDENCE.md says: they put tools/evidence first on sys.path
     for test in sorted((ROOT / "tools" / "evidence").glob("*tests.py")):

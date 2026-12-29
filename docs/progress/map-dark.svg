@@ -3,7 +3,7 @@
 <rect x="0.5" y="0.5" width="999" height="1427" rx="6" fill="#161b22" stroke="#30363d"/>
 <text x="16" y="28" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#e6edf3">Sonic Adventure DX.exe</text>
 <text x="984" y="28" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">one square per function, shares in code bytes</text>
-<text x="16" y="50" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">6,505 of 16,474 game functions done (39.48%), accuracy 99.89%</text>
+<text x="16" y="50" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8b949e">6,481 of 16,474 game functions done (39.34%), accuracy 99.89%</text>
 <defs><pattern id="todo" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#0d1117"/></pattern></defs>
 <polygon points="591.8,1182.5 598.2,1182.5 599.9,1184 601,1185.6 595,1192.5 589,1185.6 590.1,1184" fill="#4e32f3"/>
 <polygon points="591.8,1182.5 598.2,1182.5 599.9,1184 601,1185.6 589,1185.6 590.1,1184" fill="#ffffff" fill-opacity="0.4"/>
@@ -581,7 +581,7 @@
 <rect x="140" y="49" width="6" height="6" fill="#ffd700"><title>0x00875a30 ObjectCasinoFanfan: 100%</title></rect>
 <rect x="147" y="49" width="6" height="6" fill="#ffd700"><title>0x00875a80 Display(struct task *): 100%</title></rect>
 <rect x="49" y="56" width="6" height="6" fill="#ffd700"><title>0x008769e0 End(4): 100%</title></rect>
-<rect x="56" y="56" width="6" height="6" fill="#fbd50f"><title>0x008769f0 Disp(42): 98.2%</title></rect>
+<rect x="56" y="56" width="6" height="6" fill="#ffd700"><title>0x008769f0 Disp(42): 100%</title></rect>
 <rect x="70" y="56" width="6" height="6" fill="#ffd700"><title>0x00876b20 ObjectCasinoMain1fNeon: 100%</title></rect>
 <rect x="105" y="56" width="6" height="6" fill="#ffd700"><title>0x00876f00 ObjectCasinoTensS: 100%</title></rect>
 <rect x="112" y="56" width="6" height="6" fill="#ffd700"><title>0x00876f20 ObjectCasinoTensC: 100%</title></rect>
@@ -659,7 +659,7 @@
 <rect x="77" y="105" width="6" height="6" fill="#ffd700"><title>0x00881e10 ObjectCardDisp: 100%</title></rect>
 <rect x="126" y="105" width="6" height="6" fill="#ffd700"><title>0x008823d0 Normal(24): 100%</title></rect>
 <rect x="133" y="105" width="6" height="6" fill="#ffd700"><title>0x00882410 ObjectIdea: 100%</title></rect>
-<rect x="140" y="105" width="6" height="6" fill="#ffd700"><title>0x00882450 Disp(53): 100%</title></rect>
+<rect x="140" y="105" width="6" height="6" fill="#e8cd51"><title>0x00882450 Disp(53): 100%, through a trick</title></rect>
 <rect x="147" y="105" width="6" height="6" fill="#ffd700"><title>0x00882510 Normal(25): 100%</title></rect>
 <rect x="154" y="105" width="6" height="6" fill="#ffd700"><title>0x00882550 ObjectIdeacap: 100%</title></rect>
 <rect x="21" y="112" width="6" height="6" fill="#ffd700"><title>0x00882990 ObjectHoudaiL: 100%</title></rect>
@@ -1968,7 +1968,7 @@
 <rect x="14" y="42" width="6" height="6" fill="#ffd700"><title>0x006f25b0 Dsp_damage_ball: 100%</title></rect>
 <rect x="7" y="49" width="6" height="6" fill="#ffd700"><title>0x006f3b30 Dsp_Chaos4KamaTame: 100%</title></rect>
 </g>
-<rect x="120" y="819" width="112" height="75" rx="3" fill="#21262d" stroke="#30363d"><title>Chaos 6: 20 of 93 functions done</title></rect>
+<rect x="120" y="819" width="112" height="75" rx="3" fill="#21262d" stroke="#30363d"><title>Chaos 6: 19 of 93 functions done</title></rect>
 <text x="123" y="833" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Chaos 6 <tspan font-weight="400" fill="#8b949e">6%</tspan></text>
 <g transform="translate(123,837)">
 <rect y="0" width="105" height="42" fill="url(#todo)"/>
@@ -1984,7 +1984,7 @@
 <rect x="56" y="21" width="6" height="6" fill="#ffd700"><title>0x006f8780 objNormalT: 100%</title></rect>
 <rect x="63" y="21" width="6" height="6" fill="#ffd700"><title>0x006f8810 Chaos6HTtaileff: 100%</title></rect>
 <rect x="70" y="21" width="6" height="6" fill="#ffd700"><title>0x006f8830 Chaos6HTtaileffDisappear: 100%</title></rect>
-<rect x="49" y="28" width="6" height="6" fill="#ffd700"><title>0x006f9380 objExit: 100%</title></rect>
+<rect x="49" y="28" width="6" height="6" fill="#e8cd51"><title>0x006f9380 objExit: 100%, through a trick</title></rect>
 <rect x="70" y="28" width="6" height="6" fill="#ffd700"><title>0x006f95e0 EFF_C6IceFloor_disp: 100%</title></rect>
 <rect x="77" y="28" width="6" height="6" fill="#ffd700"><title>0x006f96a0 EFF_C6IceFloor: 100%</title></rect>
 <rect x="42" y="35" width="6" height="6" fill="#ffd700"><title>0x006fa6d0 FUN_006fa6d0: 100%</title></rect>
@@ -2309,9 +2309,9 @@
 <rect x="63" y="14" width="6" height="6" fill="#ffd700"><title>0x007071f0 SetE101HoverSmoke: 100%</title></rect>
 <rect x="70" y="14" width="6" height="6" fill="#ffd700"><title>0x00837890 updownHeight(2): 100%</title></rect>
 </g>
-<rect x="20" y="723" width="98" height="124" rx="3" fill="#21262d" stroke="#30363d"><title>E-101 mkII: 36 of 134 functions done</title></rect>
+<rect x="20" y="723" width="98" height="124" rx="3" fill="#21262d" stroke="#30363d"><title>E-101 mkII: 35 of 134 functions done</title></rect>
 <text x="23" y="737" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">E-101 mkII</text>
-<text x="23" y="752" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3"><tspan font-weight="400" fill="#8b949e">5%</tspan></text>
+<text x="23" y="752" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3"><tspan font-weight="400" fill="#8b949e">4%</tspan></text>
 <g transform="translate(23,756)">
 <rect y="0" width="91" height="70" fill="url(#todo)"/>
 <rect y="70" width="28" height="7" fill="url(#todo)"/>
@@ -2347,7 +2347,7 @@
 <rect x="70" y="49" width="6" height="6" fill="#ffd700"><title>0x0070ee80 E101R_BarrierSetMode: 100%</title></rect>
 <rect x="84" y="49" width="6" height="6" fill="#ffd700"><title>0x0070ef40 E101R_BarrierDisp: 100%</title></rect>
 <rect x="0" y="56" width="6" height="6" fill="#ffd700"><title>0x0070efd0 E101R_InitAfterImagePartsPos: 100%</title></rect>
-<rect x="84" y="56" width="6" height="6" fill="#ffd700"><title>0x0070fb50 E101R_AfterImageMagni: 100%</title></rect>
+<rect x="84" y="56" width="6" height="6" fill="#e8cd51"><title>0x0070fb50 E101R_AfterImageMagni: 100%, through a trick</title></rect>
 <rect x="0" y="63" width="6" height="6" fill="#ffd700"><title>0x0070fbb0 EnemyE101RMissile_Reset: 100%</title></rect>
 <rect x="7" y="63" width="6" height="6" fill="#ffd700"><title>0x0070fbc0 EnemyE101RMissile_AllKill: 100%</title></rect>
 <rect x="7" y="70" width="6" height="6" fill="#ffd700"><title>0x00710630 dispMidBomb: 100%</title></rect>
@@ -2523,7 +2523,7 @@
 <rect x="14" y="7" width="6" height="6" fill="#ffd700"><title>0x007f30c0 FUN_007f30c0: 100%</title></rect>
 <rect x="98" y="7" width="6" height="6" fill="#ffd700"><title>0x007f4560 EndMoguraScore: 100%</title></rect>
 </g>
-<rect x="20" y="990" width="305" height="246" rx="3" fill="#21262d" stroke="#30363d"><title>Game Gear games: 657 of 1,302 functions done</title></rect>
+<rect x="20" y="990" width="305" height="246" rx="3" fill="#21262d" stroke="#30363d"><title>Game Gear games: 655 of 1,302 functions done</title></rect>
 <text x="23" y="1004" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Game Gear games <tspan font-weight="400" fill="#8b949e">26%</tspan></text>
 <g transform="translate(23,1008)">
 <rect y="0" width="294" height="217" fill="url(#todo)"/>
@@ -2535,8 +2535,8 @@
 <rect x="70" y="0" width="6" height="6" fill="#ffd700"><title>0x007f25a0 FUN_007f25a0: 100%</title></rect>
 <rect x="175" y="0" width="6" height="6" fill="#ffd700"><title>0x00903b10 FUN_00903b10: 100%</title></rect>
 <rect x="182" y="0" width="6" height="6" fill="#ffd700"><title>0x00903ba0 FUN_00903ba0: 100%</title></rect>
-<rect x="189" y="0" width="6" height="6" fill="#ffd700"><title>0x00903c50 FUN_00903c50: 100%</title></rect>
-<rect x="196" y="0" width="6" height="6" fill="#ffd700"><title>0x00903c70 FUN_00903c70: 100%</title></rect>
+<rect x="189" y="0" width="6" height="6" fill="#e8cd51"><title>0x00903c50 FUN_00903c50: 100%, through a trick</title></rect>
+<rect x="196" y="0" width="6" height="6" fill="#e8cd51"><title>0x00903c70 FUN_00903c70: 100%, through a trick</title></rect>
 <rect x="203" y="0" width="6" height="6" fill="#ffd700"><title>0x00904010 FUN_00904010: 100%</title></rect>
 <rect x="245" y="0" width="6" height="6" fill="#ffd700"><title>0x009041e0 FUN_009041e0: 100%</title></rect>
 <rect x="252" y="0" width="6" height="6" fill="#ffd700"><title>0x00904200 FUN_00904200: 100%</title></rect>
@@ -3192,7 +3192,7 @@
 <polygon points="669.2,574.6 673,574.6 667,581.5" fill="#000000" fill-opacity="0.25"/>
 <polygon points="663.8,571.5 670.2,571.5 671.9,573 673,574.6 667,581.5 661,574.6 662.1,573" fill="none" stroke="#8b949e" stroke-width="0.75" stroke-linejoin="round"/>
 <text x="677" y="581" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Chao <tspan font-weight="400" fill="#8b949e">10%</tspan></text>
-<rect x="662" y="589" width="318" height="243" rx="3" fill="#21262d" stroke="#30363d"><title>Chao Gardens: 568 of 1,356 functions done</title></rect>
+<rect x="662" y="589" width="318" height="243" rx="3" fill="#21262d" stroke="#30363d"><title>Chao Gardens: 566 of 1,356 functions done</title></rect>
 <text x="665" y="603" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Chao Gardens <tspan font-weight="400" fill="#8b949e">9%</tspan></text>
 <g transform="translate(665,607)">
 <rect y="0" width="308" height="210" fill="url(#todo)"/>
@@ -3302,7 +3302,7 @@
 <rect x="161" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e2d0 AL_PlayerEnable: 100%</title></rect>
 <rect x="175" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e420 FUN_0043e420: 100%</title></rect>
 <rect x="182" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e470 StageMasterInit: 100%</title></rect>
-<rect x="196" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e5f0 AL_ChangeStageLater: 100%</title></rect>
+<rect x="196" y="28" width="6" height="6" fill="#e8cd51"><title>0x0043e5f0 AL_ChangeStageLater: 100%, through a trick</title></rect>
 <rect x="203" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e620 AL_ExitToStage: 100%</title></rect>
 <rect x="210" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e660 _al_stage_epilog: 100%</title></rect>
 <rect x="217" y="28" width="6" height="6" fill="#ffd700"><title>0x0043e6e0 FUN_0043e6e0: 100%</title></rect>
@@ -3376,7 +3376,7 @@
 <rect x="98" y="49" width="6" height="6" fill="#ffd700"><title>0x004420b0 FUN_004420b0: 100%</title></rect>
 <rect x="105" y="49" width="6" height="6" fill="#ffd700"><title>0x004420c0 AL_GBAManagerCreate: 100%</title></rect>
 <rect x="112" y="49" width="6" height="6" fill="#ffd700"><title>0x00442120 AL_ToridasuCountSelectedChao: 100%</title></rect>
-<rect x="133" y="49" width="6" height="6" fill="#ffd700"><title>0x004424c0 AL_ReleaseTex: 100%</title></rect>
+<rect x="133" y="49" width="6" height="6" fill="#e8cd51"><title>0x004424c0 AL_ReleaseTex: 100%, through a trick</title></rect>
 <rect x="140" y="49" width="6" height="6" fill="#ffd700"><title>0x00442520 FUN_00442520: 100%</title></rect>
 <rect x="147" y="49" width="6" height="6" fill="#ffd700"><title>0x00442540 AL_InitTexLoad: 100%</title></rect>
 <rect x="154" y="49" width="6" height="6" fill="#ffd700"><title>0x00442570 AL_InitModuleCtrl: 100%</title></rect>
@@ -4273,7 +4273,7 @@
 <rect x="196" y="161" width="6" height="6" fill="#ffd700"><title>0x008c9030 ReturnChaosEmerald: 100%</title></rect>
 <rect x="203" y="161" width="6" height="6" fill="#ffd700"><title>0x008cb190 EggmanDestruct: 100%</title></rect>
 </g>
-<rect x="333" y="1164" width="183" height="200" rx="3" fill="#21262d" stroke="#30363d"><title>Menus: 343 of 530 functions done</title></rect>
+<rect x="333" y="1164" width="183" height="200" rx="3" fill="#21262d" stroke="#30363d"><title>Menus: 341 of 530 functions done</title></rect>
 <text x="336" y="1178" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Menus <tspan font-weight="400" fill="#8b949e">31%</tspan></text>
 <g transform="translate(336,1182)">
 <rect y="0" width="175" height="147" fill="url(#todo)"/>
@@ -4310,8 +4310,8 @@
 <rect x="133" y="7" width="6" height="6" fill="#ffd700"><title>0x0049e830 dispEmblem: 100%</title></rect>
 <rect x="140" y="7" width="6" height="6" fill="#ffd700"><title>0x0049e8b0 FUN_0049e8b0: 100%</title></rect>
 <rect x="147" y="7" width="6" height="6" fill="#ffd700"><title>0x0049e8d0 FUN_0049e8d0: 100%</title></rect>
-<rect x="154" y="7" width="6" height="6" fill="#ffd700"><title>0x0049e950 ObjectGetEmblem: 100%</title></rect>
-<rect x="161" y="7" width="6" height="6" fill="#ffd700"><title>0x0049ea10 Exec(9): 100%</title></rect>
+<rect x="154" y="7" width="6" height="6" fill="#e8cd51"><title>0x0049e950 ObjectGetEmblem: 100%, through a trick</title></rect>
+<rect x="161" y="7" width="6" height="6" fill="#e8cd51"><title>0x0049ea10 Exec(9): 100%, through a trick</title></rect>
 <rect x="168" y="7" width="6" height="6" fill="#ffd700"><title>0x0049ec90 Disp(8): 100%</title></rect>
 <rect x="0" y="14" width="6" height="6" fill="#ffd700"><title>0x0049ed70 InitGetEmblem: 100%</title></rect>
 <rect x="14" y="14" width="6" height="6" fill="#ffd700"><title>0x0049f280 destGetEmblem: 100%</title></rect>
@@ -4677,7 +4677,7 @@
 <polygon points="506,72.6 509.8,72.6 512,79.5" fill="#ffffff" fill-opacity="0.15"/>
 <polygon points="514.2,72.6 518,72.6 512,79.5" fill="#000000" fill-opacity="0.25"/>
 <polygon points="508.8,69.5 515.2,69.5 516.9,71 518,72.6 512,79.5 506,72.6 507.1,71" fill="none" stroke="#8b949e" stroke-width="0.75" stroke-linejoin="round"/>
-<text x="522" y="79" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Shared code <tspan font-weight="400" fill="#8b949e">43%</tspan></text>
+<text x="522" y="79" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Shared code <tspan font-weight="400" fill="#8b949e">42%</tspan></text>
 <rect x="879" y="384" width="101" height="178" rx="3" fill="#21262d" stroke="#30363d"><title>Objects: 43 of 234 functions done</title></rect>
 <text x="882" y="398" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Objects <tspan font-weight="400" fill="#8b949e">7%</tspan></text>
 <g transform="translate(882,402)">
@@ -4952,8 +4952,8 @@
 <rect x="98" y="126" width="6" height="6" fill="#ffd700"><title>0x008dfb80 execBuyonBornA: 100%</title></rect>
 <rect x="105" y="126" width="6" height="6" fill="#ffd700"><title>0x008e07d0 exitBuyonManager: 100%</title></rect>
 </g>
-<rect x="507" y="87" width="258" height="295" rx="3" fill="#21262d" stroke="#30363d"><title>Engine: 1,296 of 1,301 functions done</title></rect>
-<text x="510" y="101" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Engine <tspan font-weight="400" fill="#8b949e">87%</tspan></text>
+<rect x="507" y="87" width="258" height="295" rx="3" fill="#21262d" stroke="#30363d"><title>Engine: 1,280 of 1,301 functions done</title></rect>
+<text x="510" y="101" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Engine <tspan font-weight="400" fill="#8b949e">86%</tspan></text>
 <g transform="translate(510,105)">
 <rect y="0" width="252" height="252" fill="url(#todo)"/>
 <rect y="252" width="35" height="7" fill="url(#todo)"/>
@@ -5575,26 +5575,26 @@
 <rect x="21" y="119" width="6" height="6" fill="#ffd700"><title>0x005561a0 CalcTotalScore: 100%</title></rect>
 <rect x="28" y="119" width="6" height="6" fill="#ffd700"><title>0x00557f30 drawSNumbersTime: 100%</title></rect>
 <rect x="35" y="119" width="6" height="6" fill="#ffd700"><title>0x00559c40 DisplayCalcLettersHH: 100%</title></rect>
-<rect x="42" y="119" width="6" height="6" fill="#ffd700"><title>0x00559fa0 DisplayCalcSonicScoreHH: 100%</title></rect>
-<rect x="49" y="119" width="6" height="6" fill="#ffd700"><title>0x0055a030 DisplayCalcSuperSonicScoreHH: 100%</title></rect>
-<rect x="56" y="119" width="6" height="6" fill="#ffd700"><title>0x0055a0c0 DisplayCalcEggManScoreHH: 100%</title></rect>
-<rect x="63" y="119" width="6" height="6" fill="#ffd700"><title>0x0055a160 FUN_0055a160: 100%</title></rect>
+<rect x="42" y="119" width="6" height="6" fill="#e8cd51"><title>0x00559fa0 DisplayCalcSonicScoreHH: 100%, through a trick</title></rect>
+<rect x="49" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055a030 DisplayCalcSuperSonicScoreHH: 100%, through a trick</title></rect>
+<rect x="56" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055a0c0 DisplayCalcEggManScoreHH: 100%, through a trick</title></rect>
+<rect x="63" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055a160 FUN_0055a160: 100%, through a trick</title></rect>
 <rect x="70" y="119" width="6" height="6" fill="#ffd700"><title>0x0055af20 FUN_0055af20: 100%</title></rect>
 <rect x="77" y="119" width="6" height="6" fill="#ffd700"><title>0x0055af30 FUN_0055af30: 100%</title></rect>
 <rect x="84" y="119" width="6" height="6" fill="#ffd700"><title>0x0055afd0 FUN_0055afd0: 100%</title></rect>
 <rect x="91" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b450 DisplayCalcTime: 100%</title></rect>
-<rect x="98" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b680 FUN_0055b680: 100%</title></rect>
-<rect x="105" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b710 DisplayCalcEnemyScore: 100%</title></rect>
-<rect x="112" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b7c0 DisplayCalcTimeScore: 100%</title></rect>
-<rect x="119" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b870 DisplayCalcRingScore: 100%</title></rect>
-<rect x="126" y="119" width="6" height="6" fill="#ffd700"><title>0x0055b940 FUN_0055b940: 100%</title></rect>
+<rect x="98" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055b680 FUN_0055b680: 100%, through a trick</title></rect>
+<rect x="105" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055b710 DisplayCalcEnemyScore: 100%, through a trick</title></rect>
+<rect x="112" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055b7c0 DisplayCalcTimeScore: 100%, through a trick</title></rect>
+<rect x="119" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055b870 DisplayCalcRingScore: 100%, through a trick</title></rect>
+<rect x="126" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055b940 FUN_0055b940: 100%, through a trick</title></rect>
 <rect x="133" y="119" width="6" height="6" fill="#ffd700"><title>0x0055c250 DisplayCalcLettersSB: 100%</title></rect>
-<rect x="140" y="119" width="6" height="6" fill="#ffd700"><title>0x0055c5b0 DisplayCalcBoardScoreSB: 100%</title></rect>
-<rect x="147" y="119" width="6" height="6" fill="#ffd700"><title>0x0055c640 DisplayCalcTimeScoreSB: 100%</title></rect>
-<rect x="154" y="119" width="6" height="6" fill="#ffd700"><title>0x0055c6d0 DisplayCalcRingScoreSB: 100%</title></rect>
-<rect x="161" y="119" width="6" height="6" fill="#ffd700"><title>0x0055c760 FUN_0055c760: 100%</title></rect>
-<rect x="168" y="119" width="6" height="6" fill="#ffd700"><title>0x0055cee0 DisplayCalcEnemyScoreSC: 100%</title></rect>
-<rect x="175" y="119" width="6" height="6" fill="#ffd700"><title>0x0055cf70 FUN_0055cf70: 100%</title></rect>
+<rect x="140" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055c5b0 DisplayCalcBoardScoreSB: 100%, through a trick</title></rect>
+<rect x="147" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055c640 DisplayCalcTimeScoreSB: 100%, through a trick</title></rect>
+<rect x="154" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055c6d0 DisplayCalcRingScoreSB: 100%, through a trick</title></rect>
+<rect x="161" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055c760 FUN_0055c760: 100%, through a trick</title></rect>
+<rect x="168" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055cee0 DisplayCalcEnemyScoreSC: 100%, through a trick</title></rect>
+<rect x="175" y="119" width="6" height="6" fill="#e8cd51"><title>0x0055cf70 FUN_0055cf70: 100%, through a trick</title></rect>
 <rect x="182" y="119" width="6" height="6" fill="#ffd700"><title>0x0055d510 DisplayCalcLettersTC: 100%</title></rect>
 <rect x="189" y="119" width="6" height="6" fill="#ffd700"><title>0x0055e200 InitBossTrialScore: 100%</title></rect>
 <rect x="196" y="119" width="6" height="6" fill="#ffd700"><title>0x0055e510 FUN_0055e510: 100%</title></rect>
@@ -6056,7 +6056,7 @@
 <rect x="112" y="210" width="6" height="6" fill="#ffd700"><title>0x005ddbf0 FUN_005ddbf0: 100%</title></rect>
 <rect x="119" y="210" width="6" height="6" fill="#ffd700"><title>0x005de0d0 Draw_Break: 100%</title></rect>
 <rect x="126" y="210" width="6" height="6" fill="#ffd700"><title>0x005de120 FUN_005de120: 100%</title></rect>
-<rect x="133" y="210" width="6" height="6" fill="#ffd700"><title>0x005de180 Dead_ItemBox: 100%</title></rect>
+<rect x="133" y="210" width="6" height="6" fill="#e8cd51"><title>0x005de180 Dead_ItemBox: 100%, through a trick</title></rect>
 <rect x="140" y="210" width="6" height="6" fill="#ffd700"><title>0x005de260 ef_5ring: 100%</title></rect>
 <rect x="147" y="210" width="6" height="6" fill="#ffd700"><title>0x005de2a0 ef_10ring: 100%</title></rect>
 <rect x="154" y="210" width="6" height="6" fill="#ffd700"><title>0x005de360 ef_1up: 100%</title></rect>

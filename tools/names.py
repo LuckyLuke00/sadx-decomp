@@ -277,6 +277,12 @@ def parse_annotations(text: str) -> list[tuple[str, int, str]]:
     return found
 
 
+def static_variables(text: str) -> set[str]:
+    """The names of the static variables that TEXT defines at file scope."""
+    return {m.group(1) for m in re.finditer(r"^static\b[^;{}=()]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*[;=]",
+                                            strip_code(text), re.M)}
+
+
 def unannotated_statics(text: str) -> set[str]:
     """The names of the static functions that TEXT defines with no annotation: copies that the game's link folded
     into another file's copy (tools/folds.py)."""
@@ -443,6 +449,8 @@ def element_layout(definition: str, name: str, types: Types) -> tuple[str, int |
     decimal or hex, else None)."""
     head, tail = split_declarator(definition, name)
     base = re.sub(r"\b(?:static|extern)\b", "", head).strip()
+    if "(*" in head:  # the brackets behind `(*x)` belong to what x points to
+        tail = tail.split(")")[0]
     counts = [int(count, 0) if re.fullmatch(r"[1-9]\d*|0[xX][0-9a-fA-F]+", count) else None
               for count in re.findall(r"\[\s*(\w*)\s*\]", tail)]
     return base, element_size(base, types), counts

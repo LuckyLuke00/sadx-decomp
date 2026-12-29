@@ -4,7 +4,7 @@ run() returns the failures as "<helper> gives <found> for <input>, not <wanted>"
 database by hand.
 """
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from types import SimpleNamespace
 
 from reccmp.compare.db import EntityDb
@@ -110,6 +110,23 @@ def check_match_own_files() -> list[str]:
     return failures
 
 
+def check_match_run_time_statics() -> list[str]:
+    """The annotation of a function's static pairs with its file's variable that the compiler lists outside the
+    function, not with a static of another function nor with another file's variable."""
+    static = {"type": EntityType.DATA, "static_var": True}
+    db = EntityDb()
+    db.bulk_insert(ImageId.ORIG, [(0x800100 + i * 0x100, {**static, "name": name,
+                                                           "annotation_file": SOURCES + "src/a.c"})
+                                  for i, name in enumerate(("custom", "table", "count"))])
+    db.bulk_insert(ImageId.RECOMP, [(0x403100, {"type": EntityType.DATA, "name": "custom", "object_source": "src/a.c"}),
+                                    (0x403200, {**static, "name": "table", "object_source": "src/a.c"}),
+                                    (0x403300, {"type": EntityType.DATA, "name": "count", "object_source": "src/b.c"})])
+    varfiles.match_own_files(db)
+    found, wanted = {match.orig_addr: match.recomp_addr for match in db.get_matches()}, {0x800100: 0x403100}
+    given = "a static set at run time, a static of another function and another file's variable"
+    return [] if found == wanted else [failure("match_own_files", found, given, wanted)]
+
+
 def check_match_library_statics() -> list[str]:
     """A library.csv row pairs with the one function static of its name. A name that two rows or two statics share,
     a GLOBAL annotation and a variable that is no function static stay unpaired, and a pair stays as it was."""
@@ -140,10 +157,21 @@ def check_match_library_statics() -> list[str]:
     return [] if found == wanted else [failure("match_library_statics", found, given, wanted)]
 
 
+def check_own_lines() -> list[str]:
+    """A source of the runtime library that ends in the path of one of ours gives our file no lines."""
+    ours = PureWindowsPath(SOURCES + "src/input.c")
+    lines = varfiles.OwnLines(SOURCES)
+    lines.add_local_paths([ours])
+    lines.add_line(PureWindowsPath("d:\\GAME\\src\\input.c"), 162, 0x401000)
+    lines.add_line(PureWindowsPath("f:\\dd\\vctools\\crt_bld\\self_x86\\crt\\src\\input.c"), 172, 0x402000)
+    found = list(lines.search_line(ours, 160, 175))
+    return [] if found == [0x401000] else [failure("OwnLines", found, "two files input.c", [0x401000])]
+
+
 def run() -> list[str]:
     """Every check of the variable pairing, in order: the failures of all."""
     failures = []
     for check in (check_object_source, check_mark_objects, check_mark_files, check_match_own_files,
-                  check_match_library_statics):
+                  check_match_run_time_statics, check_match_library_statics, check_own_lines):
         failures += check()
     return failures
