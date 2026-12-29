@@ -84,6 +84,7 @@ namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; clas
 namespace Magic { namespace Base { template<class T> class Singleton; } }
 class SOCSystem;
 class SOCTimer;
-struct FUN_004261d0_0;
+namespace Magic { namespace MEDIA { class MC_AudioSystemFactory; } }
+namespace Magic { namespace Font { class cFontManager; } }
 #include "functions.h"
 #include "globals.h"

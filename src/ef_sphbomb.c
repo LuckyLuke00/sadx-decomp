@@ -1,5 +1,8 @@
 #include "decls.h"
 
+// GLOBAL: SADX 0x02684a9c
+struct NJS_TEXLIST texlist_expoly;
+
 // GLOBAL: SADX 0x02684ad4
 static struct NJS_MODEL model_expoly;
 

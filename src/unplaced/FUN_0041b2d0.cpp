@@ -10,7 +10,7 @@ void SOCRender::UIShaderSet()
 }
 
 // FUNCTION: SADX 0x0041b450
-void FUN_0041b450(int param_1)
+void SOCDrawNowSaving(int param_1)
 {
 	DAT_05ab42a0 = param_1;
 	DAT_05ab42a4 = FUN_0041a800()->FUN_004caf80();

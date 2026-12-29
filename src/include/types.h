@@ -178,7 +178,6 @@ struct FileSelWk;
 struct Flicky;
 struct FlickyData;
 struct forcewk;
-struct FUN_0040e170_1;
 struct FUN_00420960_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;

@@ -6,7 +6,7 @@ SOCSystem::SOCSystem()
 }
 
 // FUNCTION: SADX 0x00403820
-bool SOCSystem::FUN_00403820(FUN_00402dc0_0* param_1)
+bool SOCSystem::FreeIModule(IModule* param_1)
 {
 	if (param_1)
 	{

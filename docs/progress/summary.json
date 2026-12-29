@@ -179,7 +179,7 @@
   },
   {
    "address": "0x00403820",
-   "name": "SOCSystem::FUN_00403820",
+   "name": "SOCSystem::FreeIModule",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -267,15 +267,15 @@
   },
   {
    "address": "0x00405830",
-   "name": "FUN_00405830",
-   "accuracy": 0.02247191011235955,
+   "name": "main",
+   "accuracy": 0.044444444444444446,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x004059d0",
-   "name": "FUN_004059d0",
+   "name": "initinit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -283,7 +283,7 @@
   },
   {
    "address": "0x00405b40",
-   "name": "FUN_00405b40",
+   "name": "exitexit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1107,7 +1107,7 @@
   },
   {
    "address": "0x0040e170",
-   "name": "FUN_0040e170_1::GetTextSize",
+   "name": "Magic::Font::cFontManager::GetTextSize",
    "accuracy": 0.038338658146964855,
    "effective": false,
    "stub": true,
@@ -1859,7 +1859,7 @@
   },
   {
    "address": "0x0041b450",
-   "name": "FUN_0041b450",
+   "name": "SOCDrawNowSaving",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2771,7 +2771,7 @@
   },
   {
    "address": "0x00424a90",
-   "name": "SOCInput::FUN_00424a90",
+   "name": "SOCInput::Initialize",
    "accuracy": 0.13333333333333333,
    "effective": false,
    "stub": true,
@@ -2779,7 +2779,7 @@
   },
   {
    "address": "0x00424ac0",
-   "name": "SOCInput::FUN_00424ac0",
+   "name": "SOCInput::Finalize",
    "accuracy": 0.0,
    "effective": false,
    "stub": true,
@@ -2987,7 +2987,7 @@
   },
   {
    "address": "0x00425a60",
-   "name": "SOCAudio::FUN_00425a60",
+   "name": "SOCAudio::Pause",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2995,7 +2995,7 @@
   },
   {
    "address": "0x00425a70",
-   "name": "SOCAudio::FUN_00425a70",
+   "name": "SOCAudio::Resume",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3003,7 +3003,7 @@
   },
   {
    "address": "0x00425a80",
-   "name": "SOCAudio::FUN_00425a80",
+   "name": "SOCAudio::SetVolume",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3011,7 +3011,7 @@
   },
   {
    "address": "0x00425aa0",
-   "name": "SOCAudio::FUN_00425aa0",
+   "name": "SOCAudio::GetStat",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3035,7 +3035,7 @@
   },
   {
    "address": "0x00425b00",
-   "name": "SOCAudioSystem::FUN_00425b00",
+   "name": "SOCAudioSystem::StopPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3059,7 +3059,7 @@
   },
   {
    "address": "0x00425bd0",
-   "name": "SOCAudioSystem::FUN_00425bd0",
+   "name": "SOCAudioSystem::SetPanPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3067,7 +3067,7 @@
   },
   {
    "address": "0x00425c10",
-   "name": "SOCAudioSystem::FUN_00425c10",
+   "name": "SOCAudioSystem::Set3DPositionPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3075,7 +3075,7 @@
   },
   {
    "address": "0x00425c50",
-   "name": "SOCAudioSystem::FUN_00425c50",
+   "name": "SOCAudioSystem::Set3DMinMaxPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3107,7 +3107,7 @@
   },
   {
    "address": "0x00425db0",
-   "name": "SOCAudioSystem::FUN_00425db0",
+   "name": "SOCAudioSystem::Initialize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3115,7 +3115,7 @@
   },
   {
    "address": "0x00425e30",
-   "name": "SOCAudioSystem::FUN_00425e30",
+   "name": "SOCAudioSystem::Finalize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3123,7 +3123,7 @@
   },
   {
    "address": "0x00425ec0",
-   "name": "SOCAudioSystem::FUN_00425ec0",
+   "name": "SOCAudioSystem::Update",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3131,7 +3131,7 @@
   },
   {
    "address": "0x00425f20",
-   "name": "SOCAudioSystem::FUN_00425f20",
+   "name": "SOCAudioSystem::LoadPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3139,7 +3139,7 @@
   },
   {
    "address": "0x00426020",
-   "name": "SOCAudioSystem::FUN_00426020",
+   "name": "SOCAudioSystem::Load3DPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3147,7 +3147,7 @@
   },
   {
    "address": "0x00426130",
-   "name": "SOCAudioSystem::FUN_00426130",
+   "name": "SOCAudioSystem::SetVolumePCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -15931,7 +15931,7 @@
   },
   {
    "address": "0x004ab9d0",
-   "name": "FUN_004ab9d0",
+   "name": "wmaplayloop",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -15971,7 +15971,7 @@
   },
   {
    "address": "0x004abc40",
-   "name": "FUN_004abc40",
+   "name": "wmaplay2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -58867,7 +58867,7 @@
   },
   {
    "address": "0x00808d10",
-   "name": "FUN_00808d10",
+   "name": "ObjectWindyCubeS",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88419,7 +88419,7 @@
   },
   {
    "address": "0x009247c0",
-   "name": "FUN_004261d0_0::FUN_009247c0",
+   "name": "Magic::MEDIA::MC_AudioSystemFactory::Destroy",
    "accuracy": 0.16666666666666666,
    "effective": false,
    "stub": true,
@@ -88427,7 +88427,7 @@
   },
   {
    "address": "0x009247e0",
-   "name": "FUN_004261d0_0::FUN_009247e0",
+   "name": "Magic::MEDIA::MC_AudioSystemFactory::FUN_009247e0",
    "accuracy": 0.06451612903225806,
    "effective": false,
    "stub": true,
@@ -90474,7 +90474,7 @@
   },
   {
    "address": "0x00997d78",
-   "name": "DAT_00997d78",
+   "name": "appearStage",
    "size": 8,
    "match": false,
    "library": false
@@ -96893,7 +96893,7 @@
   },
   {
    "address": "0x02684a9c",
-   "name": "DAT_02684a9c",
+   "name": "texlist_expoly",
    "size": 8,
    "match": false,
    "library": false
@@ -104579,7 +104579,7 @@
   },
   {
    "address": "0x04c38b98",
-   "name": "DAT_04c38b98",
+   "name": "cart_se_num",
    "size": 16,
    "match": false,
    "library": false
@@ -105952,5 +105952,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "b8e084641a62fdedd28f5ec42bb96bb924d0ec6f296d976958b5d8d35a6e28b0"
+ "inputs_sha256": "fb0b4f25a7ee367d79d5f25eda43d2c81aec02ef852e475b3cb863c10fb98677"
 }

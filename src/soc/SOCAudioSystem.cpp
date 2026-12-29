@@ -2,7 +2,7 @@
 #include "../advertise.h"
 
 extern float DAT_025acd78;
-extern Magic::Base::Singleton<FUN_004261d0_0> DAT_05ad9670;
+extern Magic::Base::Singleton<Magic::MEDIA::MC_AudioSystemFactory> DAT_05ad9670;
 float FUN_00425ce0(const float& param_1, const float& param_2, const float& param_3);
 std::string FUN_0092cd20(const std::string& param_1);
 
@@ -17,43 +17,43 @@ void SOCAudio::Stop()
 {
 	if (field_0x0)
 	{
-		field_0x0->FUN_00923a60();
+		field_0x0->Stop();
 	}
 }
 
 // FUNCTION: SADX 0x00425a60
-void SOCAudio::FUN_00425a60()
+void SOCAudio::Pause()
 {
 	if (field_0x0)
 	{
-		field_0x0->FUN_00923ab0();
+		field_0x0->Pause();
 	}
 }
 
 // FUNCTION: SADX 0x00425a70
-void SOCAudio::FUN_00425a70()
+void SOCAudio::Resume()
 {
 	if (field_0x0)
 	{
-		field_0x0->FUN_00923a80();
+		field_0x0->Resume();
 	}
 }
 
 // FUNCTION: SADX 0x00425a80
-void SOCAudio::FUN_00425a80(float param_1)
+void SOCAudio::SetVolume(float param_1)
 {
 	if (field_0x0)
 	{
-		field_0x0->FUN_00924020(param_1);
+		field_0x0->SetVolume(param_1);
 	}
 }
 
 // FUNCTION: SADX 0x00425aa0
-int SOCAudio::FUN_00425aa0()
+int SOCAudio::GetStat()
 {
 	if (field_0x0)
 	{
-		return field_0x0->FUN_009237c0();
+		return field_0x0->GetStat();
 	}
 	return 2;
 }
@@ -69,19 +69,19 @@ bool SOCAudioSystem::FUN_00425ad0(int param_1)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
-		return field_0x4[param_1]->FUN_00923f30(0);
+		return field_0x4[param_1]->Play(0);
 	}
 	return false;
 }
 
 // FUNCTION: SADX 0x00425b00
-void SOCAudioSystem::FUN_00425b00(int param_1)
+void SOCAudioSystem::StopPCM(int param_1)
 {
 	if (param_1 != -1)
 	{
 		if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 		{
-			field_0x4[param_1]->FUN_00923a60();
+			field_0x4[param_1]->Stop();
 		}
 	}
 	else
@@ -90,7 +90,7 @@ void SOCAudioSystem::FUN_00425b00(int param_1)
 		{
 			if (field_0x4[var1])
 			{
-				field_0x4[var1]->FUN_00923a60();
+				field_0x4[var1]->Stop();
 			}
 		}
 	}
@@ -101,9 +101,9 @@ void SOCAudioSystem::FUN_00425b50()
 {
 	for (int var1 = 0; var1 < 36; var1++)
 	{
-		if ((unsigned int)var1 <= 35 && field_0x4[var1] && (field_0x4[var1]->FUN_009237c0() == 4 || field_0x4[var1]->FUN_009237c0() == 3))
+		if ((unsigned int)var1 <= 35 && field_0x4[var1] && (field_0x4[var1]->GetStat() == 4 || field_0x4[var1]->GetStat() == 3))
 		{
-			field_0x4[var1]->FUN_00923ab0();
+			field_0x4[var1]->Pause();
 		}
 	}
 }
@@ -115,36 +115,36 @@ void SOCAudioSystem::FUN_00425ba0()
 	{
 		if (field_0x4[var1])
 		{
-			field_0x4[var1]->FUN_00923a80();
+			field_0x4[var1]->Resume();
 		}
 	}
 }
 
 // FUNCTION: SADX 0x00425bd0
-void SOCAudioSystem::FUN_00425bd0(int param_1, int param_2)
+void SOCAudioSystem::SetPanPCM(int param_1, int param_2)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
-		field_0x4[param_1]->FUN_009238b0((float)(param_2 / 32.0));
+		field_0x4[param_1]->SetPan((float)(param_2 / 32.0));
 	}
 }
 
 // FUNCTION: SADX 0x00425c10
-bool SOCAudioSystem::FUN_00425c10(int param_1, float param_2, float param_3, float param_4)
+bool SOCAudioSystem::Set3DPositionPCM(int param_1, float param_2, float param_3, float param_4)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
-		return field_0x4[param_1]->FUN_00923d00(param_2, param_3, param_4);
+		return field_0x4[param_1]->Set3DPosition(param_2, param_3, param_4);
 	}
 	return false;
 }
 
 // FUNCTION: SADX 0x00425c50
-bool SOCAudioSystem::FUN_00425c50(int param_1, float param_2, float param_3)
+bool SOCAudioSystem::Set3DMinMaxPCM(int param_1, float param_2, float param_3)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
-		return field_0x4[param_1]->FUN_00923880(param_2) && field_0x4[param_1]->FUN_00923860(param_3);
+		return field_0x4[param_1]->SetMinDistance(param_2) && field_0x4[param_1]->SetMaxDistance(param_3);
 	}
 	return false;
 }
@@ -154,7 +154,7 @@ void SOCAudioSystem::FUN_00425cb0(int param_1, float param_2)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x0 && field_0x4[param_1])
 	{
-		field_0x4[param_1]->FUN_00923eb0(param_2);
+		field_0x4[param_1]->SetSpeed(param_2);
 	}
 }
 
@@ -176,13 +176,13 @@ void SOCAudio::Play(float param_1, int param_2)
 {
 	if (field_0x0)
 	{
-		field_0x0->FUN_00924020(param_1);
-		field_0x0->FUN_00923f30(param_2 != 0);
+		field_0x0->SetVolume(param_1);
+		field_0x0->Play(param_2 != 0);
 	}
 }
 
 // FUNCTION: SADX 0x00425db0
-void SOCAudioSystem::FUN_00425db0()
+void SOCAudioSystem::Initialize()
 {
 	if (!field_0x0)
 	{
@@ -195,7 +195,7 @@ void SOCAudioSystem::FUN_00425db0()
 }
 
 // FUNCTION: SADX 0x00425e30
-void SOCAudioSystem::FUN_00425e30()
+void SOCAudioSystem::Finalize()
 {
 	if (field_0x0)
 	{
@@ -208,7 +208,7 @@ void SOCAudioSystem::FUN_00425e30()
 			}
 			if (field_0x4[var1])
 			{
-				field_0x4[var1]->FUN_00923a60();
+				field_0x4[var1]->Stop();
 				if (field_0x0)
 				{
 					field_0x1b4->FUN_0092c480(field_0x4[var1]);
@@ -222,16 +222,16 @@ void SOCAudioSystem::FUN_00425e30()
 }
 
 // FUNCTION: SADX 0x00425ec0
-void SOCAudioSystem::FUN_00425ec0()
+void SOCAudioSystem::Update()
 {
 	if (field_0x0)
 	{
 		field_0x1b4->FUN_0092c530();
 		for (int var1 = 0; var1 < 36; var1++)
 		{
-			if (field_0x4[var1] && field_0x4[var1]->FUN_009237c0() == 5)
+			if (field_0x4[var1] && field_0x4[var1]->GetStat() == 5)
 			{
-				field_0x4[var1]->FUN_00923a60();
+				field_0x4[var1]->Stop();
 				if (field_0x0)
 				{
 					field_0x1b4->FUN_0092c480(field_0x4[var1]);
@@ -243,13 +243,13 @@ void SOCAudioSystem::FUN_00425ec0()
 }
 
 // FUNCTION: SADX 0x00425f20
-bool SOCAudioSystem::FUN_00425f20(int param_1, void *param_2, int param_3, int param_4)
+bool SOCAudioSystem::LoadPCM(int param_1, void *param_2, int param_3, int param_4)
 {
 	if ((unsigned int)param_1 <= 35)
 	{
 		if (field_0x4[param_1])
 		{
-			field_0x4[param_1]->FUN_00923a60();
+			field_0x4[param_1]->Stop();
 			if (field_0x0)
 			{
 				field_0x1b4->FUN_0092c480(field_0x4[param_1]);
@@ -274,13 +274,13 @@ bool SOCAudioSystem::FUN_00425f20(int param_1, void *param_2, int param_3, int p
 }
 
 // FUNCTION: SADX 0x00426020
-bool SOCAudioSystem::FUN_00426020(int param_1, void *param_2, int param_3, int param_4)
+bool SOCAudioSystem::Load3DPCM(int param_1, void *param_2, int param_3, int param_4)
 {
 	if ((unsigned int)param_1 <= 35)
 	{
 		if (field_0x4[param_1])
 		{
-			field_0x4[param_1]->FUN_00923a60();
+			field_0x4[param_1]->Stop();
 			if (field_0x0)
 			{
 				field_0x1b4->FUN_0092c480(field_0x4[param_1]);
@@ -315,12 +315,12 @@ bool SOCAudioSystem::FUN_00426020(int param_1, void *param_2, int param_3, int p
 }
 
 // FUNCTION: SADX 0x00426130
-void SOCAudioSystem::FUN_00426130(int param_1, int param_2)
+void SOCAudioSystem::SetVolumePCM(int param_1, int param_2)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
 		float var1 = (float)((float)(FUN_00425ce0((float)((param_2 + 128) / 255.0 + 0.1f), 0.0f, 1.0f) * 1.3f) / 100.0);
-		field_0x4[param_1]->FUN_00924020(FUN_0092c9e0(var1) * DAT_025acd78);
+		field_0x4[param_1]->SetVolume(FUN_0092c9e0(var1) * DAT_025acd78);
 	}
 }
 
@@ -347,9 +347,9 @@ SOCAudioSystem::~SOCAudioSystem()
 	}
 	if (field_0x0)
 	{
-		FUN_00425e30();
+		Finalize();
 	}
-	UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->FUN_009247c0(field_0x1b4);
+	UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->Destroy(field_0x1b4);
 }
 
 // FUNCTION: SADX 0x004262b0
@@ -375,5 +375,5 @@ bool SOCAudio::Open(const std::string& param_1)
 	{
 		return false;
 	}
-	return field_0x0->FUN_00924190(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, 1);
+	return field_0x0->Open(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, 1);
 }

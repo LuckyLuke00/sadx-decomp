@@ -9,7 +9,7 @@ void SaruTraceCircle(struct taskwk *twp, struct enemywk *ewp);
 void SaruRoundSmoke(struct taskwk *twp, struct enemywk *ewp);
 long SaruCheckInterrupt(struct taskwk *twp, struct enemywk *ewp);
 void SaruDecideAimPos(struct taskwk *twp, struct enemywk *ewp);
-extern struct NJS_TEXLIST DAT_02684a9c;
+extern struct NJS_TEXLIST texlist_expoly;
 void SphericalExplosionUV(long v0);
 void SphericalExplosionPos(float rate);
 void SphericalExplosionAlpha(float a);
@@ -301,7 +301,7 @@ void SaruBombDisplayer(struct task *tp)
 		njRotateY(0, (unsigned short)local_8->ang.y);
 	}
 	FUN_0067d2d0(0, local_8->scl.x, local_8->scl.x, local_8->scl.x);
-	___njSetTexture(&DAT_02684a9c);
+	___njSetTexture(&texlist_expoly);
 	SphericalExplosionDraw();
 	njPopMatrix(1);
 }

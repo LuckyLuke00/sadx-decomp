@@ -19,12 +19,12 @@ void FUN_004054a0()
 }
 
 // STUB: SADX 0x00405830
-void FUN_00405830()
+void main()
 {
 }
 
 // FUNCTION: SADX 0x004059d0
-void FUN_004059d0()
+void initinit()
 {
 	njInitTextureBuffer(DAT_060f4ae0, 0x40000);
 	njInitVertexBuffer(-0x20, 0, 0x160000, 0, 0x38000);
@@ -38,17 +38,17 @@ void FUN_004059d0()
 	njControl3D(8);
 	___njSetBackColor(0, 0, 0);
 	FUN_007d21b0(1);
-	UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCAudioSystem>::s_Instance)->FUN_00425db0();
-	FUN_00405f00()->FUN_00424a90(Magic::Base::App::Get("hInstance"), Magic::Base::App::Get("hWnd"));
+	UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCAudioSystem>::s_Instance)->Initialize();
+	FUN_00405f00()->Initialize(Magic::Base::App::Get("hInstance"), Magic::Base::App::Get("hWnd"));
 }
 
 // FUNCTION: SADX 0x00405b40
-void FUN_00405b40()
+void exitexit()
 {
 	FUN_004b6140();
 	___njReleaseTextureAll();
-	FUN_00405f00()->FUN_00424ac0();
-	UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCAudioSystem>::s_Instance)->FUN_00425e30();
+	FUN_00405f00()->Finalize();
+	UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCAudioSystem>::s_Instance)->Finalize();
 	syTmrGenStop();
 	njExitTexture();
 	njExitPrint();

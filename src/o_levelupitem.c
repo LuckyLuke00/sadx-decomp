@@ -9,7 +9,9 @@ extern struct obj DAT_05a914a0;
 extern int DAT_05b9d838;
 void FUN_005e7120(void);
 void putTubu(long no);
-extern short DAT_00997d78[4];
+
+// GLOBAL: SADX 0x00997d78
+short appearStage[4];
 
 // FUNCTION: SADX 0x005e5f80
 void levelupitemDisplay(struct task *tp)
@@ -44,7 +46,7 @@ void *FUN_005e6010(void)
 // FUNCTION: SADX 0x005e6370
 bool FUN_005e6370(short param_1, short param_2)
 {
-	return *(short *)((char *)DAT_00997d78 + param_1 * 8) == param_2;
+	return *(short *)((char *)appearStage + param_1 * 8) == param_2;
 }
 
 // FUNCTION: SADX 0x005e6390
@@ -52,7 +54,7 @@ int FUN_005e6390(short param_1, int param_2)
 {
 	if (param_1 < 0xd)
 	{
-		return (*(int *)((char *)DAT_00997d78 + param_1 * 8 + 4) == param_2);
+		return (*(int *)((char *)appearStage + param_1 * 8 + 4) == param_2);
 	}
 	else
 	{

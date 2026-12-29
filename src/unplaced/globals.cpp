@@ -152,9 +152,6 @@ struct NJS_TEXANIM DAT_00997a5c;
 // GLOBAL: SADX 0x00997b60
 const long seq_item_flag[18] = {};
 
-// GLOBAL: SADX 0x00997d78
-short DAT_00997d78[4];
-
 // GLOBAL: SADX 0x0099b0a8
 int DAT_0099b0a8;
 
@@ -1972,9 +1969,6 @@ struct particle_info default_bomb;
 
 // GLOBAL: SADX 0x02684a60
 long o_hit_spd1;
-
-// GLOBAL: SADX 0x02684a9c
-struct NJS_TEXLIST DAT_02684a9c;
 
 // GLOBAL: SADX 0x026868ac
 struct obj object_eggrob_a_er_ra6[1];
@@ -4661,9 +4655,6 @@ struct NJS_TEXLIST texlist_chaos_effect;
 // GLOBAL: SADX 0x04c37b40
 struct NJS_TEXNAME texture_chaos_surface[6];
 
-// GLOBAL: SADX 0x04c38b98
-int DAT_04c38b98[4];
-
 // GLOBAL: SADX 0x04c38e24
 struct particle_info DAT_04c38e24;
 
@@ -4995,7 +4986,7 @@ float DAT_05ab4248;
 class Magic::RenderCore::Material *DAT_05ab4278;
 
 // GLOBAL: SADX 0x05ab4280
-struct FUN_0040e170_1 *DAT_05ab4280;
+class Magic::Font::cFontManager *DAT_05ab4280;
 
 // GLOBAL: SADX 0x05ab4284
 class Magic::RenderCore::VertexBuffer *DAT_05ab4284;

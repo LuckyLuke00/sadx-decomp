@@ -72,8 +72,8 @@ public:
 	int FUN_00424960();
 	int FUN_00424a70();
 	int FUN_00424a80();
-	void FUN_00424a90(int param_1, int param_2);
-	void FUN_00424ac0();
+	void Initialize(int param_1, int param_2);
+	void Finalize();
 	SOCController* FUN_00424b40();
 private:
 	friend class Magic::Base::Singleton<SOCInput>;
@@ -87,33 +87,38 @@ private:
 struct FUN_0040b860_0
 {
 	virtual ~FUN_0040b860_0();
-	virtual void FUN_00923cc0() = 0;
-	virtual void FUN_00923a10() = 0;
-	virtual void FUN_00923bd0() = 0;
-	virtual bool FUN_00924190(const std::string& param_1, int param_2, int param_3) = 0;
-	virtual void FUN_00923af0(int param_1, int param_2, int param_3) = 0;
-	virtual void FUN_009240d0() = 0;
-	virtual bool FUN_00923f30(int param_1) = 0;
-	virtual void FUN_00923ab0() = 0;
-	virtual void FUN_00923a80() = 0;
-	virtual void FUN_00923a60() = 0;
-	virtual void FUN_009239a0() = 0;
-	virtual void FUN_00923910() = 0;
+	virtual void Initialize() = 0;
+	virtual void Finalize() = 0;
+	virtual void Update() = 0;
+	virtual bool Open(const std::string& param_1, int param_2, int param_3) = 0;
+	virtual void OpenMem(int param_1, int param_2, int param_3) = 0;
+	virtual void Close() = 0;
+	virtual bool Play(int param_1) = 0;
+	virtual void Pause() = 0;
+	virtual void Resume() = 0;
+	virtual void Stop() = 0;
+	virtual void GetPlayTime() = 0;
+	virtual void GetTotalTime() = 0;
 	virtual float FUN_00923900() = 0;
-	virtual void FUN_00924020(float param_1) = 0;
-	virtual void FUN_009238b0(float param_1) = 0;
+	virtual void SetVolume(float param_1) = 0;
+	virtual void SetPan(float param_1) = 0;
 	virtual float FUN_009238a0() = 0;
-	virtual void FUN_00923eb0(float param_1) = 0;
-	virtual bool FUN_00923d00(float param_1, float param_2, float param_3) = 0;
-	virtual bool FUN_00923880(float param_1) = 0;
-	virtual bool FUN_00923860(float param_1) = 0;
-	virtual void FUN_00923840(float param_1) = 0;
-	virtual int FUN_009237c0() = 0;
+	virtual void SetSpeed(float param_1) = 0;
+	virtual bool Set3DPosition(float param_1, float param_2, float param_3) = 0;
+	virtual bool SetMinDistance(float param_1) = 0;
+	virtual bool SetMaxDistance(float param_1) = 0;
+	virtual void SetDistanceFactor(float param_1) = 0;
+	virtual int GetStat() = 0;
 	virtual void FUN_0040b8a0() = 0;
 };
 
-struct FUN_0040b100_0
+namespace Magic
 {
+namespace MEDIA
+{
+class MC_AudioSystem
+{
+public:
 	virtual void FUN_0092c4c0(int param_1, int param_2) = 0;
 	virtual void FUN_0092c6b0() = 0;
 	virtual void FUN_0092c530() = 0;
@@ -121,33 +126,36 @@ struct FUN_0040b100_0
 	virtual FUN_0040b860_0* FUN_0092c910() = 0;
 	virtual FUN_0040b860_0* FUN_0092c6d0(void* param_1, int param_2, int* param_3) = 0;
 	virtual int FUN_0092c480(FUN_0040b860_0* param_1) = 0;
-	virtual ~FUN_0040b100_0();
+	virtual ~MC_AudioSystem();
 };
 
-struct FUN_004261d0_0
+class MC_AudioSystemFactory
 {
-	void FUN_009247c0(FUN_0040b100_0* param_1);
-	FUN_0040b100_0* FUN_009247e0(int* param_1, int param_2);
+public:
+	void Destroy(MC_AudioSystem* param_1);
+	MC_AudioSystem* FUN_009247e0(int* param_1, int param_2);
 };
+}
+}
 
 class SOCAudioSystem
 {
 public:
 	bool FUN_00425ac0();
 	bool FUN_00425ad0(int param_1);
-	void FUN_00425b00(int param_1);
+	void StopPCM(int param_1);
 	void FUN_00425b50();
 	void FUN_00425ba0();
-	void FUN_00425bd0(int param_1, int param_2);
-	bool FUN_00425c10(int param_1, float param_2, float param_3, float param_4);
-	bool FUN_00425c50(int param_1, float param_2, float param_3);
+	void SetPanPCM(int param_1, int param_2);
+	bool Set3DPositionPCM(int param_1, float param_2, float param_3, float param_4);
+	bool Set3DMinMaxPCM(int param_1, float param_2, float param_3);
 	void FUN_00425cb0(int param_1, float param_2);
-	void FUN_00425db0();
-	void FUN_00425e30();
-	void FUN_00425ec0();
-	bool FUN_00425f20(int param_1, void *param_2, int param_3, int param_4);
-	bool FUN_00426020(int param_1, void *param_2, int param_3, int param_4);
-	void FUN_00426130(int param_1, int param_2);
+	void Initialize();
+	void Finalize();
+	void Update();
+	bool LoadPCM(int param_1, void *param_2, int param_3, int param_4);
+	bool Load3DPCM(int param_1, void *param_2, int param_3, int param_4);
+	void SetVolumePCM(int param_1, int param_2);
 private:
 	friend class Magic::Base::Singleton<SOCAudioSystem>;
 	friend class SOCAudio;
@@ -157,7 +165,7 @@ private:
 	FUN_0040b860_0* field_0x4[36];
 	void* field_0x94[36];
 	int field_0x124[36];
-	FUN_0040b100_0* field_0x1b4;
+	Magic::MEDIA::MC_AudioSystem* field_0x1b4;
 };
 
 struct LBOnData
@@ -358,10 +366,10 @@ class SOCAudio
 public:
 	SOCAudio();
 	void Stop();
-	void FUN_00425a60();
-	void FUN_00425a70();
-	void FUN_00425a80(float param_1);
-	int FUN_00425aa0();
+	void Pause();
+	void Resume();
+	void SetVolume(float param_1);
+	int GetStat();
 	~SOCAudio();
 	bool Open(const std::string& param_1);
 	void Play(float param_1, int param_2);
@@ -390,16 +398,17 @@ private:
 	int field_0x4;
 };
 
-struct FUN_00402dc0_0
+class IModule
 {
-	virtual ~FUN_00402dc0_0();
+public:
+	virtual ~IModule();
 };
 
 class SOCSystem
 {
 public:
 	SOCSystem();
-	bool FUN_00403820(FUN_00402dc0_0*);
+	bool FreeIModule(IModule*);
 	void* FUN_004035e0(const std::string&);
 	void* GetFuncAddress(void*, char*);
 };
@@ -449,12 +458,16 @@ inline class SOCTimer* FUN_0041a800()
 	return UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ab4304);
 }
 
-struct FUN_0040e170_0
+namespace Magic
+{
+namespace Font
+{
+struct _FTFontInfo
 {
 	std::string field_0x0;
 	int field_0x1c;
 	int field_0x20;
-	FUN_0040e170_0()
+	_FTFontInfo()
 	{
 		field_0x0 = "ASCII";
 		field_0x1c = 0;
@@ -462,10 +475,13 @@ struct FUN_0040e170_0
 	}
 };
 
-struct FUN_0040e170_1
+class cFontManager
 {
-	void GetTextSize(const wchar_t *param_1, const FUN_0040e170_0& param_2, int& param_3, int& param_4);
+public:
+	void GetTextSize(const wchar_t *param_1, const _FTFontInfo& param_2, int& param_3, int& param_4);
 };
+}
+}
 
 namespace Magic
 {

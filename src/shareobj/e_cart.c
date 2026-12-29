@@ -7,7 +7,6 @@ extern struct obj object_b_cart_cart_cart[];
 extern struct obj object_e_cart_cart_cart[];
 extern struct obj object_sarucart_sarucart_sarucart[];
 extern struct task *DAT_060dfeb0;
-extern int DAT_04c38b98[4];
 void FUN_008d0810(void);
 void FUN_008d0870(void);
 extern int DAT_060dff64;
@@ -22,6 +21,9 @@ extern short DAT_05b9d724;
 extern short DAT_05b9d744;
 void FUN_008cf820(int param_1, int param_2);
 void FUN_008cfbb0(int param_1, int param_2);
+
+// GLOBAL: SADX 0x04c38b98
+int cart_se_num[4];
 
 // FUNCTION: SADX 0x008cb900
 void CartGetOffPlayer(struct task *tp)
@@ -332,12 +334,12 @@ void cartSELoop(struct task *tp, long se_no)
 	{
 		if (distCheck(tp) != 0)
 		{
-			dsPlay_timer_v(*(int *)((char *)DAT_04c38b98 + se_no * 8), (int)tp, 1, 0, 2, local_8->pos.x, local_8->pos.y, local_8->pos.z);
+			dsPlay_timer_v(*(int *)((char *)cart_se_num + se_no * 8), (int)tp, 1, 0, 2, local_8->pos.x, local_8->pos.y, local_8->pos.z);
 		}
 	}
 	else
 	{
-		dsPlay_timer_v(*(int *)((char *)DAT_04c38b98 + se_no * 8 + 4), (int)tp, 1, 0, 2, local_8->pos.x, local_8->pos.y, local_8->pos.z);
+		dsPlay_timer_v(*(int *)((char *)cart_se_num + se_no * 8 + 4), (int)tp, 1, 0, 2, local_8->pos.x, local_8->pos.y, local_8->pos.z);
 	}
 }
 

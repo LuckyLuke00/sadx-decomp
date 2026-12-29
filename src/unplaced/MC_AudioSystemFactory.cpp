@@ -6,12 +6,12 @@ struct FUN_00924ae0_0 * __fastcall FUN_00924b10(struct FUN_00924ae0_0 *param_1, 
 struct FUN_00924ae0_0;
 
 // STUB: SADX 0x009247c0
-void FUN_004261d0_0::FUN_009247c0(FUN_0040b100_0* param_1)
+void Magic::MEDIA::MC_AudioSystemFactory::Destroy(Magic::MEDIA::MC_AudioSystem* param_1)
 {
 }
 
 // STUB: SADX 0x009247e0
-FUN_0040b100_0* FUN_004261d0_0::FUN_009247e0(int* param_1, int param_2)
+Magic::MEDIA::MC_AudioSystem* Magic::MEDIA::MC_AudioSystemFactory::FUN_009247e0(int* param_1, int param_2)
 {
 	return 0;
 }

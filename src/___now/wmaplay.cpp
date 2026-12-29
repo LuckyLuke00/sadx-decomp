@@ -88,12 +88,12 @@ void wmaend()
 }
 
 // FUNCTION: SADX 0x004ab9d0
-int FUN_004ab9d0()
+int wmaplayloop()
 {
 	if (DAT_05b3dfe0 && DAT_05b3dfd4)
 	{
 		float local_8 = FUN_0092c9e0((float)((DAT_05b3dff4 ? -1000000 : BGM_VOLUME) / 100.0)) * DAT_025acd74;
-		if (DAT_05b3dfd4->FUN_00425aa0() == 2 || DAT_05b3dfd4->FUN_00425aa0() == 5)
+		if (DAT_05b3dfd4->GetStat() == 2 || DAT_05b3dfd4->GetStat() == 5)
 		{
 			if (DAT_05b3dfe8)
 			{
@@ -110,7 +110,7 @@ int FUN_004ab9d0()
 		}
 		else if (DAT_025acd80 != BGM_VOLUME)
 		{
-			DAT_05b3dfd4->FUN_00425a80(local_8);
+			DAT_05b3dfd4->SetVolume(local_8);
 			DAT_025acd80 = BGM_VOLUME;
 		}
 	}
@@ -160,7 +160,7 @@ void wmapause()
 	if (DAT_05b3dfe0)
 	{
 		DAT_05b3dff0++;
-		DAT_05b3dfd4->FUN_00425a60();
+		DAT_05b3dfd4->Pause();
 	}
 	if (DAT_05b3dfcc)
 	{
@@ -177,14 +177,14 @@ void wmaresume()
 		DAT_05b3dff0--;
 		if (DAT_05b3dff0 <= 0)
 		{
-			DAT_05b3dfd4->FUN_00425a70();
+			DAT_05b3dfd4->Resume();
 			DAT_05b3dff0 = 0;
 		}
 	}
 }
 
 // FUNCTION: SADX 0x004abc40
-int FUN_004abc40(const char *param_1)
+int wmaplay2(const char *param_1)
 {
 	std::string local_30(param_1);
 	int local_34g = local_30.length();
@@ -211,7 +211,7 @@ int FUN_004abe00()
 {
 	if (DAT_05b3dfcc)
 	{
-		if (DAT_05b3dfcc->FUN_00425aa0() == 5 || DAT_05b3dfcc->FUN_00425aa0() == 2)
+		if (DAT_05b3dfcc->GetStat() == 5 || DAT_05b3dfcc->GetStat() == 2)
 		{
 			return 5;
 		}

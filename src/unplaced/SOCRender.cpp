@@ -208,12 +208,12 @@ void __fastcall FUN_0041d130(void *param_1, void *param_2, int param_3)
 // FUNCTION: SADX 0x0041dc60
 void GetTextSize(const wchar_t *param_1, int& param_2, int& param_3)
 {
-	DAT_05ab4280->GetTextSize(param_1, FUN_0040e170_0(), param_2, param_3);
+	DAT_05ab4280->GetTextSize(param_1, Magic::Font::_FTFontInfo(), param_2, param_3);
 	param_2 = (int)(param_2 * ScreenRaitoX);
 	param_3 = (int)(param_3 * ScreenRaitoY);
 }
 
-extern struct FUN_0040e170_1 *DAT_05ab4280;
+extern class Magic::Font::cFontManager *DAT_05ab4280;
 
 
 

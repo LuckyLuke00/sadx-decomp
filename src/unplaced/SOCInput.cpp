@@ -22,12 +22,12 @@ int SOCInput::FUN_00424a80()
 }
 
 // STUB: SADX 0x00424a90
-void SOCInput::FUN_00424a90(int param_1, int param_2)
+void SOCInput::Initialize(int param_1, int param_2)
 {
 }
 
 // STUB: SADX 0x00424ac0
-void SOCInput::FUN_00424ac0()
+void SOCInput::Finalize()
 {
 }
 
