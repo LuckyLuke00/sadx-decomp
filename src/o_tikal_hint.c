@@ -1,6 +1,6 @@
 #include "decls.h"
 extern void (*DAT_00a34538[5])(struct task *);
-extern int DAT_060df308;
+extern struct task *tikal_boss_task_p;
 extern void (*DAT_00a34568[4])(struct task *);
 
 // STUB: SADX 0x008b8fa0
@@ -17,14 +17,14 @@ struct task *ObjectTikalBoss(const struct HintMessageString *mes_p, const long a
 // FUNCTION: SADX 0x008b9290
 void TikalBossKill()
 {
-	int *local_8;
-	if (DAT_060df308 != 0)
+	struct taskwk *local_8;
+	if (tikal_boss_task_p != 0)
 	{
-		local_8 = *(int **)((char *)DAT_060df308 + 0x20);
-		switch (*(char *)local_8)
+		local_8 = tikal_boss_task_p->twp;
+		switch (local_8->mode)
 		{
 			case 0:
-				*(char *)local_8 = 3;
+				local_8->mode = 3;
 				break;
 			case 1:
 				HintMessageStop();
@@ -149,6 +149,6 @@ void tikal_boss_appear(struct task *task_p)
 // FUNCTION: SADX 0x008b9b60
 void tikal_boss_end(struct task *task_p)
 {
-	DAT_060df308 = 0;
+	tikal_boss_task_p = 0;
 	dsStop_id((int)task_p);
 }

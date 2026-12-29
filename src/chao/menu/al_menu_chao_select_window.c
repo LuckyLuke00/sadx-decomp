@@ -1,5 +1,7 @@
 #include "decls.h"
-extern int DAT_060cb32c;
+
+// GLOBAL: SADX 0x060cb32c
+static struct task *pChaoParamWindowTask;
 
 // FUNCTION: SADX 0x00717030
 void ChaoSelectWindowDestructor(struct task *tp)
@@ -17,5 +19,5 @@ void ChaoSelectWindowDestructor(struct task *tp)
 		var2 = var2 - 1;
 	}
 	while (var2 != 0);
-	DAT_060cb32c = var2;
+	pChaoParamWindowTask = NULL;
 }

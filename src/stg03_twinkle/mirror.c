@@ -1,10 +1,10 @@
 #include "decls.h"
-extern int DAT_060cef38;
+extern struct MirrorInfo mirror_info;
 
 // FUNCTION: SADX 0x00812880
 long initMirror()
 {
-	DAT_060cef38 = 0;
+	mirror_info.numMirror = 0;
 	return 1;
 }
 

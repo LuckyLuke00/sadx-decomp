@@ -5,7 +5,7 @@ static struct CCL_INFO ccinfo[1];
 
 static void ObjectMain(struct task *tp);
 static void ObjectDisplay(struct task *tp);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_sssikake_pole_pole[];
 
 // FUNCTION: SADX 0x00690c80
@@ -13,7 +13,7 @@ static void ObjectDisplay(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

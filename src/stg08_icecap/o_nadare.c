@@ -4,9 +4,9 @@
 static struct NJS_SPRITE sprite_yukikemu;
 
 extern long SetObjectTexture();
-extern char DAT_060dba68;
-extern struct taskwk *DAT_05b42a7c;
-extern int DAT_05b9d838;
+extern unsigned char NadareStart;
+extern struct taskwk *camera_twp;
+extern int loop_count;
 
 // STUB: SADX 0x0085c040
 void Exit2(struct task *tp)
@@ -22,17 +22,17 @@ void Disp1(struct task *tp)
 void cDispYukikemu(struct task *ctp)
 {
 	struct taskwk *var1 = ctp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);
-		if (DAT_05b42a7c->ang.y != 0)
+		if (camera_twp->ang.y != 0)
 		{
-			njRotateY(NULL, (unsigned short)(short)DAT_05b42a7c->ang.y);
+			njRotateY(NULL, (unsigned short)(short)camera_twp->ang.y);
 		}
-		if (DAT_05b42a7c->ang.x != 0)
+		if (camera_twp->ang.x != 0)
 		{
-			njRotateX(NULL, (unsigned short)DAT_05b42a7c->ang.x);
+			njRotateX(NULL, (unsigned short)camera_twp->ang.x);
 		}
 		late_DrawSprite3D(&sprite_yukikemu, var1->timer.l / 2, 0x20, 4);
 		njPopMatrix(1);
@@ -48,7 +48,7 @@ void cDispSnow(struct task *ctp)
 void cDispRock(struct task *ctp)
 {
 	struct taskwk *var1 = ctp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -77,5 +77,5 @@ void PlayerJump(struct task *ctp)
 // FUNCTION: SADX 0x0085d630
 void ObjectNadareStart()
 {
-	DAT_060dba68 = 1;
+	NadareStart = 1;
 }

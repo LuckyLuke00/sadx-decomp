@@ -1,28 +1,24 @@
 #include "decls.h"
 extern struct NJS_SPRITE sprite_panjet;
-extern float DAT_05b3eab8[16];
-extern float DAT_05b3ebe0;
-extern float DAT_05b3ebe4;
-extern float DAT_05b3ebe8;
-extern float DAT_05b3ebec;
-extern float DAT_05b3ebf8;
+extern float MtxBuff[4][16];
+extern struct NJS_POINT3 PosTemp0;
+extern struct NJS_POINT3 PosTemp1;
+extern struct NJS_POINT3 VecTemp1;
 extern void SetInputP(unsigned char pno, signed char mode);
 extern void CharColliOn(struct taskwk *twp);
 void GetRocketBarOfs(struct taskwk *twp, struct NJS_ACTION *anm, float fnum, struct NJS_POINT3 *vec_ans);
 void GetAngleYZV(const struct NJS_POINT3 *vec, long *ang_y, long *ang_z);
-extern float DAT_05b3ec0c;
-extern float DAT_05b3ec10;
-extern float DAT_05b3ec14;
+extern struct NJS_POINT3 VecTemp0;
 extern "C" double atan2(double v, double u);
 extern struct NJS_MODEL *DAT_05a86a68;
 extern struct NJS_MODEL DAT_05a86ed4;
 extern "C" int rand(void);
 extern void ObjectRocketH_Fade(struct task *tp);
 void FUN_005b8590(struct taskwk *param_1, struct motionwk *param_2);
-void FUN_005b93c0(struct task *param_1);
-void FUN_005b9490(struct task *param_1);
+void DrawRocket(struct task *tp);
+void DstrRocket(struct task *tp);
 extern const struct CCL_INFO rocket_colli_info[1];
-extern int DAT_05edc104[10];
+extern struct taskwk *RocketTaskWorkBuff[];
 
 // FUNCTION: SADX 0x005b76c0
 void FUN_005b76c0(struct taskwk *param_1, struct obj *param_2)
@@ -54,9 +50,9 @@ void ObjectRocketBaseV(struct task *tp)
 // FUNCTION: SADX 0x005b7c20
 void ClrRocketTaskWorkBuff()
 {
-	int *local_cg;
+	struct taskwk **local_cg;
 	int local_8g;
-	local_cg = &DAT_05edc104[0];
+	local_cg = RocketTaskWorkBuff;
 	for (local_8g = 0; local_8g < 10; local_8g++)
 	{
 		*local_cg = 0;
@@ -79,11 +75,11 @@ void InitRocketBase_H(struct task *tp)
 	local_8g->mode = 1;
 	local_8g->smode = local_8g->ang.x & 0xf;
 	local_8g->ang.x = 0;
-	DAT_05b3ec0c = local_8g->scl.x - local_8g->pos.x;
-	DAT_05b3ec10 = local_8g->scl.y - local_8g->pos.y;
-	DAT_05b3ec14 = local_8g->scl.z - local_8g->pos.z;
-	GetAngleYZV((const struct NJS_POINT3 *)&DAT_05b3ec0c, &local_8g->ang.y, (long *)&local_10g->work.ul[1]);
-	local_10g->work.f[0] = DAT_05b3ec0c * DAT_05b3ec0c + DAT_05b3ec14 * DAT_05b3ec14;
+	VecTemp0.x = local_8g->scl.x - local_8g->pos.x;
+	VecTemp0.y = local_8g->scl.y - local_8g->pos.y;
+	VecTemp0.z = local_8g->scl.z - local_8g->pos.z;
+	GetAngleYZV((const struct NJS_POINT3 *)&VecTemp0.x, &local_8g->ang.y, (long *)&local_10g->work.ul[1]);
+	local_10g->work.f[0] = VecTemp0.x * VecTemp0.x + VecTemp0.z * VecTemp0.z;
 	local_cg = EntryMobileLandCollsion(tp, DAT_05a86a68);
 	if (local_cg != 0)
 	{
@@ -121,18 +117,18 @@ void InitRocketBase_V(struct task *tp)
 }
 
 // FUNCTION: SADX 0x005b8040
-int FUN_005b8040(int param_1)
+int FUN_005b8040(struct taskwk *param_1)
 {
-	int *local_cg;
+	struct taskwk **local_cg;
 	int local_8g;
 
-	local_cg = &DAT_05edc104[0];
+	local_cg = RocketTaskWorkBuff;
 	for (local_8g = 0; local_8g < 10; local_8g++)
 	{
 		if (*local_cg == 0)
 		{
 			*local_cg = param_1;
-			*(char *)(param_1 + 1) = local_8g;
+			param_1->smode = local_8g;
 			return 1;
 		}
 		local_cg++;
@@ -187,23 +183,23 @@ void DstrRocketBase(struct task *tp)
 }
 
 // STUB: SADX 0x005b8450
-void FUN_005b8450(struct task *param_1)
+void ObjectRocket_Wait(struct task *tp)
 {
 }
 
 // FUNCTION: SADX 0x005b8520
-void ObjectRocket_Wait(struct task *tp)
+void FUN_005b8520(struct task *param_1)
 {
-	struct taskwk *local_8g = tp->twp;
-	struct forcewk *local_cg = tp->fwp;
+	struct taskwk *local_8g = param_1->twp;
+	struct forcewk *local_cg = param_1->fwp;
 
 	local_8g->mode = 1;
-	tp->disp = FUN_005b93c0;
-	tp->dest = FUN_005b9490;
+	param_1->disp = DrawRocket;
+	param_1->dest = DstrRocket;
 	local_cg->pos_spd.x = local_8g->pos.x;
 	local_cg->pos_spd.y = local_8g->pos.y;
 	local_cg->pos_spd.z = local_8g->pos.z;
-	CCL_Init(tp, (struct CCL_INFO *)&rocket_colli_info, 1, 4);
+	CCL_Init(param_1, (struct CCL_INFO *)&rocket_colli_info, 1, 4);
 }
 
 // FUNCTION: SADX 0x005b8590
@@ -220,10 +216,10 @@ void FUN_005b8590(struct taskwk *param_1, struct motionwk *param_2)
 	else
 	{
 		param_1->mode = 2;
-		GetRocketBarOfs(param_1, (struct NJS_ACTION *)param_1->counter.ptr, param_1->timer.f, (struct NJS_POINT3 *)&DAT_05b3ec0c);
-		param_2->acc.x = param_1->pos.x + DAT_05b3ec0c;
-		param_2->acc.y = param_1->pos.y + DAT_05b3ec10;
-		param_2->acc.z = param_1->pos.z + DAT_05b3ec14;
+		GetRocketBarOfs(param_1, (struct NJS_ACTION *)param_1->counter.ptr, param_1->timer.f, (struct NJS_POINT3 *)&VecTemp0.x);
+		param_2->acc.x = param_1->pos.x + VecTemp0.x;
+		param_2->acc.y = param_1->pos.y + VecTemp0.y;
+		param_2->acc.z = param_1->pos.z + VecTemp0.z;
 	}
 }
 
@@ -308,10 +304,10 @@ void GetRocketBarOfs(struct taskwk *twp, struct NJS_ACTION *anm, float fnum, str
 {
 	struct Angle3 *local_8;
 
-	local_8 = (struct Angle3 *)&DAT_05b3eab8;
-	DAT_05b3ec0c = 0.0f;
-	DAT_05b3ec10 = 0.0f;
-	DAT_05b3ec14 = 0.0f;
+	local_8 = (struct Angle3 *)&MtxBuff;
+	VecTemp0.x = 0.0f;
+	VecTemp0.y = 0.0f;
+	VecTemp0.z = 0.0f;
 	njPushMatrix(&_nj_unit_matrix_);
 	if (twp->ang.y != 0)
 	{
@@ -322,21 +318,21 @@ void GetRocketBarOfs(struct taskwk *twp, struct NJS_ACTION *anm, float fnum, str
 		njRotateZ(0, (unsigned short)twp->ang.z);
 	}
 	CalcMMMatrix(0, anm, fnum, 3, (float (*)[16])local_8);
-	njCalcPoint((NJS_MATRIX (*))local_8, (struct NJS_POINT3 *)&DAT_05b3ec0c, vec_ans);
+	njCalcPoint((NJS_MATRIX (*))local_8, (struct NJS_POINT3 *)&VecTemp0.x, vec_ans);
 	njPopMatrix(1);
 }
 
 // STUB: SADX 0x005b93c0
-void FUN_005b93c0(struct task *param_1)
+void DrawRocket(struct task *tp)
 {
 }
 
 // FUNCTION: SADX 0x005b9490
-void FUN_005b9490(struct task *param_1)
+void DstrRocket(struct task *tp)
 {
-	struct taskwk *local_8 = param_1->twp;
-	param_1->ptp = 0;
-	DAT_05edc104[(int)(signed char)(local_8->smode)] = 0;
+	struct taskwk *local_8 = tp->twp;
+	tp->ptp = 0;
+	RocketTaskWorkBuff[local_8->smode] = 0;
 }
 
 // FUNCTION: SADX 0x005b94c0
@@ -357,7 +353,7 @@ void DrawRocketJet(struct task *tp)
 	{
 		local_8g = local_10g->work.f[1];
 	}
-	if (local_10g->work.ub[0] != 0 && DAT_05b9d838 == 0)
+	if (local_10g->work.ub[0] != 0 && loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 10);
@@ -392,7 +388,7 @@ void SetRocketSmoke(struct task *tp)
 	local_10g = tp->awp;
 	if (*(unsigned char *)local_10g != 0)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			njPushMatrix((NJS_MATRIX (*))_nj_unit_matrix_);
 			if (local_cg->ang.y != 0)
@@ -403,17 +399,17 @@ void SetRocketSmoke(struct task *tp)
 			{
 				njRotateZ(0, (int)(unsigned short)local_cg->ang.z);
 			}
-			DAT_05b3ebe0 = -(local_8g->acc.x + 3.0);
-			DAT_05b3ebe4 = 0.0f;
-			DAT_05b3ebe8 = 0.0f;
-			njCalcPoint(0, (NJS_POINT3 *)&DAT_05b3ebe0, (NJS_POINT3 *)&DAT_05b3ebec);
-			FUN_005a8990(&local_cg->pos.x, &DAT_05b3ebec, &DAT_05b3ebe0);
-			DAT_05b3ec0c = local_8g->acc.x;
-			DAT_05b3ec10 = 0.0f;
-			DAT_05b3ec14 = 0.0f;
-			njCalcVector(0, (NJS_VECTOR *)&DAT_05b3ec0c, (NJS_VECTOR *)&DAT_05b3ebf8);
+			PosTemp0.x = -(local_8g->acc.x + 3.0);
+			PosTemp0.y = 0.0f;
+			PosTemp0.z = 0.0f;
+			njCalcPoint(0, (NJS_POINT3 *)&PosTemp0.x, (NJS_POINT3 *)&PosTemp1.x);
+			FUN_005a8990(&local_cg->pos.x, &PosTemp1.x, &PosTemp0.x);
+			VecTemp0.x = local_8g->acc.x;
+			VecTemp0.y = 0.0f;
+			VecTemp0.z = 0.0f;
+			njCalcVector(0, (NJS_VECTOR *)&VecTemp0.x, (NJS_VECTOR *)&VecTemp1.x);
 			njPopMatrix(1);
-			CreateRocketSmoke((NJS_POINT3 *)&DAT_05b3ebe0, (NJS_POINT3 *)&DAT_05b3ebf8, 0.8f);
+			CreateRocketSmoke((NJS_POINT3 *)&PosTemp0.x, (NJS_POINT3 *)&VecTemp1.x, 0.8f);
 		}
 	}
 }

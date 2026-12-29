@@ -1,14 +1,14 @@
 #include "decls.h"
 static void DispATask(struct task *tp);
 extern struct obj object_lightdw_daiv_daiv[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008abd90
 static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

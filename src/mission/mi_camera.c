@@ -1,16 +1,16 @@
 #include "decls.h"
-extern void *DAT_05b39bb4;
-extern void *DAT_05b42898;
-extern void *DAT_05b4296c;
+extern struct _OBJ_CAMERAENTRY *missioncamera_obj;
+extern struct _OBJ_CAMERAENTRY *pMiObjCameraEntry;
+extern unsigned long *pMiNumCameraEntry;
 
 // FUNCTION: SADX 0x0049a580
 void ReleaseMissionCamera()
 {
-	if (DAT_05b39bb4)
+	if (missioncamera_obj)
 	{
-		syFree(DAT_05b39bb4);
-		DAT_05b39bb4 = 0;
+		syFree(missioncamera_obj);
+		missioncamera_obj = 0;
 	}
-	DAT_05b4296c = 0;
-	DAT_05b42898 = 0;
+	pMiNumCameraEntry = 0;
+	pMiObjCameraEntry = 0;
 }

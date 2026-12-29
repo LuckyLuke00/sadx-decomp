@@ -8,8 +8,8 @@ static void Exit(struct task *tp);
 extern struct NJS_MODEL model_casi_stop01a_stop01a[];
 extern struct NJS_MODEL model_casi_stop01a_k_stop01a_k[];
 extern struct NJS_MODEL model_casi_stop02a_k_stop02a_k[];
-extern int DAT_05b9d838;
-extern int DAT_060dbcb0;
+extern int loop_count;
+extern unsigned long PinballFlag;
 
 // FUNCTION: SADX 0x00886060
 static void Exit(struct task *tp)
@@ -34,14 +34,14 @@ void DispC(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	SetObjectTexture2(0x22);
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	if (!(DAT_060dbcb0 & 1))
+	if (!(PinballFlag & 1))
 	{
 		late_DrawModelClipEx((struct NJS_MODEL *)&model_casi_stop02b_k_stop02b_k, 1, 1.0f);
 		FUN_0067d830(0, 0.0f, var1->timer.f, 0.0f);
@@ -62,7 +62,7 @@ void DispLR(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture2(0x22);
 		njPushMatrix(NULL);
@@ -71,7 +71,7 @@ void DispLR(struct task *tp)
 		{
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
-		if ((var1->mode == 1 && (DAT_060dbcb0 & 2) == 0) || (var1->mode == 2 && (DAT_060dbcb0 & 4) == 0))
+		if ((var1->mode == 1 && (PinballFlag & 2) == 0) || (var1->mode == 2 && (PinballFlag & 4) == 0))
 		{
 			late_DrawModelClip(&model_casi_stop02a_k_stop02a_k[0], 1, 1.0f);
 			if (var1->ang.x != 0)
@@ -102,14 +102,14 @@ void cNormalLR(struct task *ctp)
 	{
 		if ((var1->flag & 0x8000) == 0)
 		{
-			if ((DAT_060dbcb0 & 0x100) != 0)
+			if ((PinballFlag & 0x100) != 0)
 			{
-				DAT_060dbcb0 &= 0xfffffeff;
-				DAT_060dbca7 = 0x80;
+				PinballFlag &= 0xfffffeff;
+				PinballCameraMode = 0x80;
 			}
 			else
 			{
-				DAT_060dbcb0 |= 0x100;
+				PinballFlag |= 0x100;
 			}
 			var1->flag |= 0x8000;
 		}
@@ -133,7 +133,7 @@ static void NormalL(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct NJS_POINT3 Velo;
 	long Ang[3];
-	if (DAT_060dbcb0 & 2)
+	if (PinballFlag & 2)
 	{
 		if (var1->cwp->flag & 1)
 		{
@@ -146,7 +146,7 @@ static void NormalL(struct task *tp)
 			SetVelocityAndRotationAndNoconTimeP(0, &Velo, Ang, 0);
 			dsPlay_oneshot(9, 0, 0, 0);
 			SetGetRing(8);
-			DAT_060dbcb0 &= 0xfffffffd;
+			PinballFlag &= 0xfffffffd;
 		}
 		if (var1->ang.x != 0)
 		{
@@ -180,7 +180,7 @@ void NormalR(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct NJS_POINT3 Velo;
 	long Ang[3];
-	if (DAT_060dbcb0 & 4)
+	if (PinballFlag & 4)
 	{
 		if (var1->cwp->flag & 1)
 		{
@@ -193,7 +193,7 @@ void NormalR(struct task *tp)
 			SetVelocityAndRotationAndNoconTimeP(0, &Velo, Ang, 0);
 			dsPlay_oneshot(9, 0, 0, 0);
 			SetGetRing(8);
-			DAT_060dbcb0 &= 0xfffffffb;
+			PinballFlag &= 0xfffffffb;
 		}
 		if (var1->ang.x != 0)
 		{
@@ -239,7 +239,7 @@ void ObjectStoperL(struct task *tp)
 	var3->ang.y = var1->ang.y;
 	var3->ang.z = var1->ang.z;
 	CCL_Init(var2, &object_c_info[1], 1, 4);
-	DAT_060dbcb0 &= 0xfffffffd;
+	PinballFlag &= 0xfffffffd;
 	tp->exec = NormalL;
 	tp->disp = DispLR;
 	tp->dest = Exit;

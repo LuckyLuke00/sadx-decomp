@@ -3,8 +3,8 @@
 // GLOBAL: SADX 0x026ed434
 static struct CCL_INFO ColliInfo[1];
 
-extern unsigned char DAT_05bafc0d;
-extern struct NJS_MODEL **DAT_060f4ad4;
+extern unsigned char seqVars[512];
+extern struct NJS_MODEL **___ADV01_MODELS;
 
 // FUNCTION: SADX 0x006960f0
 static void ExecATask(struct task *tp)
@@ -13,7 +13,7 @@ static void ExecATask(struct task *tp)
 	int var2;
 
 	EntryColliList(var1);
-	var2 = GetPlayerNumber() == 3 ? DAT_05bafc0d : 0;
+	var2 = GetPlayerNumber() == 3 ? seqVars[269] : 0;
 	if (var2)
 	{
 		var1->cwp->info->center.z = 20.0f;
@@ -29,7 +29,7 @@ static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -41,7 +41,7 @@ static void DispATask(struct task *tp)
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
 	FUN_0067d830(0, 0.0f, 0.0f, var1->cwp->info->center.z);
-	ds_DrawModelClip(DAT_060f4ad4[7], 1.0f);
+	ds_DrawModelClip(___ADV01_MODELS[7], 1.0f);
 	njPopMatrix(1);
 }
 

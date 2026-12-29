@@ -10,12 +10,6 @@ void FUN_005f2320(struct task *);
 extern struct task *DAT_05edd888;
 void FUN_005f2850(struct task *);
 
-// FUNCTION: SADX 0x005f2230
-void FUN_005f2230(void)
-{
-	DAT_05edd870->awp->work.ul[1] = 5;
-}
-
 // FUNCTION: SADX 0x005f2250
 struct task *FUN_005f2250(struct ModeSelPrmType *param_1)
 {
@@ -55,13 +49,13 @@ void FUN_005f2320(struct task *param_1)
 {
 	struct TitleMenuWk *local_8 = (struct TitleMenuWk *)param_1->awp;
 
-	if (DAT_05cda18c->awp->work.sl[1] == 0x11 && local_8->Stat == ADVA_STAT_REQWAIT)
+	if (SeqTp->awp->work.sl[1] == 0x11 && local_8->Stat == ADVA_STAT_REQWAIT)
 	{
 		FUN_005f24e0(local_8);
 		local_8->T = 0.0f;
 		local_8->Stat = ADVA_STAT_FADEIN;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 0x11 && local_8->Stat == ADVA_STAT_KEEP)
+	if (SeqTp->awp->work.sl[2] == 0x11 && local_8->Stat == ADVA_STAT_KEEP)
 	{
 		FUN_005b5aa0(local_8);
 		local_8->T = 0.0f;
@@ -74,24 +68,24 @@ void FUN_005f2320(struct task *param_1)
 		break;
 	case ADVA_STAT_FADEIN:
 		local_8->BaseCol = GetFadeInColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 			local_8->Stat = ADVA_STAT_KEEP;
 		break;
 	case ADVA_STAT_KEEP:
 		local_8->WakeFlg = 0;
-		*((char *)DAT_05cda18c->awp + 0x20) = 0;
+		*((char *)SeqTp->awp + 0x20) = 0;
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 6;
+		SeqTp->awp->work.sl[3] = 6;
 		FUN_005f25a0(local_8);
 		break;
 	case ADVA_STAT_FADEOUT:
 		local_8->BaseCol = GetFadeOutColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 		{
-			*((char *)DAT_05cda18c->awp + 0x20) = 1;
-			*((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*((char *)SeqTp->awp + 0x20) = 1;
+			*((char *)SeqTp->awp + 0x1f) = 1;
 			local_8->Stat = ADVA_STAT_REQWAIT;
 		}
 		break;
@@ -116,10 +110,10 @@ void FUN_005f25a0(struct TitleMenuWk *param_1)
 		param_1->SubMode = (TitleMenuSbMdEnum)1;
 	case 1:
 	{
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431c60((SOCController::ControllerButton)7))
+		if (FUN_00405f00()->GetActiveController()->IsPress(SOCController::BTN_X))
 		{
 		}
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431c60((SOCController::ControllerButton)FUN_00405f00()->FUN_00424a80()))
+		if (FUN_00405f00()->GetActiveController()->IsPress(FUN_00405f00()->FUN_00424a80()))
 		{
 			CmnAdvaModeProcedure((AdvaModeEnum)14);
 			param_1->SubMode = (TitleMenuSbMdEnum)6;
@@ -129,9 +123,9 @@ void FUN_005f25a0(struct TitleMenuWk *param_1)
 		{
 			if (GetDialogNoKeyTime() >= 480)
 			{
-				DAT_05ccca18.lastPlayer = 0;
+				SaveData[0].lastPlayer = 0;
 				AvaExtractFile();
-				DAT_05cd0f30 = DAT_05ccca18;
+				SAVDAT = SaveData[0];
 				param_1->SubMode = (TitleMenuSbMdEnum)3;
 			}
 		}
@@ -185,7 +179,7 @@ void FUN_005f25a0(struct TitleMenuWk *param_1)
 	case 4:
 		if (param_1->Cnt++ >= 20)
 		{
-			*(int *)((char *)DAT_05cda18c->awp + 0x10) = 107;
+			*(int *)((char *)SeqTp->awp + 0x10) = 107;
 			CmnAdvaModeProcedure((AdvaModeEnum)0);
 			param_1->SubMode = (TitleMenuSbMdEnum)6;
 		}
@@ -199,7 +193,6 @@ void FUN_005f25a0(struct TitleMenuWk *param_1)
 		break;
 	}
 }
-
 
 // FUNCTION: SADX 0x005f32f0
 void FUN_005f32f0(struct task *param_1)
@@ -230,13 +223,13 @@ void FUN_005f3390()
 	}
 	if (DAT_05edd884)
 	{
-		FUN_0041c2d0(DAT_05edd884);
+		PopDrawTexture(DAT_05edd884);
 		delete DAT_05edd884;
 		DAT_05edd884 = 0;
 	}
 	if (DAT_05edd88c)
 	{
-		FUN_0041c2d0(DAT_05edd88c);
+		PopDrawTexture(DAT_05edd88c);
 		delete DAT_05edd88c;
 		DAT_05edd88c = 0;
 	}

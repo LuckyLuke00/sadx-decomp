@@ -1,7 +1,7 @@
 #include "decls.h"
 void setDirC6Kaeru2(struct task *tp);
-extern unsigned short DAT_05cd296c;
-extern unsigned char DAT_060c32ab;
+extern unsigned short Big_Fish_Flag;
+extern signed char kaeru_caputred_flag;
 
 // FUNCTION: SADX 0x006fa6d0
 void FUN_006fa6d0(int param_1)
@@ -30,7 +30,7 @@ void setCatchingC6Kaeru(struct task *tp)
 	var1->ang.y = 0;
 	var1->ang.x = 0;
 	var1->ang.z = 0x4000;
-	DAT_05cd296c |= 0x400;
+	Big_Fish_Flag |= 0x400;
 	var1 = tp->twp;
 	if (var1->counter.ptr != action_f_f0023_frog)
 	{
@@ -39,5 +39,5 @@ void setCatchingC6Kaeru(struct task *tp)
 		var1->timer.f = 0.0f;
 	}
 	SetFinishAction();
-	DAT_060c32ab = 1;
+	kaeru_caputred_flag = 1;
 }

@@ -1,4 +1,5 @@
 #include "decls.h"
+// GLOBAL: SADX 0x0480c798
 static struct TEXUVINFO texuvinfo[3];
 
 // FUNCTION: SADX 0x0087e4e0

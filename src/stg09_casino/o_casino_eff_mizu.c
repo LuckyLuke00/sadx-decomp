@@ -1,35 +1,37 @@
 #include "decls.h"
-extern struct task *DAT_060dc4cc;
-extern struct task *DAT_060dc4c8;
+extern struct task *mizu_tp;
+
+// GLOBAL: SADX 0x060dc4cc
+static struct _MIZUSLOT *pslottop;
 
 // FUNCTION: SADX 0x0088c400
 void ObjectCasinoMizuEnd(struct task *tp)
 {
-	struct task *var1 = DAT_060dc4cc;
+	struct _MIZUSLOT *var1 = pslottop;
 	while (var1 != 0)
 	{
-		struct task *var2 = (struct task *)var1->mwp;
-		struct task *var3 = (struct task *)var1->fwp;
-		struct task *var4 = var3;
+		struct _MIZUSLOT *var2 = var1->pprev;
+		struct _MIZUSLOT *var3 = var1->pnext;
+		struct _MIZUSLOT *var4 = var3;
 		if (var2 == 0)
 		{
-			DAT_060dc4cc = var3;
+			pslottop = var3;
 		}
 		else
 		{
-			*(struct task **)((char *)var2 + 0x28) = var3;
+			var2->pnext = var3;
 		}
-		var3 = (struct task *)var1->fwp;
+		var3 = var1->pnext;
 		if (var3 != 0)
 		{
-			*(struct task **)((char *)var3 + 0x24) = (struct task *)var1->mwp;
+			var3->pprev = var1->pprev;
 		}
 		Free(var1);
 		var1 = var4;
 	}
-	if (DAT_060dc4c8 == tp)
+	if (mizu_tp == tp)
 	{
-		DAT_060dc4c8 = 0;
+		mizu_tp = 0;
 	}
 }
 

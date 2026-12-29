@@ -1,7 +1,7 @@
 #include "decls.h"
 static void Normal(struct task *tp);
-extern unsigned char DAT_048093da;
-extern float pos_table[5][3];
+extern unsigned char IdeaNum;
+extern struct obj *object_name[4];
 extern struct NJS_MOTION motion_card_obj_ideacp[1];
 static void Disp(struct task *tp);
 
@@ -9,7 +9,7 @@ static void Disp(struct task *tp);
 static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0 && DAT_048093da <= 4)
+	if (loop_count == 0 && IdeaNum <= 4)
 	{
 		SetObjectTexture2(0x22);
 		njPushMatrix(NULL);
@@ -26,7 +26,7 @@ static void Disp(struct task *tp)
 		{
 			njRotateX(NULL, (unsigned short)var1->ang.x);
 		}
-		FUN_004a8800((struct obj *)*(int *)((float *)&pos_table[4][2] + DAT_048093da), (struct NJS_MOTION *)&motion_card_obj_ideacp, var1->timer.f, 1.0f);
+		FUN_004a8800(object_name[IdeaNum - 1], motion_card_obj_ideacp, var1->timer.f, 1.0f);
 		njPopMatrix(1);
 	}
 }

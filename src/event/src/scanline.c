@@ -1,15 +1,15 @@
 #include "decls.h"
 void FUN_007d6940(struct task *);
 int FUN_007d5120();
-extern struct task *DAT_060cc340;
+extern struct task *p_ScanLineTask;
 
 // FUNCTION: SADX 0x007d4f70
 void deleteScanLine()
 {
-	if (DAT_060cc340)
+	if (p_ScanLineTask)
 	{
-		FreeTask(DAT_060cc340);
-		DAT_060cc340 = 0;
+		FreeTask(p_ScanLineTask);
+		p_ScanLineTask = 0;
 	}
 }
 
@@ -43,9 +43,9 @@ void initScanLineTask(struct task *p_task)
 // FUNCTION: SADX 0x007d5170
 void createScanLine(unsigned char a, unsigned char r, unsigned char g, unsigned char b, int res)
 {
-	DAT_060cc340 = CreateElementalTask(2, 5, initScanLineTask);
+	p_ScanLineTask = CreateElementalTask(2, 5, initScanLineTask);
 	unsigned char *var1 = (unsigned char *)MAlloc(8);
-	struct taskwk *var2 = DAT_060cc340->twp;
+	struct taskwk *var2 = p_ScanLineTask->twp;
 	var2->value.ptr = var1;
 	var2->mode = 0;
 	var2->counter.l = 0;

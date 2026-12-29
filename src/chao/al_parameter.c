@@ -5,8 +5,8 @@ extern struct CHAO_GLOBAL ChaoGlobal;
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 struct taskwk;
 struct CHAO_GLOBAL;
-extern int DAT_05ade378;
-extern int DAT_05ade374;
+extern unsigned long Clock;
+extern unsigned long ChaoGlobalTimer;
 
 // FUNCTION: SADX 0x004388f0
 long AL_IsHero(unsigned char type)
@@ -234,8 +234,8 @@ void AL_ParameterAddUserLike(struct task *tp, long add, float AddAttr)
 // FUNCTION: SADX 0x00438e10
 void AL_ParameterControlInit()
 {
-	DAT_05ade378 = 0;
-	DAT_05ade374 = 0;
+	Clock = 0;
+	ChaoGlobalTimer = 0;
 }
 
 // FUNCTION: SADX 0x00438e20
@@ -277,19 +277,19 @@ void AL_ParameterControl()
 {
 	unsigned int var1;
 	unsigned short var2;
-	var1 = (unsigned int)DAT_05ade378 + 1;
+	var1 = (unsigned int)Clock + 1;
 	var2 = (&ChaoGlobal)->ChaoTimerBaseInterval;
-	DAT_05ade378 = (int)var1;
+	Clock = (int)var1;
 	if (var1 >= (unsigned int)var2)
 	{
 		struct task *var3;
-		DAT_05ade378 = 0;
-		var3 = ALW_GetTask(0, DAT_05ade374 % nbMaxEntry[0]);
+		Clock = 0;
+		var3 = ALW_GetTask(0, ChaoGlobalTimer % nbMaxEntry[0]);
 		if (var3)
 		{
 			AL_CalcParameter(var3);
 		}
-		DAT_05ade374 = DAT_05ade374 + 1;
+		ChaoGlobalTimer = ChaoGlobalTimer + 1;
 	}
 }
 

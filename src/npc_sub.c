@@ -1,8 +1,8 @@
 #include "decls.h"
 
 extern unsigned char DAT_05cd14ed;
-extern int DAT_05cd14f4;
-extern int DAT_05cd14fc;
+extern int NpcMilesStandByFlag;
+extern int BossPlayerResultFlag;
 
 // FUNCTION: SADX 0x00573d20
 int GetAdvertisePlayerNumber(unsigned char)
@@ -26,13 +26,13 @@ struct task *EV_CreateNpcMilesPlayerTask()
 // FUNCTION: SADX 0x00573d60
 void EV_NpcMilesStandByOn()
 {
-	DAT_05cd14f4 = 1;
+	NpcMilesStandByFlag = 1;
 }
 
 // FUNCTION: SADX 0x00573d70
 void EV_NpcMilesStandByOff()
 {
-	DAT_05cd14f4 = 0;
+	NpcMilesStandByFlag = 0;
 }
 
 // FUNCTION: SADX 0x00573d80
@@ -56,13 +56,13 @@ void EV_FreeBossPlayerTask(struct BOSSPLAYER_CREATE_PARAM *Param)
 // FUNCTION: SADX 0x00573de0
 void SetBossPlayerResult(int flag)
 {
-	DAT_05cd14fc = flag;
+	BossPlayerResultFlag = flag;
 }
 
 // FUNCTION: SADX 0x00573df0
 int GetBossPlayerResult()
 {
-	return DAT_05cd14fc;
+	return BossPlayerResultFlag;
 }
 
 // FUNCTION: SADX 0x00573e00

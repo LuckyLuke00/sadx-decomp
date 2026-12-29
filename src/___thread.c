@@ -1,21 +1,20 @@
 #include "decls.h"
 void FUN_005a4e10(void *param_1);
-extern char DAT_05cda1d8[0x200000];
+extern char threadAlloc[0x200000];
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
-extern void *DAT_05eda1e0;
 struct thread;
 void *FUN_005a4c50(int param_1);
 void TH_SetFunc(struct thread *tp, void (*func)(void *), void *pParam);
 void FUN_005a4fe0(int param_1, int param_2, int param_3, int param_4);
 void FUN_005a4d90(void);
-void FUN_005a4f80(void *param_1, void *param_2, void *param_3);
+void TH_SetStack(struct thread *param_1, void (*param_2)(void *), void *param_3);
 void FUN_005a4db0(void *param_1);
 void NextThread();
-extern void *DAT_05eda1d8;
-extern void *DAT_05eda1dc;
-extern int DAT_05eda200[16];
-extern int DAT_05cda1d4;
-extern int DAT_05cda1d0;
+extern struct thread *cThread;
+extern struct thread baseThread;
+extern struct thread *g_ThreadQueue[16];
+extern int g_ThreadQueueHead;
+extern int g_ThreadQueueTail;
 
 // FUNCTION: SADX 0x005a4c00
 void TH_Queue_Init()
@@ -23,70 +22,70 @@ void TH_Queue_Init()
 	int local_8;
 	for (local_8 = 0; local_8 < 0x10; local_8++)
 	{
-		DAT_05eda200[local_8] = (int)&DAT_05cda1d8[local_8 * 0x20000];
+		g_ThreadQueue[local_8] = (struct thread *)&threadAlloc[local_8 * 0x20000];
 	}
-	DAT_05cda1d4 = 0xf;
-	DAT_05cda1d0 = 0xf;
+	g_ThreadQueueHead = 0xf;
+	g_ThreadQueueTail = 0xf;
 }
 
 // FUNCTION: SADX 0x005a4c90
 void FUN_005a4c90(int param_1)
 {
-	DAT_05cda1d0 = DAT_05cda1d0 + 1;
-	if (DAT_05cda1d0 == 0x10)
+	g_ThreadQueueTail = g_ThreadQueueTail + 1;
+	if (g_ThreadQueueTail == 0x10)
 	{
-		DAT_05cda1d0 = 0;
+		g_ThreadQueueTail = 0;
 	}
-	DAT_05eda200[DAT_05cda1d0] = param_1;
+	g_ThreadQueue[g_ThreadQueueTail] = (struct thread *)param_1;
 }
 
 // FUNCTION: SADX 0x005a4cd0
 void TH_Init()
 {
 	TH_Queue_Init();
-	memset(&DAT_05eda1dc, 0, 0x24);
-	DAT_05eda1e0 = &DAT_05eda1dc;
-	DAT_05eda1dc = DAT_05eda1e0;
-	DAT_05eda1d8 = DAT_05eda1dc;
+	memset(&baseThread, 0, 0x24);
+	baseThread.prev = &baseThread;
+	baseThread.next = baseThread.prev;
+	cThread = baseThread.next;
 }
 
 // FUNCTION: SADX 0x005a4d10
 void NextThread()
 {
 	void *local_8;
-	if (*(void **)((char *)DAT_05eda1d8 + 0xc) != 0)
+	if (cThread->child != 0)
 	{
-		local_8 = *(void **)((char *)DAT_05eda1d8 + 0xc);
+		local_8 = cThread->child;
 	}
 	else
 	{
-		local_8 = *(void **)DAT_05eda1d8;
+		local_8 = cThread->next;
 		while (*(void **)((char *)local_8 + 8) != 0 && *(void **)((char *)*(void **)((char *)local_8 + 8) + 0xc) == local_8)
 		{
 			local_8 = *(void **)(*(void **)((char *)local_8 + 8));
 		}
 	}
-	DAT_05eda1d8 = local_8;
+	cThread = (struct thread *)local_8;
 }
 
 // STUB: SADX 0x005a4d70
-void FUN_005a4d70()
+void TH_Wait()
 {
 }
 
 // FUNCTION: SADX 0x005a4d90
 void FUN_005a4d90(void)
 {
-	FUN_005a4db0(DAT_05eda1d8);
+	FUN_005a4db0(cThread);
 }
 
 // FUNCTION: SADX 0x005a4db0
 void FUN_005a4db0(void *param_1)
 {
 	void *local_8;
-	local_8 = DAT_05eda1d8;
+	local_8 = cThread;
 	FUN_005a4e10(param_1);
-	if (local_8 != DAT_05eda1d8)
+	if (local_8 != cThread)
 	{
 		FUN_005a4c90((int)param_1);
 		FUN_005a4e00();
@@ -106,8 +105,8 @@ void FUN_005a4e00()
 void TH_DestroyAll()
 {
 	void *local_8;
-	local_8 = DAT_05eda1dc;
-	while (local_8 != (void *)&DAT_05eda1dc)
+	local_8 = baseThread.next;
+	while (local_8 != (void *)&baseThread.next)
 	{
 		void *local_c;
 		local_c = *(void **)local_8;
@@ -119,19 +118,19 @@ void TH_DestroyAll()
 // FUNCTION: SADX 0x005a4f30
 void TH_SetFunc(struct thread *tp, void (*func)(void *), void *pParam)
 {
-	if (!tp || tp == DAT_05eda1d8)
+	if (!tp || tp == cThread)
 	{
-		FUN_005a4f80(DAT_05eda1d8, func, pParam);
+		TH_SetStack(cThread, func, pParam);
 		FUN_005a4e00();
 	}
 	else
 	{
-		FUN_005a4f80(tp, func, pParam);
+		TH_SetStack(tp, func, pParam);
 	}
 }
 
 // STUB: SADX 0x005a4f80
-void FUN_005a4f80(void *param_1, void *param_2, void *param_3)
+void TH_SetStack(struct thread *tp, void (*func)(void *), void *pParam)
 {
 }
 
@@ -179,7 +178,7 @@ struct thread *TH_CreateChild(struct thread *parent, void (*func)(void *), void 
 void *TH_GetWork(struct thread *tp)
 {
 	if (tp == 0)
-		tp = (struct thread *)DAT_05eda1d8;
+		tp = (struct thread *)cThread;
 	tp = (struct thread *)((char *)tp + 0x24);
 	return (void *)tp;
 }
@@ -188,18 +187,18 @@ void *TH_GetWork(struct thread *tp)
 void TH_SetStatus(struct thread *tp, long status)
 {
 	if (tp == 0)
-		tp = (struct thread *)DAT_05eda1d8;
+		tp = (struct thread *)cThread;
 	*(long *)((char *)tp + 0x20) = status;
 }
 
 // FUNCTION: SADX 0x005a5190
-int FUN_005a5190(int param_1)
+long TH_GetStatus(struct thread *tp)
 {
-	if (param_1 == 0)
+	if (tp == 0)
 	{
-		param_1 = (int)DAT_05eda1d8;
+		tp = (struct thread *)cThread;
 	}
-	return *(int *)((char *)param_1 + 0x20);
+	return tp->status;
 }
 
 // FUNCTION: SADX 0x005a51b0
@@ -207,7 +206,7 @@ void TH_SetDest(struct thread *tp, void (*func)())
 {
 	if (tp == 0)
 	{
-		tp = (struct thread *)DAT_05eda1d8;
+		tp = (struct thread *)cThread;
 	}
 	*(void (**)(void))((char *)tp + 0x18) = func;
 }

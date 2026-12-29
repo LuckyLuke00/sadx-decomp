@@ -3,7 +3,7 @@ extern "C" double atan2(double v, double u);
 long AdjustAngle(long ang0, long ang1, long dang);
 extern struct NJS_MATERIAL matlist_nisepat_nisepat_grid1[1];
 extern struct NJS_MATERIAL matlist_nisepat_nisepat_grid3[1];
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 
 // FUNCTION: SADX 0x005cdd30
 void PoliceDisplayer(struct task *tp)
@@ -60,7 +60,7 @@ void PoliceWait(struct taskwk *twp, struct enemywk *ewp)
 		twp->mode = 1;
 		twp->wtimer = 0;
 		twp->flag = twp->flag | 0x400;
-		ewp->aim = DAT_05baf368[0]->pos;
+		ewp->aim = playertwp[0]->pos;
 	}
 	ewp->radius = ewp->radius - 0.019999999552965164;
 	if (ewp->radius < 0.0)
@@ -78,7 +78,7 @@ void PoliceWait(struct taskwk *twp, struct enemywk *ewp)
 void PoliceCheckTerritory(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct taskwk *local_8;
-	local_8 = DAT_05baf368[0];
+	local_8 = playertwp[0];
 	if (EnemyDist2FromHome(twp, ewp) < (twp->scl.z + 300.0f) * (twp->scl.z + 300.0f))
 	{
 		if (EnemyDist2FromPlayer(twp, 0) < 40000.0f)
@@ -129,7 +129,7 @@ void PoliceTurnSlow(struct taskwk *twp, struct enemywk *ewp)
 	long local_8g;
 	long local_10;
 
-	FUN_005e3d10(twp, ewp);
+	EnemyTurnToAim(twp, ewp);
 	local_10 = twp->ang.y;
 	local_8g = (long)(atan2(ewp->aim.x - twp->pos.x, ewp->aim.z - twp->pos.z) * 65536.0 / 6.283184) - 0x4000;
 	local_ci = SubAngle(local_8g, local_10);
@@ -171,7 +171,7 @@ void PoliceChase(struct taskwk *twp, struct enemywk *ewp)
 {
 	if (EnemyCheckFrameIn(&twp->pos))
 	{
-		ewp->aim = DAT_05baf368[0]->pos;
+		ewp->aim = playertwp[0]->pos;
 	}
 	else
 	{
@@ -203,7 +203,7 @@ void PoliceTurn(struct taskwk *twp, struct enemywk *ewp)
 	long local_10;
 	long local_cj;
 
-	FUN_005e3d10(twp, ewp);
+	EnemyTurnToAim(twp, ewp);
 	local_10 = twp->ang.y;
 	local_8g = (long)(atan2((ewp->aim.x - twp->pos.x), (ewp->aim.z - twp->pos.z)) * 65536.0 / 6.283184) - 0x4000;
 	local_cj = SubAngle(local_8g, local_10);
@@ -254,7 +254,7 @@ void PoliceReturn(struct taskwk *twp, struct enemywk *ewp)
 		twp->mode = 1;
 		twp->wtimer = 0;
 		twp->flag |= 0x400;
-		ewp->aim = DAT_05baf368[0]->pos;
+		ewp->aim = playertwp[0]->pos;
 	}
 	ewp->radius -= 0.005f;
 	if (ewp->radius < 0.0f)

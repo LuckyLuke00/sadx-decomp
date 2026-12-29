@@ -23,7 +23,7 @@ void LoadAdv01Cmodels()
 }
 
 // STUB: SADX 0x00402440
-void FUN_00402440()
+void LoadAdv02models()
 {
 }
 
@@ -37,6 +37,11 @@ void FUN_00402d00()
 {
 }
 
+// STUB: SADX 0x00404fa0
+void ___SAnjDrawPolygon2D(struct NJS_POINT2COL *p, int n, float pri, unsigned long attr)
+{
+}
+
 // STUB: SADX 0x00407e30
 int FUN_00407e30()
 {
@@ -44,7 +49,7 @@ int FUN_00407e30()
 }
 
 // STUB: SADX 0x0040efd0
-void *FUN_0040efd0()
+extern void *FUN_0040efd0()
 {
 	return (void *)0;
 }
@@ -427,7 +432,7 @@ void FUN_0043ef90()
 }
 
 // STUB: SADX 0x0043f100
-void FUN_0043f100()
+void AL_PackageSaveDataCrc()
 {
 }
 
@@ -467,6 +472,12 @@ long AL_GetRandomAttrPos(enum eLANDMARK_ATTR attr, struct NJS_POINT3 *pPos)
 long AL_GetCurrLandAttr(struct NJS_POINT3 *)
 {
 	return (long)0;
+}
+
+// STUB: SADX 0x00446e40
+const struct SAlItemInfo *AlItemGetInfo(const struct SAlItem *item)
+{
+	return (const struct SAlItemInfo *)0;
 }
 
 // STUB: SADX 0x00448240
@@ -512,9 +523,25 @@ void FUN_0044d460(unsigned short *)
 {
 }
 
+// STUB: SADX 0x0044e3c0
+void AlMsgWinOpen(struct SAlMsgWin *self)
+{
+}
+
 // STUB: SADX 0x0044e3d0
 void AlMsgWinClear(struct SAlMsgWin *self)
 {
+}
+
+// STUB: SADX 0x0044e4c0
+void FUN_0044e4c0(struct SAlMsgWin *, const char *, int, float, float, float, float, int)
+{
+}
+
+// STUB: SADX 0x0044e5c0
+enum EAlMsgWinStatus AlMsgWinExec(struct SAlMsgWin *self)
+{
+	return (enum EAlMsgWinStatus)0;
 }
 
 // STUB: SADX 0x0044e830
@@ -790,10 +817,14 @@ void FBuyerExec(struct task *tp)
 {
 }
 
-// STUB: SADX 0x0046ffb0
-int FUN_0046ffb0()
+// STUB: SADX 0x0046fa40
+void FBuyListUpdate()
 {
-	return (int)0;
+}
+
+// STUB: SADX 0x004706d0
+void FBuyListExec(struct SWork *)
+{
 }
 
 // STUB: SADX 0x00471860
@@ -892,6 +923,11 @@ void FUN_00479000()
 {
 }
 
+// STUB: SADX 0x004799f0
+void AloG00Hintmenu(struct task *)
+{
+}
+
 // STUB: SADX 0x00479bf0
 void AL_Garden01Master(struct task *tp)
 {
@@ -957,8 +993,18 @@ void OdekakePortWindowDisplayer(struct task *tp)
 {
 }
 
+// STUB: SADX 0x00484170
+void AlrFanFan_exe(struct AlrFanFan *___this, struct AlrReal *alrreal)
+{
+}
+
 // STUB: SADX 0x00486640
 void AlrCam_Exe(struct AlrCam *___this, struct AlrReal *alrreal)
+{
+}
+
+// STUB: SADX 0x00487440
+void Alr_DisconnectObj(struct Alr *___this)
 {
 }
 
@@ -997,8 +1043,18 @@ void Alr_Exe(struct Alr *___this, struct AlrRoot *root, int cup)
 {
 }
 
+// STUB: SADX 0x00488330
+void AlrRank_CalcRank(struct AlrRank *___this, struct Alr *alr, int look)
+{
+}
+
 // STUB: SADX 0x004886a0
 void AlrRank_Dsp(struct AlrRank *___this, struct Alr *alr, int look)
+{
+}
+
+// STUB: SADX 0x00488980
+void AlrRank_DspHeadYa(struct AlrRank *___this, int num, struct NJS_POINT3 *position)
 {
 }
 
@@ -1034,7 +1090,12 @@ void ObjectAlrCracker(struct task *)
 }
 
 // STUB: SADX 0x0048a4d0
-void FUN_0048a4d0(struct NJS_POINT3 *, struct NJS_POINT3 *, long)
+void AlrConfetti_Set(struct NJS_POINT3 *, struct NJS_POINT3 *, int)
+{
+}
+
+// STUB: SADX 0x0048a690
+void AlrConfetti_Init()
 {
 }
 
@@ -1115,8 +1176,18 @@ void CheckEmbleAchievement(struct SAVE_DATA *psd)
 {
 }
 
+// STUB: SADX 0x0049e390
+void GetEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long level)
+{
+}
+
 // STUB: SADX 0x004a0520
 void FUN_004a0520(float, float)
+{
+}
+
+// STUB: SADX 0x004a1530
+void DrawObjectClip(struct obj *obj, float clipScl)
 {
 }
 
@@ -2424,7 +2495,7 @@ void EggrobForEvent0_Exe(struct task *tp)
 }
 
 // STUB: SADX 0x0061a820
-void FUN_0061a820(struct Flicky *, struct taskwk *)
+void Flicky_transformBaloon(struct Flicky *, struct taskwk *)
 {
 }
 
@@ -2480,11 +2551,6 @@ void FUN_006207b0()
 int FUN_00634f10()
 {
 	return (int)0;
-}
-
-// STUB: SADX 0x006411b0
-void FUN_006411b0(int, int)
-{
 }
 
 // STUB: SADX 0x0067ced0
@@ -2774,7 +2840,7 @@ void Exe_bomb(struct task *pTask)
 }
 
 // STUB: SADX 0x006cea90
-extern void egm3CalcObjMatrix(struct obj *, float *)
+extern void egm3CalcObjMatrix(struct obj *, float (*)[16])
 {
 }
 
@@ -2971,7 +3037,7 @@ void FTaskExec(struct task *tp)
 }
 
 // STUB: SADX 0x00711100
-void ALO_RingWinAdd(long)
+void FUN_00711100(long)
 {
 }
 
@@ -3056,7 +3122,7 @@ void COverlayDisp(struct task *_this)
 }
 
 // STUB: SADX 0x007d65f0
-void FUN_007d65f0(struct task *)
+void EV_SphereBombExec(struct task *)
 {
 }
 
@@ -3242,7 +3308,7 @@ void TornadeLifeGauge(struct task *tp)
 }
 
 // STUB: SADX 0x007ecd30
-void FUN_007ecd30(struct task *)
+void ZakoTama(struct task *)
 {
 }
 

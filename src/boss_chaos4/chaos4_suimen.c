@@ -1,8 +1,8 @@
 #include "decls.h"
-extern float DAT_060c2158;
-extern char DAT_060c2160;
-extern int DAT_060c214c;
-extern float DAT_060c2154;
+extern float second_alpha;
+extern bool bSuimenDis;
+extern int texno_numa_f;
+extern float first_alpha;
 extern struct NJS_TEXNAME texture_chaos4_numa[12];
 extern struct NJS_TEXLIST texlist_chaos4_numa;
 extern struct NJS_TEXLIST texlist_numa_f;
@@ -10,7 +10,7 @@ void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void ___njSetConstantMaterial(struct NJS_ARGB *argb);
 void ResetMaterial();
 struct NJS_POINT3;
-extern int DAT_05b9d838;
+extern int loop_count;
 struct SuimenTask;
 struct task;
 struct obj;
@@ -36,13 +36,13 @@ void Dsp_SuimenYurashi(struct task *pTask)
 
 	var1 = pTask->awp;
 	var2 = pTask->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (DAT_060c2158 > -1.0f)
+	if (second_alpha > -1.0f)
 	{
-		*(float *)((char *)var1 + 0x154) = DAT_060c2158;
+		*(float *)((char *)var1 + 0x154) = second_alpha;
 		*(float *)((char *)var1 + 0x158) = 0.0f;
 		*(float *)((char *)var1 + 0x15c) = 0.0f;
 		*(float *)((char *)var1 + 0x160) = 0.0f;
@@ -52,17 +52,17 @@ void Dsp_SuimenYurashi(struct task *pTask)
 		___njSetTexture(&texlist_chaos4_object);
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var2->pos);
-		if (DAT_05b3df4c != 0)
+		if (late_suimen_draw_flag != 0)
 		{
-			DAT_05b3df40 = -17952.0f;
+			late_z_ofs___ = -17952.0f;
 		}
 		late_DrawObjectClipMesh((struct obj *)var1->work.ptr[1], 0, 1.0f);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);
 		ResetMaterial();
-		DAT_060c2160 = 1;
+		bSuimenDis = 1;
 	}
 }
 
@@ -81,12 +81,12 @@ void Dsp_first_pond(struct task *pTask)
 {
 	struct NJS_ARGB argb;
 
-	if (DAT_060c2154 > -1.0f)
+	if (first_alpha > -1.0f)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			___njSetTexture(&texlist_numa_f);
-			argb.a = DAT_060c2154;
+			argb.a = first_alpha;
 			argb.b = 0.0f;
 			argb.g = 0.0f;
 			argb.r = 0.0f;
@@ -99,7 +99,7 @@ void Dsp_first_pond(struct task *pTask)
 // FUNCTION: SADX 0x006f0a20
 void Exe_side_collision(struct task *pTask)
 {
-	if (DAT_05baf368[0]->pos.y < 0.0f)
+	if (playertwp[0]->pos.y < 0.0f)
 	{
 		ADX_Close();
 		KillHimByFallingDownP(0);
@@ -123,12 +123,12 @@ void FUN_006f0b30()
 {
 	struct NJS_ARGB local_18;
 
-	if (DAT_060c2154 > -1.0f)
+	if (first_alpha > -1.0f)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			___njSetTexture(&texlist_numa_f);
-			local_18.a = DAT_060c2154;
+			local_18.a = first_alpha;
 			local_18.b = 0.0f;
 			local_18.g = 0.0f;
 			local_18.r = 0.0f;
@@ -136,13 +136,13 @@ void FUN_006f0b30()
 			ResetMaterial();
 		}
 	}
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
-		texlist_numa_f.textures = &texture_chaos4_numa[DAT_060c214c];
-		DAT_060c214c++;
-		if ((unsigned int)DAT_060c214c >= texlist_chaos4_numa.nbTexture)
+		texlist_numa_f.textures = &texture_chaos4_numa[texno_numa_f];
+		texno_numa_f++;
+		if ((unsigned int)texno_numa_f >= texlist_chaos4_numa.nbTexture)
 		{
-			DAT_060c214c = 0;
+			texno_numa_f = 0;
 		}
 	}
 }

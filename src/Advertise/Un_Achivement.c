@@ -1,11 +1,14 @@
 #include "decls.h"
+static void TitleMenuWakeProcedure(struct TitleMenuWk *wkp);
 #include "../advertise.h"
 static void trial_game_exec(struct task *tp);
-extern int DAT_05b3e384;
-extern void *DAT_05edd874;
+extern int giExit;
+extern Magic::RenderCore::Texture *UC_MenuBackTex;
 static void title_menu_disp(struct task *tp);
-extern struct task *DAT_05edd870;
 void FUN_005f2090(float);
+
+// GLOBAL: SADX 0x05edd870
+static struct task *TitleMenuTp;
 
 // FUNCTION: SADX 0x005f1030
 struct task *SetAdvaAchivementTask(struct ModeSelPrmType *prmp)
@@ -14,8 +17,8 @@ struct task *SetAdvaAchivementTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 4, trial_game_exec);
-	DAT_05edd870 = local_8g;
-	if (DAT_05edd870 != 0)
+	TitleMenuTp = local_8g;
+	if (TitleMenuTp != 0)
 	{
 		local_cg = CAlloc(1, 0x28);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -31,13 +34,13 @@ static void trial_game_exec(struct task *tp)
 {
 	struct TitleMenuWk *local_8 = (struct TitleMenuWk *)tp->awp;
 
-	if (DAT_05cda18c->awp->work.sl[1] == 0x12 && local_8->Stat == ADVA_STAT_REQWAIT)
+	if (SeqTp->awp->work.sl[1] == 0x12 && local_8->Stat == ADVA_STAT_REQWAIT)
 	{
-		FUN_005f1260(local_8);
+		TitleMenuWakeProcedure(local_8);
 		local_8->T = 0.0f;
 		local_8->Stat = ADVA_STAT_FADEIN;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 0x12 && local_8->Stat == ADVA_STAT_KEEP)
+	if (SeqTp->awp->work.sl[2] == 0x12 && local_8->Stat == ADVA_STAT_KEEP)
 	{
 		FUN_005b5aa0(local_8);
 		local_8->T = 0.0f;
@@ -50,24 +53,24 @@ static void trial_game_exec(struct task *tp)
 		break;
 	case ADVA_STAT_FADEIN:
 		local_8->BaseCol = GetFadeInColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 			local_8->Stat = ADVA_STAT_KEEP;
 		break;
 	case ADVA_STAT_KEEP:
 		local_8->WakeFlg = 0;
-		*((char *)DAT_05cda18c->awp + 0x20) = 0;
+		*((char *)SeqTp->awp + 0x20) = 0;
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 6;
+		SeqTp->awp->work.sl[3] = 6;
 		achivement_exec(local_8);
 		break;
 	case ADVA_STAT_FADEOUT:
 		local_8->BaseCol = GetFadeOutColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 		{
-			*((char *)DAT_05cda18c->awp + 0x20) = 1;
-			*((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*((char *)SeqTp->awp + 0x20) = 1;
+			*((char *)SeqTp->awp + 0x1f) = 1;
 			local_8->Stat = ADVA_STAT_REQWAIT;
 		}
 		break;
@@ -75,7 +78,7 @@ static void trial_game_exec(struct task *tp)
 }
 
 // STUB: SADX 0x005f1260
-void FUN_005f1260(void *param_1)
+static void TitleMenuWakeProcedure(struct TitleMenuWk *wkp)
 {
 }
 
@@ -91,12 +94,12 @@ void achivement_exec(struct TitleMenuWk *wkp)
 		wkp->SubMode = (TitleMenuSbMdEnum)1;
 	case 1:
 	{
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431d10((SOCController::ControllerButton)FUN_00405f00()->FUN_00424a70()))
-			DAT_05b3e384 = 1;
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431d10((SOCController::ControllerButton)7))
+		if (FUN_00405f00()->GetActiveController()->IsDown(FUN_00405f00()->GetEnterButtonAssign()))
+			giExit = 1;
+		if (FUN_00405f00()->GetActiveController()->IsDown(SOCController::BTN_X))
 		{
 		}
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431d10((SOCController::ControllerButton)FUN_00405f00()->FUN_00424a80()))
+		if (FUN_00405f00()->GetActiveController()->IsDown(FUN_00405f00()->FUN_00424a80()))
 		{
 			CmnAdvaModeProcedure(wkp->PrevMode);
 			wkp->SubMode = (TitleMenuSbMdEnum)6;
@@ -157,7 +160,7 @@ void achivement_exec(struct TitleMenuWk *wkp)
 	case 4:
 		if (wkp->Cnt++ >= 20)
 		{
-			*(int *)((char *)DAT_05cda18c->awp + 0x10) = 107;
+			*(int *)((char *)SeqTp->awp + 0x10) = 107;
 			CmnAdvaModeProcedure((AdvaModeEnum)0);
 			wkp->SubMode = (TitleMenuSbMdEnum)6;
 		}
@@ -192,11 +195,17 @@ void FUN_005f2090(float param_1)
 	ghSetPvrTexMaterial(0xffffffff);
 	local_cg = 0.0f;
 	local_8g = -18.0f;
-	DrawTexture(0, 0, 0x280, 0x1e0, 0.99f, (struct Magic::RenderCore::Texture *)DAT_05edd874, 0.0f, 0.0f, 1.0f, 1.0f, -1);
+	DrawTexture(0, 0, 0x280, 0x1e0, 0.99f, UC_MenuBackTex, 0.0f, 0.0f, 1.0f, 1.0f, -1);
 	___njSetTexture(&texlist_ava_new_menu);
 }
 
 // STUB: SADX 0x005f2110
 void FreeAdvaAchivementTask()
 {
+}
+
+// FUNCTION: SADX 0x005f2230
+void FUN_005f2230(void)
+{
+	TitleMenuTp->awp->work.ul[1] = 5;
 }

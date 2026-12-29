@@ -36,7 +36,7 @@ void *FUN_0055e540(void)
 }
 
 // FUNCTION: SADX 0x0055e820
-void hintbox_exec_wait(struct task *task_p)
+static void hintbox_exec_wait(struct task *task_p)
 {
 	struct taskwk *local_cg;
 	struct anywk *local_8g;
@@ -90,7 +90,7 @@ void hintbox_exec_turn(struct task *task_p)
 }
 
 // STUB: SADX 0x0055ec70
-long hintbox_turn(struct task *task_p)
+static long hintbox_turn(struct task *task_p)
 {
 	return (long)0;
 }

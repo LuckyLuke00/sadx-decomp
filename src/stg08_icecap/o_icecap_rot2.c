@@ -4,13 +4,13 @@ static void Draw(struct task *tp);
 extern struct obj object_green_ki_drya_ki_drya[];
 extern struct obj object_green_moku_b_moku_b[];
 extern struct obj object_green_moku_a_moku_a[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x00866240
 static void Draw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

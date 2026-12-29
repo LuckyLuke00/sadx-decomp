@@ -16,27 +16,27 @@ struct taskwk;
 void DispUV2ObjSE(struct task *tp);
 void ObjCasino_SetTexUvInfo2(struct TEXUVINFO2 *puvinfo, int cnt, union NJS_COLOR *vertuv, short btimer);
 void SetObjectTexture2(long No);
-extern int DAT_05b9d838;
-extern struct taskwk *DAT_05b42a7c;
+extern int loop_count;
+extern struct taskwk *camera_twp;
 
 // FUNCTION: SADX 0x008894a0
 long ObjCasino_CheckUpperY(float ypos)
 {
-	if (DAT_05baf368[0] != 0)
+	if (playertwp[0] != 0)
 	{
-		if (DAT_05baf368[0]->pos.y >= ypos)
+		if (playertwp[0]->pos.y >= ypos)
 		{
 			return 1;
 		}
 	}
-	if (DAT_05baf368[1] != 0)
+	if (playertwp[1] != 0)
 	{
-		if (DAT_05baf368[1]->pos.y >= ypos)
+		if (playertwp[1]->pos.y >= ypos)
 		{
 			return 1;
 		}
 	}
-	if (DAT_05b42a7c->pos.y >= ypos)
+	if (camera_twp->pos.y >= ypos)
 	{
 		return 1;
 	}
@@ -53,7 +53,7 @@ void ObjCasino_InitGColl(struct task *tp, struct obj *pobj, float rad, long attr
 // FUNCTION: SADX 0x00889860
 void ObjCasino_DrawSphere(struct NJS_POINT3 *center, float scl)
 {
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -61,7 +61,7 @@ void ObjCasino_DrawSphere(struct NJS_POINT3 *center, float scl)
 	njPushMatrix(0);
 	njTranslateV(0, center);
 	FUN_0067d2d0(0, scl, scl, scl);
-	ds_DrawObjectClip(&object_sphere01, scl);
+	ds_DrawObjectClip(object_sphere01, scl);
 	njPopMatrix(1);
 }
 
@@ -218,7 +218,7 @@ void DispSVObj(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -313,7 +313,7 @@ void DispObjV(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -356,7 +356,7 @@ void DispObj(struct task *tp)
 
 	if (CheckRangeOutWithR(tp, 360010.0f) != 0)
 		return;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	SetObjectTexture2(0xc);
 	njPushMatrix(0);
@@ -410,7 +410,7 @@ void DispRObj(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -467,7 +467,7 @@ static void DispH(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -533,7 +533,7 @@ void ExecUV2SE(struct task *tp)
 			njPrintC(0x120015, "Speed");
 		}
 		var1->wtimer += (short)(int)var1->scl.z;
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			dsPlay_timer_v(var1->counter.l, (int)var1, 1, -40, 10, var1->pos.x, var1->pos.y, var1->pos.z);
 		}
@@ -632,7 +632,7 @@ void late_DispUVObj_sub(struct task *tp)
 
 	if (var1 != 0)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			var2 = var1->btimer;
 			var3 = var1->mode;

@@ -1,13 +1,13 @@
 #include "decls.h"
 extern struct PDS_VIBPARAM *DAT_05cd3014;
-extern int DAT_05cd0f24;
+extern int GB_demomode;
 extern unsigned char gu8Vibration;
 void SetVibTask(unsigned long u32Time);
 
 // FUNCTION: SADX 0x00597a20
 void VibShot(long pno, long Time)
 {
-	if (DAT_05cd0f24 != 0)
+	if (GB_demomode != 0)
 	{
 		return;
 	}
@@ -67,7 +67,7 @@ void VibTask(struct task *tp)
 // FUNCTION: SADX 0x00597b70
 void VibConvergence(long pno, long Power, long Freq, long Time)
 {
-	if (DAT_05cd0f24 != 0)
+	if (GB_demomode != 0)
 	{
 		return;
 	}

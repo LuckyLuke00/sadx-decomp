@@ -1,12 +1,12 @@
 #include "decls.h"
-extern int DAT_05b9d838;
-extern struct obj **DAT_060eea88;
+extern int loop_count;
+extern struct obj **___ADV01_OBJECTS;
 void FUN_00825de0(struct task *param_1);
 
 // FUNCTION: SADX 0x00694a70
 static void DrawMast(struct taskwk *twp)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);
@@ -15,7 +15,7 @@ static void DrawMast(struct taskwk *twp)
 		{
 			njRotateY(0, (Uint16)((struct obj *)twp->counter.ptr)->ang[1]);
 		}
-		ds_DrawObjectClip(DAT_060eea88[0x22], 1.0f);
+		ds_DrawObjectClip(___ADV01_OBJECTS[0x22], 1.0f);
 		njPopMatrix(1);
 	}
 }
@@ -39,7 +39,7 @@ void ObjectECMast(struct task *tp)
 		switch (var1->mode)
 		{
 		case 0:
-			var1->timer.ptr = DAT_060eea88[0x23];
+			var1->timer.ptr = ___ADV01_OBJECTS[0x23];
 			var2 = GetMobileLandObject();
 			var1->counter.ptr = var2;
 			var2->scl[0] = 1.0f;
@@ -65,7 +65,7 @@ void ObjectECMast(struct task *tp)
 			var1->ang.y += 0x80;
 			((struct obj *)var1->counter.ptr)->ang[1] = var1->ang.y;
 			var3->ang_spd.y = 0x80;
-			local_14 = DAT_05baf368[0]->pos;
+			local_14 = playertwp[0]->pos;
 			njSubVector(&local_14, &var1->pos);
 			local_14.y = 0.0f;
 			local_14.x = njScalor(&local_14) * njTan(0x80);
@@ -82,7 +82,7 @@ void ObjectECMast(struct task *tp)
 			break;
 		}
 		var1->flag &= 0xFEFF;
-		if (njSqrt((DAT_05baf368[0]->pos.x - var1->pos.x) * (DAT_05baf368[0]->pos.x - var1->pos.x) + (DAT_05baf368[0]->pos.y - var1->pos.y) * (DAT_05baf368[0]->pos.y - var1->pos.y) + (DAT_05baf368[0]->pos.z - var1->pos.z) * (DAT_05baf368[0]->pos.z - var1->pos.z)) < 200.0)
+		if (njSqrt((playertwp[0]->pos.x - var1->pos.x) * (playertwp[0]->pos.x - var1->pos.x) + (playertwp[0]->pos.y - var1->pos.y) * (playertwp[0]->pos.y - var1->pos.y) + (playertwp[0]->pos.z - var1->pos.z) * (playertwp[0]->pos.z - var1->pos.z)) < 200.0)
 		{
 			var1->flag |= 0x100;
 		}

@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_shooting0;
 extern struct obj object_tr_f_rocket_f_rocket[1];
 extern void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
@@ -8,7 +8,7 @@ extern void FUN_0067d830(float *param_1, float param_2, float param_3, float par
 void RocketDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		njPushMatrix(NULL);
 		FUN_0067d830((float *)0, var1->pos.x, var1->pos.y, var1->pos.z);

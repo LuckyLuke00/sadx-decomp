@@ -29,10 +29,10 @@ void mainSonicSS06(int seqno)
 	case 3:
 		if (SeqCheckStage(0x1a, 3))
 		{
-			if (DAT_05baf368[0]->pos.x > 320.0f && DAT_05baf368[0]->pos.z > 1530.0f)
+			if (playertwp[0]->pos.x > 320.0f && playertwp[0]->pos.z > 1530.0f)
 			{
 				SeqEvent(0x13);
-				FUN_004f5550(0x89);
+				SeqSetFlag(0x89);
 				SeqNext();
 				return;
 			}

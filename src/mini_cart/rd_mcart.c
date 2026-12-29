@@ -2,7 +2,9 @@
 static void deadRound(struct task *task_p);
 static void initRound(struct task *task_p, const void *param_p);
 static void execRound(struct task *task_p);
-extern struct TaskInfo RdTaskInfo;
+
+// GLOBAL: SADX 0x00a098cc
+static struct TaskInfo RdTaskInfo = {1, 2, (void (*)(struct task *, void *))initRound, execRound, 0, deadRound};
 
 // FUNCTION: SADX 0x007e43a0
 void Rd_MiniCart(struct task *task_p)
@@ -77,6 +79,3 @@ void mc_bgmcontrol(struct task *tp)
 		DestroyTask(tp);
 	}
 }
-
-// GLOBAL: SADX 0x00a098cc
-struct TaskInfo RdTaskInfo = {1, 2, (void (*)(struct task *, void *))initRound, execRound, 0, deadRound};

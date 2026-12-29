@@ -1,15 +1,14 @@
 #include "decls.h"
 extern struct NJS_SPRITE lock_mk_spr;
-extern float DAT_0629c6ec;
-extern float DAT_0629c6f0;
-extern int DAT_060ce45c[6];
+extern struct NJS_SCREEN _nj_screen_;
+extern struct task *lockon_list[6];
 
 // FUNCTION: SADX 0x007eb680
 void TargetDisp2(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 10);
 		___njColorBlendingMode(1, 10);
@@ -25,12 +24,12 @@ void TargetDisp2(struct task *tp)
 // FUNCTION: SADX 0x007eb7c0
 void LockOnListInit()
 {
-	DAT_060ce45c[0] = 0;
-	DAT_060ce45c[1] = 0;
-	DAT_060ce45c[2] = 0;
-	DAT_060ce45c[3] = 0;
-	DAT_060ce45c[4] = 0;
-	DAT_060ce45c[5] = 0;
+	lockon_list[0] = 0;
+	lockon_list[1] = 0;
+	lockon_list[2] = 0;
+	lockon_list[3] = 0;
+	lockon_list[4] = 0;
+	lockon_list[5] = 0;
 }
 
 // FUNCTION: SADX 0x007ebba0
@@ -39,8 +38,8 @@ void InvertPos(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct taskwk *var2 = tp->ptp->twp;
 
-	var1->pos.x = var2->pos.x - DAT_0629c6ec;
-	var1->pos.y = var2->pos.y - DAT_0629c6f0;
+	var1->pos.x = var2->pos.x - _nj_screen_.cx;
+	var1->pos.y = var2->pos.y - _nj_screen_.cy;
 	var1->pos.z = 1000.0f;
 	njPushMatrix(0);
 	njInvertMatrix(0);
@@ -55,7 +54,7 @@ void LockOnDisp(struct task *tp)
 	struct NJS_POINT2 pd;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		if (StageEventCheck() == 0)
 		{
@@ -92,13 +91,13 @@ void LockedEnemyDead(struct task *tp)
 }
 
 // FUNCTION: SADX 0x007ebdf0
-int FUN_007ebdf0(int param_1)
+int FUN_007ebdf0(struct task *param_1)
 {
 	int var1;
 
 	for (var1 = 0; var1 < 6; var1++)
 	{
-		if (DAT_060ce45c[var1] == param_1)
+		if (lockon_list[var1] == param_1)
 		{
 			return 1;
 		}
@@ -120,13 +119,13 @@ void LockOnDead(struct task *tp)
 	var3 = 0;
 	while (var3 < 6)
 	{
-		if ((DAT_060ce45c[var3] == 0) || (DAT_060ce45c[var3] != (int)tp->ptp))
+		if ((lockon_list[var3] == 0) || (lockon_list[var3] != tp->ptp))
 		{
 			var3 = var3 + 1;
 		}
 		else
 		{
-			DAT_060ce45c[var3] = 0;
+			lockon_list[var3] = 0;
 			break;
 		}
 	}

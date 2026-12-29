@@ -6,7 +6,7 @@ void njSetMatrix(NJS_MATRIX *md, NJS_MATRIX *ms)
 {
 	if (md == NULL)
 	{
-		md = (NJS_MATRIX *)DAT_0629c518;
+		md = (NJS_MATRIX *)_nj_current_matrix_ptr_;
 	}
 	memcpy(md, ms, 0x40);
 }

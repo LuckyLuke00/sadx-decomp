@@ -9,7 +9,13 @@ short DAT_00956b1c[13];
 const unsigned long nbMaxEntry[11] = {};
 
 // GLOBAL: SADX 0x0095c0a0
-int DAT_0095c0a0[256];
+const unsigned long kCrc32Tbl[256] = {};
+
+// GLOBAL: SADX 0x0095d028
+struct ALK_BWINDOW_TABLE kBaseButton;
+
+// GLOBAL: SADX 0x0095d044
+struct ALK_SWINDOW_TABLE kSelectSWindow;
 
 // GLOBAL: SADX 0x0095e6d4
 const struct SAlEntAnimArray gAlEntAnimArray_title_j[6] = {};
@@ -87,10 +93,10 @@ struct NJS_ARGB DAT_0098bf28[4];
 char DAT_0098c030[11];
 
 // GLOBAL: SADX 0x0098fa18
-int DAT_0098fa18[17];
+const int DAT_0098fa18[17] = {};
 
 // GLOBAL: SADX 0x0098fa5c
-int DAT_0098fa5c[7];
+const int DAT_0098fa5c[7] = {};
 
 // GLOBAL: SADX 0x0098fa78
 struct DialogPrmType DAT_0098fa78;
@@ -125,9 +131,6 @@ struct DialogPrmType DAT_009919e0[31];
 // GLOBAL: SADX 0x009921c0
 struct u4s DAT_009921c0[1];
 
-// GLOBAL: SADX 0x0099226c
-const struct TaskInfo *DAT_0099226c = 0;
-
 // GLOBAL: SADX 0x00996070
 const int MRVT_Sonic[16] = {};
 
@@ -153,7 +156,7 @@ struct NJS_TEXANIM DAT_00997a5c;
 const long seq_item_flag[18] = {};
 
 // GLOBAL: SADX 0x0099b0a8
-int DAT_0099b0a8;
+const struct OptCsrPrmT OptCsrPrmsN[7] = {};
 
 // GLOBAL: SADX 0x0099b698
 const struct FlickyData flickydata[15] = {};
@@ -162,13 +165,13 @@ const struct FlickyData flickydata[15] = {};
 struct NJS_SPRITE sprite_particle_waka;
 
 // GLOBAL: SADX 0x009bf710
-int DAT_009bf710[5];
+const int egm2_adx[5] = {};
 
 // GLOBAL: SADX 0x009bfd58
 struct NJS_POINT3 DAT_009bfd58;
 
 // GLOBAL: SADX 0x009bfdd8
-const struct Egm2CarData egm2_car_data[64] = {};
+const struct Egm2CarData egm2_car_data[37] = {};
 
 // GLOBAL: SADX 0x009c1798
 const float DAT_009c1798[2] = {};
@@ -184,15 +187,6 @@ const char gsAdTexFilename[21] = {};
 
 // GLOBAL: SADX 0x009c8aa4
 struct ActionParam DAT_009c8aa4;
-
-// GLOBAL: SADX 0x009c8ad0
-struct ActionParam DAT_009c8ad0;
-
-// GLOBAL: SADX 0x009c8ad8
-struct ActionParam DAT_009c8ad8;
-
-// GLOBAL: SADX 0x009c8af4
-struct ActionParam DAT_009c8af4;
 
 // GLOBAL: SADX 0x009c8b34
 struct ActionParam DAT_009c8b34;
@@ -218,14 +212,8 @@ char DAT_009ec7a8[1];
 // GLOBAL: SADX 0x009f2c10
 char DAT_009f2c10[1];
 
-// GLOBAL: SADX 0x00a098a8
-struct TaskInfo DAT_00a098a8;
-
 // GLOBAL: SADX 0x00a09c28
 struct TaskInfo DAT_00a09c28;
-
-// GLOBAL: SADX 0x00a09e7c
-struct ActionParam DAT_00a09e7c;
 
 // GLOBAL: SADX 0x00a09ea4
 void *DAT_00a09ea4;
@@ -254,20 +242,11 @@ struct ActionParam DAT_00a09fb0;
 // GLOBAL: SADX 0x00a0a288
 struct NJS_ARGB DAT_00a0a288;
 
-// GLOBAL: SADX 0x00a0a32c
-struct TaskInfo DAT_00a0a32c;
-
 // GLOBAL: SADX 0x00a0a678
 struct TaskInfo DAT_00a0a678;
 
 // GLOBAL: SADX 0x00a0a940
 struct TaskInfo DAT_00a0a940;
-
-// GLOBAL: SADX 0x00a0a970
-struct ActionParam DAT_00a0a970;
-
-// GLOBAL: SADX 0x00a0a978
-struct ActionParam DAT_00a0a978;
 
 // GLOBAL: SADX 0x00a0a9ac
 struct ActionParam DAT_00a0a9ac;
@@ -345,13 +324,13 @@ int DAT_00a5aa00;
 int DAT_00a5dd7c;
 
 // GLOBAL: SADX 0x01c6e418
-unsigned int DAT_01c6e418;
+unsigned int _st_depthtbl_;
 
 // GLOBAL: SADX 0x01c6e428
-unsigned int DAT_01c6e428;
+unsigned int _st_d3d_width_;
 
 // GLOBAL: SADX 0x01c6e42c
-unsigned int DAT_01c6e42c;
+unsigned int _st_d3d_height_;
 
 // GLOBAL: SADX 0x01c6e868
 short DAT_01c6e868[13];
@@ -369,16 +348,16 @@ char DAT_01c6ee20[1];
 char DAT_01c6ee60[1];
 
 // GLOBAL: SADX 0x01c6eea0
-int DAT_01c6eea0[4];
+int _sg_pad_port_tbl_[4];
 
 // GLOBAL: SADX 0x01c76eb0
 struct NJS_TEXLIST DAT_01c76eb0;
 
 // GLOBAL: SADX 0x01c76fa0
-void *DAT_01c76fa0;
+void *_nj_objmotinfo_ptr_;
 
-// GLOBAL: SADX 0x01c77460
-void (*DAT_01c77460[256])(int);
+// GLOBAL: SADX 0x01c774e0
+void (*DAT_01c774e0[19])(int);
 
 // GLOBAL: SADX 0x01c7e3ec
 struct obj object_sscasinosikake_hnakagen_hnakagen[1];
@@ -651,10 +630,10 @@ long PartsObjectListNumber[8][2];
 long (*ALBHV_SToyFunc[32])(struct task *);
 
 // GLOBAL: SADX 0x01fb19b0
-struct cnkobj **pPartsObjectListAdult[1];
+struct cnkobj **pPartsObjectListAdult[15];
 
 // GLOBAL: SADX 0x01fb19ec
-struct cnkobj * pPartsObjectListChild[15];
+struct cnkobj **pPartsObjectListChild[15];
 
 // GLOBAL: SADX 0x01fb629c
 struct cnkobj object_breedingflower00_breedingflower00[1];
@@ -662,8 +641,20 @@ struct cnkobj object_breedingflower00_breedingflower00[1];
 // GLOBAL: SADX 0x01fb6644
 struct cnkobj object_breedingflower01_breedingflower01[1];
 
+// GLOBAL: SADX 0x01fccc34
+struct NJS_MOTION *pMotionMinimalWait[15];
+
 // GLOBAL: SADX 0x021eeb60
 const struct NJS_MOTION *kBuyerMotionTable[3] = {};
+
+// GLOBAL: SADX 0x021eecb0
+struct ALK_WINDOW_TABLE kBaseWindow;
+
+// GLOBAL: SADX 0x021eed58
+struct ALK_WINDOW_TABLE kSelectWindow;
+
+// GLOBAL: SADX 0x021ef340
+struct ALK_WINDOW_TABLE kWinTable_SellListSelect[2];
 
 // GLOBAL: SADX 0x021ef528
 struct NJS_TEXLIST texlist_ChaoBlackmarketObj;
@@ -678,7 +669,7 @@ struct obj object_kinblo_lamp_lamp[1];
 struct NJS_MOTION motion_kinblo_lamp[1];
 
 // GLOBAL: SADX 0x021f9108
-char objLandTableChaoBlackMarket[36];
+struct _OBJ_LANDTABLE objLandTableChaoBlackMarket;
 
 // GLOBAL: SADX 0x02209bfc
 struct NJS_TEXLIST texlist_chao_entrance;
@@ -696,7 +687,7 @@ float posz;
 long angx;
 
 // GLOBAL: SADX 0x0221e9a8
-char objLandTableChaoEntrance[36];
+struct _OBJ_LANDTABLE objLandTableChaoEntrance;
 
 // GLOBAL: SADX 0x0221fa9c
 struct obj object_crch_nc_door_all_nc_door_all[1];
@@ -750,10 +741,10 @@ struct NJS_MOTION motion_stch_racegate_waku[1];
 struct SAlgKinderOrthoQuad kQuad[18];
 
 // GLOBAL: SADX 0x0222e0b8
-char objLandTableGarden00[36];
+struct _OBJ_LANDTABLE objLandTableGarden00;
 
 // GLOBAL: SADX 0x02297e5c
-char objLandTableGarden01[36];
+struct _OBJ_LANDTABLE objLandTableGarden01;
 
 // GLOBAL: SADX 0x02297e80
 struct NJS_TEXLIST texlist_al_odekake_menu;
@@ -761,23 +752,38 @@ struct NJS_TEXLIST texlist_al_odekake_menu;
 // GLOBAL: SADX 0x02299c8c
 struct NJS_TEXLIST texlist_obj_al_race;
 
+// GLOBAL: SADX 0x02299d84
+struct obj object_al_hanap_hana2_1_hana2_1[1];
+
+// GLOBAL: SADX 0x0229ab38
+struct obj object_al_hanaw_hana2_1_hana2_1[1];
+
+// GLOBAL: SADX 0x0229e654
+struct obj object_cr4_gate_gate[1];
+
+// GLOBAL: SADX 0x0229f9f4
+struct obj object_cr_obj_cr_iwa_cr_iwa[1];
+
+// GLOBAL: SADX 0x0229fdec
+struct obj object_cr_obj_cr_swaki_cr_swaki[1];
+
 // GLOBAL: SADX 0x022a3818
-struct obj object_medal_ame_ame;
+struct obj object_medal_ame_ame[1];
 
 // GLOBAL: SADX 0x022a5154
-struct obj object_medal_eme_eme;
+struct obj object_medal_eme_eme[1];
 
 // GLOBAL: SADX 0x022a5d14
-struct obj object_medal_pal_pal;
+struct obj object_medal_pal_pal[1];
 
 // GLOBAL: SADX 0x022a699c
-struct obj object_medal_rub_rub;
+struct obj object_medal_rub_rub[1];
 
 // GLOBAL: SADX 0x022a7624
-struct obj object_medal_saf_saf;
+struct obj object_medal_saf_saf[1];
 
 // GLOBAL: SADX 0x022ad280
-char objLandTableChaoRace[36];
+struct _OBJ_LANDTABLE objLandTableChaoRace;
 
 // GLOBAL: SADX 0x022ae290
 struct pathtag *pathdata_race[4];
@@ -891,10 +897,16 @@ unsigned short em_stage_table[8];
 struct CCL_INFO cci_emblem[1];
 
 // GLOBAL: SADX 0x025a3650
-char emblem_num[0x20];
+struct _SC_NUMBERS emblem_num;
 
 // GLOBAL: SADX 0x025a3688
-struct NJS_TEXLIST texlist_get_emblem;
+struct NJS_TEXLIST texlist_get_emblem[1];
+
+// GLOBAL: SADX 0x025a3690
+struct NJS_TEXANIM anim_get_emblem[2];
+
+// GLOBAL: SADX 0x025a36b8
+struct _SC_NUMBERS emblem_sc;
 
 // GLOBAL: SADX 0x025a36e4
 struct LE_LIGHT_ENV le_env_dflt;
@@ -951,7 +963,7 @@ float DAT_025acd7c;
 int DAT_025acd80;
 
 // GLOBAL: SADX 0x025acd84
-unsigned char DAT_025acd84;
+struct ___stcFogEmu gFogEmu;
 
 // GLOBAL: SADX 0x025ad5f8
 struct bankdatalist allsedata[123];
@@ -970,6 +982,9 @@ struct NJS_TEXLIST texlist_ava_metal;
 
 // GLOBAL: SADX 0x025adc60
 struct NJS_TEXLIST texlist_tx_chnam;
+
+// GLOBAL: SADX 0x025adc78
+struct NJS_TEXLIST texlist_ava_fsdlg;
 
 // GLOBAL: SADX 0x025adc88
 struct NJS_TEXLIST texlist_ava_trialactsel;
@@ -1017,7 +1032,7 @@ struct NJS_TEXLIST texlist_ava_emblem;
 struct NJS_TEXLIST texlist_ava_san;
 
 // GLOBAL: SADX 0x025add48
-void *(*DAT_025add48[5])[2];
+void *(*AvaLangTexPrms[5])[2];
 
 // GLOBAL: SADX 0x025add78
 enum AvaTexLdEnum *DAT_025add78[24];
@@ -1029,13 +1044,25 @@ unsigned char DAT_025addd8;
 char DAT_025adde0[0x20e][0x12c];
 
 // GLOBAL: SADX 0x025d4cad
-unsigned char DAT_025d4cad;
+unsigned char selfile;
 
 // GLOBAL: SADX 0x025d4f3c
 long boolCameraCollision;
 
 // GLOBAL: SADX 0x025d4f40
 float DAT_025d4f40;
+
+// GLOBAL: SADX 0x025d5968
+float DAT_025d5968;
+
+// GLOBAL: SADX 0x025d596c
+float DAT_025d596c;
+
+// GLOBAL: SADX 0x025d5970
+float DAT_025d5970;
+
+// GLOBAL: SADX 0x025d5974
+float DAT_025d5974;
 
 // GLOBAL: SADX 0x025d59f0
 long action_button;
@@ -1068,13 +1095,13 @@ short ssPauseEnable;
 struct GM_START_POSANG *paRPTable[8];
 
 // GLOBAL: SADX 0x025d7530
-void (*DAT_025d7530[43])(struct task *);
+void (*RoundMasterList[43])(struct task *);
 
 // GLOBAL: SADX 0x025d75e0
 unsigned long BackColorList[43][3];
 
 // GLOBAL: SADX 0x025d77e8
-void (*DAT_025d77e8[43])(struct task *);
+void (*ScrollMasterList[43])(struct task *);
 
 // GLOBAL: SADX 0x025d7a78
 struct NEXT_ADVENTURE *nextadv_table[8];
@@ -1095,7 +1122,7 @@ char *characterinitial[8];
 char *last_initial;
 
 // GLOBAL: SADX 0x025d88d8
-struct obj object_sphere01;
+struct obj object_sphere01[1];
 
 // GLOBAL: SADX 0x025d8ce4
 struct obj object_cylinder01[1];
@@ -1176,25 +1203,22 @@ long boolLandCollision;
 struct TEX_PVMTABLE *ListofPlayersPvmList[9];
 
 // GLOBAL: SADX 0x025ddb78
-struct NJS_TEXLIST DAT_025ddb78;
-
-// GLOBAL: SADX 0x025ddb80
-char *DAT_025ddb80[1];
+struct NJS_TEXLIST texlist_ava_dlg;
 
 // GLOBAL: SADX 0x025ddb94
-char *DAT_025ddb94[1];
+char *JimakuPanel002[5];
 
 // GLOBAL: SADX 0x025ddba8
-char *DAT_025ddba8[1];
+char *JimakuPanel003[5];
 
 // GLOBAL: SADX 0x025ddbbc
-char *DAT_025ddbbc[1];
+char *JimakuPanel004[5];
 
 // GLOBAL: SADX 0x025ddbd0
-char *DAT_025ddbd0[5];
+char *JimakuPanel005[5];
 
 // GLOBAL: SADX 0x025ddbe4
-char *DAT_025ddbe4[5];
+char *JimakuPanel006[5];
 
 // GLOBAL: SADX 0x025ddd68
 struct NJS_TEXLIST texlist_big;
@@ -1209,7 +1233,7 @@ struct NJS_TEXLIST texlist_e102_beam;
 struct NJS_TEXLIST texlist_e102_effect;
 
 // GLOBAL: SADX 0x025ddf08
-signed char e102_laser_enable_table[256];
+signed char e102_laser_enable_table[61];
 
 // GLOBAL: SADX 0x025de190
 struct NJS_TEXLIST texlist_amy;
@@ -1272,7 +1296,7 @@ long bWake;
 struct NJS_TEXLIST texlist_score;
 
 // GLOBAL: SADX 0x026014c8
-char score_sc[32];
+struct _SC_NUMBERS score_sc;
 
 // GLOBAL: SADX 0x026014e8
 struct _SC_NUMBERS score_sc_time;
@@ -1285,6 +1309,12 @@ struct NJS_SPRITE sprite_score_board[4];
 
 // GLOBAL: SADX 0x02601b98
 struct NJS_SPRITE sprite_score_cart[4];
+
+// GLOBAL: SADX 0x02602abc
+struct obj object_hintbox_body_body[1];
+
+// GLOBAL: SADX 0x02602b4c
+struct obj object_hintbox_body_body2[1];
 
 // GLOBAL: SADX 0x02603668
 struct NJS_POINT3 chaoscam_camspd_lim_def;
@@ -1305,16 +1335,16 @@ int evnobgmtbl[8];
 struct obj object_hakoirimusume[1];
 
 // GLOBAL: SADX 0x0260491c
-struct obj object_Arrow_Y;
+struct obj object_Arrow_Y[1];
 
 // GLOBAL: SADX 0x02604a34
-struct obj object_Arrow_Z;
+struct obj object_Arrow_Z[1];
 
 // GLOBAL: SADX 0x02604aa8
 struct NJS_TEXLIST texlist_con_regular;
 
 // GLOBAL: SADX 0x02604ab8
-struct NJS_TEXLIST DAT_02604ab8;
+struct NJS_TEXLIST texlist_gameover;
 
 // GLOBAL: SADX 0x02604c3c
 struct particle_entry particle_water;
@@ -1344,7 +1374,7 @@ struct NJS_TEXLIST texlist_ava_csr;
 struct NJS_TEXLIST texlist_ava_square;
 
 // GLOBAL: SADX 0x02604e68
-struct ButtonInfo DAT_02604e68[17];
+struct ButtonInfo buttoninfo_E[17];
 
 // GLOBAL: SADX 0x02604f78
 struct ButtonInfo DAT_02604f78[17];
@@ -1361,53 +1391,35 @@ struct ButtonInfo DAT_026052a8[17];
 // GLOBAL: SADX 0x026053b8
 struct ButtonInfo DAT_026053b8[17];
 
-// GLOBAL: SADX 0x02605538
-int DAT_02605538;
-
-// GLOBAL: SADX 0x0260553c
-unsigned char DAT_0260553c;
-
-// GLOBAL: SADX 0x0260553d
-unsigned char DAT_0260553d;
-
-// GLOBAL: SADX 0x0260553e
-unsigned char DAT_0260553e;
-
-// GLOBAL: SADX 0x0260553f
-unsigned char DAT_0260553f;
-
 // GLOBAL: SADX 0x02605a24
-int DAT_02605a24;
+unsigned int PicAlphaGame;
 
 // GLOBAL: SADX 0x02605a3c
-struct NJS_TEXLIST DAT_02605a3c;
+struct NJS_TEXLIST texlist_pause;
 
 // GLOBAL: SADX 0x02605a48
-struct NJS_TEXANIM DAT_02605a48;
+struct NJS_TEXANIM anim_pause[62];
 
 // GLOBAL: SADX 0x02605f10
-struct ButtonInfo Ontexinfo_E[32];
+struct LBOnTexture Ontexinfo_E[32];
 
 // GLOBAL: SADX 0x02606110
-struct ButtonInfo Ontexinfo_J[32];
+struct LBOnTexture Ontexinfo_J[32];
 
 // GLOBAL: SADX 0x02606310
-struct ButtonInfo Ontexinfo_G[32];
+struct LBOnTexture Ontexinfo_G[32];
 
 // GLOBAL: SADX 0x02606510
-struct ButtonInfo Ontexinfo_S[32];
+struct LBOnTexture Ontexinfo_S[32];
 
 // GLOBAL: SADX 0x02606710
-struct ButtonInfo Ontexinfo_F[32];
+struct LBOnTexture Ontexinfo_F[32];
 
 // GLOBAL: SADX 0x02606910
-struct ButtonInfo Ontexinfo_I[32];
+struct LBOnTexture Ontexinfo_I[32];
 
 // GLOBAL: SADX 0x02606b10
-struct NJS_TEXLIST DAT_02606b10;
-
-// GLOBAL: SADX 0x02606b18
-unsigned char DAT_02606b18;
+struct NJS_TEXLIST texlist_map_icon;
 
 // GLOBAL: SADX 0x02606b1c
 const char* DAT_02606b1c[6] = {};
@@ -1419,16 +1431,16 @@ const char* DAT_02606b34[6] = {};
 const char* DAT_02606b4c[6] = {};
 
 // GLOBAL: SADX 0x02606b64
-char* DAT_02606b64[5];
+const char* DAT_02606b64[5] = {};
 
 // GLOBAL: SADX 0x02606b78
-char* DAT_02606b78[5];
+const char* DAT_02606b78[5] = {};
 
 // GLOBAL: SADX 0x02606b8c
-char* DAT_02606b8c[5];
+const char* DAT_02606b8c[5] = {};
 
 // GLOBAL: SADX 0x02606ba0
-char* DAT_02606ba0[5];
+const char* DAT_02606ba0[5] = {};
 
 // GLOBAL: SADX 0x02606c90
 struct _OBJ_ITEMTABLE *objItemTable[43][8];
@@ -1443,13 +1455,13 @@ struct NJS_TEXANIM dust_anim[1];
 struct NJS_TEXLIST texlist_supi_supi;
 
 // GLOBAL: SADX 0x02608cd4
-struct obj object_supi_supi_supi;
+struct obj object_supi_supi_supi[1];
 
 // GLOBAL: SADX 0x02608d08
 struct CCL_INFO spinna_info[3];
 
 // GLOBAL: SADX 0x02608e24
-unsigned char DAT_02608e24;
+char lig_dbgFlg;
 
 // GLOBAL: SADX 0x02608f00
 struct NJS_TEXLIST texlist_title;
@@ -1472,9 +1484,6 @@ struct NJS_TEXANIM anim_hint1[6];
 // GLOBAL: SADX 0x026096e8
 struct NJS_TEXANIM anim_hint2[6];
 
-// GLOBAL: SADX 0x02609790
-unsigned char stageact_tbl[76][2];
-
 // GLOBAL: SADX 0x02609828
 char character_name[6][10];
 
@@ -1490,11 +1499,8 @@ int DAT_026313a4;
 // GLOBAL: SADX 0x026313a8
 unsigned char DAT_026313a8;
 
-// GLOBAL: SADX 0x026313ac
-char *DAT_026313ac[1];
-
 // GLOBAL: SADX 0x02631474
-char *DAT_02631474[1];
+char *JimakuPanel029[5];
 
 // GLOBAL: SADX 0x02631488
 char DAT_02631488[1];
@@ -1512,13 +1518,13 @@ short DAT_02631ab8;
 short DAT_02631aba;
 
 // GLOBAL: SADX 0x02631abc
-int DAT_02631abc;
+struct _OBJ_CAMERAMODE *DAT_02631abc;
 
 // GLOBAL: SADX 0x02631ac0
 int DAT_02631ac0;
 
 // GLOBAL: SADX 0x02639ac4
-struct CUSTOM_OBJ ball_model;
+struct CUSTOM_OBJ ball_model[3];
 
 // GLOBAL: SADX 0x02639adc
 struct NJS_POINT3 vec[2];
@@ -1572,13 +1578,13 @@ struct CCL_INFO DAT_0263d6f4;
 struct NJS_TEXLIST texlist_yellow_numbers[10];
 
 // GLOBAL: SADX 0x0263d838
-struct NJS_TEXLIST texlist_eff_jp[8];
+struct NJS_TEXLIST texlist_eff_jp[5];
 
 // GLOBAL: SADX 0x0263d8c4
 struct NJS_SPRITE spr_eff_jp;
 
 // GLOBAL: SADX 0x0263da30
-struct FACETBL *faceTbl[2];
+struct FACETBL *faceTbl[31];
 
 // GLOBAL: SADX 0x0263dbf4
 struct particle_info default_snow;
@@ -1719,7 +1725,7 @@ struct NJS_ACTION action_reon2_walk2_reon2[1];
 struct obj object_saru_air[1];
 
 // GLOBAL: SADX 0x02660324
-struct obj object_sky_obj_lift_a_obj_lift_a;
+struct obj object_sky_obj_lift_a_obj_lift_a[1];
 
 // GLOBAL: SADX 0x02660854
 struct obj object_sky_obj_lift_b_obj_lift_b[1];
@@ -1749,7 +1755,7 @@ struct NJS_TEXLIST texlist_e_saru;
 struct NJS_TEXLIST texlist_togeball_togeball;
 
 // GLOBAL: SADX 0x0266bedc
-struct obj object_togeball_togeball_togeball;
+struct obj object_togeball_togeball_togeball[1];
 
 // GLOBAL: SADX 0x0266c000
 struct NJS_MODEL *saru_model[9];
@@ -1899,22 +1905,22 @@ int LbPage;
 unsigned char LBChange;
 
 // GLOBAL: SADX 0x0267be70
-struct ButtonInfo texinfo_E[32];
+struct LBTexture texinfo_E[32];
 
 // GLOBAL: SADX 0x0267c070
-struct ButtonInfo texinfo_J[32];
+struct LBTexture texinfo_J[32];
 
 // GLOBAL: SADX 0x0267c270
-struct ButtonInfo texinfo_G[32];
+struct LBTexture texinfo_G[32];
 
 // GLOBAL: SADX 0x0267c470
-struct ButtonInfo texinfo_S[32];
+struct LBTexture texinfo_S[32];
 
 // GLOBAL: SADX 0x0267c670
-struct ButtonInfo texinfo_F[32];
+struct LBTexture texinfo_F[32];
 
 // GLOBAL: SADX 0x0267c870
-struct ButtonInfo texinfo_I[32];
+struct LBTexture texinfo_I[32];
 
 // GLOBAL: SADX 0x0267d1b8
 struct DEMOPICTUREINFO demopictures[46];
@@ -1923,13 +1929,13 @@ struct DEMOPICTUREINFO demopictures[46];
 struct NJS_TEXLIST texlist_snowman;
 
 // GLOBAL: SADX 0x02682960
-struct obj object_snowball_m_atama_atama;
+struct obj object_snowball_m_atama_atama[1];
 
 // GLOBAL: SADX 0x02682eb4
 struct NJS_ACTION action_snowball_m_atama[1];
 
 // GLOBAL: SADX 0x026843c4
-struct obj object_snowball_m_tank_tank;
+struct obj object_snowball_m_tank_tank[1];
 
 // GLOBAL: SADX 0x026843f8
 struct CCL_INFO snowman_cinfo[2];
@@ -2106,16 +2112,16 @@ struct CCL_INFO cinfo_attack[1];
 struct CCL_INFO object_c_info_head[1];
 
 // GLOBAL: SADX 0x026ee110
-struct NJS_POINT3 **pScale_Adv01C[2];
+struct NJS_POINT3 *pScale_Adv01C[6];
 
 // GLOBAL: SADX 0x026ee128
-struct NJS_POINT2 **pClipSky_Adv01C[2];
+struct ___stcClip *pClipSky_Adv01C[6];
 
 // GLOBAL: SADX 0x026ee140
-struct NJS_POINT2 **pClipMap_Adv01C[2];
+struct ___stcClip *pClipMap_Adv01C[6];
 
 // GLOBAL: SADX 0x026ee158
-struct NJS_ARGB **pFogTable_Adv01C[2];
+struct ___stcFog *pFogTable_Adv01C[6];
 
 // GLOBAL: SADX 0x026ee1d0
 struct NJS_TEXLIST texlist_mapECH;
@@ -2201,9 +2207,6 @@ struct NJS_SPRITE sprite_panlight;
 // GLOBAL: SADX 0x0270c778
 struct CCL_INFO cinfo_well[1];
 
-// GLOBAL: SADX 0x0270c7d8
-struct CCL_INFO cinfo_tree[1];
-
 // GLOBAL: SADX 0x0270cb90
 struct NJS_POINT3 *pScale_Egm01[1];
 
@@ -2223,7 +2226,7 @@ struct obj object_egm01_egm00_egm00[1];
 struct NJS_TEXLIST texlist_egm1;
 
 // GLOBAL: SADX 0x027181b8
-struct obj *object_egg_m1_em_mis_em_mis;
+struct obj object_egg_m1_em_mis_em_mis[1];
 
 // GLOBAL: SADX 0x0271821c
 struct NJS_TEXLIST texlist_egm1mis;
@@ -2352,7 +2355,7 @@ struct NJS_TEXLIST texlist_erobo;
 struct NJS_TEXLIST texlist_b_robo_bg;
 
 // GLOBAL: SADX 0x0286c3fc
-struct obj object_ecsc_s_sora_hare_robo;
+struct obj object_ecsc_s_sora_hare_robo[1];
 
 // GLOBAL: SADX 0x0286c48c
 struct WIDELINE_TEXDATA wline_segment;
@@ -2403,13 +2406,13 @@ struct NJS_ARGB DAT_0286df48;
 struct NJS_POINT3 *pScale_Chaos02[1];
 
 // GLOBAL: SADX 0x0286e2a4
-struct NJS_POINT2 *pClipSky_Chaos02[1];
+struct ___stcClip *pClipSky_Chaos02[1];
 
 // GLOBAL: SADX 0x0286e2a8
-struct NJS_POINT2 *pClipMap_Chaos02[1];
+struct ___stcClip *pClipMap_Chaos02[1];
 
 // GLOBAL: SADX 0x0286e2ac
-struct NJS_ARGB *pFogTable_Chaos02[1];
+struct ___stcFog *pFogTable_Chaos02[1];
 
 // GLOBAL: SADX 0x0286f0a8
 struct NJS_SPRITE sprite_c2_flash;
@@ -2475,10 +2478,10 @@ struct NJS_ACTION action_c4_tailattame01[1];
 struct NJS_ACTION action_c4_tailattame02[1];
 
 // GLOBAL: SADX 0x0290f7ac
-struct obj object_chaos4ball_s;
+struct obj object_chaos4ball_s[1];
 
 // GLOBAL: SADX 0x0290fadc
-struct obj object_c4_s_sora_hare_s_sora_hare;
+struct obj object_c4_s_sora_hare_s_sora_hare[1];
 
 // GLOBAL: SADX 0x02910838
 struct NJS_TEXLIST texlist_chaos4_shibuki;
@@ -2517,13 +2520,13 @@ struct NJS_TEXLIST texlist_chaos6_bg;
 struct NJS_POINT3 *pScale_Chaos06[2];
 
 // GLOBAL: SADX 0x0293bb50
-struct NJS_POINT2 *pClipSky_Chaos06[2];
+struct ___stcClip *pClipSky_Chaos06[2];
 
 // GLOBAL: SADX 0x0293bb58
-struct NJS_POINT2 *pClipMap_Chaos06[2];
+struct ___stcClip *pClipMap_Chaos06[2];
 
 // GLOBAL: SADX 0x0293bb60
-struct NJS_ARGB *pFogTable_Chaos06[2];
+struct ___stcFog *pFogTable_Chaos06[2];
 
 // GLOBAL: SADX 0x0297f330
 struct NJS_TEXLIST texlist_chaos6_effect;
@@ -2586,7 +2589,7 @@ struct ___stcFog *pFogTable_Chaos07[2];
 struct NJS_POINT3 player_pos[1];
 
 // GLOBAL: SADX 0x02b110f0
-struct obj object_c7_breath_tame_breath_tame;
+struct obj object_c7_breath_tame_breath_tame[1];
 
 // GLOBAL: SADX 0x02b113c8
 struct NJS_TEXLIST texlist_chaos7_0breath;
@@ -2708,9 +2711,6 @@ struct GHSPRITE_ANIM_TABLE animtable_wave[1];
 // GLOBAL: SADX 0x02c0f3c4
 struct NJS_TEXLIST gsAdTexlist;
 
-// GLOBAL: SADX 0x02c18838
-struct CCL_INFO colli_info[9];
-
 // GLOBAL: SADX 0x02c21248
 int *DAT_02c21248[1];
 
@@ -2772,7 +2772,7 @@ struct obj object_m_em_green_m_em_green[1];
 struct NJS_TEXLIST texlist_frog;
 
 // GLOBAL: SADX 0x02e90d18
-struct obj object_last1a_highway_a_highway_a;
+struct obj object_last1a_highway_a_highway_a[1];
 
 // GLOBAL: SADX 0x02e90de0
 struct NJS_TEXLIST texlist_last1a_highway_a;
@@ -2874,7 +2874,7 @@ struct NJS_ACTION action_egm02jump_egm2_body[1];
 struct NJS_TEXLIST texlist_egg_missile;
 
 // GLOBAL: SADX 0x03364cf0
-struct obj _object_missile_body_body;
+struct obj _object_missile_body_body[1];
 
 // GLOBAL: SADX 0x0336d714
 struct CCL_INFO DAT_0336d714;
@@ -2900,11 +2900,20 @@ struct NJS_SPRITE LapNumberSprite;
 // GLOBAL: SADX 0x035280e8
 struct particle_entry SandParticleEntry;
 
+// GLOBAL: SADX 0x0352cc4c
+struct obj object_sunabo_sb_iwa_sb_iwa[1];
+
 // GLOBAL: SADX 0x0352e9f4
 struct obj object_sunabo_sb_jpdai_sb_jpdai[1];
 
 // GLOBAL: SADX 0x03532614
 struct obj object_sunabo_sb_sabos_sb_sabos[1];
+
+// GLOBAL: SADX 0x03539c84
+struct obj object_sunabo_sd_sdzo_sd_sdzo[1];
+
+// GLOBAL: SADX 0x0353a3e8
+struct obj object_sunabo_sd_srock_sd_srock[1];
 
 // GLOBAL: SADX 0x0353aef0
 struct ActionParam DAT_0353aef0;
@@ -2966,23 +2975,8 @@ struct NJS_ACTION action_beam_beam_tr1[1];
 // GLOBAL: SADX 0x0370fc7c
 struct NJS_ACTION action_beamev_laser[1];
 
-// GLOBAL: SADX 0x03710ecc
-char DAT_03710ecc[1];
-
-// GLOBAL: SADX 0x03710ed4
-int DAT_03710ed4;
-
-// GLOBAL: SADX 0x03710ed8
-float DAT_03710ed8;
-
-// GLOBAL: SADX 0x03710edc
-float DAT_03710edc;
-
-// GLOBAL: SADX 0x03710ee4
-float DAT_03710ee4;
-
 // GLOBAL: SADX 0x03710f14
-struct NJS_SPRITE DAT_03710f14;
+struct NJS_SPRITE score_spr;
 
 // GLOBAL: SADX 0x03711014
 struct NJS_TEXLIST lock_mk_list;
@@ -3012,10 +3006,10 @@ struct NJS_ACTION action_stene_s_kibody[1];
 struct obj object_stair_gunpod_gunpod[1];
 
 // GLOBAL: SADX 0x0375bcf4
-struct NJS_ACTION action_shot_bf_s_bodya;
+struct NJS_ACTION action_shot_bf_s_bodya[1];
 
 // GLOBAL: SADX 0x0375e4d4
-struct NJS_ACTION action_shot_s_ecfire;
+struct NJS_ACTION action_shot_s_ecfire[1];
 
 // GLOBAL: SADX 0x037633e4
 struct obj object_edv_f_futa_f_futa[1];
@@ -3060,7 +3054,7 @@ struct obj object_seaobj_floot_floot[1];
 struct obj object_seaobj_hasi_b_hasi_b[1];
 
 // GLOBAL: SADX 0x0398dc14
-struct obj object_col_hasi_a_hasi_a[2];
+struct obj object_col_hasi_a_hasi_a[1];
 
 // GLOBAL: SADX 0x0398dd0c
 struct obj object_col_hasi_b_hasi_b[1];
@@ -3180,7 +3174,7 @@ struct obj object_wvobj_ukisima_ukisima[1];
 struct obj object_windobj_bigfloot_bigfloot[1];
 
 // GLOBAL: SADX 0x03b2c0c4
-struct obj object_wvobj_watage_watage;
+struct obj object_wvobj_watage_watage[1];
 
 // GLOBAL: SADX 0x03b3133c
 struct obj object_windobj_saku_a_saku_a[1];
@@ -3462,13 +3456,13 @@ struct NJS_TEXLIST texlist_clight;
 struct CCL_INFO cci_fence[1];
 
 // GLOBAL: SADX 0x03e72208
-struct childtaskset cts_dmg_body_a;
+struct childtaskset cts_dmg_body_a[1];
 
 // GLOBAL: SADX 0x03e722c0
-struct childtaskset cts_dmg_body_b;
+struct childtaskset cts_dmg_body_b[1];
 
 // GLOBAL: SADX 0x03e72378
-struct childtaskset cts_dmg_body_c;
+struct childtaskset cts_dmg_body_c[5];
 
 // GLOBAL: SADX 0x03e7242c
 struct CCL_INFO glass_colli_info[1];
@@ -3477,19 +3471,19 @@ struct CCL_INFO glass_colli_info[1];
 struct CCL_INFO gls_colli[1];
 
 // GLOBAL: SADX 0x03e72490
-struct NJS_TEXLIST texlist_fountain[8];
+struct NJS_TEXLIST texlist_fountain[4];
 
 // GLOBAL: SADX 0x03e728dc
 struct NJS_POINT3 *pScale_Stg05[3];
 
 // GLOBAL: SADX 0x03e728e8
-struct NJS_POINT2 *pClipSky_Stg05[3];
+struct ___stcClip *pClipSky_Stg05[3];
 
 // GLOBAL: SADX 0x03e728f4
-struct NJS_POINT2 *pClipMap_Stg05[3];
+struct ___stcClip *pClipMap_Stg05[3];
 
 // GLOBAL: SADX 0x03e72900
-struct NJS_ARGB *pFogTable_Stg05[3];
+struct ___stcFog *pFogTable_Stg05[3];
 
 // GLOBAL: SADX 0x03f42728
 struct NJS_TEXLIST texlist_obj_mountain;
@@ -3540,7 +3534,7 @@ struct obj object_sotosaku_qsaku_qsaku[1];
 struct NJS_ACTION action_kassha1st_st[1];
 
 // GLOBAL: SADX 0x03f71b7c
-struct obj object_fun_test_funkaball_funkaball;
+struct obj object_fun_test_funkaball_funkaball[1];
 
 // GLOBAL: SADX 0x03f76b7c
 struct NJS_ACTION action_kasshatyuukei1a_st[1];
@@ -3549,7 +3543,7 @@ struct NJS_ACTION action_kasshatyuukei1a_st[1];
 struct obj object_danger01_danger1a_danger1a[1];
 
 // GLOBAL: SADX 0x03f86e0c
-struct NJS_ACTION action_shu_jin02m_null1;
+struct NJS_ACTION action_shu_jin02m_null1[1];
 
 // GLOBAL: SADX 0x03f8ea8c
 struct obj object_mt_mtasiba_mtasiba[1];
@@ -3567,7 +3561,7 @@ struct obj object_ki01_ki01_ki01[1];
 struct obj object_fujiyou_fujiy_fujiy[1];
 
 // GLOBAL: SADX 0x03fa7d44
-struct obj object_youUPan_yogun_yogun;
+struct obj object_youUPan_yogun_yogun[1];
 
 // GLOBAL: SADX 0x03fa7e08
 struct NJS_TEXLIST texlist_yougan_anim;
@@ -3608,17 +3602,14 @@ struct CCL_INFO futa_colli[1];
 // GLOBAL: SADX 0x03feacc8
 struct childtaskset cts_mount_futa[3];
 
-// GLOBAL: SADX 0x03feb100
-struct CCL_INFO ColliInfo[1];
+// GLOBAL: SADX 0x03fead78
+struct NJS_TEXLIST TexList;
 
 // GLOBAL: SADX 0x03feb220
 struct CCL_INFO erupt_expl_cinfo[1];
 
 // GLOBAL: SADX 0x03feb5c8
 struct CCL_INFO object_c2_info[1];
-
-// GLOBAL: SADX 0x03feb658
-struct CCL_INFO object_c_info[4];
 
 // GLOBAL: SADX 0x03feb9b0
 struct obj *untei_objtbl[4];
@@ -3933,7 +3924,7 @@ struct obj object_obj_mizuiwa_c_obj_mizuiwa_c[1];
 struct NJS_MODEL model_bm_all1_bomb_bomb[1];
 
 // GLOBAL: SADX 0x045b8004
-struct NJS_MODEL model_jt_all1_bmjet_bmjet;
+struct NJS_MODEL model_jt_all1_bmjet_bmjet[1];
 
 // GLOBAL: SADX 0x045bdb08
 struct NJS_MODEL model_obj_balloon_01_balloon_01[1];
@@ -3957,10 +3948,10 @@ struct NJS_ACTION action_obj_m_kusa_a[1];
 struct NJS_ACTION action_obj_m_kusa_b[1];
 
 // GLOBAL: SADX 0x045d9f50
-unsigned char DAT_045d9f50;
+unsigned char KuguriCount;
 
 // GLOBAL: SADX 0x045d9f51
-unsigned char DAT_045d9f51;
+unsigned char KuguriTimer;
 
 // GLOBAL: SADX 0x045da104
 struct CCL_INFO object_hasihasi_info[1];
@@ -3975,13 +3966,13 @@ struct CCL_INFO colli_bomb[1];
 struct NJS_POINT3 *pScale_Stg09[4];
 
 // GLOBAL: SADX 0x045db388
-struct NJS_POINT2 *pClipSky_Stg09[4];
+struct ___stcClip *pClipSky_Stg09[4];
 
 // GLOBAL: SADX 0x045db398
-struct NJS_POINT2 *pClipMap_Stg09[4];
+struct ___stcClip *pClipMap_Stg09[4];
 
 // GLOBAL: SADX 0x045db3a8
-struct NJS_ARGB *pFogTable_Stg09[4];
+struct ___stcFog *pFogTable_Stg09[4];
 
 // GLOBAL: SADX 0x045db5c4
 struct NJS_TEXLIST texlist_balls;
@@ -4104,7 +4095,7 @@ struct obj object_csn_obj_tutu_b_obj_tutu_b[1];
 struct obj object_csn_obj_tutu_c_obj_tutu_c[1];
 
 // GLOBAL: SADX 0x0478bdf8
-struct obj object_cas_obj_cris_cris;
+struct obj object_cas_obj_cris_cris[1];
 
 // GLOBAL: SADX 0x04796c5c
 struct obj object_cas_obj_flower_a_flower_a[1];
@@ -4134,7 +4125,7 @@ struct obj object_cas_obj_roolette_roolette[1];
 struct obj object_cas_obj_saku_saku[1];
 
 // GLOBAL: SADX 0x047cf918
-struct obj object_cas_obj_taru_taru;
+struct obj object_cas_obj_taru_taru[1];
 
 // GLOBAL: SADX 0x047cfe4c
 struct obj object_cas_obj_yuka_futi_yuka_futi[1];
@@ -4257,13 +4248,13 @@ struct obj object_cas_rt_lht_rt_lht[1];
 struct obj object_cas_gb_lht_gb_lht[1];
 
 // GLOBAL: SADX 0x048093d8
-char DAT_048093d8;
+unsigned char OldActNum;
 
 // GLOBAL: SADX 0x048093d9
-unsigned char DAT_048093d9;
+unsigned char BallNum;
 
 // GLOBAL: SADX 0x048093da
-unsigned char DAT_048093da;
+unsigned char IdeaNum;
 
 // GLOBAL: SADX 0x048094e4
 struct NJS_SPRITE sprite_black;
@@ -4370,11 +4361,8 @@ struct CCL_INFO coll_0[4];
 // GLOBAL: SADX 0x0480c6c8
 struct CCL_INFO object_c_info_sphere[1];
 
-// GLOBAL: SADX 0x0480c798
-struct TEXUVINFO texuvinfo[3];
-
-// GLOBAL: SADX 0x0480cf04
-float pos_table[5][3];
+// GLOBAL: SADX 0x0480cf40
+struct obj *object_name[4];
 
 // GLOBAL: SADX 0x0480cfe0
 void *InitialTable2[6][3];
@@ -4404,7 +4392,7 @@ struct obj object_b_con_cl_conbere_cl_side[1];
 struct NJS_MODEL model_setasiba_lv1_lv1[1];
 
 // GLOBAL: SADX 0x0485455c
-struct obj object_dramcan_can_can;
+struct obj object_dramcan_can_can[1];
 
 // GLOBAL: SADX 0x0485a5d4
 struct obj object_kowarekabe_mae_mae[1];
@@ -4449,7 +4437,7 @@ struct fe_dynamicswk default_dynamicswk;
 struct NJS_TEXLIST texlist_e105;
 
 // GLOBAL: SADX 0x04a36c2c
-struct obj object_e105_105_a_105_a;
+struct obj object_e105_105_a_105_a[1];
 
 // GLOBAL: SADX 0x04a44438
 struct NJS_TEXLIST texlist_HotShelter4;
@@ -4698,7 +4686,8 @@ struct obj object_tpobj_slight2_slight2[1];
 struct CART_PLAYER_PARAMETER CartParameter[1];
 
 // GLOBAL: SADX 0x04c58234
-struct NJS_POINT3 *CartCamDemoLine;
+// CartCamDemoLine
+struct NJS_POINT3 (*CartCamDemoLine)[20][2];
 
 // GLOBAL: SADX 0x04c5acb8
 struct NJS_TEXLIST texlist_e_amenbo;
@@ -4734,7 +4723,7 @@ union NJS_COLOR vuvS_0_rhino_catarpr[56];
 struct NJS_MODEL model_rhino_catarpr[1];
 
 // GLOBAL: SADX 0x04c69204
-struct obj object_rhino;
+struct obj object_rhino[1];
 
 // GLOBAL: SADX 0x04c69a14
 struct NJS_ACTION action_rhino[1];
@@ -4751,11 +4740,8 @@ struct obj object_rhino_jet[1];
 // GLOBAL: SADX 0x04c6a368
 struct NJS_TEXLIST texlist_jet2;
 
-// GLOBAL: SADX 0x04c6a3ac
-struct NJS_POINT3 jet_pos[3];
-
 // GLOBAL: SADX 0x04c6a430
-struct NJS_MODEL *sai_model;
+struct NJS_MODEL *sai_model[13];
 
 // GLOBAL: SADX 0x04c6a464
 struct NJS_ARGB default_argb;
@@ -4773,7 +4759,7 @@ struct CCL_INFO parts1_colli_info[3];
 struct CCL_INFO tail_colli_info[1];
 
 // GLOBAL: SADX 0x04c6a690
-char snake_parts[132];
+struct SNAKE_PARTS snake_parts[11];
 
 // GLOBAL: SADX 0x04c7104c
 struct NJS_ACTION action_l_walk_s_pyo_jel[1];
@@ -4805,6 +4791,9 @@ struct NJS_ACTION action_ltos_s_pyo_born_b[1];
 // GLOBAL: SADX 0x04c7bb1c
 int DAT_04c7bb1c[1];
 
+// GLOBAL: SADX 0x04c7db48
+struct sStageFuncTbl GameGear[9];
+
 // GLOBAL: SADX 0x04cb95e0
 unsigned char (*z80_op_dd_cb[256])(void);
 
@@ -4827,7 +4816,7 @@ struct NJS_MODEL DAT_05a7989c;
 struct NJS_MODEL DAT_05a79e44;
 
 // GLOBAL: SADX 0x05a7b20c
-struct NJS_MODEL DAT_05a7b20c;
+struct NJS_MODEL model_obj_ring_ring[1];
 
 // GLOBAL: SADX 0x05a7ecc0
 struct obj DAT_05a7ecc0;
@@ -4851,10 +4840,10 @@ struct obj DAT_05a83f08;
 struct NJS_MODEL DAT_05a85e0c;
 
 // GLOBAL: SADX 0x05a862b0
-struct NJS_MODEL DAT_05a862b0;
+struct NJS_MODEL model_shadow[1];
 
 // GLOBAL: SADX 0x05a862dc
-struct obj DAT_05a862dc;
+struct obj object_shadow[1];
 
 // GLOBAL: SADX 0x05a86a68
 struct NJS_MODEL *DAT_05a86a68;
@@ -4899,16 +4888,16 @@ float DAT_05a922f8;
 float DAT_05a922fc;
 
 // GLOBAL: SADX 0x05a92330
-int DAT_05a92330;
+int SeVoice_Switch;
 
 // GLOBAL: SADX 0x05a92334
-int DAT_05a92334;
+int Bgm_Switch;
 
 // GLOBAL: SADX 0x05a92378
 int DAT_05a92378;
 
 // GLOBAL: SADX 0x05a9238c
-struct NJS_TEXLIST DAT_05a9238c;
+struct NJS_TEXLIST texlist_eggman;
 
 // GLOBAL: SADX 0x05ab155c
 float ScreenRaitoX;
@@ -4938,40 +4927,40 @@ void * DAT_05ab25b0;
 unsigned int DAT_05ab25b4;
 
 // GLOBAL: SADX 0x05ab3998
-int DAT_05ab3998;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX_CS_N_D8;
 
 // GLOBAL: SADX 0x05ab39a0
-int DAT_05ab39a0;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXTEXTURE_NT;
 
 // GLOBAL: SADX 0x05ab39a4
-int DAT_05ab39a4;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON;
 
 // GLOBAL: SADX 0x05ab39ac
-class SOCRender *DAT_05ab39ac;
+class SOCRender *g_pSOCRender;
 
 // GLOBAL: SADX 0x05ab39b0
 wchar_t DAT_05ab39b0[1024];
 
 // GLOBAL: SADX 0x05ab41f4
-int DAT_05ab41f4;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX;
 
 // GLOBAL: SADX 0x05ab421c
-int DAT_05ab421c;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXTEXTURE;
 
 // GLOBAL: SADX 0x05ab4220
-int DAT_05ab4220;
+class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON_NT;
 
 // GLOBAL: SADX 0x05ab4225
-unsigned char DAT_05ab4225;
+unsigned char g_bSetShaderLight;
 
 // GLOBAL: SADX 0x05ab4226
 unsigned char DAT_05ab4226;
 
 // GLOBAL: SADX 0x05ab4239
-unsigned char DAT_05ab4239;
+unsigned char g_bSetShaderTex;
 
 // GLOBAL: SADX 0x05ab423b
-unsigned char DAT_05ab423b;
+unsigned char g_bNeedPresent;
 
 // GLOBAL: SADX 0x05ab4243
 unsigned char DAT_05ab4243;
@@ -4983,16 +4972,16 @@ float DAT_05ab4248;
 class Magic::RenderCore::Material *DAT_05ab4278;
 
 // GLOBAL: SADX 0x05ab4280
-class Magic::Font::cFontManager *DAT_05ab4280;
+class Magic::Font::cFontManager *g_pFontManager;
 
 // GLOBAL: SADX 0x05ab4284
-class Magic::RenderCore::VertexBuffer *DAT_05ab4284;
+class Magic::RenderCore::VertexBuffer *g_pUIVertexBuffer;
 
 // GLOBAL: SADX 0x05ab4288
 unsigned int DAT_05ab4288;
 
 // GLOBAL: SADX 0x05ab42a0
-int DAT_05ab42a0;
+int g_SavintStartTime;
 
 // GLOBAL: SADX 0x05ab42a4
 int DAT_05ab42a4;
@@ -5000,8 +4989,11 @@ int DAT_05ab42a4;
 // GLOBAL: SADX 0x05ab42ac
 int DAT_05ab42ac;
 
+// GLOBAL: SADX 0x05ab42ba
+bool DAT_05ab42ba;
+
 // GLOBAL: SADX 0x05ab45e0
-int DAT_05ab45e0;
+int _st_d3d_quad_color_;
 
 // GLOBAL: SADX 0x05ab46c0
 char DAT_05ab46c0[64];
@@ -5010,19 +5002,19 @@ char DAT_05ab46c0[64];
 char DAT_05ab4804;
 
 // GLOBAL: SADX 0x05ab6820
-int DAT_05ab6820[0x180];
+int _st_texture_palette_[384];
 
 // GLOBAL: SADX 0x05ab6ea0
-int DAT_05ab6ea0;
+int _st_d3d_flag_;
 
 // GLOBAL: SADX 0x05ab6ec0
-int DAT_05ab6ec0;
+int _st_texture_loadpalette_;
 
 // GLOBAL: SADX 0x05ab7c00
-int DAT_05ab7c00;
+int _st_d3d_vertexbuff_num_;
 
 // GLOBAL: SADX 0x05ab8060
-void *DAT_05ab8060;
+class Magic::RenderCore::RenderDevice *g_pRenderDevice;
 
 // GLOBAL: SADX 0x05ab8288
 int DAT_05ab8288;
@@ -5148,13 +5140,13 @@ int DAT_05ad95d4;
 int DAT_05ad95d8;
 
 // GLOBAL: SADX 0x05ad95dc
-int DAT_05ad95dc;
+int _nj_texture_current_memlist_;
 
 // GLOBAL: SADX 0x05ad95e0
 unsigned char DAT_05ad95e0;
 
 // GLOBAL: SADX 0x05ad95e1
-unsigned char DAT_05ad95e1;
+bool gbLoadTexByThread;
 
 // GLOBAL: SADX 0x05ad95e4
 float DAT_05ad95e4;
@@ -5184,10 +5176,10 @@ int DAT_05ad9634;
 void *DAT_05ad9640;
 
 // GLOBAL: SADX 0x05ad966c
-unsigned int DAT_05ad966c;
+unsigned int _nj_system_vsync_func_num_;
 
 // GLOBAL: SADX 0x05ad9a9c
-void *DAT_05ad9a9c;
+void *_nj_material_callback_;
 
 // GLOBAL: SADX 0x05ad9abc
 int DAT_05ad9abc;
@@ -5217,16 +5209,13 @@ char DAT_05ad9cb0[1];
 struct PDS_PERIPHERAL DAT_05ad9db8[4];
 
 // GLOBAL: SADX 0x05ada118
-int DAT_05ada118;
+int _sg_pdms_button_;
 
 // GLOBAL: SADX 0x05ada1d0
-int DAT_05ada1d0[4][3];
+int _sg_pdkbd_data_[4][3];
 
 // GLOBAL: SADX 0x05ada210
-int DAT_05ada210;
-
-// GLOBAL: SADX 0x05ada214
-void (*DAT_05ada214)(struct obj *);
+int _nj_motion_flag_;
 
 // GLOBAL: SADX 0x05ada218
 void (*DAT_05ada218)(struct cnkobj const *);
@@ -5244,289 +5233,217 @@ int DAT_05ada5b4;
 int DAT_05ada5b8;
 
 // GLOBAL: SADX 0x05ade374
-int DAT_05ade374;
+unsigned long ChaoGlobalTimer;
 
 // GLOBAL: SADX 0x05ade378
-int DAT_05ade378;
+unsigned long Clock;
 
 // GLOBAL: SADX 0x05ade380
-float DAT_05ade380[16];
+float cam_mat[16];
 
 // GLOBAL: SADX 0x05ade3c0
-int DAT_05ade3c0[0x100];
+long nbWorldEntry[11];
+
+// GLOBAL: SADX 0x05ade3ec
+struct task *WorldMasterTask;
+
+// GLOBAL: SADX 0x05ade3f0
+struct al_entry_work WorldEntryList[11][64];
 
 // GLOBAL: SADX 0x05aea9f0
-float DAT_05aea9f0[16];
+float inv_cam_mat[16];
 
 // GLOBAL: SADX 0x05aeaa30
-unsigned short DAT_05aeaa30;
+unsigned short CommuID;
 
 // GLOBAL: SADX 0x05aeaa34
-int DAT_05aeaa34;
+long PackFlag;
 
 // GLOBAL: SADX 0x05aeaa38
-int DAT_05aeaa38;
+int gWaitForSaveTaskNum;
 
 // GLOBAL: SADX 0x05aeaa3c
-struct task *DAT_05aeaa3c[15];
+struct task *DAT_05aeaa3c[4];
+
+// GLOBAL: SADX 0x05aeaa4c
+long ChaoChangeStageRequested;
+
+// GLOBAL: SADX 0x05aeaa50
+long ChaoExitAct;
+
+// GLOBAL: SADX 0x05aeaa54
+unsigned long _chao_control_3d_flag_;
+
+// GLOBAL: SADX 0x05aeaa58
+long ChaoInitializedFlag;
+
+// GLOBAL: SADX 0x05aeaa5c
+struct task *pStageMaster;
+
+// GLOBAL: SADX 0x05aeaa74
+long ChaoWorldLoadFlag;
 
 // GLOBAL: SADX 0x05aeaa7c
-int DAT_05aeaa7c;
+long gsPlayerDisabled;
 
 // GLOBAL: SADX 0x05aeb68c
-int DAT_05aeb68c;
+long alCtrlMove;
 
 // GLOBAL: SADX 0x05aeb690
-int DAT_05aeb690;
-
-// GLOBAL: SADX 0x05aeb694
-int DAT_05aeb694;
+struct AL_HOLDING_ITEM_INFO HoldingItemInfo;
 
 // GLOBAL: SADX 0x05aeb698
-int DAT_05aeb698;
+long gIsAnotherGardenLoaded;
 
 // GLOBAL: SADX 0x05aeb6a0
-char DAT_05aeb6a0[2][0xc820];
+struct CHAO_GARDEN_INFO GardenInfoList[2];
 
 // GLOBAL: SADX 0x05b067a8
-int DAT_05b067a8;
+struct chao_save_info *pHoldingChaoSaveInfo;
 
 // GLOBAL: SADX 0x05b067ac
-int DAT_05b067ac;
+long HoldingFront;
 
 // GLOBAL: SADX 0x05b067b0
-struct chao_save_info *DAT_05b067b0[4];
+struct chao_save_info *pSelectedChaoSaveInfoList[8];
 
 // GLOBAL: SADX 0x05b067d0
-int DAT_05b067d0;
+long FruitCounterSwitch;
 
 // GLOBAL: SADX 0x05b067dc
-int DAT_05b067dc;
-
-// GLOBAL: SADX 0x05b067e0
-int DAT_05b067e0;
+long FruitCounter[2];
 
 // GLOBAL: SADX 0x05b067e8
-char DAT_05b067e8;
-
-// GLOBAL: SADX 0x05b067f8
-char DAT_05b067f8[1];
-
-// GLOBAL: SADX 0x05b06804
-void *DAT_05b06804;
-
-// GLOBAL: SADX 0x05b06824
-void *DAT_05b06824;
+struct ALMC_INFO MCInfo;
 
 // GLOBAL: SADX 0x05b06828
-struct task *DAT_05b06828;
+struct GBA_MANAGER_WORK *pGBAManager;
 
 // GLOBAL: SADX 0x05b06830
-struct NJS_TEXNAME DAT_05b06830[1];
-
-// GLOBAL: SADX 0x05b07030
-struct NJS_TEXNAME DAT_05b07030[1];
+struct LOADED_TEX_INFO TexEntry[4][256];
 
 // GLOBAL: SADX 0x05b08830
-void *DAT_05b08830;
-
-// GLOBAL: SADX 0x05b08834
-void *DAT_05b08834;
-
-// GLOBAL: SADX 0x05b08838
-void *DAT_05b08838;
-
-// GLOBAL: SADX 0x05b0883c
-void *DAT_05b0883c;
+class IModule *ModuleCtrl[4];
 
 // GLOBAL: SADX 0x05b08840
-void *DAT_05b08840;
-
-// GLOBAL: SADX 0x05b08844
-void *DAT_05b08844;
-
-// GLOBAL: SADX 0x05b08848
-void *DAT_05b08848;
-
-// GLOBAL: SADX 0x05b0884c
-void *DAT_05b0884c;
+void (*ModuleEpilog[4])();
 
 // GLOBAL: SADX 0x05b08850
-char DAT_05b08850[131136];
-
-// GLOBAL: SADX 0x05b28890
-int DAT_05b28890;
-
-// GLOBAL: SADX 0x05b2889c
-int DAT_05b2889c;
+struct LAND_ATTR_INDEX AttrIndexList[16];
 
 // GLOBAL: SADX 0x05b288a0
-int DAT_05b288a0;
+long gLoaded;
 
 // GLOBAL: SADX 0x05b288a4
-int DAT_05b288a4;
+unsigned long gsHide;
 
 // GLOBAL: SADX 0x05b288a8
-char DAT_05b288a8[1];
-
-// GLOBAL: SADX 0x05b288ab
-char DAT_05b288ab[5];
-
-// GLOBAL: SADX 0x05b288b0
-char DAT_05b288b0[5];
-
-// GLOBAL: SADX 0x05b289d1
-char DAT_05b289d1;
-
-// GLOBAL: SADX 0x05b289d2
-char DAT_05b289d2;
-
-// GLOBAL: SADX 0x05b289d3
-char DAT_05b289d3;
-
-// GLOBAL: SADX 0x05b289d4
-char DAT_05b289d4;
+struct AL_RACE_INFO RaceInfo;
 
 // GLOBAL: SADX 0x05b2c9f4
 int DAT_05b2c9f4;
 
+// GLOBAL: SADX 0x05b2ca00
+long NextBuyListChangeTime;
+
 // GLOBAL: SADX 0x05b2ca04
-int DAT_05b2ca04;
-
-// GLOBAL: SADX 0x05b2ca08
-char DAT_05b2ca08[2];
-
-// GLOBAL: SADX 0x05b2ca48
-struct task *DAT_05b2ca48;
-
-// GLOBAL: SADX 0x05b2ca50
-char DAT_05b2ca50[1];
-
-// GLOBAL: SADX 0x05b2ca64
-int DAT_05b2ca64[1];
-
-// GLOBAL: SADX 0x05b2cab0
-int DAT_05b2cab0;
+int gAlItemBuyNum;
 
 // GLOBAL: SADX 0x05b2cae4
-void *DAT_05b2cae4;
+unsigned long *gTexMem;
 
 // GLOBAL: SADX 0x05b30ff4
-struct NJS_TEXLIST DAT_05b30ff4;
+struct NJS_TEXLIST gTexlist;
 
 // GLOBAL: SADX 0x05b31000
-int DAT_05b31000[1];
+unsigned long gColorTable[16];
 
 // GLOBAL: SADX 0x05b31040
 struct NJS_TEXNAME DAT_05b31040;
 
 // GLOBAL: SADX 0x05b31050
-char DAT_05b31050;
+struct SCache gCacheTable[210];
 
 // GLOBAL: SADX 0x05b31398
-int DAT_05b31398;
-
-// GLOBAL: SADX 0x05b313a0
-struct task *DAT_05b313a0;
-
-// GLOBAL: SADX 0x05b313bc
-char DAT_05b313bc[64];
-
-// GLOBAL: SADX 0x05b314b8
-int DAT_05b314b8;
+int gRefCount;
 
 // GLOBAL: SADX 0x05b314c8
-int DAT_05b314c8;
+long nbRakugaki;
 
 // GLOBAL: SADX 0x05b314d8
-struct task *DAT_05b314d8;
+struct task *pChaoParamFukidasiTask;
 
 // GLOBAL: SADX 0x05b32d88
-short DAT_05b32d88;
+short tree_counter;
 
 // GLOBAL: SADX 0x05b32e4c
-struct NJS_POINT3 *DAT_05b32e4c;
+struct task *pTVTask;
 
 // GLOBAL: SADX 0x05b32e50
-struct NJS_POINT3 *DAT_05b32e50;
+struct task *pRadicaseTask;
 
 // GLOBAL: SADX 0x05b32e54
-struct task *DAT_05b32e54;
-
-// GLOBAL: SADX 0x05b33014
-int DAT_05b33014;
+struct task *gspMenuTask;
 
 // GLOBAL: SADX 0x05b33018
-void *DAT_05b33018;
+struct AL_ENT_MENU_WORK *pEntranceMenuWork;
 
 // GLOBAL: SADX 0x05b3301c
-const struct SAlEntAnimArray *DAT_05b3301c = 0;
+const struct SAlEntAnimArray *gpAlEntAnimArray_char = 0;
 
 // GLOBAL: SADX 0x05b33020
-const struct SAlEntAnimArray *DAT_05b33020 = 0;
-
-// GLOBAL: SADX 0x05b33048
-struct task *DAT_05b33048;
+const struct SAlEntAnimArray *gpAlEntAnimArray_title = 0;
 
 // GLOBAL: SADX 0x05b3304c
-const unsigned long *DAT_05b3304c = 0;
+const unsigned long *gspMsgList = 0;
 
 // GLOBAL: SADX 0x05b33088
-int DAT_05b33088;
+long gLoadingAnotherGarden;
 
 // GLOBAL: SADX 0x05b330e4
-void *DAT_05b330e4;
+struct ODE_MENU_MASTER_WORK *pMaster;
 
 // GLOBAL: SADX 0x05b330fc
-void *DAT_05b330fc;
-
-// GLOBAL: SADX 0x05b33100
-int DAT_05b33100;
+struct task *pSayounaraWindowTask;
 
 // GLOBAL: SADX 0x05b33104
-struct task *DAT_05b33104;
+struct task *gspTask;
 
 // GLOBAL: SADX 0x05b33108
-struct AlrReal *DAT_05b33108;
+struct AlrReal *AlrReal_Ptr;
 
 // GLOBAL: SADX 0x05b33110
-int DAT_05b33110;
+unsigned char chao_world_data[384];
 
 // GLOBAL: SADX 0x05b33291
-char DAT_05b33291;
+signed char StatusClearFlag;
 
 // GLOBAL: SADX 0x05b33294
-int DAT_05b33294[3];
+struct chao_list *chao_list[3];
 
 // GLOBAL: SADX 0x05b332a8
 int DAT_05b332a8;
 
-// GLOBAL: SADX 0x05b35c28
-struct task *DAT_05b35c28;
-
 // GLOBAL: SADX 0x05b35c40
-struct DAT_05b35c40 *DAT_05b35c40;
+struct task *pWhiteTask;
 
 // GLOBAL: SADX 0x05b35c44
-int DAT_05b35c44;
+enum P_LEVEL pLevel;
 
 // GLOBAL: SADX 0x05b35c48
-int DAT_05b35c48;
-
-// GLOBAL: SADX 0x05b35c50
-struct task *DAT_05b35c50;
+long flagCrackerStart;
 
 // GLOBAL: SADX 0x05b35c58
-NJS_POINT3 DAT_05b35c58[8];
+NJS_POINT3 TargetPos_a[8];
 
 // GLOBAL: SADX 0x05b35db8
-signed char DAT_05b35db8;
+signed char EntryToyState;
 
 // GLOBAL: SADX 0x05b36068
-struct chao_colliwk *DAT_05b36068;
+struct chao_colliwk *object_entry_list;
 
 // GLOBAL: SADX 0x05b36090
-long DAT_05b36090;
+long nbEntryC;
 
 // GLOBAL: SADX 0x05b360bc
 int DAT_05b360bc;
@@ -5535,58 +5452,37 @@ int DAT_05b360bc;
 int DAT_05b360c0;
 
 // GLOBAL: SADX 0x05b360c8
-int DAT_05b360c8;
+int SummaryFlag;
 
 // GLOBAL: SADX 0x05b367f8
-unsigned char DAT_05b367f8;
+unsigned char mi_tuto_nowpage;
 
 // GLOBAL: SADX 0x05b36808
-float DAT_05b36808;
+float FadeRate;
 
 // GLOBAL: SADX 0x05b372e4
 int DAT_05b372e4;
 
 // GLOBAL: SADX 0x05b372e8
-float DAT_05b372e8;
-
-// GLOBAL: SADX 0x05b372ec
-float DAT_05b372ec;
-
-// GLOBAL: SADX 0x05b372f4
-float DAT_05b372f4;
-
-// GLOBAL: SADX 0x05b372f8
-float DAT_05b372f8;
-
-// GLOBAL: SADX 0x05b37300
-struct NJS_TEXLIST *DAT_05b37300;
+struct NJS_SPRITE sprite_signal;
 
 // GLOBAL: SADX 0x05b37308
-int DAT_05b37308;
+enum enumClearStatus gClearStatusMode;
 
 // GLOBAL: SADX 0x05b3730c
-struct DAT_05b3730c_0 *DAT_05b3730c;
+struct stcMiMessage *pMiMsg;
 
 // GLOBAL: SADX 0x05b37311
-unsigned char DAT_05b37311;
+unsigned char gu8MissionClearNum;
 
 // GLOBAL: SADX 0x05b37314
-unsigned char *DAT_05b37314;
+unsigned char *gpu8MiStatus;
 
 // GLOBAL: SADX 0x05b37318
-unsigned char DAT_05b37318;
+struct stcMissionControl gMiCtrl;
 
 // GLOBAL: SADX 0x05b3733c
-unsigned char DAT_05b3733c;
-
-// GLOBAL: SADX 0x05b3733d
-unsigned char DAT_05b3733d;
-
-// GLOBAL: SADX 0x05b3733e
-unsigned char DAT_05b3733e;
-
-// GLOBAL: SADX 0x05b3733f
-unsigned char DAT_05b3733f;
+struct stcMissionNumDisplay gMiNumDisp;
 
 // GLOBAL: SADX 0x05b37365
 signed char DAT_05b37365;
@@ -5601,88 +5497,85 @@ signed char DAT_05b37369;
 signed char DAT_05b3736a;
 
 // GLOBAL: SADX 0x05b37390
-void *DAT_05b37390;
+void *gpFile_ObjEditTable;
 
 // GLOBAL: SADX 0x05b37394
-void *DAT_05b37394;
+void *gpFile_ObjCtrlTable;
 
 // GLOBAL: SADX 0x05b3739a
-unsigned char DAT_05b3739a;
+unsigned char gu8MissionClearDisp;
 
 // GLOBAL: SADX 0x05b39bb4
-void *DAT_05b39bb4;
+struct _OBJ_CAMERAENTRY *missioncamera_obj;
 
 // GLOBAL: SADX 0x05b39be8
-int DAT_05b39be8;
+long c_roty;
 
 // GLOBAL: SADX 0x05b39bec
-int DAT_05b39bec;
+int le_mode;
 
 // GLOBAL: SADX 0x05b39bf0
-struct LE_LIGHT_ENV DAT_05b39bf0[4];
+struct LE_LIGHT_ENV le_env[4];
 
 // GLOBAL: SADX 0x05b39cb0
-struct LE_LIGHT_ENV DAT_05b39cb0;
+struct LE_LIGHT_ENV le_ctrl;
 
 // GLOBAL: SADX 0x05b39ce0
-struct LE_PALIGHT_ENV DAT_05b39ce0;
-
-// GLOBAL: SADX 0x05b39d10
-float DAT_05b39d10;
+struct LE_PALIGHT_ENV le_paenv;
 
 // GLOBAL: SADX 0x05b39da8
-char DAT_05b39da8[4];
+char le_env_typ[4];
 
 // GLOBAL: SADX 0x05b39dac
-int DAT_05b39dac;
+long c_rotz;
 
 // GLOBAL: SADX 0x05b39db0
-unsigned char DAT_05b39db0;
+unsigned char gu8lightfixednumber;
 
 // GLOBAL: SADX 0x05b39db1
-unsigned char DAT_05b39db1;
+char le_load_flg;
 
 // GLOBAL: SADX 0x05b39db8
-int DAT_05b39db8;
+int motlnk_current_data;
 
 // GLOBAL: SADX 0x05b39dbc
-void (*DAT_05b39dbc)(struct obj *obj);
+void (*_nj_motion_scale_)(struct obj *obj);
 
 // GLOBAL: SADX 0x05b39dc0
 float DAT_05b39dc0[9];
 
 // GLOBAL: SADX 0x05b39de4
-NJS_ARGB DAT_05b39de4;
+struct NJS_ARGB cur_argb;
 
 // GLOBAL: SADX 0x05b39df4
-int DAT_05b39df4;
+unsigned char *late_memEnd;
 
 // GLOBAL: SADX 0x05b39df8
-void (*DAT_05b39df8)(struct obj *obj);
+void (*_nj_motion_data_func_)(struct obj *obj);
 
 // GLOBAL: SADX 0x05b39e08
 void (*DAT_05b39e08[2])(struct obj *);
 
 // GLOBAL: SADX 0x05b39e10
-unsigned char DAT_05b39e10;
+unsigned char njds_alpMode;
 
 // GLOBAL: SADX 0x05b39e14
 unsigned short DAT_05b39e14;
 
 // GLOBAL: SADX 0x05b39e18
-LATE_FAR_Z_T DAT_05b39e18;
+struct LATE_FAR_Z_T late_far_z;
 
 // GLOBAL: SADX 0x05b39e2c
-int DAT_05b39e2c;
+int late_execMode;
 
 // GLOBAL: SADX 0x05b39e30
 char DAT_05b39e30[2][0x1c];
 
 // GLOBAL: SADX 0x05b39e68
-void (*DAT_05b39e68)(struct obj *obj);
+void (*_nj_motion_rotate_)(struct obj *obj);
 
 // GLOBAL: SADX 0x05b39e6c
-long DAT_05b39e6c;
+long ds_perspective_value;
 
 // GLOBAL: SADX 0x05b39e78
 void (*DAT_05b39e78[2])(struct obj *);
@@ -5691,58 +5584,40 @@ void (*DAT_05b39e78[2])(struct obj *);
 unsigned short DAT_05b39e84;
 
 // GLOBAL: SADX 0x05b39e90
-int DAT_05b39e90;
-
-// GLOBAL: SADX 0x05b39e94
-int DAT_05b39e94;
-
-// GLOBAL: SADX 0x05b39e98
-int DAT_05b39e98;
-
-// GLOBAL: SADX 0x05b39e9c
-float DAT_05b39e9c;
-
-// GLOBAL: SADX 0x05b39ea0
-int DAT_05b39ea0;
-
-// GLOBAL: SADX 0x05b39ea4
-int DAT_05b39ea4;
-
-// GLOBAL: SADX 0x05b39eac
-int DAT_05b39eac;
+struct MOTIONDATA_INFO _nj_motion_data_info_;
 
 // GLOBAL: SADX 0x05b39eb0
-float DAT_05b39eb0;
+float ___DrawModel_scl;
 
 // GLOBAL: SADX 0x05b39eb4
-int DAT_05b39eb4;
+int njds_texNum;
 
 // GLOBAL: SADX 0x05b39eb8
 int DAT_05b39eb8[9];
 
 // GLOBAL: SADX 0x05b3ded0
-NJS_TEXLIST *DAT_05b3ded0;
+struct NJS_TEXLIST *njds_texList;
 
 // GLOBAL: SADX 0x05b3ded4
-int DAT_05b3ded4;
+unsigned char *late_mem;
 
 // GLOBAL: SADX 0x05b3ded8
-int DAT_05b3ded8;
+unsigned int late_memSz;
 
 // GLOBAL: SADX 0x05b3dedc
-void *DAT_05b3dedc;
+void (*___DrawModel_func)(const struct NJS_MODEL *, int, float);
 
 // GLOBAL: SADX 0x05b3dee0
-int DAT_05b3dee0;
+unsigned char *late_memBuf;
 
 // GLOBAL: SADX 0x05b3dee4
 void (*DAT_05b3dee4[2])(struct obj *);
 
 // GLOBAL: SADX 0x05b3df00
-void (*DAT_05b3df00)(struct obj *obj);
+void (*_nj_motion_translate_)(struct obj *obj);
 
 // GLOBAL: SADX 0x05b3df04
-void *DAT_05b3df04;
+float (*DAT_05b3df04)(struct LATE_MDL_RQ *, const struct NJS_MODEL *, float);
 
 // GLOBAL: SADX 0x05b3df0c
 float DAT_05b3df0c[3];
@@ -5757,376 +5632,346 @@ float DAT_05b3df14[3];
 int DAT_05b3df24;
 
 // GLOBAL: SADX 0x05b3df28
-NJS_ARGB DAT_05b3df28;
+struct NJS_ARGB black_argb;
 
 // GLOBAL: SADX 0x05b3df38
-float DAT_05b3df38;
+float late_s3_z_ofs;
 
 // GLOBAL: SADX 0x05b3df3c
-float DAT_05b3df3c;
+float sa_s3_z_ofs;
 
 // GLOBAL: SADX 0x05b3df40
-float DAT_05b3df40;
+float late_z_ofs___;
 
 // GLOBAL: SADX 0x05b3df44
-float DAT_05b3df44;
+float late_modelClipScl;
 
 // GLOBAL: SADX 0x05b3df48
-int DAT_05b3df48;
+int late_mem_over_flag;
 
 // GLOBAL: SADX 0x05b3df4c
-int DAT_05b3df4c;
+int late_suimen_draw_flag;
 
 // GLOBAL: SADX 0x05b3df51
-unsigned char DAT_05b3df51;
+char late_chaos_no;
 
 // GLOBAL: SADX 0x05b3df52
-unsigned char DAT_05b3df52;
+char late_suimen_draw_chaos4_flag;
 
 // GLOBAL: SADX 0x05b3df53
-unsigned char DAT_05b3df53;
+char CHAOS_meshMode;
 
 // GLOBAL: SADX 0x05b3df54
-int DAT_05b3df54;
+int chaos7_model_num;
 
 // GLOBAL: SADX 0x05b3df5c
-int DAT_05b3df5c;
+int chaos7_mesh_num;
 
 // GLOBAL: SADX 0x05b3df64
-int DAT_05b3df64;
+float (*late_calc_zofs_func_MS)(struct LATE_MDL_RQ *, const struct NJS_MODEL *, float);
 
 // GLOBAL: SADX 0x05b3df68
-int DAT_05b3df68;
+int CHAOS_flgs;
 
 // GLOBAL: SADX 0x05b3df70
-float DAT_05b3df70[20];
+float normalflag[20];
 
 // GLOBAL: SADX 0x05b3dfc0
-int DAT_05b3dfc0;
+int s_3DFlag;
 
 // GLOBAL: SADX 0x05b3dfc4
-int DAT_05b3dfc4;
+int vvv;
 
 // GLOBAL: SADX 0x05b3dfc8
-class SOCAudio *DAT_05b3dfc8;
+class SOCAudio *realBGMHandle;
 
 // GLOBAL: SADX 0x05b3dfcc
-class SOCAudio *DAT_05b3dfcc;
+class SOCAudio *testaudio2;
 
 // GLOBAL: SADX 0x05b3dfd0
-int DAT_05b3dfd0;
+int stat;
 
 // GLOBAL: SADX 0x05b3dfd4
-class SOCAudio *DAT_05b3dfd4;
+class SOCAudio *testaudio;
 
 // GLOBAL: SADX 0x05b3dfd8
-class SOCAudio *DAT_05b3dfd8;
+class SOCAudio *testaudio3;
 
 // GLOBAL: SADX 0x05b3dfdc
-class SOCAudio *DAT_05b3dfdc;
+class SOCAudio *StaffRollBGM;
 
 // GLOBAL: SADX 0x05b3dfe0
-int DAT_05b3dfe0;
+int playflag;
 
 // GLOBAL: SADX 0x05b3dfe4
-int DAT_05b3dfe4;
-
-// GLOBAL: SADX 0x05b3dfe8
-int DAT_05b3dfe8;
+int realplayflag;
 
 // GLOBAL: SADX 0x05b3dfec
-int DAT_05b3dfec;
+int realstat;
 
 // GLOBAL: SADX 0x05b3dff0
-int DAT_05b3dff0;
+int pausecount;
 
 // GLOBAL: SADX 0x05b3dff4
-int DAT_05b3dff4;
+int BGM_MUTE;
 
 // GLOBAL: SADX 0x05b3dff8
-int DAT_05b3dff8[4];
-
-// GLOBAL: SADX 0x05b3e00e
-unsigned short DAT_05b3e00e;
-
-// GLOBAL: SADX 0x05b3e010
-unsigned short DAT_05b3e010;
-
-// GLOBAL: SADX 0x05b3e018
-int DAT_05b3e018;
+struct MSGC jimakumsgc;
 
 // GLOBAL: SADX 0x05b3e040
-struct NJS_ARGB DAT_05b3e040;
+struct ___stcFog gFog;
 
 // GLOBAL: SADX 0x05b3e050
-struct NJS_POINT2 DAT_05b3e050;
+struct ___stcClip gClipMap;
 
 // GLOBAL: SADX 0x05b3e058
-int DAT_05b3e058;
+unsigned long ulFrame;
 
 // GLOBAL: SADX 0x05b3e05c
-int DAT_05b3e05c;
+long ulGlobalMode;
 
 // GLOBAL: SADX 0x05b3e060
-int DAT_05b3e060;
+unsigned long ulFrame_s;
 
 // GLOBAL: SADX 0x05b3e065
-unsigned char DAT_05b3e065;
+unsigned char gu8FogEnbale;
 
 // GLOBAL: SADX 0x05b3e06c
 int DAT_05b3e06c;
 
 // GLOBAL: SADX 0x05b3e070
-int DAT_05b3e070;
+long GD_Door_Open;
 
 // GLOBAL: SADX 0x05b3e074
-struct NJS_POINT3 DAT_05b3e074;
+struct NJS_POINT3 gSkyScale;
 
 // GLOBAL: SADX 0x05b3e080
-struct NJS_POINT2 DAT_05b3e080;
+struct ___stcClip gClipSky;
 
 // GLOBAL: SADX 0x05b3e088
-struct MSGC DAT_05b3e088;
+struct MSGC savemsgc;
 
 // GLOBAL: SADX 0x05b3e0d0
-int DAT_05b3e0d0;
+int ClipLevel;
 
 // GLOBAL: SADX 0x05b3e0d8
-int *DAT_05b3e0d8;
+char *mesdatareserve;
 
 // GLOBAL: SADX 0x05b3e0e0
-int DAT_05b3e0e0;
+float fog_table[128];
 
 // GLOBAL: SADX 0x05b3e308
-struct _OBJ_CAMERAENTRYTABLE *DAT_05b3e308[6];
+struct _OBJ_CAMERAENTRYTABLE *gpvCamData[6];
 
 // GLOBAL: SADX 0x05b3e320
-int DAT_05b3e320[6];
+struct _OBJ_EDITTABLE *gpvSetData[6];
 
 // GLOBAL: SADX 0x05b3e338
-unsigned long DAT_05b3e338;
+unsigned long gu32GameCnt;
 
 // GLOBAL: SADX 0x05b3e33c
-unsigned long DAT_05b3e33c;
+unsigned long gu32LocalCnt;
 
 // GLOBAL: SADX 0x05b3e340
-struct taskwk *DAT_05b3e340;
+struct taskwk *gpCharTwp;
 
 // GLOBAL: SADX 0x05b3e344
-struct playerwk *DAT_05b3e344;
+struct playerwk *gpCharPwp;
 
 // GLOBAL: SADX 0x05b3e348
-unsigned char DAT_05b3e348;
+unsigned char gu8FrameRecalcFlag;
 
 // GLOBAL: SADX 0x05b3e350
-int DAT_05b3e350;
+int FlagHiresoWaku;
 
 // GLOBAL: SADX 0x05b3e354
-unsigned char DAT_05b3e354;
+unsigned char SaveExecFlag;
 
 // GLOBAL: SADX 0x05b3e356
-unsigned char DAT_05b3e356;
+unsigned char u8FirstSaveFlag;
 
 // GLOBAL: SADX 0x05b3e357
-unsigned char DAT_05b3e357;
+unsigned char TEXTURE_FLAG;
 
 // GLOBAL: SADX 0x05b3e359
-bool DAT_05b3e359;
+bool g_bGoToMenu;
 
 // GLOBAL: SADX 0x05b3e35c
-int DAT_05b3e35c;
+int activeIndex_Pre;
 
 // GLOBAL: SADX 0x05b3e360
-Magic::RenderCore::Texture *DAT_05b3e360;
+Magic::RenderCore::Texture *MenuBackTex;
 
 // GLOBAL: SADX 0x05b3e364
-Magic::RenderCore::Texture *DAT_05b3e364;
+Magic::RenderCore::Texture *ExitTipsTex;
 
 // GLOBAL: SADX 0x05b3e368
-Magic::RenderCore::Texture *DAT_05b3e368;
+Magic::RenderCore::Texture *MenuTipsTex;
 
 // GLOBAL: SADX 0x05b3e36c
-Magic::RenderCore::Texture* DAT_05b3e36c;
+Magic::RenderCore::Texture* ButtonTex;
 
 // GLOBAL: SADX 0x05b3e370
-Magic::RenderCore::Texture *DAT_05b3e370;
+Magic::RenderCore::Texture *DCTitleTex;
 
 // GLOBAL: SADX 0x05b3e374
-Magic::RenderCore::Texture *DAT_05b3e374;
+Magic::RenderCore::Texture *DCTitleTex1;
 
 // GLOBAL: SADX 0x05b3e378
-Magic::RenderCore::Texture *DAT_05b3e378;
+Magic::RenderCore::Texture *NewFileTex1;
 
 // GLOBAL: SADX 0x05b3e37c
-Magic::RenderCore::Texture *DAT_05b3e37c;
+Magic::RenderCore::Texture *NewFileTex2;
 
 // GLOBAL: SADX 0x05b3e380
-Magic::RenderCore::Texture *DAT_05b3e380;
+Magic::RenderCore::Texture *NewExitTipTex;
 
 // GLOBAL: SADX 0x05b3e384
-int DAT_05b3e384;
+int giExit;
 
 // GLOBAL: SADX 0x05b3e388
-int DAT_05b3e388;
+int YesNoDialog;
 
 // GLOBAL: SADX 0x05b3e38c
-int DAT_05b3e38c;
+void *jimakubuf;
 
 // GLOBAL: SADX 0x05b3e390
-int DAT_05b3e390;
+int jimakucnt;
 
 // GLOBAL: SADX 0x05b3e398
-int DAT_05b3e398;
+void *sndmemory;
 
 // GLOBAL: SADX 0x05b3e39c
-int DAT_05b3e39c;
+int fx_depth;
 
 // GLOBAL: SADX 0x05b3e3a0
-struct MDHANDLE *DAT_05b3e3a0[51];
+struct MDHANDLE *bankhandle[16];
+
+// GLOBAL: SADX 0x05b3e434
+unsigned char gu8overlap_se[20][2];
 
 // GLOBAL: SADX 0x05b3e464
 int DAT_05b3e464;
 
 // GLOBAL: SADX 0x05b3e468
-struct _SEcallbuf DAT_05b3e468[20];
+struct _SEcallbuf sebuf[20];
 
 // GLOBAL: SADX 0x05b3e924
-int DAT_05b3e924;
+int nextvoice_pt;
 
 // GLOBAL: SADX 0x05b3e930
-int DAT_05b3e930;
+int fx_depth_old;
 
 // GLOBAL: SADX 0x05b3e938
-int DAT_05b3e938[20];
+struct taskwk *gpDolbyTask[20];
 
 // GLOBAL: SADX 0x05b3e988
-int DAT_05b3e988[20];
+int vol_save[20];
 
 // GLOBAL: SADX 0x05b3ea00
-int DAT_05b3ea00;
+int snd_pause;
 
 // GLOBAL: SADX 0x05b3ea04
-int DAT_05b3ea04;
+int snd_pause_dolby;
 
 // GLOBAL: SADX 0x05b3ea08
 unsigned char DAT_05b3ea08;
 
 // GLOBAL: SADX 0x05b3ea10
-int DAT_05b3ea10;
+long TV_System;
 
 // GLOBAL: SADX 0x05b3ea14
-unsigned char DAT_05b3ea14;
+signed char scNumPlayer;
 
 // GLOBAL: SADX 0x05b3ea15
-unsigned char DAT_05b3ea15;
+signed char ucFrames;
 
 // GLOBAL: SADX 0x05b3ea16
-signed char DAT_05b3ea16;
+signed char score_display;
 
 // GLOBAL: SADX 0x05b3ea17
-unsigned char DAT_05b3ea17;
+signed char ucMinutes;
 
 // GLOBAL: SADX 0x05b3ea18
-int DAT_05b3ea18;
+long Speech;
 
 // GLOBAL: SADX 0x05b3ea20
-unsigned long DAT_05b3ea20;
+long slJudge;
 
 // GLOBAL: SADX 0x05b3ea24
-char DAT_05b3ea24;
+signed char score_u_display;
 
 // GLOBAL: SADX 0x05b3ea25
-unsigned char DAT_05b3ea25;
+signed char debug_flag;
 
 // GLOBAL: SADX 0x05b3ea26
-unsigned char DAT_05b3ea26;
+signed char debug_c_colli;
 
 // GLOBAL: SADX 0x05b3ea27
-unsigned char DAT_05b3ea27;
+signed char ucSeconds;
 
 // GLOBAL: SADX 0x05b3ea28
-int DAT_05b3ea28;
+struct SEQUENCE *pCurSequence;
 
 // GLOBAL: SADX 0x05b3ea78
-int DAT_05b3ea78[15];
+struct SC_BOSS_TRIAL BossTrialScore[5];
 
 // GLOBAL: SADX 0x05b3eab4
-struct task *DAT_05b3eab4;
+struct task *pRd_Master;
 
 // GLOBAL: SADX 0x05b3eab8
-float DAT_05b3eab8[16];
+float MtxBuff[4][16];
 
 // GLOBAL: SADX 0x05b3ebb8
-short DAT_05b3ebb8;
+short ssNumRing;
 
 // GLOBAL: SADX 0x05b3ebba
-char DAT_05b3ebba;
+signed char score_d_display;
 
 // GLOBAL: SADX 0x05b3ebbc
-int DAT_05b3ebbc;
+long Language;
 
 // GLOBAL: SADX 0x05b3ebc0
-float DAT_05b3ebc0;
+float fHitRate;
 
 // GLOBAL: SADX 0x05b3ebc4
-int DAT_05b3ebc4;
-
-// GLOBAL: SADX 0x05b3ebc8
-float DAT_05b3ebc8;
-
-// GLOBAL: SADX 0x05b3ebcc
-float DAT_05b3ebcc;
-
-// GLOBAL: SADX 0x05b3ebd0
-float DAT_05b3ebd0;
+long angGz;
 
 // GLOBAL: SADX 0x05b3ebd4
-int DAT_05b3ebd4;
+long slEnemyScore;
 
 // GLOBAL: SADX 0x05b3ebd8
-int DAT_05b3ebd8;
+long GameTimer;
 
 // GLOBAL: SADX 0x05b3ebdc
-int DAT_05b3ebdc;
+long angGx;
 
 // GLOBAL: SADX 0x05b3ebe0
-float DAT_05b3ebe0;
-
-// GLOBAL: SADX 0x05b3ebe4
-float DAT_05b3ebe4;
-
-// GLOBAL: SADX 0x05b3ebe8
-float DAT_05b3ebe8;
+struct NJS_POINT3 PosTemp0;
 
 // GLOBAL: SADX 0x05b3ebec
-float DAT_05b3ebec;
+struct NJS_POINT3 PosTemp1;
 
 // GLOBAL: SADX 0x05b3ebf8
-float DAT_05b3ebf8;
+struct NJS_POINT3 VecTemp1;
 
 // GLOBAL: SADX 0x05b3ec04
-unsigned long DAT_05b3ec04;
+long slTikalCall;
 
 // GLOBAL: SADX 0x05b3ec08
-unsigned long DAT_05b3ec08;
+unsigned long ulGlobalTimer;
 
 // GLOBAL: SADX 0x05b3ec0c
-float DAT_05b3ec0c;
-
-// GLOBAL: SADX 0x05b3ec10
-float DAT_05b3ec10;
-
-// GLOBAL: SADX 0x05b3ec14
-float DAT_05b3ec14;
+struct NJS_POINT3 VecTemp0;
 
 // GLOBAL: SADX 0x05b3ec18
-int DAT_05b3ec18;
+long slScore;
 
 // GLOBAL: SADX 0x05b40a40
 unsigned int DAT_05b40a40[2];
 
 // GLOBAL: SADX 0x05b40a48
-int DAT_05b40a48;
+int TldFlg;
 
 // GLOBAL: SADX 0x05b422ec
 int DAT_05b422ec;
@@ -6144,166 +5989,109 @@ unsigned int DAT_05b42414;
 char DAT_05b42418[0x104];
 
 // GLOBAL: SADX 0x05b42520
-struct task *DAT_05b42520;
+struct task *pFirstSaveTask;
 
 // GLOBAL: SADX 0x05b42524
-struct task *DAT_05b42524;
+struct task *CRCErrTp;
 
 // GLOBAL: SADX 0x05b42528
-void *DAT_05b42528;
+struct _LIST_DATA *listData;
 
 // GLOBAL: SADX 0x05b4252c
-unsigned char DAT_05b4252c;
+unsigned char CRCAlertFlag;
 
 // GLOBAL: SADX 0x05b42530
-struct task *DAT_05b42530;
+struct task *FileSelTp;
 
 // GLOBAL: SADX 0x05b42598
-long DAT_05b42598;
+long flagCameraNoUnderWater;
 
 // GLOBAL: SADX 0x05b4259c
 int DAT_05b4259c;
 
 // GLOBAL: SADX 0x05b425a0
-int DAT_05b425a0;
+long debug_disp_camera_timer;
 
 // GLOBAL: SADX 0x05b425c8
-int DAT_05b425c8;
+long CameraCurrentRingBuf;
 
 // GLOBAL: SADX 0x05b425cc
 struct NJS_CACTION *DAT_05b425cc;
 
 // GLOBAL: SADX 0x05b425d0
-NJS_POINT3 DAT_05b425d0[0x32];
+struct NJS_POINT3 CameraChaseBuffer[50];
 
 // GLOBAL: SADX 0x05b42828
-float DAT_05b42828;
-
-// GLOBAL: SADX 0x05b4282c
-float DAT_05b4282c;
-
-// GLOBAL: SADX 0x05b42860
-int DAT_05b42860;
+struct FCWRK fcwrk;
 
 // GLOBAL: SADX 0x05b42894
-unsigned long *DAT_05b42894;
+unsigned long *pNumCameraEntry;
 
 // GLOBAL: SADX 0x05b42898
-void *DAT_05b42898;
+struct _OBJ_CAMERAENTRY *pMiObjCameraEntry;
 
 // GLOBAL: SADX 0x05b4289c
-float DAT_05b4289c;
-
-// GLOBAL: SADX 0x05b428a0
-float DAT_05b428a0;
-
-// GLOBAL: SADX 0x05b428a4
-float DAT_05b428a4;
+struct NJS_POINT3 CameraInertia;
 
 // GLOBAL: SADX 0x05b428a8
-void *DAT_05b428a8;
+struct taskwk oldTaskWork;
 
 // GLOBAL: SADX 0x05b428e8
-int DAT_05b428e8;
+unsigned long eventReleaseTimer;
 
 // GLOBAL: SADX 0x05b428ec
-short DAT_05b428ec;
+short numCameraAdjust;
 
 // GLOBAL: SADX 0x05b42908
-float DAT_05b42908;
-
-// GLOBAL: SADX 0x05b4290c
-float DAT_05b4290c;
-
-// GLOBAL: SADX 0x05b42910
-float DAT_05b42910;
-
-// GLOBAL: SADX 0x05b42914
-float DAT_05b42914;
-
-// GLOBAL: SADX 0x05b42918
-float DAT_05b42918;
-
-// GLOBAL: SADX 0x05b4291c
-float DAT_05b4291c;
-
-// GLOBAL: SADX 0x05b42920
-struct Angle3 DAT_05b42920;
-
-// GLOBAL: SADX 0x05b4292c
-struct NJS_POINT3 *DAT_05b4292c;
-
-// GLOBAL: SADX 0x05b42930
-struct NJS_POINT3 *DAT_05b42930;
+struct CAM_ANYPARAM CamAnyParam;
 
 // GLOBAL: SADX 0x05b4293c
-float DAT_05b4293c;
+float fActionFrame;
 
 // GLOBAL: SADX 0x05b42940
-int DAT_05b42940;
-
-// GLOBAL: SADX 0x05b42948
-char DAT_05b42948;
-
-// GLOBAL: SADX 0x05b4294a
-short DAT_05b4294a;
-
-// GLOBAL: SADX 0x05b4294c
-char DAT_05b4294c;
-
-// GLOBAL: SADX 0x05b4294d
-char DAT_05b4294d;
-
-// GLOBAL: SADX 0x05b42950
-int DAT_05b42950;
-
-// GLOBAL: SADX 0x05b42954
-char DAT_05b42954;
-
-// GLOBAL: SADX 0x05b42958
-int DAT_05b42958;
+struct stCAMERABACKUPMI cameralevelbackupMi;
 
 // GLOBAL: SADX 0x05b4295c
-struct NJS_POINT3 DAT_05b4295c;
+struct NJS_POINT3 ___CameraInertia_last_pos;
 
 // GLOBAL: SADX 0x05b42968
-int DAT_05b42968;
+long view_angle;
 
 // GLOBAL: SADX 0x05b4296c
-void *DAT_05b4296c;
+unsigned long *pMiNumCameraEntry;
 
 // GLOBAL: SADX 0x05b42970
-struct taskwk *DAT_05b42970;
+struct taskwk *pTaskWorkEditor;
 
 // GLOBAL: SADX 0x05b42974
-struct _OBJ_CAMERAENTRY *DAT_05b42974;
+struct _OBJ_CAMERAENTRY *pObjCameraEntry;
 
 // GLOBAL: SADX 0x05b42978
-int DAT_05b42978;
+long start_camera_mode;
 
 // GLOBAL: SADX 0x05b4297c
-int DAT_05b4297c;
+long Player_stop_flag;
 
 // GLOBAL: SADX 0x05b42980
-struct NJS_POINT3 DAT_05b42980;
+struct NJS_POINT3 ___PlayerStatus_last_pos;
 
 // GLOBAL: SADX 0x05b4298c
-int *DAT_05b4298c;
+struct _OBJ_CAMERAADJUST *pObjCameraAdjust;
 
 // GLOBAL: SADX 0x05b42990
 int DAT_05b42990;
 
 // GLOBAL: SADX 0x05b42994
-int DAT_05b42994;
+long default_camera_adjust;
 
 // GLOBAL: SADX 0x05b42998
-short DAT_05b42998;
+short ssAct;
 
 // GLOBAL: SADX 0x05b4299c
-int DAT_05b4299c[1];
+struct _OBJ_CAMERAMODE *pObjCameraMode;
 
 // GLOBAL: SADX 0x05b429a0
-unsigned long DAT_05b429a0;
+unsigned long cameraTimer;
 
 // GLOBAL: SADX 0x05b429a4
 short DAT_05b429a4;
@@ -6336,28 +6124,28 @@ float DAT_05b429c0;
 int DAT_05b429c4;
 
 // GLOBAL: SADX 0x05b42a6c
-short DAT_05b42a6c;
+short ssStage;
 
 // GLOBAL: SADX 0x05b42a70
-short DAT_05b42a70;
+short numCameraMode;
 
 // GLOBAL: SADX 0x05b42a74
-int DAT_05b42a74;
+int free_camera_mode;
 
 // GLOBAL: SADX 0x05b42a78
 int DAT_05b42a78;
 
 // GLOBAL: SADX 0x05b42a7c
-struct taskwk *DAT_05b42a7c;
+struct taskwk *camera_twp;
 
 // GLOBAL: SADX 0x05b42a80
-int DAT_05b42a80;
+long perspective_value;
 
 // GLOBAL: SADX 0x05b42a84
-int DAT_05b42a84;
+long cameraready;
 
 // GLOBAL: SADX 0x05b42a88
-int DAT_05b42a88;
+long cubeColi;
 
 // GLOBAL: SADX 0x05b42a8c
 struct task *DAT_05b42a8c;
@@ -6366,115 +6154,85 @@ struct task *DAT_05b42a8c;
 int DAT_05b42a90;
 
 // GLOBAL: SADX 0x05b42a94
-unsigned char DAT_05b42a94;
+bool blMetalSonicChk;
 
 // GLOBAL: SADX 0x05b42a98
-struct NJS_POINT3 DAT_05b42a98[32];
+struct NJS_TEXNAME msgc_texname[32];
 
 // GLOBAL: SADX 0x05b42c1c
-char DAT_05b42c1c;
+char evMessageOn;
 
 // GLOBAL: SADX 0x05b42c1d
-signed char DAT_05b42c1d;
+char mainMessageFlag;
 
 // GLOBAL: SADX 0x05b42c24
-int DAT_05b42c24[4];
+struct MSGC *msgdispflag[4];
 
 // GLOBAL: SADX 0x05b42c34
-int DAT_05b42c34;
+unsigned char *pSOC_ascii24_fntE;
 
 // GLOBAL: SADX 0x05b42c38
-int DAT_05b42c38;
+unsigned char *pSOC_kanji24_fnt;
 
 // GLOBAL: SADX 0x05b42c40
-struct NJS_TEXLIST DAT_05b42c40[32];
+struct NJS_TEXLIST msgc_texlist[32];
 
 // GLOBAL: SADX 0x05b92e24
-int DAT_05b92e24;
+int msgc_texcnt;
 
 // GLOBAL: SADX 0x05b92e28
-int DAT_05b92e28;
-
-// GLOBAL: SADX 0x05b92e30
-unsigned char *DAT_05b92e30;
+int msgdispcnt;
 
 // GLOBAL: SADX 0x05b92e44
-int DAT_05b92e44;
-
-// GLOBAL: SADX 0x05b92e4c
-unsigned char DAT_05b92e4c;
-
-// GLOBAL: SADX 0x05b92e54
-unsigned char DAT_05b92e54;
-
-// GLOBAL: SADX 0x05b92e55
-unsigned char DAT_05b92e55;
-
-// GLOBAL: SADX 0x05b92e56
-unsigned char DAT_05b92e56;
+unsigned long SWDATAE[4];
 
 // GLOBAL: SADX 0x05b92ea0
 signed char DAT_05b92ea0;
 
 // GLOBAL: SADX 0x05b92eb8
-int DAT_05b92eb8;
-
-// GLOBAL: SADX 0x05b92ec8
-unsigned char DAT_05b92ec8[0x300];
+unsigned long swdatae[4];
 
 // GLOBAL: SADX 0x05b93248
-int DAT_05b93248;
+unsigned long per0on_mirror;
 
 // GLOBAL: SADX 0x05b93264
-struct PDS_PERIPHERAL *DAT_05b93264[4];
+struct PDS_PERIPHERAL *per[8];
 
 // GLOBAL: SADX 0x05b93284
-int DAT_05b93284;
-
-// GLOBAL: SADX 0x05b93288
-int DAT_05b93288;
-
-// GLOBAL: SADX 0x05b9328c
-int DAT_05b9328c;
-
-// GLOBAL: SADX 0x05b93290
-int DAT_05b93290;
-
-// GLOBAL: SADX 0x05b93294
-int DAT_05b93294;
+struct MOUSEMOVEDATA mousemovedata;
 
 // GLOBAL: SADX 0x05b932e8
-struct PDS_PERIPHERAL DAT_05b932e8[8];
+struct PDS_PERIPHERAL perG[8];
 
 // GLOBAL: SADX 0x05b93588
-int DAT_05b93588;
+int g_PadReadOnCounter;
 
 // GLOBAL: SADX 0x05b9358c
-char DAT_05b9358c;
+signed char softreset;
 
 // GLOBAL: SADX 0x05b935cc
-int DAT_05b935cc;
+int MouseMode;
 
 // GLOBAL: SADX 0x05b93710
-short DAT_05b93710;
+short ssPauseSelect;
 
 // GLOBAL: SADX 0x05b9d718
-unsigned short DAT_05b9d718;
+unsigned short usPlayer;
 
 // GLOBAL: SADX 0x05b9d71c
 short DAT_05b9d71c;
 
 // GLOBAL: SADX 0x05b9d720
-short DAT_05b9d720;
+short ssEntranceNumber;
 
 // GLOBAL: SADX 0x05b9d724
-short DAT_05b9d724;
+short ssStageNumber;
 
 // GLOBAL: SADX 0x05b9d728
-int DAT_05b9d728;
+int fadeout_flg;
 
 // GLOBAL: SADX 0x05b9d72c
-short DAT_05b9d72c;
+short ssLastActNumber;
 
 // GLOBAL: SADX 0x05b9d730
 short DAT_05b9d730;
@@ -6486,13 +6244,13 @@ short DAT_05b9d734;
 short DAT_05b9d738;
 
 // GLOBAL: SADX 0x05b9d73c
-short DAT_05b9d73c;
+short ssGameMode;
 
 // GLOBAL: SADX 0x05b9d740
-short DAT_05b9d740;
+short ssNumKilledPlayer;
 
 // GLOBAL: SADX 0x05b9d744
-short DAT_05b9d744;
+short ssActNumber;
 
 // GLOBAL: SADX 0x05b9d748
 short DAT_05b9d748;
@@ -6501,28 +6259,28 @@ short DAT_05b9d748;
 short DAT_05b9d76c;
 
 // GLOBAL: SADX 0x05b9d770
-short DAT_05b9d770;
+short ssNextActNumber;
 
 // GLOBAL: SADX 0x05b9d774
-short DAT_05b9d774;
+short ssGameModeChange;
 
 // GLOBAL: SADX 0x05b9d776
-unsigned char DAT_05b9d776;
+signed char palloop;
 
 // GLOBAL: SADX 0x05b9d778
-int DAT_05b9d778;
+struct GM_START_POSANG *pReturnPositionAngle;
 
 // GLOBAL: SADX 0x05b9d7dc
-struct NJS_ARGB DAT_05b9d7dc;
+struct NJS_ARGB matmatargb;
 
 // GLOBAL: SADX 0x05b9d7ec
 struct NJS_ARGB DAT_05b9d7ec;
 
 // GLOBAL: SADX 0x05b9d7fc
-float DAT_05b9d7fc;
+float guf32fonth;
 
 // GLOBAL: SADX 0x05b9d800
-struct GH_FONT_INFO DAT_05b9d800;
+struct GH_FONT_INFO ghCurFontInfo;
 
 // GLOBAL: SADX 0x05b9d828
 struct GH_FONT_INFO *DAT_05b9d828;
@@ -6531,70 +6289,70 @@ struct GH_FONT_INFO *DAT_05b9d828;
 float DAT_05b9d82c;
 
 // GLOBAL: SADX 0x05b9d834
-int DAT_05b9d834;
+int loop_const;
 
 // GLOBAL: SADX 0x05b9d838
-int DAT_05b9d838;
+int loop_count;
 
 // GLOBAL: SADX 0x05b9d83c
-int DAT_05b9d83c;
+int vsync_syoriOchi;
 
 // GLOBAL: SADX 0x05b9d840
-int DAT_05b9d840;
+int adva_loop_count;
 
 // GLOBAL: SADX 0x05b9d844
-int DAT_05b9d844;
+int vsync_const;
 
 // GLOBAL: SADX 0x05b9d848
-volatile int DAT_05b9d848;
+volatile int gu32loop_count;
 
 // GLOBAL: SADX 0x05b9d84c
-int DAT_05b9d84c;
+int loop_count_count;
 
 // GLOBAL: SADX 0x05b9d854
-int DAT_05b9d854;
+int vsync_syoriOchiTaisakuFlgRq;
 
 // GLOBAL: SADX 0x05b9d860
-float DAT_05b9d860[32][16];
+float matrix_buf[32][16];
 
 // GLOBAL: SADX 0x05b9e060
-int DAT_05b9e060;
+unsigned long _constant_attr_or_;
 
 // GLOBAL: SADX 0x05b9e064
-int DAT_05b9e064;
+unsigned long _control_3d_flag_;
 
 // GLOBAL: SADX 0x05b9e068
-int DAT_05b9e068;
+unsigned long _constant_attr_and_;
 
 // GLOBAL: SADX 0x05b9e0b0
-void (*DAT_05b9e0b0)();
+void (*___epilogfunc)();
 
 // GLOBAL: SADX 0x05b9e0b8
-int DAT_05b9e0b8;
+long IsChaoGarden;
 
 // GLOBAL: SADX 0x05b9e0bc
-short DAT_05b9e0bc;
+unsigned short ael_num0;
 
 // GLOBAL: SADX 0x05b9e4c0
-int DAT_05b9e4c0;
+long GrvDir;
 
 // GLOBAL: SADX 0x05b9e4c4
 unsigned short DAT_05b9e4c4;
 
 // GLOBAL: SADX 0x05b9e4c8
-unsigned short DAT_05b9e4c8;
+unsigned short item2_entry_num;
 
 // GLOBAL: SADX 0x05b9e4cc
-unsigned short DAT_05b9e4cc;
+unsigned short enemy_entry_num_pre;
 
 // GLOBAL: SADX 0x05b9e4d0
-int DAT_05b9e4d0;
+struct colaround around_ring_list_p1[385];
 
 // GLOBAL: SADX 0x05b9ecd8
 struct taskwk *DAT_05b9ecd8[16];
 
 // GLOBAL: SADX 0x05b9f2d8
-short DAT_05b9f2d8;
+unsigned short ael_num1;
 
 // GLOBAL: SADX 0x05b9f2dc
 unsigned short DAT_05b9f2dc;
@@ -6603,28 +6361,19 @@ unsigned short DAT_05b9f2dc;
 unsigned short DAT_05b9f320;
 
 // GLOBAL: SADX 0x05b9f324
-short DAT_05b9f324;
+unsigned short arl_num0;
 
 // GLOBAL: SADX 0x05b9f528
-int DAT_05b9f528;
+struct colaround around_enemy_list_p1[657];
 
 // GLOBAL: SADX 0x05ba0bb0
-int DAT_05ba0bb0[256];
+struct taskwk *DAT_05ba0bb0[16];
 
 // GLOBAL: SADX 0x05ba0bf0
-int DAT_05ba0bf0;
+struct colaround around_enemy_list_p0[657];
 
 // GLOBAL: SADX 0x05ba2478
-int DAT_05ba2478;
-
-// GLOBAL: SADX 0x05ba247c
-int DAT_05ba247c;
-
-// GLOBAL: SADX 0x05ba2480
-int DAT_05ba2480;
-
-// GLOBAL: SADX 0x05ba2484
-int DAT_05ba2484;
+struct CCL_SEARCH Search;
 
 // GLOBAL: SADX 0x05ba2488
 unsigned short DAT_05ba2488;
@@ -6636,466 +6385,208 @@ unsigned short DAT_05ba248c;
 struct taskwk *DAT_05ba2490[16];
 
 // GLOBAL: SADX 0x05ba2690
-unsigned short DAT_05ba2690;
+unsigned short enemy_entry_num;
 
 // GLOBAL: SADX 0x05ba2694
-unsigned short DAT_05ba2694;
+unsigned short chao_entry_num;
 
 // GLOBAL: SADX 0x05ba2698
-int DAT_05ba2698;
+struct colaround around_ring_list_p0[257];
 
 // GLOBAL: SADX 0x05ba2ea0
-short DAT_05ba2ea0;
+unsigned short arl_num1;
 
 // GLOBAL: SADX 0x05ba2ea4
-unsigned short DAT_05ba2ea4;
+unsigned short object2_entry_num;
 
 // GLOBAL: SADX 0x05ba2ea8
-unsigned short DAT_05ba2ea8;
+unsigned short enemy2_entry_num_pre;
 
 // GLOBAL: SADX 0x05ba2eac
-unsigned short DAT_05ba2eac;
+unsigned short enemy2_entry_num;
 
 // GLOBAL: SADX 0x05ba32b8
-int DAT_05ba32b8[8];
+void *pExecSave[8];
 
 // GLOBAL: SADX 0x05ba32e0
-long DAT_05ba32e0[4];
+long gMovableY[8];
 
 // GLOBAL: SADX 0x05ba3320
-char DAT_05ba3320[1];
+signed char PlayerHoldingItemID[8];
 
 // GLOBAL: SADX 0x05ba3328
-int DAT_05ba3328[8];
+struct motionwk2 *playermwp[8];
 
 // GLOBAL: SADX 0x05ba9348
-int DAT_05ba9348[8];
+struct playerwk *playerpwp[8];
 
 // GLOBAL: SADX 0x05baf368
-struct taskwk *DAT_05baf368[8];
+struct taskwk *playertwp[8];
 
 // GLOBAL: SADX 0x05baf388
-int DAT_05baf388[8];
+struct task *playertp[8];
 
 // GLOBAL: SADX 0x05baf3a8
-int DAT_05baf3a8[8];
+void *pDispSave[8];
 
 // GLOBAL: SADX 0x05baf4d0
-int DAT_05baf4d0[8];
+struct task *btp[8];
 
 // GLOBAL: SADX 0x05baf4f4
-void *DAT_05baf4f4;
+struct mhead *fmp;
 
 // GLOBAL: SADX 0x05baf4f8
-int DAT_05baf4f8[8];
+struct task *btp_Pre[8];
 
 // GLOBAL: SADX 0x05baf518
 struct task *DAT_05baf518;
 
-// GLOBAL: SADX 0x05baf51c
-void *DAT_05baf51c;
-
 // GLOBAL: SADX 0x05baf520
-void *DAT_05baf520;
+void *pExecute;
 
 // GLOBAL: SADX 0x05baf524
-void *DAT_05baf524;
+void *makethread;
 
 // GLOBAL: SADX 0x05baf538
-int DAT_05baf538;
+int plboss_type;
 
 // GLOBAL: SADX 0x05baf53c
-int DAT_05baf53c;
+int evfade;
 
 // GLOBAL: SADX 0x05baf540
-int DAT_05baf540;
+int seqReturnedValue;
 
 // GLOBAL: SADX 0x05baf544
-int DAT_05baf544;
+struct SEQ_SECTIONTBL *pCurSectionList;
 
 // GLOBAL: SADX 0x05baf548
-char DAT_05baf548[0x2b * 4];
-
-// GLOBAL: SADX 0x05baf54b
-char DAT_05baf54b;
-
-// GLOBAL: SADX 0x05baf56b
-char DAT_05baf56b[1];
-
-// GLOBAL: SADX 0x05baf56e
-char DAT_05baf56e;
-
-// GLOBAL: SADX 0x05baf5c1
-char DAT_05baf5c1;
-
-// GLOBAL: SADX 0x05baf5c4
-char DAT_05baf5c4;
-
-// GLOBAL: SADX 0x05baf5ec
-char DAT_05baf5ec;
-
-// GLOBAL: SADX 0x05baf622
-char DAT_05baf622;
-
-// GLOBAL: SADX 0x05baf66d
-char DAT_05baf66d;
-
-// GLOBAL: SADX 0x05baf678
-char DAT_05baf678;
-
-// GLOBAL: SADX 0x05baf6b8
-char DAT_05baf6b8;
-
-// GLOBAL: SADX 0x05baf6ba
-short DAT_05baf6ba;
-
-// GLOBAL: SADX 0x05baf6bc
-short DAT_05baf6bc;
-
-// GLOBAL: SADX 0x05baf6be
-short DAT_05baf6be;
-
-// GLOBAL: SADX 0x05baf6c0
-unsigned short DAT_05baf6c0;
+char flgCompletedActionStage[8][43];
 
 // GLOBAL: SADX 0x05baf900
-signed char DAT_05baf900[0x200];
+char evExecFlag[512];
 
 // GLOBAL: SADX 0x05bafb00
-unsigned char DAT_05bafb00[1];
-
-// GLOBAL: SADX 0x05bafb25
-unsigned char DAT_05bafb25;
-
-// GLOBAL: SADX 0x05bafb2b
-unsigned char DAT_05bafb2b;
-
-// GLOBAL: SADX 0x05bafb41
-unsigned char DAT_05bafb41;
-
-// GLOBAL: SADX 0x05bafb42
-unsigned char DAT_05bafb42;
-
-// GLOBAL: SADX 0x05bafb43
-unsigned char DAT_05bafb43;
-
-// GLOBAL: SADX 0x05bafb44
-unsigned char DAT_05bafb44;
-
-// GLOBAL: SADX 0x05bafb45
-unsigned char DAT_05bafb45;
-
-// GLOBAL: SADX 0x05bafb46
-unsigned char DAT_05bafb46;
-
-// GLOBAL: SADX 0x05bafb48
-unsigned char DAT_05bafb48;
-
-// GLOBAL: SADX 0x05bafb49
-unsigned char DAT_05bafb49;
-
-// GLOBAL: SADX 0x05bafb4a
-unsigned char DAT_05bafb4a;
-
-// GLOBAL: SADX 0x05bafb4b
-unsigned char DAT_05bafb4b;
-
-// GLOBAL: SADX 0x05bafb4c
-unsigned char DAT_05bafb4c;
-
-// GLOBAL: SADX 0x05bafb4d
-unsigned char DAT_05bafb4d;
-
-// GLOBAL: SADX 0x05bafb80
-unsigned char DAT_05bafb80;
-
-// GLOBAL: SADX 0x05bafb81
-unsigned char DAT_05bafb81;
-
-// GLOBAL: SADX 0x05bafb83
-char DAT_05bafb83;
-
-// GLOBAL: SADX 0x05bafb84
-char DAT_05bafb84;
-
-// GLOBAL: SADX 0x05bafb86
-unsigned char DAT_05bafb86;
-
-// GLOBAL: SADX 0x05bafb8a
-unsigned char DAT_05bafb8a;
-
-// GLOBAL: SADX 0x05bafb8d
-char DAT_05bafb8d;
-
-// GLOBAL: SADX 0x05bafb90
-unsigned char DAT_05bafb90;
-
-// GLOBAL: SADX 0x05bafb91
-unsigned char DAT_05bafb91;
-
-// GLOBAL: SADX 0x05bafb94
-unsigned char DAT_05bafb94;
-
-// GLOBAL: SADX 0x05bafb96
-unsigned char DAT_05bafb96;
-
-// GLOBAL: SADX 0x05bafb9d
-unsigned char DAT_05bafb9d;
-
-// GLOBAL: SADX 0x05bafba3
-unsigned char DAT_05bafba3;
-
-// GLOBAL: SADX 0x05bafbc0
-unsigned char DAT_05bafbc0;
-
-// GLOBAL: SADX 0x05bafbc1
-unsigned char DAT_05bafbc1;
-
-// GLOBAL: SADX 0x05bafbc2
-unsigned char DAT_05bafbc2;
-
-// GLOBAL: SADX 0x05bafbc8
-unsigned char DAT_05bafbc8;
-
-// GLOBAL: SADX 0x05bafbcf
-unsigned char DAT_05bafbcf;
-
-// GLOBAL: SADX 0x05bafbd0
-unsigned char DAT_05bafbd0;
-
-// GLOBAL: SADX 0x05bafbd3
-unsigned char DAT_05bafbd3;
-
-// GLOBAL: SADX 0x05bafbd5
-unsigned char DAT_05bafbd5;
-
-// GLOBAL: SADX 0x05bafbde
-unsigned char DAT_05bafbde;
-
-// GLOBAL: SADX 0x05bafc01
-unsigned char DAT_05bafc01;
-
-// GLOBAL: SADX 0x05bafc02
-unsigned char DAT_05bafc02;
-
-// GLOBAL: SADX 0x05bafc06
-unsigned char DAT_05bafc06;
-
-// GLOBAL: SADX 0x05bafc0b
-unsigned char DAT_05bafc0b;
-
-// GLOBAL: SADX 0x05bafc0c
-unsigned char DAT_05bafc0c;
-
-// GLOBAL: SADX 0x05bafc0d
-unsigned char DAT_05bafc0d;
-
-// GLOBAL: SADX 0x05bafc11
-unsigned char DAT_05bafc11;
-
-// GLOBAL: SADX 0x05bafc18
-unsigned char DAT_05bafc18;
-
-// GLOBAL: SADX 0x05bafc1d
-unsigned char DAT_05bafc1d;
-
-// GLOBAL: SADX 0x05bafc2a
-unsigned char DAT_05bafc2a;
-
-// GLOBAL: SADX 0x05bafc2b
-unsigned char DAT_05bafc2b;
-
-// GLOBAL: SADX 0x05bafc40
-unsigned char DAT_05bafc40;
-
-// GLOBAL: SADX 0x05bafc41
-unsigned char DAT_05bafc41;
-
-// GLOBAL: SADX 0x05bafc45
-unsigned char DAT_05bafc45;
-
-// GLOBAL: SADX 0x05bafc49
-unsigned char DAT_05bafc49;
-
-// GLOBAL: SADX 0x05bafc4a
-unsigned char DAT_05bafc4a;
-
-// GLOBAL: SADX 0x05bafc50
-unsigned char DAT_05bafc50;
-
-// GLOBAL: SADX 0x05bafc55
-unsigned char DAT_05bafc55;
-
-// GLOBAL: SADX 0x05bafc80
-unsigned char DAT_05bafc80;
-
-// GLOBAL: SADX 0x05bafc84
-unsigned char DAT_05bafc84;
-
-// GLOBAL: SADX 0x05bafc87
-unsigned char DAT_05bafc87;
-
-// GLOBAL: SADX 0x05bafc88
-unsigned char DAT_05bafc88;
-
-// GLOBAL: SADX 0x05bafc89
-unsigned char DAT_05bafc89;
-
-// GLOBAL: SADX 0x05bafc90
-unsigned char DAT_05bafc90;
-
-// GLOBAL: SADX 0x05bafc92
-unsigned char DAT_05bafc92;
-
-// GLOBAL: SADX 0x05bafc96
-unsigned char DAT_05bafc96;
-
-// GLOBAL: SADX 0x05bafc99
-unsigned char DAT_05bafc99;
-
-// GLOBAL: SADX 0x05bafcc0
-unsigned char DAT_05bafcc0;
-
-// GLOBAL: SADX 0x05bafcc1
-unsigned char DAT_05bafcc1;
-
-// GLOBAL: SADX 0x05bafcc3
-unsigned char DAT_05bafcc3;
-
-// GLOBAL: SADX 0x05bafcc8
-unsigned char DAT_05bafcc8;
-
-// GLOBAL: SADX 0x05bafcc9
-unsigned char DAT_05bafcc9;
-
-// GLOBAL: SADX 0x05bafccc
-unsigned char DAT_05bafccc;
-
-// GLOBAL: SADX 0x05bafcd4
-unsigned char DAT_05bafcd4;
-
-// GLOBAL: SADX 0x05bafce4
-unsigned char DAT_05bafce4;
+unsigned char seqVars[512];
 
 // GLOBAL: SADX 0x05bafd08
-int DAT_05bafd08;
+int evno;
 
 // GLOBAL: SADX 0x05bafd0c
-char DAT_05bafd0c[8];
+signed char scPlayableFlag[8];
 
 // GLOBAL: SADX 0x05bafd18
-short DAT_05bafd18;
+short ssSceneNo;
 
 // GLOBAL: SADX 0x05bafd1c
 struct BOSSPLAYER_CREATE_PARAM DAT_05bafd1c;
 
 // GLOBAL: SADX 0x05bafd4c
-int DAT_05bafd4c;
+struct SEQ_SECTION *pCurSection;
 
 // GLOBAL: SADX 0x05bb00a8
-unsigned char DAT_05bb00a8;
+unsigned char flgPlayingSuperSonic;
 
 // GLOBAL: SADX 0x05bb00a9
-unsigned char DAT_05bb00a9;
+unsigned char gu8flgPlayingMetalSonic;
 
 // GLOBAL: SADX 0x05bb00b4
-int DAT_05bb00b4;
+int SerifStat;
 
 // GLOBAL: SADX 0x05bb00b8
-int DAT_05bb00b8;
+int BgmStat;
 
 // GLOBAL: SADX 0x05bb00bc
-unsigned char DAT_05bb00bc;
+unsigned char JinglePlayingFlag;
 
 // GLOBAL: SADX 0x05bb00c0
-struct task *DAT_05bb00c0;
+struct task *ADXtaskP;
 
 // GLOBAL: SADX 0x05bb00d8
-void *DAT_05bb00d8;
+struct CL_ObjInfo cl_oblist[256];
 
 // GLOBAL: SADX 0x05bb5620
-void *DAT_05bb5620;
+struct CL_PolyInfo cl_pilistr[16384];
 
 // GLOBAL: SADX 0x05cb5620
-int DAT_05cb5620;
+struct CL_ObjInfo *ds_link_b_class_0;
 
 // GLOBAL: SADX 0x05cb5624
-int DAT_05cb5624;
+struct CL_ObjInfo *ds_link_b_free;
 
 // GLOBAL: SADX 0x05cb5628
-int DAT_05cb5628;
+struct CL_PolyInfo *ds_link_c_free;
 
 // GLOBAL: SADX 0x05cb562c
-int DAT_05cb562c;
+long allobjflg;
 
 // GLOBAL: SADX 0x05cb5630
-unsigned char DAT_05cb5630[256];
+unsigned char boolMobileLandObject[256];
 
 // GLOBAL: SADX 0x05cb5730
-short DAT_05cb5730;
+short numMobileEntry;
 
 // GLOBAL: SADX 0x05cb7938
-int DAT_05cb7938;
+struct _OBJ_LANDTABLE *pObjLandTable;
 
 // GLOBAL: SADX 0x05cb793c
 int DAT_05cb793c;
 
 // GLOBAL: SADX 0x05cba940
-short DAT_05cba940;
+short numLandCollList;
 
 // GLOBAL: SADX 0x05cba944
 float DAT_05cba944;
 
 // GLOBAL: SADX 0x05cbaf48
-short DAT_05cbaf48;
+short numDisplayEntry;
 
 // GLOBAL: SADX 0x05cbaf4c
-int DAT_05cbaf4c;
+struct taskwk *pLandTaskWork;
 
 // GLOBAL: SADX 0x05cbbb50
-struct obj DAT_05cbbb50[256];
+struct obj objMobileLandObject[256];
 
 // GLOBAL: SADX 0x05cbef54
-int DAT_05cbef54;
+long ri_landcoll_nmb;
 
 // GLOBAL: SADX 0x05cbef58
-int DAT_05cbef58;
+long ri_landentry_nmb;
 
 // GLOBAL: SADX 0x05cbef5c
-char DAT_05cbef5c;
+signed char ssLandStage;
 
 // GLOBAL: SADX 0x05cbef5d
-char DAT_05cbef5d;
+signed char ssLandAct;
 
 // GLOBAL: SADX 0x05cbef64
-int DAT_05cbef64;
+int MaskBlock;
 
 // GLOBAL: SADX 0x05cbef80
-char DAT_05cbef80[121];
+struct EXTRA extra_list[1];
 
 // GLOBAL: SADX 0x05cbeff9
-unsigned char DAT_05cbeff9;
+signed char WarpFlag;
 
 // GLOBAL: SADX 0x05cbeffb
-unsigned char DAT_05cbeffb;
+unsigned char nbExtra;
 
 // GLOBAL: SADX 0x05cbf194
-int DAT_05cbf194;
+struct _al_status *warp_status;
 
 // GLOBAL: SADX 0x05cc25a4
-struct task *DAT_05cc25a4;
+struct obj *pObjectForDrawing;
 
 // GLOBAL: SADX 0x05cc25a8
-int DAT_05cc25a8;
+struct obj *pNewObjectForDrawing;
 
 // GLOBAL: SADX 0x05cc25b0
-struct NJS_TEXLIST *DAT_05cc25b0[1];
+struct NJS_TEXLIST *pTexlistSpecial[64];
 
 // GLOBAL: SADX 0x05cc26b0
-struct NJS_TEXNAME DAT_05cc26b0[300];
+struct NJS_TEXNAME texname_tex[300];
 
 // GLOBAL: SADX 0x05cc34c0
-struct NJS_TEXLIST *DAT_05cc34c0[5];
+struct NJS_TEXLIST *pTexlist_fixed[32];
 
 // GLOBAL: SADX 0x05cc3540
 struct NJS_TEXLIST *DAT_05cc3540[5];
@@ -7119,115 +6610,88 @@ int DAT_05cc356c;
 unsigned char DAT_05cc3570;
 
 // GLOBAL: SADX 0x05cc3574
-int DAT_05cc3574;
+int GB_vmsdisable;
 
 // GLOBAL: SADX 0x05cc3620
-int DAT_05cc3620;
+int GB_playnum;
 
 // GLOBAL: SADX 0x05cc3624
-int DAT_05cc3624;
+int GB_activeport;
 
 // GLOBAL: SADX 0x05cc3628
-int DAT_05cc3628;
+long now_saving;
 
 // GLOBAL: SADX 0x05cc3631
-unsigned char DAT_05cc3631;
+unsigned char SaveReady;
 
 // GLOBAL: SADX 0x05cc3636
-unsigned char DAT_05cc3636;
+unsigned char SaveCount;
 
-// GLOBAL: SADX 0x05cc3b18
-int DAT_05cc3b18;
+// GLOBAL: SADX 0x05cc3b14
+struct NJS_MODEL *h_list[2];
 
-// GLOBAL: SADX 0x05cc3fe0
-int DAT_05cc3fe0;
-
-// GLOBAL: SADX 0x05cc3ff0
-int DAT_05cc3ff0;
-
-// GLOBAL: SADX 0x05cc4000
-int DAT_05cc4000;
-
-// GLOBAL: SADX 0x05cc4010
-int DAT_05cc4010;
-
-// GLOBAL: SADX 0x05cc4020
-int DAT_05cc4020;
+// GLOBAL: SADX 0x05cc3cc0
+struct PL_ACTION big_action[105];
 
 // GLOBAL: SADX 0x05cc43a0
-char DAT_05cc43a0;
+signed char e102_se_flag;
 
 // GLOBAL: SADX 0x05cc43a1
-unsigned char DAT_05cc43a1;
+signed char e102_timeover_check_flag;
 
 // GLOBAL: SADX 0x05cc43a4
-void *DAT_05cc43a4;
+struct E102WK *e102_work_ptr;
 
 // GLOBAL: SADX 0x05cc44b8
-unsigned char DAT_05cc44b8;
+signed char timeover_flag;
 
 // GLOBAL: SADX 0x05cc4f38
-int DAT_05cc4f38;
+unsigned long hammer_count;
 
-// GLOBAL: SADX 0x05cc54ae
-unsigned short DAT_05cc54ae;
+// GLOBAL: SADX 0x05cc4f48
+struct PL_ACTION amy_action[102];
 
-// GLOBAL: SADX 0x05cc603c
-int DAT_05cc603c;
+// GLOBAL: SADX 0x05cc6038
+struct NJS_MODEL *headmdl_list[3];
 
-// GLOBAL: SADX 0x05cc6040
-int DAT_05cc6040;
+// GLOBAL: SADX 0x05cc6050
+struct PL_ACTION knuckles_action[115];
 
-// GLOBAL: SADX 0x05cc62c0
-int DAT_05cc62c0;
-
-// GLOBAL: SADX 0x05cc62d0
-int DAT_05cc62d0;
-
-// GLOBAL: SADX 0x05cc63b6
-unsigned short DAT_05cc63b6;
-
-// GLOBAL: SADX 0x05cc63c6
-unsigned short DAT_05cc63c6;
-
-// GLOBAL: SADX 0x05cc63d6
-unsigned short DAT_05cc63d6;
-
-// GLOBAL: SADX 0x05cc7fe8
-int DAT_05cc7fe8;
-
-// GLOBAL: SADX 0x05cc7ff8
-int DAT_05cc7ff8;
+// GLOBAL: SADX 0x05cc7b38
+struct PL_ACTION sonic_action[147];
 
 // GLOBAL: SADX 0x05cc8660
-struct _OBJ_ITEMTABLE *DAT_05cc8660;
+struct _OBJ_ITEMTABLE *pObjItemTable;
 
 // GLOBAL: SADX 0x05cc8664
-int DAT_05cc8664;
+struct _OBJ_EDITTABLE *pObjEditTable;
 
 // GLOBAL: SADX 0x05cc8668
-char DAT_05cc8668;
+signed char ssItemAct;
 
 // GLOBAL: SADX 0x05cc8669
-char DAT_05cc8669;
+signed char ssItemStage;
 
 // GLOBAL: SADX 0x05cc866c
-short DAT_05cc866c;
+short numStatusEntry;
 
 // GLOBAL: SADX 0x05cc8670
-int DAT_05cc8670;
+unsigned long *pNumEditEntry;
 
 // GLOBAL: SADX 0x05cc8674
-int DAT_05cc8674;
+struct _OBJ_EDITENTRY *___objEditEntry;
 
 // GLOBAL: SADX 0x05cc867a
 short DAT_05cc867a[256];
 
 // GLOBAL: SADX 0x05ccc678
-int DAT_05ccc678;
+long boolStageAdvanced;
 
 // GLOBAL: SADX 0x05ccc67c
-int DAT_05ccc67c;
+long boolOneShot;
+
+// GLOBAL: SADX 0x05ccc680
+short RecCondObj[9][7];
 
 // GLOBAL: SADX 0x05ccca0c
 int DAT_05ccca0c;
@@ -7236,43 +6700,28 @@ int DAT_05ccca0c;
 long DAT_05ccca10;
 
 // GLOBAL: SADX 0x05ccca18
-struct SAVE_DATA DAT_05ccca18;
+struct SAVE_DATA SaveData[3];
 
 // GLOBAL: SADX 0x05ccda98
-int DAT_05ccda98;
+long slComboScore;
 
 // GLOBAL: SADX 0x05ccdaa0
-int DAT_05ccdaa0;
-
-// GLOBAL: SADX 0x05ccdaa4
-int DAT_05ccdaa4;
-
-// GLOBAL: SADX 0x05ccdaa8
-int DAT_05ccdaa8;
-
-// GLOBAL: SADX 0x05ccdaac
-int DAT_05ccdaac;
-
-// GLOBAL: SADX 0x05ccdab0
-int DAT_05ccdab0;
-
-// GLOBAL: SADX 0x05ccdab4
-int DAT_05ccdab4;
+struct MOGURA_SCORE MoguraScore[3];
 
 // GLOBAL: SADX 0x05ccdab8
-int DAT_05ccdab8;
+long slComboTimer;
 
 // GLOBAL: SADX 0x05ccdac8
-struct task *DAT_05ccdac8;
+struct hook_list *hook_list_p;
 
 // GLOBAL: SADX 0x05ccdacc
-struct task *DAT_05ccdacc;
+struct hook_list *hooking_list_p;
 
 // GLOBAL: SADX 0x05ccdad0
-char DAT_05ccdad0;
+signed char ccsi_mode;
 
 // GLOBAL: SADX 0x05ccdad1
-char DAT_05ccdad1;
+signed char ccsi_flag;
 
 // GLOBAL: SADX 0x05ccdad4
 float DAT_05ccdad4;
@@ -7284,13 +6733,13 @@ float DAT_05ccdad8;
 float DAT_05ccdadc;
 
 // GLOBAL: SADX 0x05ccdaec
-float DAT_05ccdaec;
+float param_disp_p_min;
 
 // GLOBAL: SADX 0x05ccdafc
-int DAT_05ccdafc;
+long sonic_p2c_check;
 
 // GLOBAL: SADX 0x05ccdb04
-float DAT_05ccdb04;
+float adjust_point;
 
 // GLOBAL: SADX 0x05ccdb08
 int DAT_05ccdb08;
@@ -7299,37 +6748,28 @@ int DAT_05ccdb08;
 float DAT_05ccdb14;
 
 // GLOBAL: SADX 0x05ccdb18
-struct NJS_POINT3 DAT_05ccdb18;
+struct NJS_POINT3 chaoscam_camspd_lim;
 
 // GLOBAL: SADX 0x05ccdb24
-float DAT_05ccdb24;
+float air_pos;
 
 // GLOBAL: SADX 0x05ccdb30
 float DAT_05ccdb30;
 
 // GLOBAL: SADX 0x05ccdb34
-float DAT_05ccdb34;
-
-// GLOBAL: SADX 0x05ccdb38
-float DAT_05ccdb38;
-
-// GLOBAL: SADX 0x05ccdb3c
-float DAT_05ccdb3c;
+struct NJS_POINT3 CamPathCam2Core_Pos;
 
 // GLOBAL: SADX 0x05ccdb40
 float DAT_05ccdb40;
 
 // GLOBAL: SADX 0x05ccdb44
-struct NJS_POINT3 DAT_05ccdb44;
+struct NJS_POINT3 sonic_camera_save_pos;
 
 // GLOBAL: SADX 0x05ccdb50
-int DAT_05ccdb50;
+long ashland_LR_flag;
 
 // GLOBAL: SADX 0x05ccdb54
-long DAT_05ccdb54;
-
-// GLOBAL: SADX 0x05ccdb58
-long DAT_05ccdb58;
+struct Angle3 angle_c2p;
 
 // GLOBAL: SADX 0x05ccdb64
 int DAT_05ccdb64;
@@ -7338,70 +6778,49 @@ int DAT_05ccdb64;
 float DAT_05ccdb68;
 
 // GLOBAL: SADX 0x05ccdb6c
-int DAT_05ccdb6c;
+long ccsi_roll_angle;
 
 // GLOBAL: SADX 0x05ccdb7c
-struct Angle3 DAT_05ccdb7c;
+struct Angle3 chaoscam_angspd_lim;
 
 // GLOBAL: SADX 0x05ccdb8c
-struct Angle3 DAT_05ccdb8c;
+struct Angle3 chaoscam_angacc_lim;
 
 // GLOBAL: SADX 0x05ccdb9c
-long DAT_05ccdb9c;
-
-// GLOBAL: SADX 0x05ccdba0
-long DAT_05ccdba0;
+struct Angle3 screen_in_ang;
 
 // GLOBAL: SADX 0x05ccdbb4
-float DAT_05ccdbb4;
-
-// GLOBAL: SADX 0x05ccdbb8
-float DAT_05ccdbb8;
-
-// GLOBAL: SADX 0x05ccdbbc
-float DAT_05ccdbbc;
+struct NJS_POINT3 ccsi_camera_tgtpos;
 
 // GLOBAL: SADX 0x05ccdbc0
-struct NJS_POINT3 *DAT_05ccdbc0;
+struct NJS_POINT3 *pCamTgtLinePos;
 
 // GLOBAL: SADX 0x05ccdbcc
 int DAT_05ccdbcc;
 
 // GLOBAL: SADX 0x05ccdbd0
-int DAT_05ccdbd0;
+long CamPathCam2Core_AliveFlag;
 
 // GLOBAL: SADX 0x05ccdbd8
-int DAT_05ccdbd8;
+long sonic_rotate_timer;
 
 // GLOBAL: SADX 0x05ccdbdc
 struct taskwk *DAT_05ccdbdc;
 
 // GLOBAL: SADX 0x05ccdbe0
-int DAT_05ccdbe0;
+long Cart_demo_flag;
 
 // GLOBAL: SADX 0x05ccdbe4
-int DAT_05ccdbe4;
+long param_steady_center;
 
 // GLOBAL: SADX 0x05ccdbe8
-float DAT_05ccdbe8;
-
-// GLOBAL: SADX 0x05ccdbec
-float DAT_05ccdbec;
-
-// GLOBAL: SADX 0x05ccdbf0
-float DAT_05ccdbf0;
+struct NJS_POINT3 cart_save_tgt;
 
 // GLOBAL: SADX 0x05ccdbf8
-float DAT_05ccdbf8;
-
-// GLOBAL: SADX 0x05ccdbfc
-float DAT_05ccdbfc;
-
-// GLOBAL: SADX 0x05ccdc00
-float DAT_05ccdc00;
+struct NJS_POINT3 chaoscam_tgtpos_ofs;
 
 // GLOBAL: SADX 0x05ccdc04
-int DAT_05ccdc04;
+long param_center_x_ang;
 
 // GLOBAL: SADX 0x05ccdc08
 float DAT_05ccdc08;
@@ -7410,139 +6829,124 @@ float DAT_05ccdc08;
 float DAT_05ccdc0c;
 
 // GLOBAL: SADX 0x05ccdc10
-int DAT_05ccdc10;
-
-// GLOBAL: SADX 0x05ccdc14
-int DAT_05ccdc14;
-
-// GLOBAL: SADX 0x05ccdc18
-int DAT_05ccdc18;
+struct Angle3 CamPathCam2Core_Angle;
 
 // GLOBAL: SADX 0x05ccdc28
-char DAT_05ccdc28;
+signed char camera_local_path_switch;
 
 // GLOBAL: SADX 0x05ccdd28
-int DAT_05ccdd28;
-
-// GLOBAL: SADX 0x05ccdd34
-struct NJS_POINT3 DAT_05ccdd34;
-
-// GLOBAL: SADX 0x05ccdd40
-struct Angle3 DAT_05ccdd40;
+struct EV_CAMERA_W evCameraW;
 
 // GLOBAL: SADX 0x05ccddf4
-int DAT_05ccddf4;
+struct EVINFO2 *DAT_05ccddf4;
 
 // GLOBAL: SADX 0x05ccddf8
-int DAT_05ccddf8;
+struct EVTABLE2 *evTable;
 
 // GLOBAL: SADX 0x05ccddfc
-unsigned char DAT_05ccddfc;
+unsigned char cameraTest;
 
 // GLOBAL: SADX 0x05ccddfd
-char DAT_05ccddfd;
+unsigned char eventNum;
 
 // GLOBAL: SADX 0x05ccddfe
-char DAT_05ccddfe;
+unsigned char padRecord;
 
 // GLOBAL: SADX 0x05ccde00
-int DAT_05ccde00;
-
-// GLOBAL: SADX 0x05ccde08
-int DAT_05ccde08;
+struct EVINFO2 evInfo;
 
 // GLOBAL: SADX 0x05ccde0c
-int DAT_05ccde0c;
+struct EVINFO2 *canselEvent;
 
 // GLOBAL: SADX 0x05ccde10
-int DAT_05ccde10;
+int canselcansel;
 
 // GLOBAL: SADX 0x05ccde14
-int DAT_05ccde14;
+int canselcanseltimer;
 
 // GLOBAL: SADX 0x05ccde18
-int DAT_05ccde18;
+struct TEX_PVMTABLE *EVReleaseTable;
 
 // GLOBAL: SADX 0x05ccde20
-int DAT_05ccde20;
+long hint_adx_status;
 
 // GLOBAL: SADX 0x05ccde24
-int DAT_05ccde24;
+signed char *mes_status_out_p_now;
 
 // GLOBAL: SADX 0x05ccde28
-long DAT_05ccde28;
+long message_time;
 
 // GLOBAL: SADX 0x05ccde2c
-signed char *DAT_05ccde2c;
+signed char *mes_status_out_p;
 
 // GLOBAL: SADX 0x05ccde30
-int DAT_05ccde30;
+struct MSGC DAT_05ccde30;
 
 // GLOBAL: SADX 0x05ccde78
-int DAT_05ccde78;
+long message_status;
 
 // GLOBAL: SADX 0x05ccde7c
-const struct HintMessageTable *DAT_05ccde7c = 0;
+const struct HintMessageTable *hint_message_tbl = 0;
 
 // GLOBAL: SADX 0x05ccde80
-const struct NpcMessageTable *DAT_05ccde80 = 0;
+const struct NpcMessageTable *npc_message_tbl = 0;
 
 // GLOBAL: SADX 0x05ccde84
-int DAT_05ccde84;
+long window_open;
 
 // GLOBAL: SADX 0x05ccde88
-int DAT_05ccde88;
+long hint_message_break;
 
 // GLOBAL: SADX 0x05ccde90
-short DAT_05ccde90;
+short ssEditorStatus;
 
 // GLOBAL: SADX 0x05ccde94
-short DAT_05ccde94;
+short ssMiEditorStatus;
 
 // GLOBAL: SADX 0x05ccdeb0
-struct task *DAT_05ccdeb0;
+struct task *StartBgmTask_p;
 
 // GLOBAL: SADX 0x05ccdebc
 void *DAT_05ccdebc;
 
 // GLOBAL: SADX 0x05ccdec0
-int DAT_05ccdec0;
+struct MSGC DAT_05ccdec0;
 
 // GLOBAL: SADX 0x05ccdf08
-char DAT_05ccdf08;
+unsigned char gu8GGFlag;
 
 // GLOBAL: SADX 0x05cced10
-unsigned long DAT_05cced10;
+unsigned long matctr;
 
 // GLOBAL: SADX 0x05cced18
-float DAT_05cced18[64];
+NJS_MATRIX DAT_05cced18[0x80];
 
 // GLOBAL: SADX 0x05cd0d18
 float DAT_05cd0d18;
 
 // GLOBAL: SADX 0x05cd0f18
-int DAT_05cd0f18;
+int sl_timer;
 
 // GLOBAL: SADX 0x05cd0f1c
 int DAT_05cd0f1c;
 
 // GLOBAL: SADX 0x05cd0f24
-int DAT_05cd0f24;
+int GB_demomode;
 
 // GLOBAL: SADX 0x05cd0f28
-int DAT_05cd0f28;
+int GB_demoevent;
 
 // GLOBAL: SADX 0x05cd0f2c
-int DAT_05cd0f2c;
+int GB_endflag;
 
 // GLOBAL: SADX 0x05cd0f30
-struct SAVE_DATA DAT_05cd0f30;
+struct SAVE_DATA SAVDAT;
 
 // GLOBAL: SADX 0x05cd14d4
-int DAT_05cd14d4;
+int pause_flg;
 
 // GLOBAL: SADX 0x05cd14e0
-unsigned char DAT_05cd14e0;
+struct ADVERTISE_WORK AdvertiseWork;
 
 // GLOBAL: SADX 0x05cd14e1
 unsigned char DAT_05cd14e1;
@@ -7569,55 +6973,52 @@ unsigned char DAT_05cd14ec;
 unsigned char DAT_05cd14ed;
 
 // GLOBAL: SADX 0x05cd14f4
-int DAT_05cd14f4;
+int NpcMilesStandByFlag;
 
 // GLOBAL: SADX 0x05cd14f8
-int DAT_05cd14f8;
+struct task *pNpcMilesTask;
 
 // GLOBAL: SADX 0x05cd14fc
-int DAT_05cd14fc;
+int BossPlayerResultFlag;
 
 // GLOBAL: SADX 0x05cd2588
-int DAT_05cd2588;
+int FadeFlag;
 
 // GLOBAL: SADX 0x05cd258c
 float DAT_05cd258c;
 
-// GLOBAL: SADX 0x05cd259c
-float DAT_05cd259c;
+// GLOBAL: SADX 0x05cd2590
+struct NJS_TEXTURE_VTX ghPvrVertex[4];
 
-// GLOBAL: SADX 0x05cd25a0
-float DAT_05cd25a0;
-
-// GLOBAL: SADX 0x05cd25a4
-long DAT_05cd25a4[20];
+// GLOBAL: SADX 0x05cd25f0
+int PvrAlphaFlag;
 
 // GLOBAL: SADX 0x05cd25f4
-unsigned long DAT_05cd25f4;
+unsigned long FadeColor;
 
 // GLOBAL: SADX 0x05cd25f8
-long DAT_05cd25f8;
+unsigned long PvrBaseColor;
 
 // GLOBAL: SADX 0x05cd25fc
-int DAT_05cd25fc;
+long PvrInitFlag;
 
 // GLOBAL: SADX 0x05cd2600
-struct task *DAT_05cd2600;
+struct task *DialogTp;
 
 // GLOBAL: SADX 0x05cd2604
-unsigned char DAT_05cd2604;
+unsigned char D_CanselFlag;
 
 // GLOBAL: SADX 0x05cd265c
-int DAT_05cd265c;
+long f_shadow;
 
 // GLOBAL: SADX 0x05cd2660
-Magic::RenderCore::Texture* DAT_05cd2660;
+Magic::RenderCore::Texture* g_BGOnTex;
 
 // GLOBAL: SADX 0x05cd2664
-struct NJS_TEXLIST DAT_05cd2664;
+struct NJS_TEXLIST texlist_mission;
 
 // GLOBAL: SADX 0x05cd2700
-Magic::RenderCore::Texture* DAT_05cd2700;
+Magic::RenderCore::Texture* g_GameTex;
 
 // GLOBAL: SADX 0x05cd2704
 Magic::RenderCore::Texture* DAT_05cd2704;
@@ -7626,130 +7027,124 @@ Magic::RenderCore::Texture* DAT_05cd2704;
 Magic::RenderCore::Texture* DAT_05cd2708;
 
 // GLOBAL: SADX 0x05cd2710
-Magic::RenderCore::Texture* DAT_05cd2710;
+Magic::RenderCore::Texture* g_GameTutoTex1;
 
 // GLOBAL: SADX 0x05cd2714
-Magic::RenderCore::Texture* DAT_05cd2714;
+Magic::RenderCore::Texture* g_GameTutoTex2;
 
 // GLOBAL: SADX 0x05cd2718
-Magic::RenderCore::Texture* DAT_05cd2718;
+Magic::RenderCore::Texture* g_GameTutoTex3;
 
 // GLOBAL: SADX 0x05cd271c
-Magic::RenderCore::Texture* DAT_05cd271c;
+Magic::RenderCore::Texture* g_GameTutoTex4;
 
 // GLOBAL: SADX 0x05cd2720
-Magic::RenderCore::Texture* DAT_05cd2720;
+Magic::RenderCore::Texture* g_GameTutoTex5;
 
 // GLOBAL: SADX 0x05cd2724
-Magic::RenderCore::Texture* DAT_05cd2724;
+Magic::RenderCore::Texture* g_GameTutoTex6;
 
 // GLOBAL: SADX 0x05cd2728
-Magic::RenderCore::Texture* DAT_05cd2728;
+Magic::RenderCore::Texture* g_GameTutoTex7;
 
 // GLOBAL: SADX 0x05cd272c
-Magic::RenderCore::Texture* DAT_05cd272c;
+Magic::RenderCore::Texture* g_GameTutoTex8;
 
 // GLOBAL: SADX 0x05cd2730
-Magic::RenderCore::Texture* DAT_05cd2730;
+Magic::RenderCore::Texture* g_GameTutoTex9;
 
 // GLOBAL: SADX 0x05cd273c
-struct ButtonInfo* DAT_05cd273c;
+struct ButtonInfo *texinfo;
 
 // GLOBAL: SADX 0x05cd2740
-Magic::RenderCore::Texture* DAT_05cd2740;
+Magic::RenderCore::Texture* g_PauseTipsTex;
 
 // GLOBAL: SADX 0x05cd2744
-Magic::RenderCore::Texture* DAT_05cd2744;
+Magic::RenderCore::Texture* g_MenuTipsTex2;
 
 // GLOBAL: SADX 0x05cd2748
-Magic::RenderCore::Texture* DAT_05cd2748;
+Magic::RenderCore::Texture* g_PauseTipsTex2;
 
 // GLOBAL: SADX 0x05cd274c
-Magic::RenderCore::Texture *DAT_05cd274c;
+Magic::RenderCore::Texture *g_GameCreditsBGTex;
 
 // GLOBAL: SADX 0x05cd2750
-Magic::RenderCore::Texture *DAT_05cd2750;
+Magic::RenderCore::Texture *g_GameLogoTex;
 
 // GLOBAL: SADX 0x05cd2754
-Magic::RenderCore::Texture *DAT_05cd2754;
+Magic::RenderCore::Texture *g_CreditsBKTex;
 
 // GLOBAL: SADX 0x05cd2758
-Magic::RenderCore::Texture* DAT_05cd2758;
+Magic::RenderCore::Texture* g_GameDemoTex;
 
 // GLOBAL: SADX 0x05cd275c
-Magic::RenderCore::Texture* DAT_05cd275c;
+Magic::RenderCore::Texture* g_LoadingTipOnTex;
 
 // GLOBAL: SADX 0x05cd2764
-unsigned char DAT_05cd2764;
+bool blNoFriendsOn;
 
 // GLOBAL: SADX 0x05cd2765
-unsigned char DAT_05cd2765;
+bool g_bWildOperationOn;
 
 // GLOBAL: SADX 0x05cd2766
-bool DAT_05cd2766;
+bool g_bShowCursorOn;
 
 // GLOBAL: SADX 0x05cd2767
 unsigned char DAT_05cd2767;
 
 // GLOBAL: SADX 0x05cd2768
-int DAT_05cd2768;
+int OverAllOn;
 
 // GLOBAL: SADX 0x05cd276c
-int DAT_05cd276c;
+int FriendAllOn;
 
 // GLOBAL: SADX 0x05cd2770
-int DAT_05cd2770;
+int MyScoreAllOn;
 
 // GLOBAL: SADX 0x05cd2774
-int DAT_05cd2774;
+int GetMyScoreOn;
 
 // GLOBAL: SADX 0x05cd277c
-int DAT_05cd277c;
+int g_ShowTimeOn;
 
 // GLOBAL: SADX 0x05cd2780
-int DAT_05cd2780;
+unsigned int BackAlphaGame;
 
 // GLOBAL: SADX 0x05cd2784
-unsigned char DAT_05cd2784;
+unsigned char LBOnMode;
 
 // GLOBAL: SADX 0x05cd2785
-unsigned char DAT_05cd2785;
+unsigned char LBOnWDRnk;
 
 // GLOBAL: SADX 0x05cd2786
-unsigned char DAT_05cd2786;
+unsigned char MapMode;
 
 // GLOBAL: SADX 0x05cd2788
-Magic::RenderCore::Texture* DAT_05cd2788;
+Magic::RenderCore::Texture* g_LBOnInfoTex;
 
 // GLOBAL: SADX 0x05cd278c
-Magic::RenderCore::Texture* DAT_05cd278c;
+Magic::RenderCore::Texture* g_LBOnTitleTex;
 
 // GLOBAL: SADX 0x05cd2790
-int DAT_05cd2790;
+int OnSelected;
 
 // GLOBAL: SADX 0x05cd2794
-int DAT_05cd2794;
+int firstRankOn;
 
 // GLOBAL: SADX 0x05cd2798
-int DAT_05cd2798;
+int lastRankOn;
 
 // GLOBAL: SADX 0x05cd279c
-int DAT_05cd279c;
+int GetMyFriendOn;
 
 // GLOBAL: SADX 0x05cd27e8
-unsigned char DAT_05cd27e8;
+bool g_bUsePreMode;
 
 // GLOBAL: SADX 0x05cd27ec
-int DAT_05cd27ec;
+int g_preMode;
 
 // GLOBAL: SADX 0x05cd27f0
-int DAT_05cd27f0;
-
-// GLOBAL: SADX 0x05cd2824
-float DAT_05cd2824;
-
-// GLOBAL: SADX 0x05cd2854
-float DAT_05cd2854;
+int g_howToPlayPlayerID;
 
 // GLOBAL: SADX 0x05cd2858
 Angle DAT_05cd2858;
@@ -7760,152 +7155,119 @@ int DAT_05cd285c;
 // GLOBAL: SADX 0x05cd2860
 int DAT_05cd2860;
 
-// GLOBAL: SADX 0x05cd2864
-int DAT_05cd2864;
-
-// GLOBAL: SADX 0x05cd2868
-int DAT_05cd2868;
-
-// GLOBAL: SADX 0x05cd2878
-struct task* DAT_05cd2878;
-
-// GLOBAL: SADX 0x05cd287c
-int DAT_05cd287c;
-
-// GLOBAL: SADX 0x05cd2880
-int DAT_05cd2880[13];
-
-// GLOBAL: SADX 0x05cd28b8
-struct MSGC DAT_05cd28b8;
-
-// GLOBAL: SADX 0x05cd2900
-int DAT_05cd2900;
-
-// GLOBAL: SADX 0x05cd2904
-int DAT_05cd2904;
-
-// GLOBAL: SADX 0x05cd2908
-int DAT_05cd2908;
-
 // GLOBAL: SADX 0x05cd290c
-unsigned char DAT_05cd290c[48];
+unsigned char SwitchFlg[48];
 
 // GLOBAL: SADX 0x05cd2948
-int DAT_05cd2948[8];
+struct _OBJ_EDITTABLE *objEditTable[8];
 
 // GLOBAL: SADX 0x05cd2968
-int DAT_05cd2968;
+unsigned long Sakana_Num;
 
 // GLOBAL: SADX 0x05cd296c
-unsigned short DAT_05cd296c;
+unsigned short Big_Fish_Flag;
 
 // GLOBAL: SADX 0x05cd2970
-int DAT_05cd2970;
+long Big_Sakana_Weight_Limit;
 
 // GLOBAL: SADX 0x05cd2974
-float DAT_05cd2974;
+float reel_tension_add;
 
 // GLOBAL: SADX 0x05cd2978
-int DAT_05cd2978;
+struct task *Big_Fish_Ptr;
 
 // GLOBAL: SADX 0x05cd297c
-int DAT_05cd297c;
+long Big_Fishing_Timer;
 
 // GLOBAL: SADX 0x05cd2980
-void *DAT_05cd2980;
+struct task *Big_Lure_Ptr;
 
 // GLOBAL: SADX 0x05cd2984
-float DAT_05cd2984;
-
-// GLOBAL: SADX 0x05cd2988
-float DAT_05cd2988;
-
-// GLOBAL: SADX 0x05cd298c
-float DAT_05cd298c;
+struct NJS_POINT3 big_item_pos;
 
 // GLOBAL: SADX 0x05cd2990
-int DAT_05cd2990;
+long Big_Sakana_Weight;
 
 // GLOBAL: SADX 0x05cd2994
-int DAT_05cd2994;
+long Big_Sakana_Kind_High;
 
 // GLOBAL: SADX 0x05cd299c
-short DAT_05cd299c;
+short Big_Sakana_Weight_High;
 
 // GLOBAL: SADX 0x05cd29a0
-float DAT_05cd29a0;
+float water_level;
 
 // GLOBAL: SADX 0x05cd29a4
-float DAT_05cd29a4;
+float reel_length;
 
 // GLOBAL: SADX 0x05cd29a8
-float DAT_05cd29a8;
+float reel_length_d;
 
 // GLOBAL: SADX 0x05cd29ac
-float DAT_05cd29ac;
+float reel_tension;
 
 // GLOBAL: SADX 0x05cd29b0
-float DAT_05cd29b0;
+float reel_tension_aim;
 
 // GLOBAL: SADX 0x05cd29b4
-int DAT_05cd29b4;
+long reel_angle;
 
 // GLOBAL: SADX 0x05cd29bc
-struct obj DAT_05cd29bc[4];
+struct obj *lure_kind[5];
 
 // GLOBAL: SADX 0x05cd3014
 struct PDS_VIBPARAM *DAT_05cd3014;
 
 // GLOBAL: SADX 0x05cd4078
-int DAT_05cd4078;
+int lig_curGjPaletteNo___;
 
 // GLOBAL: SADX 0x05cd4080
-char DAT_05cd4080[24612];
+unsigned long LSPAL_0[10][512];
 
 // GLOBAL: SADX 0x05cda0a4
-unsigned char DAT_05cda0a4;
+char gc_draw_mode;
 
 // GLOBAL: SADX 0x05cda0b9
-unsigned char DAT_05cda0b9;
+unsigned char ucWait;
 
 // GLOBAL: SADX 0x05cda0bc
-unsigned long DAT_05cda0bc;
+union NJS_COLOR coloroffset;
 
 // GLOBAL: SADX 0x05cda0c0
-unsigned short DAT_05cda0c0;
+unsigned short usFadeLevel;
 
 // GLOBAL: SADX 0x05cda0c3
-unsigned char DAT_05cda0c3;
+unsigned char usMainFadeStatus;
 
 // GLOBAL: SADX 0x05cda0c4
-unsigned char DAT_05cda0c4;
+signed char scSelectedCharacter;
 
 // GLOBAL: SADX 0x05cda0c5
-unsigned char DAT_05cda0c5;
+signed char scSelectedStage;
 
 // GLOBAL: SADX 0x05cda0c6
-char DAT_05cda0c6;
+signed char scSelectedSequence;
 
 // GLOBAL: SADX 0x05cda0c7
 unsigned char DAT_05cda0c7;
 
 // GLOBAL: SADX 0x05cda0c8
-int DAT_05cda0c8;
+long slArrowTimer;
 
 // GLOBAL: SADX 0x05cda0cc
 struct NJS_POINT3 DAT_05cda0cc;
 
 // GLOBAL: SADX 0x05cda0d8
-int DAT_05cda0d8;
+int read_already;
 
 // GLOBAL: SADX 0x05cda0dc
-int DAT_05cda0dc;
+struct task *prstp;
 
 // GLOBAL: SADX 0x05cda0e0
-float DAT_05cda0e0;
+float sfTitleContrast;
 
 // GLOBAL: SADX 0x05cda0e4
-int DAT_05cda0e4;
+int tlFade;
 
 // GLOBAL: SADX 0x05cda0e8
 int DAT_05cda0e8;
@@ -7914,136 +7276,106 @@ int DAT_05cda0e8;
 int DAT_05cda0ec;
 
 // GLOBAL: SADX 0x05cda0f0
-float DAT_05cda0f0[6];
+float csel_rate[6];
 
 // GLOBAL: SADX 0x05cda108
-int DAT_05cda108;
+int entry_first;
 
 // GLOBAL: SADX 0x05cda10c
 int DAT_05cda10c;
 
 // GLOBAL: SADX 0x05cda110
-int DAT_05cda110;
+int flg_white;
 
 // GLOBAL: SADX 0x05cda118
-unsigned char DAT_05cda118;
+unsigned char AvaLoadingMode;
 
 // GLOBAL: SADX 0x05cda154
-int DAT_05cda154;
+long movie_num;
 
 // GLOBAL: SADX 0x05cda158
-short DAT_05cda158;
+short DemoDataPtrMax;
 
 // GLOBAL: SADX 0x05cda15c
-short DAT_05cda15c;
+short DemoDataPtrNum;
 
 // GLOBAL: SADX 0x05cda160
-int DAT_05cda160;
+unsigned long LastSwData;
 
 // GLOBAL: SADX 0x05cda164
-int DAT_05cda164;
+struct sDemoChk *DemoChkPtr;
 
 // GLOBAL: SADX 0x05cda168
-int DAT_05cda168;
+long DemoFlag;
 
 // GLOBAL: SADX 0x05cda16c
-int DAT_05cda16c;
+long DemoType;
 
 // GLOBAL: SADX 0x05cda170
-int DAT_05cda170;
+long DemoPause;
 
 // GLOBAL: SADX 0x05cda174
-int DAT_05cda174;
+long DemoStage;
 
 // GLOBAL: SADX 0x05cda178
-int DAT_05cda178;
-
-// GLOBAL: SADX 0x05cda180
-short DAT_05cda180;
+struct sDemoData *DemoDataPtr;
 
 // GLOBAL: SADX 0x05cda184
-short DAT_05cda184;
+short PlayableCharacterNumber;
 
 // GLOBAL: SADX 0x05cda188
-void *DAT_05cda188;
+char *AlertMsgBuf;
 
 // GLOBAL: SADX 0x05cda18c
-struct task *DAT_05cda18c;
+struct task *SeqTp;
 
 // GLOBAL: SADX 0x05cda190
-unsigned char DAT_05cda190;
-
-// GLOBAL: SADX 0x05cda191
-unsigned char DAT_05cda191;
+struct AvaCmnPrmT AvaCmnPrm;
 
 // GLOBAL: SADX 0x05cda194
-struct task *DAT_05cda194;
+struct task *AdvaBgmTp;
 
 // GLOBAL: SADX 0x05cda198
-struct task *DAT_05cda198;
+struct task *AdvaSerifuTp;
 
 // GLOBAL: SADX 0x05cda19c
-struct task *DAT_05cda19c;
+struct task *TitleNewTp;
 
 // GLOBAL: SADX 0x05cda1a8
-unsigned char DAT_05cda1a8;
+bool g_bWaitForEnterGame;
 
 // GLOBAL: SADX 0x05cda1ac
 int DAT_05cda1ac;
 
 // GLOBAL: SADX 0x05cda1b0
-struct _OBJ_CAMERAENTRYTABLE *DAT_05cda1b0[8];
+struct _OBJ_CAMERAENTRYTABLE *objCameraEntryTable[8];
 
 // GLOBAL: SADX 0x05cda1d0
-int DAT_05cda1d0;
+int g_ThreadQueueTail;
 
 // GLOBAL: SADX 0x05cda1d4
-int DAT_05cda1d4;
+int g_ThreadQueueHead;
 
 // GLOBAL: SADX 0x05cda1d8
-char DAT_05cda1d8[0x200000];
+char threadAlloc[0x200000];
 
 // GLOBAL: SADX 0x05eda1d8
-void *DAT_05eda1d8;
+struct thread *cThread;
 
 // GLOBAL: SADX 0x05eda1dc
-void *DAT_05eda1dc;
-
-// GLOBAL: SADX 0x05eda1e0
-void *DAT_05eda1e0;
+struct thread baseThread;
 
 // GLOBAL: SADX 0x05eda200
-int DAT_05eda200[16];
+struct thread *g_ThreadQueue[16];
 
 // GLOBAL: SADX 0x05eda248
-void *DAT_05eda248;
+struct OBJECT_SAVEPOINT_DATA *savepoint_data;
 
 // GLOBAL: SADX 0x05eda24e
 unsigned char DAT_05eda24e;
 
 // GLOBAL: SADX 0x05eda24f
 unsigned char DAT_05eda24f;
-
-// GLOBAL: SADX 0x05eda270
-float DAT_05eda270;
-
-// GLOBAL: SADX 0x05eda274
-float DAT_05eda274;
-
-// GLOBAL: SADX 0x05eda278
-float DAT_05eda278;
-
-// GLOBAL: SADX 0x05eda27c
-float DAT_05eda27c;
-
-// GLOBAL: SADX 0x05eda280
-float DAT_05eda280;
-
-// GLOBAL: SADX 0x05eda284
-float DAT_05eda284;
-
-// GLOBAL: SADX 0x05eda288
-int DAT_05eda288;
 
 // GLOBAL: SADX 0x05eda290
 int DAT_05eda290[0x60];
@@ -8094,13 +7426,13 @@ struct task *DAT_05edbc84;
 int DAT_05edbc88;
 
 // GLOBAL: SADX 0x05edbc8c
-int DAT_05edbc8c;
+unsigned long sp_free_task_number;
 
 // GLOBAL: SADX 0x05edbc90
 struct NJS_SPRITE DAT_05edbc90;
 
 // GLOBAL: SADX 0x05edbcb0
-int DAT_05edbcb0;
+unsigned long sp_task_drawn_number;
 
 // GLOBAL: SADX 0x05edbcb4
 struct sp_task *DAT_05edbcb4;
@@ -8109,7 +7441,7 @@ struct sp_task *DAT_05edbcb4;
 struct sp_link *DAT_05edbcb8;
 
 // GLOBAL: SADX 0x05edbcbc
-int DAT_05edbcbc;
+unsigned long sp_link_number;
 
 // GLOBAL: SADX 0x05edbcc0
 struct sp_task *DAT_05edbcc0;
@@ -8118,88 +7450,64 @@ struct sp_task *DAT_05edbcc0;
 unsigned long DAT_05edbcc4;
 
 // GLOBAL: SADX 0x05edbcc8
-float DAT_05edbcc8;
+float sp_zoffset;
 
 // GLOBAL: SADX 0x05edbcfc
-unsigned long DAT_05edbcfc;
+int colli_timer;
 
 // GLOBAL: SADX 0x05edbd00
-float DAT_05edbd00;
+float AnalogRatio_High;
 
 // GLOBAL: SADX 0x05edbd04
-int DAT_05edbd04;
+long MRaceStageNumber;
 
 // GLOBAL: SADX 0x05edbd08
-float DAT_05edbd08;
+float MobleMaxSpeed;
 
 // GLOBAL: SADX 0x05edbd0c
-int DAT_05edbd0c;
+struct sMRacePath *PathTbl_Sonic;
 
 // GLOBAL: SADX 0x05edbd78
 float DAT_05edbd78;
 
 // GLOBAL: SADX 0x05edbd7c
-int DAT_05edbd7c;
+struct sMRacePath *PathTbl_Miles;
 
 // GLOBAL: SADX 0x05edbd80
-char DAT_05edbd80[0x24];
+struct sParabola SonicPaboBuff;
 
 // GLOBAL: SADX 0x05edbdac
-int DAT_05edbdac;
+long MRaceResult;
 
 // GLOBAL: SADX 0x05edbdb0
-float DAT_05edbdb0;
-
-// GLOBAL: SADX 0x05edbdb4
-float DAT_05edbdb4;
-
-// GLOBAL: SADX 0x05edbdbc
-float DAT_05edbdbc;
-
-// GLOBAL: SADX 0x05edbdc0
-float DAT_05edbdc0;
-
-// GLOBAL: SADX 0x05edbdc8
-int DAT_05edbdc8;
-
-// GLOBAL: SADX 0x05edbdcc
-int DAT_05edbdcc;
+struct NJS_SPRITE Spr_MRaceDisp;
 
 // GLOBAL: SADX 0x05edbdd0
-int DAT_05edbdd0;
+long MRaceLevel;
 
 // GLOBAL: SADX 0x05edbde0
-int DAT_05edbde0;
+long set_flag;
 
 // GLOBAL: SADX 0x05edbde4
-int DAT_05edbde4;
+struct task *releasebox_task_p;
 
 // GLOBAL: SADX 0x05edbe48
-int DAT_05edbe48[10];
+struct task *jumppanel_tp_list[10];
 
 // GLOBAL: SADX 0x05edbe70
-struct task *DAT_05edbe70;
+unsigned char PlayerEnableAch[8];
 
 // GLOBAL: SADX 0x05edbe78
-long DAT_05edbe78;
+int gPlayableWait;
 
 // GLOBAL: SADX 0x05edbe80
-float DAT_05edbe80;
+float explosion_r;
 
 // GLOBAL: SADX 0x05edbe84
-struct NJS_MODEL *DAT_05edbe84;
+struct OBJECT_ITEMBOX_AIR_DATA *itembox_air_data;
 
 // GLOBAL: SADX 0x05edbe88
-int DAT_05edbe88;
-
-// GLOBAL: SADX 0x05edbe8c
-int DAT_05edbe8c;
-
-// GLOBAL: SADX 0x05edbe90
-int DAT_05edbe90;
-
-// GLOBAL: SADX 0x05edbe94
-char DAT_05edbe94[64];
+struct ITEM_MANAGER manager_data;
 
 // GLOBAL: SADX 0x05edbfd4
 float DAT_05edbfd4;
@@ -8211,43 +7519,40 @@ float DAT_05edbfd8;
 float DAT_05edbfdc;
 
 // GLOBAL: SADX 0x05edbfe0
-int DAT_05edbfe0;
+long RandomRingNum;
 
 // GLOBAL: SADX 0x05edc100
-unsigned char DAT_05edc100;
+unsigned char dynamite_num;
 
 // GLOBAL: SADX 0x05edc104
-int DAT_05edc104[10];
+struct taskwk *RocketTaskWorkBuff[10];
 
 // GLOBAL: SADX 0x05edc12c
-struct task *DAT_05edc12c;
+struct task *pTask_Particle;
 
 // GLOBAL: SADX 0x05edc134
-int DAT_05edc134;
+struct task *addsecnew_tp;
 
 // GLOBAL: SADX 0x05edc138
-int DAT_05edc138;
-
-// GLOBAL: SADX 0x05edc418
-unsigned char DAT_05edc418;
+int e102_time_add_tp_cnt;
 
 // GLOBAL: SADX 0x05edc419
-unsigned char DAT_05edc419;
+signed char boss_life;
 
 // GLOBAL: SADX 0x05edc424
-float DAT_05edc424;
+float boss_life_f;
 
 // GLOBAL: SADX 0x05edc428
-int DAT_05edc428;
+struct task *er_tp;
 
 // GLOBAL: SADX 0x05edc458
-unsigned long DAT_05edc458;
+struct task *dcantp;
 
 // GLOBAL: SADX 0x05edc45c
-char DAT_05edc45c[1];
+struct amyhndlstr amyhndlstatus;
 
 // GLOBAL: SADX 0x05edc4d0
-unsigned long DAT_05edc4d0;
+struct htsystemstr htss;
 
 // GLOBAL: SADX 0x05edcbb0
 unsigned long DAT_05edcbb0;
@@ -8256,7 +7561,7 @@ unsigned long DAT_05edcbb0;
 unsigned long DAT_05edcbb4;
 
 // GLOBAL: SADX 0x05edcc38
-struct task *DAT_05edcc38;
+struct task *windtp;
 
 // GLOBAL: SADX 0x05edcc3c
 struct NJS_SPRITE DAT_05edcc3c;
@@ -8274,40 +7579,40 @@ struct NJS_SPRITE DAT_05edcc80;
 int DAT_05edcca0;
 
 // GLOBAL: SADX 0x05edd128
-struct _OBJ_CAMERAPARAM *DAT_05edd128;
+struct taskwk *chaostwp;
 
 // GLOBAL: SADX 0x05edd131
-unsigned char DAT_05edd131;
+signed char chaos_oldmode;
 
 // GLOBAL: SADX 0x05edd133
-unsigned char DAT_05edd133;
+signed char chaos_nextmode;
 
 // GLOBAL: SADX 0x05edd134
-struct PL_ACTION *DAT_05edd134;
+struct chaoswk *chaosbwp;
 
 // GLOBAL: SADX 0x05edd138
-struct bosswk *DAT_05edd138;
+struct CHAOS_PARAM *chaosparam;
 
 // GLOBAL: SADX 0x05edd13c
-unsigned char DAT_05edd13c;
+signed char chaos_reqmode;
 
 // GLOBAL: SADX 0x05edd13e
-char DAT_05edd13e;
+signed char bossmtn_flag;
 
 // GLOBAL: SADX 0x05edd13f
-unsigned char DAT_05edd13f;
+signed char chaos_event_flag;
 
 // GLOBAL: SADX 0x05edd140
-unsigned char DAT_05edd140;
+signed char chaos_event_exit_flag;
 
 // GLOBAL: SADX 0x05edd144
-float DAT_05edd144;
+float walk_dist;
 
 // GLOBAL: SADX 0x05edd2a0
-int DAT_05edd2a0;
+unsigned long item_kind;
 
 // GLOBAL: SADX 0x05edd2a4
-unsigned char DAT_05edd2a4;
+char inWaterSw;
 
 // GLOBAL: SADX 0x05edd2d8
 int DAT_05edd2d8;
@@ -8316,43 +7621,25 @@ int DAT_05edd2d8;
 char DAT_05edd2e0[0x400];
 
 // GLOBAL: SADX 0x05edd6e0
-int DAT_05edd6e0;
+struct OBJECT_LEVELUPITEM_DATA *levelupitem_data;
 
 // GLOBAL: SADX 0x05edd6e4
-int DAT_05edd6e4;
-
-// GLOBAL: SADX 0x05edd778
-struct task *DAT_05edd778;
-
-// GLOBAL: SADX 0x05edd77c
-struct task *DAT_05edd77c;
-
-// GLOBAL: SADX 0x05edd784
-struct task *DAT_05edd784;
-
-// GLOBAL: SADX 0x05edd7bc
-struct task *DAT_05edd7bc;
+long Ruar_Level;
 
 // GLOBAL: SADX 0x05edd820
-unsigned char DAT_05edd820;
+unsigned char ControlMode;
 
 // GLOBAL: SADX 0x05edd821
-unsigned char DAT_05edd821;
-
-// GLOBAL: SADX 0x05edd830
-int DAT_05edd830;
+unsigned char StaffMode;
 
 // GLOBAL: SADX 0x05edd854
-float DAT_05edd854;
+float lineX;
 
 // GLOBAL: SADX 0x05edd858
-float DAT_05edd858;
-
-// GLOBAL: SADX 0x05edd870
-struct task *DAT_05edd870;
+float LinePic;
 
 // GLOBAL: SADX 0x05edd874
-void *DAT_05edd874;
+Magic::RenderCore::Texture *UC_MenuBackTex;
 
 // GLOBAL: SADX 0x05edd884
 Magic::RenderCore::Texture *DAT_05edd884;
@@ -8364,82 +7651,79 @@ struct task *DAT_05edd888;
 Magic::RenderCore::Texture *DAT_05edd88c;
 
 // GLOBAL: SADX 0x05edd898
-Magic::RenderCore::Texture *DAT_05edd898;
-
-// GLOBAL: SADX 0x05edd89c
-struct task *DAT_05edd89c;
+Magic::RenderCore::Texture *UTG_MenuBackTex;
 
 // GLOBAL: SADX 0x05edd8a0
-Magic::RenderCore::Texture *DAT_05edd8a0;
+Magic::RenderCore::Texture *UTG_MenuBackTex2;
 
 // GLOBAL: SADX 0x05edd91c
 struct task *DAT_05edd91c;
 
 // GLOBAL: SADX 0x05edd928
-float DAT_05edd928;
+float intX;
 
 // GLOBAL: SADX 0x05edd92c
-unsigned char DAT_05edd92c;
+bool blLBGet;
 
 // GLOBAL: SADX 0x05edd92e
-unsigned char DAT_05edd92e;
+bool g_bWildOperation;
 
 // GLOBAL: SADX 0x05edd92f
-bool DAT_05edd92f;
+bool g_bShowCursor;
 
 // GLOBAL: SADX 0x05edd930
-int DAT_05edd930;
+int OverAll;
 
 // GLOBAL: SADX 0x05edd934
-int DAT_05edd934;
+int FriendAll;
 
 // GLOBAL: SADX 0x05edd938
-int DAT_05edd938;
+int MyScoreAll;
 
 // GLOBAL: SADX 0x05edd93c
-int DAT_05edd93c;
+int g_ShowTime;
 
 // GLOBAL: SADX 0x05edd940
-unsigned char DAT_05edd940;
+unsigned char LBMode;
 
 // GLOBAL: SADX 0x05edd941
-unsigned char DAT_05edd941;
+unsigned char LBWDRnk;
 
 // GLOBAL: SADX 0x05edd942
-unsigned char DAT_05edd942;
+unsigned char LBSLRnk;
 
 // GLOBAL: SADX 0x05edd943
-unsigned char DAT_05edd943;
+bool GetFriendFirst;
 
 // GLOBAL: SADX 0x05edd944
-Magic::RenderCore::Texture *DAT_05edd944;
+Magic::RenderCore::Texture *LB_MenuBackTex;
 
 // GLOBAL: SADX 0x05edd948
-Magic::RenderCore::Texture *DAT_05edd948;
+Magic::RenderCore::Texture *g_BGTex;
 
 // GLOBAL: SADX 0x05edd94c
-Magic::RenderCore::Texture *DAT_05edd94c;
+Magic::RenderCore::Texture *g_LBInfoTex;
 
 // GLOBAL: SADX 0x05edd950
-Magic::RenderCore::Texture *DAT_05edd950;
+Magic::RenderCore::Texture *g_LBTitleTex;
 
 // GLOBAL: SADX 0x05edd954
-Magic::RenderCore::Texture *DAT_05edd954;
+Magic::RenderCore::Texture *g_LoadingTipTex;
 
 // GLOBAL: SADX 0x05edd958
-int DAT_05edd958;
+int GetMyScore;
 
 // GLOBAL: SADX 0x05edd95c
-int DAT_05edd95c;
+int GetMyFriend;
 
 // GLOBAL: SADX 0x05edd964
-int DAT_05edd964;
+int Selected;
 
 // GLOBAL: SADX 0x05edd968
-int DAT_05edd968;
+int firstRank;
 
 // GLOBAL: SADX 0x05edd96c
-int DAT_05edd96c;
+int lastRank;
 
 // GLOBAL: SADX 0x05edd990
 struct task *DAT_05edd990;
@@ -8448,13 +7732,13 @@ struct task *DAT_05edd990;
 struct task *DAT_05edd9a0;
 
 // GLOBAL: SADX 0x05edd9a4
-struct task *DAT_05edd9a4;
+struct task *InetDemoTp;
 
 // GLOBAL: SADX 0x05edd9ac
-struct task *DAT_05edd9ac;
+struct task *EmblemViewTp;
 
 // GLOBAL: SADX 0x05edd9b0
-struct task *DAT_05edd9b0;
+struct task *MiniGameSelTp;
 
 // GLOBAL: SADX 0x05edd9b4
 struct task *DAT_05edd9b4;
@@ -8466,52 +7750,37 @@ struct task *DAT_05edd9b8;
 struct task *DAT_05edd9bc;
 
 // GLOBAL: SADX 0x05edd9c0
-struct task *DAT_05edd9c0;
+struct task *TrialActSelTp;
 
 // GLOBAL: SADX 0x05edd9c4
-struct task *DAT_05edd9c4;
+struct task *ChSelTp;
 
 // GLOBAL: SADX 0x05edecac
 struct NJS_POINT3 DAT_05edecac;
 
 // GLOBAL: SADX 0x05edecd4
-float DAT_05edecd4;
+float damage_rate;
 
 // GLOBAL: SADX 0x05edece8
-short DAT_05edece8;
-
-// GLOBAL: SADX 0x05edecec
-short DAT_05edecec;
-
-// GLOBAL: SADX 0x05edecee
-short DAT_05edecee;
-
-// GLOBAL: SADX 0x05edecfc
-float DAT_05edecfc;
-
-// GLOBAL: SADX 0x05eded04
-int DAT_05eded04;
-
-// GLOBAL: SADX 0x05eded08
-int DAT_05eded08;
+struct mtnjvwk er_mwk;
 
 // GLOBAL: SADX 0x05eded6c
-char DAT_05eded6c;
+float DAT_05eded6c;
 
 // GLOBAL: SADX 0x05eded70
-int DAT_05eded70;
+long erevrp_flg;
 
 // GLOBAL: SADX 0x05eded74
-int DAT_05eded74;
+long visi_flg;
 
 // GLOBAL: SADX 0x05eded78
-float DAT_05eded78;
+float tmpfn;
 
 // GLOBAL: SADX 0x05eded7c
-int DAT_05eded7c;
+long lockon_flg;
 
 // GLOBAL: SADX 0x05eded80
-int DAT_05eded80;
+struct erinflstr erinfl;
 
 // GLOBAL: SADX 0x05eded84
 float DAT_05eded84;
@@ -8526,25 +7795,25 @@ float DAT_05eded8c;
 float DAT_05edeec8;
 
 // GLOBAL: SADX 0x05edeecc
-struct NJS_POINT3 DAT_05edeecc;
+struct NJS_POINT3 erevrp_tgt;
 
 // GLOBAL: SADX 0x05edeed8
-int DAT_05edeed8;
+long eyesball_flg;
 
 // GLOBAL: SADX 0x05edf6c4
-float DAT_05edf6c4;
+float CharAlpha;
 
 // GLOBAL: SADX 0x05edf6e0
-struct task *DAT_05edf6e0;
+struct task *CharMdlTp;
 
 // GLOBAL: SADX 0x05edf79c
-void *DAT_05edf79c;
+struct CMoviePolyWork *CMoviePoly_gWorkP;
 
 // GLOBAL: SADX 0x05edf7e0
-int DAT_05edf7e0;
+class Magic::RenderCore::Texture *g_pMovieTexture;
 
 // GLOBAL: SADX 0x05edf7e4
-int DAT_05edf7e4;
+class Magic::MEDIA::MC_MovieSystem *g_pMovieSystem;
 
 // GLOBAL: SADX 0x060b55f0
 int DAT_060b55f0;
@@ -8553,151 +7822,94 @@ int DAT_060b55f0;
 int DAT_060b55f4;
 
 // GLOBAL: SADX 0x060b56a0
-int DAT_060b56a0;
+int ssHotelPoolDoor_mode;
 
 // GLOBAL: SADX 0x060b5fdc
-unsigned char DAT_060b5fdc;
-
-// GLOBAL: SADX 0x060b5fe0
-int DAT_060b5fe0;
+unsigned char gu8IsEnable;
 
 // GLOBAL: SADX 0x060b5fe4
-unsigned char DAT_060b5fe4;
+unsigned char flagKillCreamManager;
 
 // GLOBAL: SADX 0x060b5fe5
-unsigned char DAT_060b5fe5;
+unsigned char _flagCreamCreated;
 
 // GLOBAL: SADX 0x060b5fec
-void *DAT_060b5fec;
-
-// GLOBAL: SADX 0x060b8258
-struct task *DAT_060b8258[8];
+struct NJS_POINT3 *_CreamSplineDataBuff;
 
 // GLOBAL: SADX 0x060b8320
-int DAT_060b8320;
-
-// GLOBAL: SADX 0x060b8324
-int DAT_060b8324;
-
-// GLOBAL: SADX 0x060b8328
-int DAT_060b8328;
+struct task *ecpc_tasks[3];
 
 // GLOBAL: SADX 0x060b832c
-int DAT_060b832c;
-
-// GLOBAL: SADX 0x060b85a8
-struct task *DAT_060b85a8[10];
+long ecpc_num;
 
 // GLOBAL: SADX 0x060b866c
-struct NJS_ARGB DAT_060b866c;
-
-// GLOBAL: SADX 0x060b867c
-int *DAT_060b867c;
+struct NJS_ARGB material_plight;
 
 // GLOBAL: SADX 0x060b8680
-int DAT_060b8680;
+int padstop;
 
 // GLOBAL: SADX 0x060b8840
-struct task *DAT_060b8840[9];
+void *RaiseTaskP[8];
 
 // GLOBAL: SADX 0x060b89a4
-int DAT_060b89a4;
-
-// GLOBAL: SADX 0x060b89a8
-int DAT_060b89a8;
-
-// GLOBAL: SADX 0x060b89ac
-int DAT_060b89ac;
+struct task *mrpc_tasks[3];
 
 // GLOBAL: SADX 0x060b89b0
-int DAT_060b89b0;
+long mrpc_num;
 
 // GLOBAL: SADX 0x060b8aec
-int DAT_060b8aec;
-
-// GLOBAL: SADX 0x060b8af4
-int DAT_060b8af4;
-
-// GLOBAL: SADX 0x060b8afc
-int DAT_060b8afc;
-
-// GLOBAL: SADX 0x060b8b04
-int DAT_060b8b04;
+struct TMRHandyKeyInfo MRHandyKeyInfo[4];
 
 // GLOBAL: SADX 0x060b907c
-int DAT_060b907c;
+struct taskwk *MRKillSwitchTwp;
 
 // GLOBAL: SADX 0x060b90fc
-struct task *DAT_060b90fc;
+struct task *MREggTp;
 
 // GLOBAL: SADX 0x060b9104
-int DAT_060b9104;
-
-// GLOBAL: SADX 0x060b9138
-int DAT_060b9138;
-
-// GLOBAL: SADX 0x060b9144
-struct NJS_MOTION DAT_060b9144[16];
+struct taskwk *windy_twp;
 
 // GLOBAL: SADX 0x060b9540
-struct task *DAT_060b9540;
+struct task *pTaskTable[8];
 
-// GLOBAL: SADX 0x060b9560
-struct task *DAT_060b9560;
-
-// GLOBAL: SADX 0x060b9680
-struct task *DAT_060b9680[4];
+// GLOBAL: SADX 0x060b9684
+struct task *pastpc_tasks[12];
 
 // GLOBAL: SADX 0x060b96b4
-int DAT_060b96b4;
-
-// GLOBAL: SADX 0x060b97f0
-long DAT_060b97f0;
+long pastpc_num;
 
 // GLOBAL: SADX 0x060b97f4
-struct obj *DAT_060b97f4[4];
+struct obj *object_tbl[7];
 
 // GLOBAL: SADX 0x060b9908
-int DAT_060b9908;
-
-// GLOBAL: SADX 0x060b990c
-int DAT_060b990c;
-
-// GLOBAL: SADX 0x060b9954
-struct task *DAT_060b9954;
+int Egm1_TikalDamage;
 
 // GLOBAL: SADX 0x060b99e0
-float DAT_060b99e0;
+float CamSpdAvrg;
 
 // GLOBAL: SADX 0x060b99e4
-float DAT_060b99e4;
-
-// GLOBAL: SADX 0x060b99e8
-float DAT_060b99e8;
-
-// GLOBAL: SADX 0x060b99ec
-float DAT_060b99ec;
+struct NJS_POINT3 CamOfs;
 
 // GLOBAL: SADX 0x060b99f0
-struct task *DAT_060b99f0;
+struct task *BakuTsk;
 
 // GLOBAL: SADX 0x060b99f4
-int *DAT_060b99f4;
+struct task *ClayTp;
 
 // GLOBAL: SADX 0x060b99f8
-struct task *DAT_060b99f8;
+struct task *SmokeTp;
 
 // GLOBAL: SADX 0x060b9a14
-char DAT_060b9a14;
+signed char weak_se_timer;
 
 // GLOBAL: SADX 0x060b9a18
 int DAT_060b9a18;
 
 // GLOBAL: SADX 0x060b9a1c
-char DAT_060b9a1c;
+unsigned char tentou_count;
 
 // GLOBAL: SADX 0x060b9a8c
-int DAT_060b9a8c;
+long near_first;
 
 // GLOBAL: SADX 0x060b9aa0
 int DAT_060b9aa0;
@@ -8712,145 +7924,121 @@ int DAT_060b9ab4;
 int DAT_060b9abc;
 
 // GLOBAL: SADX 0x060b9ae4
-int DAT_060b9ae4;
+long boss_look;
 
 // GLOBAL: SADX 0x060b9b00
-float DAT_060b9b00;
-
-// GLOBAL: SADX 0x060b9b04
-float DAT_060b9b04;
-
-// GLOBAL: SADX 0x060b9b08
-float DAT_060b9b08;
+struct NJS_POINT3 camera_real_position;
 
 // GLOBAL: SADX 0x060b9b10
-struct taskwk *DAT_060b9b10;
+struct NJS_POINT3 *colli_pos;
 
 // GLOBAL: SADX 0x060b9b2c
 float DAT_060b9b2c;
 
 // GLOBAL: SADX 0x060b9b34
-int DAT_060b9b34;
+long direction_plus;
 
 // GLOBAL: SADX 0x060b9b44
-unsigned char DAT_060b9b44;
+unsigned char leg_mode;
 
 // GLOBAL: SADX 0x060b9d58
-struct NJS_POINT3 DAT_060b9d58[1];
+struct NJS_POINT3 coli_pos[1];
 
 // GLOBAL: SADX 0x060b9f38
-float DAT_060b9f38[16];
+float base_matrix[16];
 
 // GLOBAL: SADX 0x060b9f8c
-struct NJS_SPRITE DAT_060b9f8c;
+struct NJS_SPRITE spr_kaen;
 
 // GLOBAL: SADX 0x060b9fac
-struct NJS_SPRITE DAT_060b9fac;
+struct NJS_SPRITE spr_missile;
 
 // GLOBAL: SADX 0x060b9fec
-int DAT_060b9fec;
+long quakereq;
 
 // GLOBAL: SADX 0x060b9ff4
 int DAT_060b9ff4;
+
+// GLOBAL: SADX 0x060b9ff8
+float tgtzpos;
 
 // GLOBAL: SADX 0x060b9ffc
 int DAT_060b9ffc;
 
 // GLOBAL: SADX 0x060ba000
-int DAT_060ba000;
+long localmode;
 
 // GLOBAL: SADX 0x060ba008
-struct anywk *DAT_060ba008;
+struct task *egm3_taskptr;
 
 // GLOBAL: SADX 0x060ba04c
-int DAT_060ba04c;
+long egm3DispFlag;
 
 // GLOBAL: SADX 0x060ba100
-float DAT_060ba100[16];
+float egm3_matrix_buffer[64][16];
 
 // GLOBAL: SADX 0x060bb188
-union NJS_COLOR DAT_060bb188[12];
+union NJS_COLOR kemuri_uv_backup[12];
 
 // GLOBAL: SADX 0x060bb1d0
-int DAT_060bb1d0;
+long adx_narasitaka;
 
 // GLOBAL: SADX 0x060bb218
-void *DAT_060bb218;
+struct LE_LIGHT_ENV *egm3_le;
 
 // GLOBAL: SADX 0x060bb21c
-unsigned char DAT_060bb21c;
-
-// GLOBAL: SADX 0x060bb24c
-int DAT_060bb24c;
+char egm3_energyBall_flag;
 
 // GLOBAL: SADX 0x060bb290
-int DAT_060bb290;
-
-// GLOBAL: SADX 0x060bb3e0
-int DAT_060bb3e0;
+long bakuflag;
 
 // GLOBAL: SADX 0x060bb3e4
-char DAT_060bb3e4[8];
-
-// GLOBAL: SADX 0x060bb3ec
-char DAT_060bb3ec[8];
-
-// GLOBAL: SADX 0x060bb3f4
-int DAT_060bb3f4;
+signed char egm3_ukisima_exist[2][8];
 
 // GLOBAL: SADX 0x060bb3f8
-int DAT_060bb3f8[8];
+struct task *egm3_ukisima_ptr[2][8];
 
 // GLOBAL: SADX 0x060bb8cc
-struct NJS_POINT3 *DAT_060bb8cc;
+struct task *pTask_stock;
 
 // GLOBAL: SADX 0x060bb918
-void *DAT_060bb918;
+int *_ROBO_B_END;
 
 // GLOBAL: SADX 0x060bba24
-int DAT_060bba24;
-
-// GLOBAL: SADX 0x060bbe34
-int DAT_060bbe34;
+void *NbRobo;
 
 // GLOBAL: SADX 0x060bbe38
-struct task *DAT_060bbe38;
+struct task *pTask_Emission;
 
 // GLOBAL: SADX 0x060bbe3c
-struct task *DAT_060bbe3c;
+struct task *pTask_HandSpark;
 
 // GLOBAL: SADX 0x060bcea0
-int DAT_060bcea0;
+enum ROBO_PUNCH_MODE nPunchMode;
 
 // GLOBAL: SADX 0x060bcea4
-int DAT_060bcea4;
+struct task *pTaskColli;
 
 // GLOBAL: SADX 0x060bcea8
-int DAT_060bcea8;
+long flagColli;
 
 // GLOBAL: SADX 0x060bceb0
-int DAT_060bceb0;
+struct task *pTask_ChainElec;
 
 // GLOBAL: SADX 0x060bceb4
-int DAT_060bceb4;
+int nChainElecArrival;
 
 // GLOBAL: SADX 0x060bcfdc
-int DAT_060bcfdc;
+struct NJS_POINT3 *pPosOrigin;
 
 // GLOBAL: SADX 0x060bcfe0
 int DAT_060bcfe0;
 
 // GLOBAL: SADX 0x060bcff0
-int DAT_060bcff0[16];
-
-// GLOBAL: SADX 0x060bd030
-int DAT_060bd030;
-
-// GLOBAL: SADX 0x060bd034
-int DAT_060bd034;
+union NJS_COLOR zanzo_c[18];
 
 // GLOBAL: SADX 0x060bd110
-int DAT_060bd110;
+int nAfterImage;
 
 // GLOBAL: SADX 0x060bd114
 int DAT_060bd114;
@@ -8859,22 +8047,16 @@ int DAT_060bd114;
 float DAT_060bd118;
 
 // GLOBAL: SADX 0x060bd128
-int DAT_060bd128;
+int flagLockOn;
 
 // GLOBAL: SADX 0x060bd12c
-int DAT_060bd12c;
+int nBeamStart;
 
 // GLOBAL: SADX 0x060bd148
-int DAT_060bd148;
-
-// GLOBAL: SADX 0x060bd14c
-int DAT_060bd14c;
+enum ROBO_BEAM_MODE nBeamMode;
 
 // GLOBAL: SADX 0x060bd164
 float DAT_060bd164;
-
-// GLOBAL: SADX 0x060bd178
-float DAT_060bd178;
 
 // GLOBAL: SADX 0x060bd17c
 int DAT_060bd17c;
@@ -8891,26 +8073,17 @@ float DAT_060bd18c;
 // GLOBAL: SADX 0x060bd190
 int DAT_060bd190;
 
-// GLOBAL: SADX 0x060bd198
-float DAT_060bd198;
-
 // GLOBAL: SADX 0x060bd19c
-int DAT_060bd19c;
+struct task *pTask_Pole;
 
 // GLOBAL: SADX 0x060bd1a0
-float DAT_060bd1a0;
-
-// GLOBAL: SADX 0x060bd1a4
-float DAT_060bd1a4;
-
-// GLOBAL: SADX 0x060bd1a8
-float DAT_060bd1a8;
+struct NJS_POINT3 posCursor;
 
 // GLOBAL: SADX 0x060bd1ac
-int DAT_060bd1ac;
+int nGlobalMode;
 
 // GLOBAL: SADX 0x060bd48c
-struct task *DAT_060bd48c;
+struct task *tp_raineff;
 
 // GLOBAL: SADX 0x060bd538
 int DAT_060bd538;
@@ -8946,82 +8119,85 @@ int DAT_060bd55c;
 int DAT_060bd560;
 
 // GLOBAL: SADX 0x060bd800
-unsigned char DAT_060bd800;
+signed char spatc_damage_flag;
 
 // GLOBAL: SADX 0x060c20a8
-int DAT_060c20a8;
+long water_angle_y;
 
 // GLOBAL: SADX 0x060c20c4
-int DAT_060c20c4;
+struct NJS_POINT3 *look_pos;
 
 // GLOBAL: SADX 0x060c20d4
-float DAT_060c20d4;
+float offset_y;
 
 // GLOBAL: SADX 0x060c20ec
-struct NJS_SPRITE DAT_060c20ec;
+struct NJS_SPRITE sprite_chaos4_shibuki;
 
 // GLOBAL: SADX 0x060c210c
-struct NJS_SPRITE DAT_060c210c;
+struct NJS_SPRITE sprite_drop_chaos4;
 
 // GLOBAL: SADX 0x060c2144
-unsigned char DAT_060c2144;
+unsigned char tube_num;
 
 // GLOBAL: SADX 0x060c2145
-unsigned char DAT_060c2145;
+unsigned char hamon_num;
 
 // GLOBAL: SADX 0x060c214c
-int DAT_060c214c;
+int texno_numa_f;
 
 // GLOBAL: SADX 0x060c2154
-float DAT_060c2154;
+float first_alpha;
 
 // GLOBAL: SADX 0x060c2158
-float DAT_060c2158;
+float second_alpha;
 
 // GLOBAL: SADX 0x060c2160
-char DAT_060c2160;
+bool bSuimenDis;
 
 // GLOBAL: SADX 0x060c32ab
-unsigned char DAT_060c32ab;
+signed char kaeru_caputred_flag;
 
 // GLOBAL: SADX 0x060c32b8
-float DAT_060c32b8[16];
+float c6tail_matrix[16];
 
 // GLOBAL: SADX 0x060c3350
-unsigned char DAT_060c3350;
+signed char taileff_flag;
 
 // GLOBAL: SADX 0x060c3354
-long DAT_060c3354;
+long c60_taileffang_z;
 
 // GLOBAL: SADX 0x060c3358
-float DAT_060c3358;
+float c60_taileffpos_y;
 
 // GLOBAL: SADX 0x060c335c
-float DAT_060c335c;
+float c60_taileffpos_z;
 
 // GLOBAL: SADX 0x060c3540
-int DAT_060c3540[16];
+struct task *rsaterite_tp[6];
+
+// GLOBAL: SADX 0x060c355c
+short chaos6_eisei_num;
 
 // GLOBAL: SADX 0x060c35f0
-unsigned char DAT_060c35f0;
+signed char se_flag;
 
 // GLOBAL: SADX 0x060c3645
-unsigned char DAT_060c3645;
+signed char c7advcam_stop_flag;
 
 // GLOBAL: SADX 0x060c3654
 struct C7ACAM_PARAM *DAT_060c3654;
 
 // GLOBAL: SADX 0x060c365c
-float DAT_060c365c;
+float c7advcam_nframe;
 
 // GLOBAL: SADX 0x060c368c
-struct task *DAT_060c368c;
+struct task *chaostp;
 
 // GLOBAL: SADX 0x060c3691
-char DAT_060c3691;
+unsigned char fade_color_base;
 
 // GLOBAL: SADX 0x060c369c
-signed char DAT_060c369c;
+signed char chaos7_0_posno;
 
 // GLOBAL: SADX 0x060c36a0
 float DAT_060c36a0;
@@ -9030,64 +8206,58 @@ float DAT_060c36a0;
 float DAT_060c36a4;
 
 // GLOBAL: SADX 0x060c36a8
-int DAT_060c36a8;
+struct task *chaos7_gamemantp;
 
 // GLOBAL: SADX 0x060c36ac
-short DAT_060c36ac;
+short fade_color_tmr;
 
 // GLOBAL: SADX 0x060c36b0
-short DAT_060c36b0;
+short fade_disable_tmr;
 
 // GLOBAL: SADX 0x060c36c4
-int DAT_060c36c4;
+long c70breathtame_angofs;
 
 // GLOBAL: SADX 0x060c36cc
 struct NJS_POINT3 DAT_060c36cc;
 
 // GLOBAL: SADX 0x060c4208
-struct NJS_POINT3 DAT_060c4208;
+float c7mouth_matrix[16];
 
 // GLOBAL: SADX 0x060c44d8
-int DAT_060c44d8;
+int c7_message_flag[4];
 
 // GLOBAL: SADX 0x060c451c
-struct bosswk *DAT_060c451c;
+struct TGT_WK *spTgtWk;
 
 // GLOBAL: SADX 0x060c4538
-int DAT_060c4538;
+int nBossE101Missile;
 
 // GLOBAL: SADX 0x060c453c
-struct NJS_POINT3 *DAT_060c453c;
+struct NJS_POINT3 *pPosTgtInside;
 
 // GLOBAL: SADX 0x060c4544
 struct NJS_POINT3 DAT_060c4544;
 
 // GLOBAL: SADX 0x060c4570
-void *DAT_060c4570;
+struct E101R_WK *pE101RWk_stock;
 
 // GLOBAL: SADX 0x060c4574
-void *DAT_060c4574;
+int *_E101R_B_END;
 
 // GLOBAL: SADX 0x060c462c
-int DAT_060c462c;
-
-// GLOBAL: SADX 0x060c4630
-int DAT_060c4630;
+void *NbE101R;
 
 // GLOBAL: SADX 0x060c4634
-int DAT_060c4634;
+long angCamTgt;
 
 // GLOBAL: SADX 0x060c4644
-int DAT_060c4644;
+int flagMissile;
 
 // GLOBAL: SADX 0x060c4648
 float DAT_060c4648;
 
 // GLOBAL: SADX 0x060c4658
-int DAT_060c4658;
-
-// GLOBAL: SADX 0x060c465c
-float DAT_060c465c;
+long angCam;
 
 // GLOBAL: SADX 0x060c4660
 int DAT_060c4660;
@@ -9104,23 +8274,14 @@ float DAT_060c466c;
 // GLOBAL: SADX 0x060c4670
 float DAT_060c4670;
 
-// GLOBAL: SADX 0x060c4678
-float DAT_060c4678;
-
-// GLOBAL: SADX 0x060c4a8c
-int DAT_060c4a8c;
-
 // GLOBAL: SADX 0x060c4a9c
-struct task *DAT_060c4a9c;
+struct task *pFlickPartControlTask;
 
 // GLOBAL: SADX 0x060c4aa0
-struct task *DAT_060c4aa0;
+struct task *pWaveAccumePartControlTask;
 
 // GLOBAL: SADX 0x060c4aa4
-struct task *DAT_060c4aa4;
-
-// GLOBAL: SADX 0x060c4aa8
-int DAT_060c4aa8;
+struct task *pTaskNozzleLight;
 
 // GLOBAL: SADX 0x060c4aac
 int DAT_060c4aac;
@@ -9129,124 +8290,73 @@ int DAT_060c4aac;
 float DAT_060c4ab0;
 
 // GLOBAL: SADX 0x060c4ab4
-int DAT_060c4ab4;
-
-// GLOBAL: SADX 0x060c5aa0
-struct NJS_POINT3 DAT_060c5aa0[1];
+struct obj *pObjBarrier;
 
 // GLOBAL: SADX 0x060c5abc
-int DAT_060c5abc;
+int nAfterImageStart;
 
 // GLOBAL: SADX 0x060c5ac0
-int DAT_060c5ac0;
+int nAfterImagePartsStart[2];
 
-// GLOBAL: SADX 0x060c5ac4
-int DAT_060c5ac4;
+// GLOBAL: SADX 0x060c5ac8
+struct AI_POS AfterImagePos[32];
 
 // GLOBAL: SADX 0x060c5fc8
-int DAT_060c5fc8;
-
-// GLOBAL: SADX 0x060c60c0
-float DAT_060c60c0;
-
-// GLOBAL: SADX 0x060c60c4
-float DAT_060c60c4;
-
-// GLOBAL: SADX 0x060c60cc
-long DAT_060c60cc;
-
-// GLOBAL: SADX 0x060c60ec
-struct task *DAT_060c60ec;
+int nE101RMissile;
 
 // GLOBAL: SADX 0x060c60f0
-void *DAT_060c60f0;
+struct SAlJoyInputData gAlJoyInputData[4];
 
 // GLOBAL: SADX 0x060c6120
-int DAT_060c6120;
-
-// GLOBAL: SADX 0x060c6124
-int DAT_060c6124;
-
-// GLOBAL: SADX 0x060c6128
-int DAT_060c6128;
-
-// GLOBAL: SADX 0x060c612c
-int DAT_060c612c;
+struct CHAO_MENU_TEX_INFO ChaoMenuTexInfo;
 
 // GLOBAL: SADX 0x060c6130
-int DAT_060c6130;
+struct CHAO_MENU_MANAGER_WORK *pChaoMenuManager;
 
 // GLOBAL: SADX 0x060c6134
-int DAT_060c6134;
+enum EMenuStatus MenuStatus;
 
 // GLOBAL: SADX 0x060ca138
-struct al_status DAT_060ca138[8];
+struct al_status ADV1_RaceEntryStatus[8];
 
 // GLOBAL: SADX 0x060cae20
-int DAT_060cae20;
+long OdekakeInitPosFlag;
 
 // GLOBAL: SADX 0x060cae24
-int DAT_060cae24;
+struct task *pOdekakeMachineTask;
 
 // GLOBAL: SADX 0x060cae28
-int DAT_060cae28;
+long OdekakeMenuFlag;
 
 // GLOBAL: SADX 0x060cae30
-int DAT_060cae30;
+long CameraMode;
 
 // GLOBAL: SADX 0x060cae34
-long DAT_060cae34;
+long IsLookingAtHomepage;
 
 // GLOBAL: SADX 0x060cae38
-float DAT_060cae38;
-
-// GLOBAL: SADX 0x060cae58
-float DAT_060cae58;
-
-// GLOBAL: SADX 0x060cae5c
-float DAT_060cae5c;
-
-// GLOBAL: SADX 0x060cae60
-float DAT_060cae60;
-
-// GLOBAL: SADX 0x060caea0
-float DAT_060caea0;
-
-// GLOBAL: SADX 0x060caea4
-float DAT_060caea4;
-
-// GLOBAL: SADX 0x060caea8
-float DAT_060caea8;
+struct AL_CAMERA_WORK AL_CameraWork[8];
 
 // GLOBAL: SADX 0x060cb31c
-int DAT_060cb31c;
+struct task *pCamTask;
 
 // GLOBAL: SADX 0x060cb320
-int DAT_060cb320;
-
-// GLOBAL: SADX 0x060cb324
-int DAT_060cb324;
+int drawstop;
 
 // GLOBAL: SADX 0x060cb328
-void *DAT_060cb328;
-
-// GLOBAL: SADX 0x060cb32c
-int DAT_060cb32c;
+const unsigned long *pMsgList = 0;
 
 // GLOBAL: SADX 0x060cb334
 char DAT_060cb334;
 
 // GLOBAL: SADX 0x060cb338
-int DAT_060cb338;
+int gMaxId;
 
 // GLOBAL: SADX 0x060cb33c
-int DAT_060cb33c;
+struct task **gCEventSePP;
 
 // GLOBAL: SADX 0x060cb340
-int DAT_060cb340;
-
-// GLOBAL: SADX 0x060cb378
-struct TEX_PVMTABLE DAT_060cb378[1];
+int gOneshotId;
 
 // GLOBAL: SADX 0x060cb490
 struct TEX_PVMTABLE DAT_060cb490[1];
@@ -9254,44 +8364,17 @@ struct TEX_PVMTABLE DAT_060cb490[1];
 // GLOBAL: SADX 0x060cb5d8
 int DAT_060cb5d8;
 
-// GLOBAL: SADX 0x060cb654
-struct task *DAT_060cb654;
-
 // GLOBAL: SADX 0x060cb658
-struct task *DAT_060cb658;
+struct task *KURAYAMI;
 
-// GLOBAL: SADX 0x060cb684
-struct TEX_PVMTABLE DAT_060cb684[1];
-
-// GLOBAL: SADX 0x060cb770
-struct task *DAT_060cb770;
-
-// GLOBAL: SADX 0x060cb8ac
-struct TEX_PVMTABLE DAT_060cb8ac[1];
+// GLOBAL: SADX 0x060cb880
+struct NJS_POINT3 pos;
 
 // GLOBAL: SADX 0x060cb8d0
-struct task *DAT_060cb8d0;
-
-// GLOBAL: SADX 0x060cb8d4
-struct task *DAT_060cb8d4;
-
-// GLOBAL: SADX 0x060cba14
-struct task *DAT_060cba14;
-
-// GLOBAL: SADX 0x060cba34
-struct task *DAT_060cba34;
-
-// GLOBAL: SADX 0x060cba88
-struct task *DAT_060cba88[16];
+struct task *task_light;
 
 // GLOBAL: SADX 0x060cbb04
 struct TEX_PVMTABLE DAT_060cbb04[1];
-
-// GLOBAL: SADX 0x060cbb94
-struct task *DAT_060cbb94;
-
-// GLOBAL: SADX 0x060cbb9c
-struct task *DAT_060cbb9c;
 
 // GLOBAL: SADX 0x060cbbb8
 struct obj *DAT_060cbbb8;
@@ -9305,344 +8388,263 @@ int DAT_060cbc00;
 // GLOBAL: SADX 0x060cbc04
 struct obj DAT_060cbc04;
 
+// GLOBAL: SADX 0x060cbc64
+short equipment;
+
 // GLOBAL: SADX 0x060cbc74
-struct obj *DAT_060cbc74;
-
-// GLOBAL: SADX 0x060cbc78
-struct obj *DAT_060cbc78;
-
-// GLOBAL: SADX 0x060cbca0
-struct obj *DAT_060cbca0;
-
-// GLOBAL: SADX 0x060cbca4
-struct obj *DAT_060cbca4;
+struct obj g_TailsObj;
 
 // GLOBAL: SADX 0x060cbcb0
-struct obj *DAT_060cbcb0;
+struct obj *g_TailsOrgObj_p;
 
 // GLOBAL: SADX 0x060cbcb4
-int DAT_060cbcb4;
+struct obj *g_SonicOrgObj_p;
 
 // GLOBAL: SADX 0x060cbcb8
-int DAT_060cbcb8;
+struct obj g_SonicObj;
 
 // GLOBAL: SADX 0x060cbe74
-int DAT_060cbe74;
+struct obj *SonicModel;
 
 // GLOBAL: SADX 0x060cbe78
-struct obj DAT_060cbe78;
+struct obj PipeModel;
 
 // GLOBAL: SADX 0x060cbeec
-int DAT_060cbeec;
+struct obj *p_SonicObj;
 
 // GLOBAL: SADX 0x060cbf58
-struct task *DAT_060cbf58;
-
-// GLOBAL: SADX 0x060cbf64
-struct task *DAT_060cbf64;
+struct task *task_tornado;
 
 // GLOBAL: SADX 0x060cbfb4
-int DAT_060cbfb4[10];
+struct task *p_MoveObjTask[10];
 
 // GLOBAL: SADX 0x060cbfdc
-int DAT_060cbfdc[1];
+struct task *p_ModelTask[10];
 
 // GLOBAL: SADX 0x060cc0b0
-struct task *DAT_060cc0b0[1];
+struct task *task_effect[20];
 
 // GLOBAL: SADX 0x060cc134
-struct task *DAT_060cc134;
-
-// GLOBAL: SADX 0x060cc140
-struct task *DAT_060cc140;
+struct task *p_CrushLightTask;
 
 // GLOBAL: SADX 0x060cc154
-struct task *DAT_060cc154;
+struct task *g_RotaryEmerald_p;
 
 // GLOBAL: SADX 0x060cc220
-struct NJS_ACTION DAT_060cc220;
+struct NJS_ACTION action_k_k0006_knuckles[1];
 
 // GLOBAL: SADX 0x060cc340
-struct task *DAT_060cc340;
+struct task *p_ScanLineTask;
+
+// GLOBAL: SADX 0x060cc344
+int base_pos;
 
 // GLOBAL: SADX 0x060cc4a8
 struct task *DAT_060cc4a8;
 
 // GLOBAL: SADX 0x060cc4ac
-struct task *DAT_060cc4ac;
+struct task *p_EfWhiteTask;
 
 // GLOBAL: SADX 0x060cc4c8
-struct task *DAT_060cc4c8;
+struct task *g_Chaos7CtrlTask_p;
 
 // GLOBAL: SADX 0x060cc57c
-struct task *DAT_060cc57c;
+struct task *EggMoble;
 
 // GLOBAL: SADX 0x060cc600
-struct obj DAT_060cc600;
+struct obj objPillar;
 
 // GLOBAL: SADX 0x060cc634
-struct task *DAT_060cc634;
+struct task *p_SplashTask;
 
 // GLOBAL: SADX 0x060cc69c
-struct task *DAT_060cc69c;
+struct task *p_WaterPillarTask;
 
 // GLOBAL: SADX 0x060cc790
-int DAT_060cc790[1];
+struct task *task_effect2[10];
 
 // GLOBAL: SADX 0x060cc7d0
-struct task *DAT_060cc7d0[1];
+struct task *p_WaveCtrlTask[10];
 
 // GLOBAL: SADX 0x060cc840
-struct NJS_ACTION DAT_060cc840;
+struct NJS_ACTION action_k_k0028_knuckles[1];
 
 // GLOBAL: SADX 0x060cc848
-struct NJS_ACTION DAT_060cc848;
+struct NJS_ACTION action_k_k0025_knuckles[1];
 
 // GLOBAL: SADX 0x060cc850
-struct NJS_ACTION DAT_060cc850;
+struct NJS_ACTION action_k_k0026_knuckles[1];
 
 // GLOBAL: SADX 0x060cc858
-struct NJS_ACTION DAT_060cc858;
+struct NJS_ACTION action_k_k0027_knuckles[1];
 
 // GLOBAL: SADX 0x060cc860
-struct NJS_ACTION DAT_060cc860;
+struct NJS_ACTION action_k_k0022_knuckles[1];
 
 // GLOBAL: SADX 0x060cc878
-struct NJS_ACTION DAT_060cc878;
+struct NJS_ACTION action_k_k0023_knuckles[1];
 
 // GLOBAL: SADX 0x060cc890
-struct NJS_ACTION DAT_060cc890;
+struct NJS_ACTION action_k_k0024_knuckles[1];
 
 // GLOBAL: SADX 0x060cc904
-int DAT_060cc904;
+struct task *pFrog;
 
 // GLOBAL: SADX 0x060cc950
-struct task *DAT_060cc950;
+struct task *g_Chaos6CtrlTask_p;
 
 // GLOBAL: SADX 0x060cc954
-struct task *DAT_060cc954;
+struct task *p_Chaos4Task;
 
 // GLOBAL: SADX 0x060cc958
-struct task *DAT_060cc958;
+struct task *pE102Lightning;
 
 // GLOBAL: SADX 0x060cc95c
-struct task *DAT_060cc95c;
+struct task *p_BootTask;
 
 // GLOBAL: SADX 0x060cc9ac
-struct task *DAT_060cc9ac;
-
-// GLOBAL: SADX 0x060cca28
-struct task *DAT_060cca28;
+struct task *E102Effect;
 
 // GLOBAL: SADX 0x060cca6c
-struct task *DAT_060cca6c;
+struct task *task_frog;
+
+// GLOBAL: SADX 0x060cca70
+long dif;
 
 // GLOBAL: SADX 0x060cca74
-struct task *DAT_060cca74;
-
-// GLOBAL: SADX 0x060ccb08
-struct task *DAT_060ccb08;
+struct task *task_dark;
 
 // GLOBAL: SADX 0x060ccb24
-int DAT_060ccb24;
+struct task *p_Chaos2Task;
 
 // GLOBAL: SADX 0x060ccb48
-struct task *DAT_060ccb48;
+struct task *p_Chaos1Task;
 
 // GLOBAL: SADX 0x060ccb4c
-struct task *DAT_060ccb4c;
+struct task *g_Chaos2CtrlTask_p;
 
 // GLOBAL: SADX 0x060ccb78
-void *DAT_060ccb78;
+struct cloudtbl *main_cloudtbl;
 
 // GLOBAL: SADX 0x060ccb7c
-void *DAT_060ccb7c;
+struct cloudtbl *main_cloudtbl2;
 
 // GLOBAL: SADX 0x060ccb80
-struct task *DAT_060ccb80;
+struct task *CEcCloud_gP;
 
 // GLOBAL: SADX 0x060ccb94
-struct task *DAT_060ccb94;
+struct task *pAmy;
 
 // GLOBAL: SADX 0x060ccd78
-struct task *DAT_060ccd78;
+struct task *task_fadein;
 
 // GLOBAL: SADX 0x060ccdc4
-struct task *DAT_060ccdc4;
+struct task *p_Eggmoble1Task;
 
 // GLOBAL: SADX 0x060ccdc8
-struct task *DAT_060ccdc8;
-
-// GLOBAL: SADX 0x060cce58
-struct task *DAT_060cce58;
+struct task *ptaskEgg2;
 
 // GLOBAL: SADX 0x060cceb0
-struct task *DAT_060cceb0;
+struct task *miles;
 
 // GLOBAL: SADX 0x060cceb4
-struct task *DAT_060cceb4;
+struct task *g_chaos0_ctrl_task_p;
 
 // GLOBAL: SADX 0x060cd164
-int DAT_060cd164;
-
-// GLOBAL: SADX 0x060cd250
-long DAT_060cd250[4];
+long CartEndScoreFlag;
 
 // GLOBAL: SADX 0x060cd268
-unsigned char DAT_060cd268;
+signed char ActDiff;
 
 // GLOBAL: SADX 0x060cd26c
-int DAT_060cd26c;
+long e_flame;
 
 // GLOBAL: SADX 0x060cd270
-float DAT_060cd270;
+float add_rate;
 
 // GLOBAL: SADX 0x060cd274
-struct task *DAT_060cd274;
-
-// GLOBAL: SADX 0x060cd388
-struct task *DAT_060cd388;
+struct task *RaceManageTask_p;
 
 // GLOBAL: SADX 0x060cd39c
 char DAT_060cd39c[4];
 
 // GLOBAL: SADX 0x060cd3a8
-int DAT_060cd3a8;
+struct EVAL_TABLE *ShtEnemyPath;
 
 // GLOBAL: SADX 0x060ce3fc
 int DAT_060ce3fc;
 
 // GLOBAL: SADX 0x060ce404
-int DAT_060ce404;
+long ShtScore;
 
 // GLOBAL: SADX 0x060ce418
-int DAT_060ce418;
+long FlyingPoint;
 
 // GLOBAL: SADX 0x060ce41c
-float DAT_060ce41c;
+float TornadeHP;
 
 // GLOBAL: SADX 0x060ce43c
-float DAT_060ce43c;
+float HitNum;
 
 // GLOBAL: SADX 0x060ce440
-int DAT_060ce440;
+int ScoreRate;
 
 // GLOBAL: SADX 0x060ce444
-int DAT_060ce444;
+int ScoreTime;
 
 // GLOBAL: SADX 0x060ce448
 float DAT_060ce448;
 
-// GLOBAL: SADX 0x060ce44c
-unsigned char DAT_060ce44c;
-
 // GLOBAL: SADX 0x060ce44d
-unsigned char DAT_060ce44d;
+signed char tornade_life;
 
 // GLOBAL: SADX 0x060ce450
-float DAT_060ce450;
+float tornade_life_f;
 
 // GLOBAL: SADX 0x060ce45c
-int DAT_060ce45c[6];
+struct task *lockon_list[6];
 
 // GLOBAL: SADX 0x060ce4a8
-int DAT_060ce4a8;
+long ShtDeadFrame;
 
 // GLOBAL: SADX 0x060ce608
-float DAT_060ce608;
-
-// GLOBAL: SADX 0x060ce60c
-float DAT_060ce60c;
-
-// GLOBAL: SADX 0x060ce610
-float DAT_060ce610;
-
-// GLOBAL: SADX 0x060ce614
-float DAT_060ce614;
-
-// GLOBAL: SADX 0x060ce758
-long DAT_060ce758;
+float act_frame[4];
 
 // GLOBAL: SADX 0x060ce75c
-int DAT_060ce75c;
+long InGameGear;
 
 // GLOBAL: SADX 0x060ce760
-void *DAT_060ce760;
-
-// GLOBAL: SADX 0x060ce904
-int *DAT_060ce904;
+void *PrsBuffer;
 
 // GLOBAL: SADX 0x060ce908
-int DAT_060ce908;
-
-// GLOBAL: SADX 0x060ce9f4
-struct task *DAT_060ce9f4;
-
-// GLOBAL: SADX 0x060ce9f8
-struct task *DAT_060ce9f8;
+long MoguraEndScoreFlag;
 
 // GLOBAL: SADX 0x060ce9fc
-int DAT_060ce9fc;
+long pier_se_flag;
 
 // GLOBAL: SADX 0x060cea0c
-int DAT_060cea0c;
+long OrukaFlag;
 
 // GLOBAL: SADX 0x060cea10
-float DAT_060cea10;
-
-// GLOBAL: SADX 0x060cea14
-float DAT_060cea14;
-
-// GLOBAL: SADX 0x060cea18
-float DAT_060cea18;
+struct NJS_POINT3 attackoruka_head_pos;
 
 // GLOBAL: SADX 0x060cea1c
-struct task *DAT_060cea1c;
-
-// GLOBAL: SADX 0x060ceaa4
-int DAT_060ceaa4;
+struct task *OrukaTask;
 
 // GLOBAL: SADX 0x060ceab0
-float DAT_060ceab0[96];
+struct ripple_source rs_buf[30];
 
 // GLOBAL: SADX 0x060cedec
-float DAT_060cedec[4];
+float hasi_a_posy[2];
 
 // GLOBAL: SADX 0x060cee5c
-struct task *DAT_060cee5c;
+struct task *yurehasi_tp;
 
 // GLOBAL: SADX 0x060cee68
-int DAT_060cee68;
-
-// GLOBAL: SADX 0x060cee78
-float DAT_060cee78;
-
-// GLOBAL: SADX 0x060cee7c
-float DAT_060cee7c;
-
-// GLOBAL: SADX 0x060cee80
-float DAT_060cee80;
-
-// GLOBAL: SADX 0x060cee84
-float DAT_060cee84;
-
-// GLOBAL: SADX 0x060cee88
-float DAT_060cee88;
-
-// GLOBAL: SADX 0x060cee90
-struct NJS_TEXLIST *DAT_060cee90;
-
-// GLOBAL: SADX 0x060cee94
-struct NJS_TEXANIM *DAT_060cee94;
+int tornade_flag;
 
 // GLOBAL: SADX 0x060cef14
-int DAT_060cef14;
-
-// GLOBAL: SADX 0x060cef18
-long DAT_060cef18;
-
-// GLOBAL: SADX 0x060cef1c
-float DAT_060cef1c;
+int nWindyTgtMissile;
 
 // GLOBAL: SADX 0x060cef20
 long DAT_060cef20;
@@ -9663,43 +8665,16 @@ long DAT_060cef30;
 long DAT_060cef34;
 
 // GLOBAL: SADX 0x060cef38
-int DAT_060cef38;
+struct MirrorInfo mirror_info;
 
 // GLOBAL: SADX 0x060cf070
-float DAT_060cf070;
-
-// GLOBAL: SADX 0x060cf074
-float DAT_060cf074;
-
-// GLOBAL: SADX 0x060cf078
-float DAT_060cf078;
-
-// GLOBAL: SADX 0x060cf07c
-float DAT_060cf07c;
-
-// GLOBAL: SADX 0x060cf080
-float DAT_060cf080;
-
-// GLOBAL: SADX 0x060cf088
-struct NJS_TEXLIST *DAT_060cf088;
-
-// GLOBAL: SADX 0x060cf08c
-struct NJS_TEXANIM *DAT_060cf08c;
+struct NJS_SPRITE sprite_car_light;
 
 // GLOBAL: SADX 0x060cf0ec
-struct NJS_SPRITE DAT_060cf0ec;
-
-// GLOBAL: SADX 0x060cf10c
-int DAT_060cf10c;
+struct NJS_SPRITE sprite_clight;
 
 // GLOBAL: SADX 0x060cf238
-int DAT_060cf238;
-
-// GLOBAL: SADX 0x060cf23c
-int DAT_060cf23c;
-
-// GLOBAL: SADX 0x060cf240
-float DAT_060cf240;
+int nMountainTgtMissile;
 
 // GLOBAL: SADX 0x060cf244
 int DAT_060cf244;
@@ -9723,10 +8698,10 @@ int DAT_060cf258;
 float DAT_060cf268;
 
 // GLOBAL: SADX 0x060cf26c
-int DAT_060cf26c;
+long cloud_pitch;
 
 // GLOBAL: SADX 0x060cf474
-int DAT_060cf474;
+int alttimer;
 
 // GLOBAL: SADX 0x060cf48c
 float DAT_060cf48c;
@@ -9741,7 +8716,7 @@ float DAT_060cf494;
 int DAT_060cf498;
 
 // GLOBAL: SADX 0x060cf49c
-int DAT_060cf49c;
+long cloud_roll;
 
 // GLOBAL: SADX 0x060cf4a0
 int DAT_060cf4a0;
@@ -9750,58 +8725,55 @@ int DAT_060cf4a0;
 float DAT_060cf4a4;
 
 // GLOBAL: SADX 0x060d08a8
-int DAT_060d08a8;
+int cloud_num;
 
 // GLOBAL: SADX 0x060d0a40
-int DAT_060d0a40;
+int pitch_counter;
 
 // GLOBAL: SADX 0x060d0a44
-int DAT_060d0a44;
+int alt_counter;
 
 // GLOBAL: SADX 0x060d0a48
-int DAT_060d0a48;
+int EC_mode;
 
 // GLOBAL: SADX 0x060d0a4c
-float DAT_060d0a4c;
+float EC_targalt;
 
 // GLOBAL: SADX 0x060d0a50
-float DAT_060d0a50;
+float EC_posy;
 
 // GLOBAL: SADX 0x060d0a54
-int DAT_060d0a54;
+int falldead;
 
 // GLOBAL: SADX 0x060d0a58
-int DAT_060d0a58;
+int windshadow;
 
 // GLOBAL: SADX 0x060d0a5c
-int DAT_060d0a5c;
+int rot_flg;
 
 // GLOBAL: SADX 0x060d0ac4
-struct task *DAT_060d0ac4;
-
-// GLOBAL: SADX 0x060d0ac8
-struct task *DAT_060d0ac8;
+struct task *kikan_tp;
 
 // GLOBAL: SADX 0x060d0acc
-int DAT_060d0acc;
+long tAngX;
 
 // GLOBAL: SADX 0x060d0ad0
-int DAT_060d0ad0;
+long tAngZ;
 
 // GLOBAL: SADX 0x060d0da0
-float DAT_060d0da0;
+float wings_break_y;
 
 // GLOBAL: SADX 0x060d0da4
-float DAT_060d0da4;
+float wings_break_x;
 
 // GLOBAL: SADX 0x060d0db8
-char DAT_060d0db8[0x3c];
+struct ANIMDATA animdataarray[5];
 
 // GLOBAL: SADX 0x060d0df8
-char DAT_060d0df8[0x4b0];
+struct OCMDATA ocmdataarray[100];
 
 // GLOBAL: SADX 0x060d12a8
-struct task *DAT_060d12a8;
+struct task *ocmtp;
 
 // GLOBAL: SADX 0x060d12ac
 int DAT_060d12ac;
@@ -9816,217 +8788,148 @@ short DAT_060d12b4;
 signed char DAT_060d12b6;
 
 // GLOBAL: SADX 0x060d12b8
-unsigned char DAT_060d12b8;
+unsigned char ruin_m_flag;
 
 // GLOBAL: SADX 0x060d12bb
-unsigned char DAT_060d12bb;
+unsigned char other_flag;
 
 // GLOBAL: SADX 0x060d12f0
-struct NJS_SPRITE DAT_060d12f0;
+struct NJS_SPRITE sprite_ruin;
 
 // GLOBAL: SADX 0x060d131b
-char DAT_060d131b;
+unsigned char gNInstance;
 
 // GLOBAL: SADX 0x060d1344
-int DAT_060d1344;
+int sound_flag;
 
 // GLOBAL: SADX 0x060dba68
-char DAT_060dba68;
-
-// GLOBAL: SADX 0x060dbb90
-float DAT_060dbb90;
-
-// GLOBAL: SADX 0x060dbb94
-float DAT_060dbb94;
-
-// GLOBAL: SADX 0x060dbb98
-float DAT_060dbb98;
-
-// GLOBAL: SADX 0x060dbb9c
-float DAT_060dbb9c;
-
-// GLOBAL: SADX 0x060dbba0
-float DAT_060dbba0;
-
-// GLOBAL: SADX 0x060dbba8
-struct NJS_TEXLIST *DAT_060dbba8;
-
-// GLOBAL: SADX 0x060dbbac
-struct NJS_TEXANIM *DAT_060dbbac;
+unsigned char NadareStart;
 
 // GLOBAL: SADX 0x060dbbb0
-int DAT_060dbbb0;
+struct task *turaratask;
 
 // GLOBAL: SADX 0x060dbbe8
-int DAT_060dbbe8;
-
-// GLOBAL: SADX 0x060dbbec
-struct task *DAT_060dbbec;
-
-// GLOBAL: SADX 0x060dbbf0
-void *DAT_060dbbf0;
+long DropCounter;
 
 // GLOBAL: SADX 0x060dbbf4
-float DAT_060dbbf4;
-
-// GLOBAL: SADX 0x060dbbf8
-float DAT_060dbbf8;
-
-// GLOBAL: SADX 0x060dbbfc
-float DAT_060dbbfc;
-
-// GLOBAL: SADX 0x060dbc00
-float DAT_060dbc00;
-
-// GLOBAL: SADX 0x060dbc04
-float DAT_060dbc04;
-
-// GLOBAL: SADX 0x060dbc0c
-struct NJS_TEXLIST *DAT_060dbc0c;
-
-// GLOBAL: SADX 0x060dbc10
-struct NJS_TEXANIM *DAT_060dbc10;
+struct NJS_SPRITE sprite_bomb;
 
 // GLOBAL: SADX 0x060dbc34
-int DAT_060dbc34;
+long RdCasino_JumpAct;
 
 // GLOBAL: SADX 0x060dbc38
-unsigned int DAT_060dbc38;
+long KinkaiNum;
 
 // GLOBAL: SADX 0x060dbca1
-unsigned char DAT_060dbca1;
+unsigned char LineKnucklesCounter;
 
 // GLOBAL: SADX 0x060dbca7
-unsigned char DAT_060dbca7;
+unsigned char PinballCameraMode;
 
 // GLOBAL: SADX 0x060dbcb0
-int DAT_060dbcb0;
+unsigned long PinballFlag;
 
 // GLOBAL: SADX 0x060dc258
-void *DAT_060dc258;
+struct taskwk *kowaresoniczotwp;
 
 // GLOBAL: SADX 0x060dc25c
-struct task *DAT_060dc25c;
+struct taskwk *pkinkaitwp;
 
 // GLOBAL: SADX 0x060dc260
-float DAT_060dc260;
+float sonicmud;
 
 // GLOBAL: SADX 0x060dc264
-int DAT_060dc264;
+long bsonicmud;
+
+// GLOBAL: SADX 0x060dc29c
+struct task *obj_tp;
+
+// GLOBAL: SADX 0x060dc404
+int nobj;
 
 // GLOBAL: SADX 0x060dc408
-long DAT_060dc408[5];
+long fanstat[5];
 
 // GLOBAL: SADX 0x060dc41c
-void *DAT_060dc41c;
+void *pkuzubuffer;
 
 // GLOBAL: SADX 0x060dc420
-int DAT_060dc420;
+int kuzuref;
 
 // GLOBAL: SADX 0x060dc428
-int DAT_060dc428;
+struct taskwk *psoniczotwp;
 
 // GLOBAL: SADX 0x060dc42c
-int DAT_060dc42c;
+struct task *teleporttask;
 
 // GLOBAL: SADX 0x060dc444
-short DAT_060dc444;
+short NowTimer;
 
 // GLOBAL: SADX 0x060dc468
-struct NJS_SPRITE DAT_060dc468;
-
-// GLOBAL: SADX 0x060dc4a4
-float DAT_060dc4a4;
-
-// GLOBAL: SADX 0x060dc4a8
-float DAT_060dc4a8;
-
-// GLOBAL: SADX 0x060dc4ac
-float DAT_060dc4ac;
-
-// GLOBAL: SADX 0x060dc4b0
-float DAT_060dc4b0;
-
-// GLOBAL: SADX 0x060dc4b4
-float DAT_060dc4b4;
-
-// GLOBAL: SADX 0x060dc4bc
-struct NJS_TEXLIST *DAT_060dc4bc;
-
-// GLOBAL: SADX 0x060dc4c0
-struct NJS_TEXANIM *DAT_060dc4c0;
+struct NJS_SPRITE sprite_bigstar;
 
 // GLOBAL: SADX 0x060dc4c8
-struct task *DAT_060dc4c8;
-
-// GLOBAL: SADX 0x060dc4cc
-struct task *DAT_060dc4cc;
-
-// GLOBAL: SADX 0x060dc4d0
-void *DAT_060dc4d0;
-
-// GLOBAL: SADX 0x060dc4d4
-void *DAT_060dc4d4;
+struct task *mizu_tp;
 
 // GLOBAL: SADX 0x060dc4dc
-int DAT_060dc4dc;
+int KeikokuFlag;
 
 // GLOBAL: SADX 0x060dd058
-int DAT_060dd058;
+long gachapon_sortnum;
 
 // GLOBAL: SADX 0x060dd05c
-int DAT_060dd05c;
+long gachawall_num;
 
 // GLOBAL: SADX 0x060dd07c
-int DAT_060dd07c;
+long fakeroot_correct;
 
 // GLOBAL: SADX 0x060dd080
-int DAT_060dd080[16];
+long appear_flag[16];
 
 // GLOBAL: SADX 0x060dd0c0
-int DAT_060dd0c0[21];
+struct taskwk *usobanetwp[20];
+
+// GLOBAL: SADX 0x060dd110
+int nusobaneref;
 
 // GLOBAL: SADX 0x060dd27c
 bool DAT_060dd27c;
 
 // GLOBAL: SADX 0x060dd388
-int DAT_060dd388;
+int BigAquariumFlag;
 
 // GLOBAL: SADX 0x060dd38c
-int DAT_060dd38c;
+int BigSenFlag;
 
 // GLOBAL: SADX 0x060dd390
-float DAT_060dd390;
+float sen_suimen_y;
 
 // GLOBAL: SADX 0x060dd394
-int DAT_060dd394;
+long sen_flag;
 
 // GLOBAL: SADX 0x060dd398
-int DAT_060dd398;
+long aquarium_sequence_flag;
 
 // GLOBAL: SADX 0x060dd39c
-float DAT_060dd39c;
+float aquarium_bottom_y;
 
 // GLOBAL: SADX 0x060dd3a0
-int DAT_060dd3a0[8];
+int SW_COLORBOX[8];
 
 // GLOBAL: SADX 0x060dd3c0
-int DAT_060dd3c0;
+long tunnel_flag;
 
 // GLOBAL: SADX 0x060dd3c4
-int DAT_060dd3c4;
+long clear_flag;
 
 // GLOBAL: SADX 0x060dd688
-struct task *DAT_060dd688;
+struct task *RoboTvTask;
 
 // GLOBAL: SADX 0x060dd798
-int DAT_060dd798;
+long aquarium_flag;
 
 // GLOBAL: SADX 0x060dd79c
-float DAT_060dd79c;
-
-// GLOBAL: SADX 0x060dd7a8
-long DAT_060dd7a8;
+float aquarium_suimen_y;
 
 // GLOBAL: SADX 0x060dd7ac
 long DAT_060dd7ac;
@@ -10050,145 +8953,119 @@ long DAT_060dd7c0;
 struct task *DAT_060dd870;
 
 // GLOBAL: SADX 0x060dd888
-int DAT_060dd888;
+int CancelFade;
 
 // GLOBAL: SADX 0x060dd88c
-int DAT_060dd88c;
+struct task *pEmblemTask;
 
 // GLOBAL: SADX 0x060dd890
-float DAT_060dd890;
+struct stcWaterSurface gasPoolStat[2];
 
 // GLOBAL: SADX 0x060df308
-int DAT_060df308;
+struct task *tikal_boss_task_p;
 
 // GLOBAL: SADX 0x060df330
-struct taskwk *DAT_060df330[0x80];
+struct taskwk *atc_b_ptr[128];
 
 // GLOBAL: SADX 0x060df530
 int DAT_060df530;
 
 // GLOBAL: SADX 0x060df534
-struct NJS_SPRITE DAT_060df534;
+struct NJS_SPRITE sprite_c0_attack_a;
 
 // GLOBAL: SADX 0x060df554
-float DAT_060df554;
+float eff_c_lp_posadd;
 
 // GLOBAL: SADX 0x060df558
 int DAT_060df558;
 
 // GLOBAL: SADX 0x060df55c
-struct NJS_SPRITE DAT_060df55c;
+struct NJS_SPRITE sprite_c0_ato;
 
 // GLOBAL: SADX 0x060df57c
 float DAT_060df57c;
 
 // GLOBAL: SADX 0x060df580
-char DAT_060df580[1];
+struct NJS_LIGHT chaos_light;
 
 // GLOBAL: SADX 0x060df6d8
 struct NJS_SPRITE DAT_060df6d8;
 
 // GLOBAL: SADX 0x060df6f8
-float DAT_060df6f8;
+float eff_scale_a;
 
 // GLOBAL: SADX 0x060df6fc
-float DAT_060df6fc;
+float eff_scale_b;
 
 // GLOBAL: SADX 0x060df700
-struct NJS_SPRITE DAT_060df700;
+struct NJS_SPRITE sprite_c0_attack_c;
 
 // GLOBAL: SADX 0x060df720
-struct NJS_SPRITE DAT_060df720;
+struct NJS_SPRITE sprite_c0_drop;
 
 // GLOBAL: SADX 0x060df740
-struct taskwk *DAT_060df740[256];
+struct taskwk *particle_ptr[256];
 
 // GLOBAL: SADX 0x060dfb48
-void *DAT_060dfb48;
+// bubble_matrix
+float (*bubble_matrix)[16];
 
 // GLOBAL: SADX 0x060dfb58
-float DAT_060dfb58;
+float bubble_set_num_ofs;
 
 // GLOBAL: SADX 0x060dfc80
-short DAT_060dfc80;
+short chaos_surface_meshno;
 
 // GLOBAL: SADX 0x060dfd68
-signed char DAT_060dfd68;
+signed char sphere_crash_num;
 
 // GLOBAL: SADX 0x060dfd70
 float DAT_060dfd70[48];
 
 // GLOBAL: SADX 0x060dfe30
-struct task *DAT_060dfe30;
+struct task *tp_water;
 
 // GLOBAL: SADX 0x060dfe38
 float DAT_060dfe38[16];
 
 // GLOBAL: SADX 0x060dfe78
-int DAT_060dfe78[7];
+struct task *chaoseme_tp[7];
 
 // GLOBAL: SADX 0x060dfea8
-int DAT_060dfea8;
-
-// GLOBAL: SADX 0x060dfeac
-int DAT_060dfeac;
+long CartGoalFlag;
 
 // GLOBAL: SADX 0x060dfeb0
-struct task *DAT_060dfeb0;
+struct task *taskOfPlayerOn;
 
 // GLOBAL: SADX 0x060dfeb4
-struct OBJ_CONDITION *DAT_060dfeb4;
+struct ENEMY_CART_DATA *cart_data;
 
 // GLOBAL: SADX 0x060dfee0
-int DAT_060dfee0;
+long player_collision_flag;
 
 // GLOBAL: SADX 0x060dff60
-int DAT_060dff60;
+long ego_flag;
 
 // GLOBAL: SADX 0x060dff64
-int DAT_060dff64;
-
-// GLOBAL: SADX 0x060dff68
-int DAT_060dff68;
-
-// GLOBAL: SADX 0x060dff6c
-int DAT_060dff6c;
+long bodyListNum[3];
 
 // GLOBAL: SADX 0x060dff70
-int DAT_060dff70;
+long checkGoodLuck;
 
 // GLOBAL: SADX 0x060e0178
 struct NJS_POINT3 DAT_060e0178;
 
 // GLOBAL: SADX 0x060e3a90
-struct task *DAT_060e3a90;
+struct task *eggman_taskptr;
 
 // GLOBAL: SADX 0x060e3ac8
-int DAT_060e3ac8;
+long eventflag;
 
 // GLOBAL: SADX 0x060e3ae0
-int DAT_060e3ae0;
-
-// GLOBAL: SADX 0x060e3ae8
-int DAT_060e3ae8;
-
-// GLOBAL: SADX 0x060e3d60
-int DAT_060e3d60;
-
-// GLOBAL: SADX 0x060e3d64
-int DAT_060e3d64;
-
-// GLOBAL: SADX 0x060ee554
-int DAT_060ee554;
-
-// GLOBAL: SADX 0x060ee558
-int DAT_060ee558;
-
-// GLOBAL: SADX 0x060ee5a0
-int DAT_060ee5a0;
+long oldmode;
 
 // GLOBAL: SADX 0x060ee5b8
-char *DAT_060ee5b8;
+struct Z80_Reg *rpp;
 
 // GLOBAL: SADX 0x060ee5c0
 char DAT_060ee5c0[0x100];
@@ -10197,124 +9074,121 @@ char DAT_060ee5c0[0x100];
 unsigned char DAT_060ee6c8[256];
 
 // GLOBAL: SADX 0x060ee7d0
-void* DAT_060ee7d0;
+class IModule *bosschaos0;
 
 // GLOBAL: SADX 0x060eea04
-struct NJS_SPRITE DAT_060eea04;
+struct NJS_SPRITE HR_NJS_SPRITE[9];
 
 // GLOBAL: SADX 0x060eea50
-struct obj *DAT_060eea50;
+struct obj **___AMY_OBJECTS;
 
 // GLOBAL: SADX 0x060eea54
-struct NJS_ACTION *DAT_060eea54;
+struct NJS_ACTION **___ADV03_ACTIONS;
 
 // GLOBAL: SADX 0x060eea5c
-int DAT_060eea5c;
+struct NJS_ACTION **___SONIC_ACTIONS;
 
 // GLOBAL: SADX 0x060eea60
-void *DAT_060eea60;
+struct obj **___SONIC_OBJECTS;
 
 // GLOBAL: SADX 0x060eea78
-void *DAT_060eea78;
+struct obj **___BIG_OBJECTS;
 
 // GLOBAL: SADX 0x060eea80
-void *DAT_060eea80;
+struct obj **___BOSSCHAOS0LAND_OBJECTS;
 
 // GLOBAL: SADX 0x060eea88
-struct obj **DAT_060eea88;
+struct obj **___ADV01_OBJECTS;
 
 // GLOBAL: SADX 0x060eea98
-struct obj *DAT_060eea98;
+struct obj **___ADV01C_OBJECTS;
 
 // GLOBAL: SADX 0x060eea9c
-struct obj *DAT_060eea9c;
+struct obj **___ADV02_OBJECTS;
 
 // GLOBAL: SADX 0x060eeaa0
-struct NJS_TEXLIST *DAT_060eeaa0;
+struct NJS_TEXLIST **___ADV01C_TEXLISTS;
 
 // GLOBAL: SADX 0x060eeaa4
-struct obj *DAT_060eeaa4;
+struct obj **___ADV03_OBJECTS;
 
 // GLOBAL: SADX 0x060eeaac
-int DAT_060eeaac;
+struct NJS_ACTION **___ADV02_ACTIONS;
 
 // GLOBAL: SADX 0x060eeab4
-struct NJS_MODEL **DAT_060eeab4;
+struct NJS_MODEL **___AMY_MODELS;
 
 // GLOBAL: SADX 0x060eeab8
-struct task **DAT_060eeab8;
+struct NJS_MOTION **___AMY_MOTIONS;
 
 // GLOBAL: SADX 0x060eeac8
-int DAT_060eeac8;
+struct NJS_TEXLIST **___ADV02_TEXLISTS;
 
 // GLOBAL: SADX 0x060eeacc
-struct NJS_ACTION *DAT_060eeacc;
+struct NJS_ACTION **___ADV01_ACTIONS;
 
 // GLOBAL: SADX 0x060eead0
 float DAT_060eead0;
 
 // GLOBAL: SADX 0x060f4ad4
-struct NJS_MODEL **DAT_060f4ad4;
+struct NJS_MODEL **___ADV01_MODELS;
 
 // GLOBAL: SADX 0x060f4ae0
 signed char DAT_060f4ae0[0x40000];
 
 // GLOBAL: SADX 0x06274ae4
-void* DAT_06274ae4;
+struct NJS_ACTION **___BOSSCHAOS0_ACTIONS;
 
 // GLOBAL: SADX 0x06274af0
-int DAT_06274af0;
+struct obj **___KNUCKLES_OBJECTS;
 
 // GLOBAL: SADX 0x06274afc
-int DAT_06274afc;
+struct NJS_ACTION **___KNUCKLES_ACTIONS;
 
 // GLOBAL: SADX 0x06274b18
-NJS_MATRIX DAT_06274b18[0x80];
+NJS_MATRIX MatrixBuff[0x80];
 
 // GLOBAL: SADX 0x06276b18
-void *DAT_06276b18;
+struct obj **___E102_OBJECTS;
 
 // GLOBAL: SADX 0x06276b1c
-void *DAT_06276b1c;
+struct NJS_MOTION **___SONIC_MOTIONS;
 
 // GLOBAL: SADX 0x06276b20
-char DAT_06276b20[260];
+char SonicCDDrive[260];
 
 // GLOBAL: SADX 0x06276c28
-void* DAT_06276c28;
+struct NJS_TEXLIST **___BOSSCHAOS0_TEXLISTS;
 
 // GLOBAL: SADX 0x06276c34
-void *DAT_06276c34;
+struct NJS_MODEL **___MILES_MODELS;
 
 // GLOBAL: SADX 0x06276c40
-void *DAT_06276c40;
+struct obj **___BOSSCHAOS0_OBJECTS;
 
 // GLOBAL: SADX 0x06276c48
-NJS_TEXMEMLIST DAT_06276c48[0x800];
+struct NJS_TEXMEMLIST TexBuff[1];
 
 // GLOBAL: SADX 0x06298c48
-struct NJS_CAMERA DAT_06298c48;
-
-// GLOBAL: SADX 0x06298c64
-long DAT_06298c64;
+struct NJS_CAMERA View;
 
 // GLOBAL: SADX 0x06298ca0
-void *DAT_06298ca0;
+struct NJS_MOTION **___BIG_MOTIONS;
 
 // GLOBAL: SADX 0x06298ca8
-void *DAT_06298ca8;
+struct NJS_MOTION **___KNUCKLES_MOTIONS;
 
 // GLOBAL: SADX 0x06298cac
-int DAT_06298cac;
+struct NJS_ACTION **___BIG_ACTIONS;
 
 // GLOBAL: SADX 0x06298ccc
-void *DAT_06298ccc;
+struct obj **___MILES_OBJECTS;
 
 // GLOBAL: SADX 0x06298ce8
-void *DAT_06298ce8;
+struct NJS_MOTION **___MILES_MOTIONS;
 
 // GLOBAL: SADX 0x06298cec
-void* DAT_06298cec;
+struct _OBJ_LANDTABLE **___LANDTABLEBOSSCHAOS0;
 
 // GLOBAL: SADX 0x06298d24
 int DAT_06298d24;
@@ -10324,12 +9198,6 @@ int DAT_062992fc;
 
 // GLOBAL: SADX 0x06299468
 int DAT_06299468;
-
-// GLOBAL: SADX 0x0629948c
-char *DAT_0629948c;
-
-// GLOBAL: SADX 0x06299490
-char *DAT_06299490;
 
 // GLOBAL: SADX 0x062994b8
 int DAT_062994b8;
@@ -10341,34 +9209,34 @@ char DAT_0629c100[256];
 int DAT_0629c200;
 
 // GLOBAL: SADX 0x0629c3b0
-int DAT_0629c3b0;
+int _nj_motinfo_ptr_;
 
 // GLOBAL: SADX 0x0629c3c0
-int DAT_0629c3c0;
+int _nj_motion_info_;
 
 // GLOBAL: SADX 0x0629c400
 struct NJS_MOTION *DAT_0629c400;
 
 // GLOBAL: SADX 0x0629c440
-float *DAT_0629c440;
+float *_nj_shape_buf_;
 
 // GLOBAL: SADX 0x0629c444
-float DAT_0629c444;
+float _nj_motionlink_info_;
 
 // GLOBAL: SADX 0x0629c4a0
-int DAT_0629c4a0;
+int _nj_texture_memory_size;
 
 // GLOBAL: SADX 0x0629c4a4
-void (*DAT_0629c4a4)(void);
+void (*_nj_eor_function_)(void);
 
 // GLOBAL: SADX 0x0629c4a8
-void (*DAT_0629c4a8)(void);
+void (*_nj_eor_function2_)(void);
 
 // GLOBAL: SADX 0x0629c4ac
-int DAT_0629c4ac;
+int _nj_matrix_flag_;
 
 // GLOBAL: SADX 0x0629c4c0
-int DAT_0629c4c0;
+int _nj_tex_err_surface;
 
 // GLOBAL: SADX 0x0629c4c4
 int DAT_0629c4c4;
@@ -10392,76 +9260,58 @@ int DAT_0629c4d8;
 int DAT_0629c4dc;
 
 // GLOBAL: SADX 0x0629c4f0
-int DAT_0629c4f0;
-
-// GLOBAL: SADX 0x0629c4f4
-int DAT_0629c4f4;
-
-// GLOBAL: SADX 0x0629c4f8
-int DAT_0629c4f8;
-
-// GLOBAL: SADX 0x0629c4fc
-int DAT_0629c4fc;
+struct NJS_ARGB _nj_constant_material_;
 
 // GLOBAL: SADX 0x0629c508
-float DAT_0629c508;
+float _nj_near_clip_;
 
 // GLOBAL: SADX 0x0629c50c
-struct NJS_TEXMEMLIST * DAT_0629c50c;
+struct NJS_TEXMEMLIST * _nj_texmemsize;
 
 // GLOBAL: SADX 0x0629c510
-unsigned long DAT_0629c510;
+unsigned long _nj_texture_buffer_max_size;
 
 // GLOBAL: SADX 0x0629c518
-int DAT_0629c518;
+int _nj_current_matrix_ptr_;
 
 // GLOBAL: SADX 0x0629c53c
-signed char *DAT_0629c53c;
+signed char *_nj_texture_buffer_st;
 
 // GLOBAL: SADX 0x0629c540
-int DAT_0629c540;
+unsigned long _nj_constant_attr_and_;
 
 // GLOBAL: SADX 0x0629c544
-struct NJS_TEXMEMLIST * DAT_0629c544;
+struct NJS_TEXMEMLIST * _nj_texmemlist;
 
 // GLOBAL: SADX 0x0629c668
-float DAT_0629c668;
+float _nj_far_clip_;
 
 // GLOBAL: SADX 0x0629c6c4
-int DAT_0629c6c4;
+unsigned long _nj_constant_attr_or_;
 
 // GLOBAL: SADX 0x0629c6c8
-int DAT_0629c6c8;
+unsigned long _nj_control_3d_flag_;
 
 // GLOBAL: SADX 0x0629c6e0
-float DAT_0629c6e0;
-
-// GLOBAL: SADX 0x0629c6e4
-float DAT_0629c6e4;
-
-// GLOBAL: SADX 0x0629c6ec
-float DAT_0629c6ec;
-
-// GLOBAL: SADX 0x0629c6f0
-float DAT_0629c6f0;
+struct NJS_SCREEN _nj_screen_;
 
 // GLOBAL: SADX 0x0629c718
-int DAT_0629c718;
+int _nj_current_texture_bank;
 
 // GLOBAL: SADX 0x0629c724
-int DAT_0629c724;
+struct NJS_TEXLIST *_nj_current_texlist;
 
 // GLOBAL: SADX 0x0629c72c
-int DAT_0629c72c;
+int _nj_stack_size_;
 
 // GLOBAL: SADX 0x0629c730
-void (*DAT_0629c730)(int);
+void (*_nj_system_waitvsync_function_)(int);
 
 // GLOBAL: SADX 0x0629c734
-void (*DAT_0629c734)(void);
+void (*_nj_system_vsync_function_)(void);
 
 // GLOBAL: SADX 0x0629c738
-int DAT_0629c738;
+int _nj_system_waitvsync_function_arg_;
 
 // GLOBAL: SADX 0x0629c740
-void (*DAT_0629c740[32])(void);
+void (*_nj_system_vsync_func_tbl_[32])(void);

@@ -1,12 +1,15 @@
 #include "decls.h"
-extern int DAT_060bb3f8[8];
-extern char DAT_060bb3e4[8];
-extern char DAT_060bb3ec[8];
-extern int DAT_060bb3e0;
-extern int DAT_060bb3f4;
-extern int DAT_05b9d838;
+extern struct task *egm3_ukisima_ptr[2][8];
+extern signed char egm3_ukisima_exist[2][8];
+extern int loop_count;
 extern struct NJS_TEXLIST *egm3_texlist_list[4];
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
+
+// GLOBAL: SADX 0x060bb3e0
+static long uki_z;
+
+// GLOBAL: SADX 0x060bb3f4
+static long DAT_060bb3f4;
 
 // FUNCTION: SADX 0x006d5890
 void UkisimaDraw(struct task *tp)
@@ -17,7 +20,7 @@ void UkisimaDraw(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = tp->awp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SaveConstantAttr();
 		___njSetTexture(egm3_texlist_list[0]);
@@ -60,7 +63,7 @@ void KowareUkisimaDraw(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = tp->awp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SaveConstantAttr();
 		njPushMatrix(NULL);
@@ -101,14 +104,14 @@ long UkisimaExist(float x, float z)
 		if ((x > -320.0f) && (x < -200.0f))
 		{
 			DAT_060bb3f4 = 0;
-			DAT_060bb3e0 = (int)var1;
-			return (long)(signed char)DAT_060bb3e4[var1];
+			uki_z = var1;
+			return egm3_ukisima_exist[0][var1];
 		}
 		if ((x > 200.0f) && (x < 320.0f))
 		{
 			DAT_060bb3f4 = 1;
-			DAT_060bb3e0 = (int)var1;
-			return (long)(signed char)DAT_060bb3ec[var1];
+			uki_z = var1;
+			return egm3_ukisima_exist[1][var1];
 		}
 	}
 	return 0;
@@ -119,9 +122,7 @@ void UkisimaBreak(float x, float z)
 {
 	if (UkisimaExist(x, z) != 0)
 	{
-		int iVar1;
-		iVar1 = DAT_060bb3f4 * 8 + DAT_060bb3e0;
-		*(char *)(*(int *)(DAT_060bb3f8[iVar1] + 0x20) + 3) = 2;
-		DAT_060bb3e4[iVar1] = 0;
+		egm3_ukisima_ptr[DAT_060bb3f4][uki_z]->twp->btimer = 2;
+		egm3_ukisima_exist[DAT_060bb3f4][uki_z] = 0;
 	}
 }

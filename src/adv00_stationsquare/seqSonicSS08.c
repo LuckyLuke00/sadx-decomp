@@ -22,10 +22,10 @@ void mainSonicSS08(int seqno)
 				if (SeqCheckStage(0x1a, 1))
 				{
 					SeqEvent(0x15);
-					FUN_004f5550(0xa1);
-					FUN_004f5550(0x52);
-					FUN_004f5550(0x82);
-					FUN_004f5550(0x88);
+					SeqSetFlag(0xa1);
+					SeqSetFlag(0x52);
+					SeqSetFlag(0x82);
+					SeqSetFlag(0x88);
 					SeqNext();
 					return;
 				}

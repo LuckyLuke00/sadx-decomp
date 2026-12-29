@@ -1,13 +1,13 @@
 #include "decls.h"
 static void EmeraldDisplayer(struct task *tp);
-extern struct obj *DAT_060b97f4[4];
+extern struct obj *object_tbl[7];
 
 // FUNCTION: SADX 0x006bf900
 static void EmeraldDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -18,7 +18,7 @@ static void EmeraldDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	late_DrawObjectClipMesh(DAT_060b97f4[var1->smode], 1, 1.0f);
+	late_DrawObjectClipMesh(object_tbl[var1->smode], 1, 1.0f);
 	njPopMatrix(1);
 }
 

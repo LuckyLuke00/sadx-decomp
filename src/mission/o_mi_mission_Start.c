@@ -1,11 +1,11 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_kariobj;
 static void Disp(struct task *tp);
 
-extern unsigned char DAT_05b37311;
-extern unsigned char *DAT_05b37314;
-extern unsigned char DAT_05b37318;
+extern unsigned char gu8MissionClearNum;
+extern unsigned char *gpu8MiStatus;
+extern struct stcMissionControl gMiCtrl;
 extern struct CCL_INFO mission01_colli_info[];
 extern struct NJS_ACTION action_mi_ssobj_card[];
 
@@ -13,7 +13,7 @@ extern struct NJS_ACTION action_mi_ssobj_card[];
 static void Disp(struct task *tp)
 {
 	struct taskwk *var2 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_kariobj);
 		njPushMatrix(0);
@@ -46,11 +46,11 @@ void ObjectMiMission_Start(struct task *tp)
 	struct taskwk *var2 = tp->twp;
 	if (IsMissionAppear(tp))
 	{
-		if (DAT_05b37311 < 60 && DAT_05b37314[**(unsigned char **)((char *)var1 + 0x10)] & 0x80)
+		if (gu8MissionClearNum < 60 && gpu8MiStatus[**(unsigned char **)((char *)var1 + 0x10)] & 0x80)
 		{
 			return;
 		}
-		if (DAT_05b37318 != **(unsigned char **)((char *)var1 + 0x10))
+		if (gMiCtrl.u8ID != **(unsigned char **)((char *)var1 + 0x10))
 		{
 			var2->ang.x = 0;
 			var2->ang.z = 0;

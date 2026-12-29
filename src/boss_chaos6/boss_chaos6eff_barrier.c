@@ -46,8 +46,8 @@ static void objNormal(struct task *tp)
 		}
 		break;
 	}
-	var1->pos.x = njCos(var1->ang.y) * 38.0 + *(float *)((char *)DAT_05edd128 + 0x20);
-	var1->pos.z = njSin(var1->ang.y) * 38.0 + *(float *)((char *)DAT_05edd128 + 0x28);
+	var1->pos.x = njCos(var1->ang.y) * 38.0 + *(float *)((char *)chaostwp + 0x20);
+	var1->pos.z = njSin(var1->ang.y) * 38.0 + *(float *)((char *)chaostwp + 0x28);
 	objDisplay(tp);
 }
 
@@ -55,8 +55,8 @@ static void objNormal(struct task *tp)
 void Chaos6Barrier(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	float var2 = var1->pos.z - *(float *)((char *)DAT_05edd128 + 0x28);
-	float var3 = var1->pos.x - *(float *)((char *)DAT_05edd128 + 0x20);
+	float var2 = var1->pos.z - *(float *)((char *)chaostwp + 0x28);
+	float var3 = var1->pos.x - *(float *)((char *)chaostwp + 0x20);
 	var1->ang.y = (int)(atan2(var2, var3) * 65536.0f / 6.283184);
 	var1->counter.f = 0.0f;
 	object_c0_balia_a_balia_a[0].model->mats->attrflags |= 0x100000;

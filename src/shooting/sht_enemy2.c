@@ -4,12 +4,12 @@ extern struct obj object_stair_gunpod_gunpod[];
 // FUNCTION: SADX 0x007ec8c0
 int __fastcall Zako2Move(struct taskwk *twp)
 {
-	int var1 = twp->value.b[2] * 16 + DAT_060cd3a8;
-	int var2 = *(int *)(var1 + 4);
-	int var3 = *(int *)*(int *)(var1 + 8);
-	twp->pos.x = *(float *)((char *)var2 + (DAT_060ce418 - var3) * 12);
-	twp->pos.y = *(float *)((char *)var2 + (DAT_060ce418 - var3) * 12 + 4);
-	twp->pos.z = *(float *)((char *)var2 + (DAT_060ce418 - var3) * 12 + 8);
+	struct EVAL_TABLE *var1 = &ShtEnemyPath[twp->value.b[2]];
+	struct NJS_POINT3 *var2 = var1->pos;
+	int var3 = *var1->start;
+	twp->pos.x = var2[FlyingPoint - var3].x;
+	twp->pos.y = var2[FlyingPoint - var3].y;
+	twp->pos.z = var2[FlyingPoint - var3].z;
 	return 1;
 }
 
@@ -25,7 +25,7 @@ void Zako2GunDraw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct taskwk *var2 = tp->ptp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njFogDisable();
 		njPushMatrix(NULL);
@@ -76,7 +76,7 @@ void sht_Zako2Gun(struct task *tp)
 			{
 				if (var1->timer.w[0] == 0)
 				{
-					CreateChildTask(2, FUN_007ecd30, tp);
+					CreateChildTask(2, ZakoTama, tp);
 					var1->timer.w[0] = 0x1e;
 				}
 				else

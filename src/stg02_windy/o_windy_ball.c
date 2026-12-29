@@ -6,7 +6,7 @@ void DrawBall(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct anywk *var2 = tp->awp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

@@ -1,19 +1,19 @@
 #include "decls.h"
-extern int DAT_01c6eea0[4];
-extern int DAT_05ada1d0[4][3];
+extern int _sg_pad_port_tbl_[4];
+extern int _sg_pdkbd_data_[4][3];
 
 // FUNCTION: SADX 0x00432550
 int *pdKbdGetData(int port)
 {
 	int *var2;
 	int var1;
-	var2 = &DAT_01c6eea0[0];
+	var2 = &_sg_pad_port_tbl_[0];
 	var1 = 0;
 	do
 	{
 		if (*var2 == port)
 		{
-			return DAT_05ada1d0[var1];
+			return _sg_pdkbd_data_[var1];
 		}
 		var1++;
 		var2++;

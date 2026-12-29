@@ -1,12 +1,17 @@
 #include "decls.h"
 static void FDisp(struct task *tp);
-extern struct task *DAT_05b33048;
+
+#pragma optimize("", off)
+
+// GLOBAL: SADX 0x05b33048
+static struct task *gpTask;
 
 #pragma optimize("", off)
 // STUB: SADX 0x00474760
 static void FDisp(struct task *tp)
 {
 }
+#pragma optimize("", on)
 #pragma optimize("", on)
 
 // FUNCTION: SADX 0x00474820
@@ -25,7 +30,7 @@ struct task *MessageBarCreate(struct task *parent_tp)
 // FUNCTION: SADX 0x00474930
 void MessageBarClear()
 {
-	AlMsgTelopClear((struct SAlMsgTelop *)DAT_05b33048->awp->work.ptr[0]);
+	AlMsgTelopClear((struct SAlMsgTelop *)gpTask->awp->work.ptr[0]);
 }
 
 // STUB: SADX 0x00474950

@@ -3,10 +3,10 @@ void FUN_005b5aa0(...);
 void CPlayable_Dest(struct task *tp);
 void CPlayable_Exec(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern struct task *DAT_05edbe70;
+extern unsigned char PlayerEnableAch[8];
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 extern struct CPlayableInfo gPlayableInfo[1];
-extern long DAT_05edbe78;
+extern int gPlayableWait;
 
 // FUNCTION: SADX 0x005b5ab0
 int Playable(long playerno)
@@ -47,9 +47,9 @@ struct task *FUN_005b5b20(void *param_1)
 		local_cg->value.l = (long)param_1;
 		local_cg->counter.l = 0x14;
 		local_cg->mode = 0;
-		DAT_05edbe78 = 1;
+		gPlayableWait = 1;
 	}
-	memset(&DAT_05edbe70, 0, 8);
+	memset(PlayerEnableAch, 0, sizeof(PlayerEnableAch));
 	return local_8g;
 }
 
@@ -57,11 +57,11 @@ struct task *FUN_005b5b20(void *param_1)
 void CPlayable_Dest(struct task *tp)
 {
 	SeqSave();
-	DAT_05edbe78 = 0;
+	gPlayableWait = 0;
 }
 
 // FUNCTION: SADX 0x005b5de0
 int PlayableWait()
 {
-	return DAT_05edbe78;
+	return gPlayableWait;
 }

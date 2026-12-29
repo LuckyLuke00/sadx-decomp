@@ -11,8 +11,10 @@ void FUN_004a7cb0(struct obj *param_1, struct NJS_MOTION *param_2, float param_3
 extern struct NJS_TEXLIST texlist_chao_entrance;
 extern struct obj object_crch_nc_door_all_nc_door_all[];
 extern struct NJS_MOTION motion_crch_nc_door_all[];
-extern int DAT_05b9d838;
-extern int DAT_05b33014;
+extern int loop_count;
+
+// GLOBAL: SADX 0x05b33014
+struct task *gTask;
 
 // FUNCTION: SADX 0x00471fb0
 static void FDest(struct task *tp)
@@ -27,7 +29,7 @@ static void FDisp(struct task *tp)
 {
 	struct anywk *var1;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		var1 = tp->awp;
 		___njSetTexture(&texlist_chao_entrance);
@@ -38,13 +40,13 @@ static void FDisp(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00472090
-struct task *FUN_00472090()
+struct task *ALO_EntDoorCreate()
 {
 	struct task *var1;
 	var1 = CreateElementalTask(8, 2, FUN_00472030);
 	var1->dest = FDest;
 	var1->disp = FDisp;
-	DAT_05b33014 = (int)var1;
+	gTask = var1;
 	njDirectUpdateObject((struct obj *)&object_crch_nc_door_all_nc_door_all);
 	return var1;
 }
@@ -52,5 +54,5 @@ struct task *FUN_00472090()
 // FUNCTION: SADX 0x004720d0
 void ALO_EntDoorOpen()
 {
-	*(char *)((char *)*(int *)((char *)DAT_05b33014 + 0x2c) + 0xf) = 1;
+	*(char *)((char *)*(int *)((char *)gTask + 0x2c) + 0xf) = 1;
 }

@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_060dd07c;
+extern long fakeroot_correct;
 extern struct obj object_no_name_cuuube01_cuuube01[];
 extern struct CCL_INFO cinfo_root[];
 extern "C" int rand(void);
@@ -14,7 +14,7 @@ void DoorDestructor(struct task *tp)
 void FUN_00890b20(void)
 {
 	SetPositionP(0, 2033.0f, 5239.0f, -2330.0f);
-	DAT_05baf368[0]->ang.y = 0x4000;
+	playertwp[0]->ang.y = 0x4000;
 }
 
 // FUNCTION: SADX 0x00890b60
@@ -26,7 +26,7 @@ void FEGG_ResetAmysFakeRoot()
 	var1 = rand();
 	var2 = (float)var1 * 3.0517578e-5f;
 	var1 = (long)(var2 * 5.0f);
-	DAT_060dd07c = var1;
+	fakeroot_correct = var1;
 }
 
 // FUNCTION: SADX 0x00890c10
@@ -34,9 +34,9 @@ void ColliFinalEggFakeRoot(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
-		if (DAT_05b9d838)
+		if (loop_count)
 		{
 			return;
 		}
@@ -68,7 +68,7 @@ void ColliFinalEggFakeRoot(struct task *tp)
 		var1->mode = 1;
 		break;
 	case 1:
-		if (DAT_060dd07c == var1->btimer && (var1->cwp->flag & 1))
+		if (fakeroot_correct == var1->btimer && (var1->cwp->flag & 1))
 		{
 			FUN_00890b20();
 			DeadOut(tp);

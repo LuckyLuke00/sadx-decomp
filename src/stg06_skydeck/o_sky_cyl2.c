@@ -1,10 +1,10 @@
 #include "decls.h"
-extern int DAT_05cbef64;
+extern int MaskBlock;
 
 // FUNCTION: SADX 0x00847040
 void ObjectSkydeck_c_cyl2_Exec(struct task *tp)
 {
-	if (SDCheckRangeOut(tp) == 0 && (DAT_05cbef64 & 1) != 0)
+	if (SDCheckRangeOut(tp) == 0 && (MaskBlock & 1) != 0)
 	{
 		ObjectSkydeck_c_cyl2_Draw(tp);
 		LoopTaskC(tp);

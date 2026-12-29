@@ -1,4 +1,5 @@
 #include "decls.h"
+// GLOBAL: SADX 0x03feb100
 static struct CCL_INFO ColliInfo[1];
 
 // FUNCTION: SADX 0x00831e40

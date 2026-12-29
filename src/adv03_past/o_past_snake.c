@@ -1,12 +1,12 @@
 #include "decls.h"
-extern struct obj *DAT_060eeaa4;
+extern struct obj **___ADV03_OBJECTS;
 
 // FUNCTION: SADX 0x006c0fa0
 void DisplaySnake(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -17,7 +17,7 @@ void DisplaySnake(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eeaa4 + 0x20), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV03_OBJECTS + 0x20), 1.0f);
 	njPopMatrix(1);
 }
 

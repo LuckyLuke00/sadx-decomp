@@ -4,9 +4,9 @@ void DrawCmnDushRing(struct task *tp);
 void FUN_005b5aa0(...);
 float GetTargetDist(struct task *tp);
 long CreateChkDashPlayer(struct task *tp, long pl_num, float dist);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj DAT_05a83f08;
-extern float DAT_05b3ec0c;
+extern struct NJS_POINT3 VecTemp0;
 void FUN_005a8ae0(float *param_1, float *param_2, float *param_3);
 void GetAngleXYV(const struct NJS_POINT3 *vec, long *ang_x, long *ang_y);
 
@@ -40,9 +40,9 @@ void ObjectCmnDushRing(struct task *tp)
 	if (CheckEditMode() != 0)
 	{
 		local_cj = GetTargetDist(tp);
-		DAT_05b3ec0c = 0.0f;
-		DAT_05b3ec10 = 0.0f;
-		DAT_05b3ec14 = -local_cj;
+		VecTemp0.x = 0.0f;
+		VecTemp0.y = 0.0f;
+		VecTemp0.z = -local_cj;
 		njPushMatrix((NJS_MATRIX (*))_nj_unit_matrix_);
 		if (local_8g->ang.x != 0)
 			njRotateX(0, (Uint16)local_8g->ang.x);
@@ -50,9 +50,9 @@ void ObjectCmnDushRing(struct task *tp)
 			njRotateY(0, (Uint16)local_8g->ang.y);
 		if (local_8g->ang.z != 0)
 			njRotateZ(0, (unsigned short)local_8g->ang.z);
-		njCalcVector(0, (NJS_VECTOR *)&DAT_05b3ec0c, (NJS_VECTOR *)&DAT_05b3ebf8);
+		njCalcVector(0, (NJS_VECTOR *)&VecTemp0.x, (NJS_VECTOR *)&VecTemp1.x);
 		njPopMatrix(1);
-		DispVectorXYV(&local_8g->pos, (struct NJS_POINT3 *)&DAT_05b3ebf8);
+		DispVectorXYV(&local_8g->pos, (struct NJS_POINT3 *)&VecTemp1.x);
 	}
 }
 
@@ -90,9 +90,9 @@ float GetTargetDist(struct task *tp)
 	}
 	else
 	{
-		FUN_005a8ae0(&local_cg->scl.x, &local_cg->pos.x, &DAT_05b3ec0c);
-		GetAngleXYV((const struct NJS_POINT3 *)&DAT_05b3ec0c, &local_cg->ang.x, &local_cg->ang.y);
-		local_8g = (float)njScalor((struct NJS_POINT3 *)&DAT_05b3ec0c);
+		FUN_005a8ae0(&local_cg->scl.x, &local_cg->pos.x, &VecTemp0.x);
+		GetAngleXYV((const struct NJS_POINT3 *)&VecTemp0.x, &local_cg->ang.x, &local_cg->ang.y);
+		local_8g = (float)njScalor((struct NJS_POINT3 *)&VecTemp0.x);
 		if (local_8g > 1500.0f)
 		{
 			local_8g = 1500.0f;
@@ -136,7 +136,7 @@ void DrawCmnDushRing(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if (dsCheckViewV(&local_8->pos, 100.0f) == 0)
 		return;

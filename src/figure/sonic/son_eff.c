@@ -4,33 +4,32 @@ void EffectExecuteRibbon(struct task *tp);
 void EffectDrawRibbon(struct task *tp);
 void EffectDestructRibbon(struct task *tp);
 struct _AWAINFO;
-void FUN_005b0e20(struct task *param_1);
-extern struct taskwk *DAT_05b42a7c;
+void EffectDashEnd(struct task *tp);
+extern struct taskwk *camera_twp;
 extern struct NJS_SPRITE sprite_hitodama[];
-extern int DAT_05b9d838;
-extern float DAT_05b3df40;
+extern int loop_count;
+extern float late_z_ofs___;
 extern "C" double asin(double param_1);
 extern "C" double atan2(double v, double u);
 void FUN_005b5aa0(...);
-extern void *DAT_060eea60;
-int FUN_005b05b0(struct taskwk *local_8);
-void FUN_005b0e20(struct task *param_1);
+extern struct obj **___SONIC_OBJECTS;
+long ObjectDashInit(struct taskwk *twp);
 void FUN_005ae5e0(struct taskwk *param_1, void *param_2);
 
 // FUNCTION: SADX 0x005ae4f0
-void ObjectMizuiki(struct task *tp)
+void FUN_005ae4f0(struct task *param_1)
 {
 	struct taskwk *local_cg;
 	unsigned int local_8g;
 
-	local_cg = tp->twp;
-	tp->disp = AwaDraw;
-	tp->exec = AwaExec;
-	tp->dest = AwaEnd;
+	local_cg = param_1->twp;
+	param_1->disp = AwaDraw;
+	param_1->exec = AwaExec;
+	param_1->dest = AwaEnd;
 	local_cg->value.l = 0;
 	local_cg->smode = 0;
 	local_cg->wtimer = 0;
-	if (FUN_004c39c0(tp))
+	if (FUN_004c39c0(param_1))
 	{
 		return;
 	}
@@ -86,7 +85,7 @@ void CalcPosVec(int pnum, struct NJS_POINT3 *pos, struct NJS_POINT3 *vec, struct
 	struct taskwk *local_cg;
 	int local_8g;
 
-	local_cg = DAT_05baf368[pnum];
+	local_cg = playertwp[pnum];
 	local_8g = *(int *)(*(int *)((char *)local_cg + 0x38) + 0xc);
 	njPushMatrix((NJS_MATRIX *)_nj_unit_matrix_);
 	njTranslateV(0, (NJS_VECTOR *)((char *)local_8g + 8));
@@ -228,11 +227,11 @@ void EffectDash(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (FUN_005b05b0(local_8) == 1)
+	if (ObjectDashInit(local_8) == 1)
 	{
 		tp->exec = EffectDashExecute;
 		tp->disp = EffectDashDisplay;
-		tp->dest = FUN_005b0e20;
+		tp->dest = EffectDashEnd;
 	}
 	else
 	{
@@ -241,7 +240,7 @@ void EffectDash(struct task *tp)
 }
 
 // STUB: SADX 0x005b05b0
-int FUN_005b05b0(struct taskwk *local_8)
+long ObjectDashInit(struct taskwk *twp)
 {
 	return (int)0;
 }
@@ -267,7 +266,7 @@ void FUN_005b0d80(struct NJS_POINT3 *param_1, int *param_2)
 }
 
 // STUB: SADX 0x005b0e20
-void FUN_005b0e20(struct task *param_1)
+void EffectDashEnd(struct task *tp)
 {
 }
 
@@ -324,7 +323,7 @@ void EffectSpinRibbonDisplay(struct task *tp)
 	float local_8g;
 
 	local_cg = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -333,19 +332,19 @@ void EffectSpinRibbonDisplay(struct task *tp)
 	njPushMatrix(0);
 	njTranslateV(0, &local_cg->pos);
 	local_8g = (float)local_cg->timer.l / 32.0;
-	if (DAT_05b42a7c->ang.y != 0)
+	if (camera_twp->ang.y != 0)
 	{
-		njRotateY(0, (unsigned short)DAT_05b42a7c->ang.y);
+		njRotateY(0, (unsigned short)camera_twp->ang.y);
 	}
-	if (DAT_05b42a7c->ang.x != 0)
+	if (camera_twp->ang.x != 0)
 	{
-		njRotateX(0, (unsigned short)DAT_05b42a7c->ang.x);
+		njRotateX(0, (unsigned short)camera_twp->ang.x);
 	}
 	FUN_0067d2d0(0, local_8g, local_8g, local_8g);
 	___njFogDisable();
-	DAT_05b3df40 = 1000.0f;
+	late_z_ofs___ = 1000.0f;
 	late_DrawSprite3D(&sprite_hitodama[local_cg->btimer], 0, 0x20, 4);
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = 0.0f;
 	___njFogEnable();
 	njPopMatrix(1);
 	___njColorBlendingMode(0, 8);
@@ -384,7 +383,7 @@ void SonicIce(struct task *tp)
 	tp->disp = SonicIceDisplay;
 	tp->exec = SonicIceExecute;
 	tp->dest = (void (*)(struct task *))FUN_005b5aa0;
-	local_cg->counter.l = *(int *)((char *)DAT_060eea60 + 0x120);
+	local_cg->counter.l = *(int *)((char *)___SONIC_OBJECTS + 0x120);
 	local_cg->value.ptr = &texlist_sonic_s_ice;
 }
 

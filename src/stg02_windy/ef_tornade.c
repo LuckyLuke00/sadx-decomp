@@ -3,8 +3,8 @@ extern struct NJS_MODEL model_wvobj_ha_red_ha_red[1];
 extern struct NJS_MODEL model_wvobj_ha_yellow_ha_yellow[1];
 extern struct NJS_MODEL model_wvobj_ha_green_ha_green[1];
 extern struct NJS_TEXLIST texlist_e_sai;
-extern struct obj object_rhino;
-extern int DAT_05b9d838;
+extern struct obj object_rhino[];
+extern int loop_count;
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 void late_DrawObjectClip(struct obj *obj, int flgs, float clipScl);
@@ -13,7 +13,7 @@ void late_DrawObjectClip(struct obj *obj, int flgs, float clipScl);
 void DrawLeaf(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -51,7 +51,7 @@ void DrawLeaf(struct task *tp)
 void DrawSai(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_e_sai);
 		njPushMatrix(NULL);
@@ -68,7 +68,7 @@ void DrawSai(struct task *tp)
 		{
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
-		late_DrawObjectClip(&object_rhino, 1, 1.0f);
+		late_DrawObjectClip(object_rhino, 1, 1.0f);
 		njPopMatrix(1);
 	}
 }

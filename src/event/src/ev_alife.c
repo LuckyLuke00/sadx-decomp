@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct obj *DAT_060eeaa4;
-extern struct Angle3 DAT_05ccdd40;
+extern struct obj **___ADV03_OBJECTS;
+extern struct EV_CAMERA_W evCameraW;
 void FUN_007d4790(struct task *param_1);
 
 // FUNCTION: SADX 0x007d4700
@@ -15,15 +15,15 @@ void EV_Alife_FaceChange(struct task *tp, unsigned long texid)
 // FUNCTION: SADX 0x007d4720
 void EVAlifeMotionCallBack(struct obj *obj)
 {
-	if (obj == *(struct obj **)((char *)DAT_060eeaa4 + 8))
+	if (obj == *(struct obj **)((char *)___ADV03_OBJECTS + 8))
 	{
-		if (DAT_05ccdd40.y != 0)
+		if (evCameraW.ang.y != 0)
 		{
-			njRotateY(0, (Uint16)DAT_05ccdd40.y);
+			njRotateY(0, (Uint16)evCameraW.ang.y);
 		}
-		if (DAT_05ccdd40.x != 0)
+		if (evCameraW.ang.x != 0)
 		{
-			njRotateX(0, (Uint16)DAT_05ccdd40.x);
+			njRotateX(0, (Uint16)evCameraW.ang.x);
 		}
 	}
 }

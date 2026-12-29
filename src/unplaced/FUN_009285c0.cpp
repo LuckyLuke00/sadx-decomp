@@ -3,7 +3,7 @@
 #include "../advertise.h"
 
 // FUNCTION: SADX 0x009285c0
-long Magic::Base::File::FUN_009285c0()
+unsigned long Magic::Base::File::GetSize() const
 {
 	FileImpl *var1;
 	long var2;

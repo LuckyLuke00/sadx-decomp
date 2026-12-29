@@ -3,105 +3,101 @@
 // GLOBAL: SADX 0x03fec5c4
 static struct CCL_INFO wall_info[1];
 
-extern short DAT_05b9d724;
-extern struct playerwk *DAT_05b3e344;
-extern int DAT_060d0a5c;
+extern short ssStageNumber;
+extern struct playerwk *gpCharPwp;
+extern int rot_flg;
 void FUN_008895d0(struct task *param_1);
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 extern struct CCL_INFO object_actchg_info[1];
-void FUN_008895d0(struct task *param_1);
 extern "C" int rand(void);
-extern short DAT_05b9d744;
-extern int DAT_05cbef64;
-void FUN_008895d0(struct task *param_1);
+extern short ssActNumber;
+extern int MaskBlock;
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
-void FUN_008895d0(struct task *param_1);
-void FUN_008895d0(struct task *param_1);
 extern struct CCL_INFO colli_info_M[];
 extern struct CCL_INFO colli_info_M[1];
 extern struct CCL_INFO colli_info_S[1];
 extern struct CCL_INFO colli_info_L[1];
 long EntryColliList(struct taskwk *twp);
 long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char id);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj *com_objtbl[324];
 extern struct NJS_TEXLIST texlist_obj_skydeck;
 void ObjectSkydeck_hangpole_s_Display(struct task *tp);
 void ObjectSkydeck_c_top_Exec(struct task *tp);
 extern float DAT_060cf4a4;
-extern int DAT_060d0a40;
-extern int DAT_060d0a44;
+extern int pitch_counter;
+extern int alt_counter;
 extern float DAT_060cf494;
 extern int DAT_060cf498;
 extern float DAT_060cf490;
 extern int DAT_060cf4a0;
 extern float DAT_060cf48c;
-extern int DAT_060cf26c;
+extern long cloud_pitch;
 extern float DAT_060cf268;
-extern int DAT_060cf49c;
-extern float DAT_060d0a4c;
-extern int DAT_060d08a8;
-extern float DAT_060d0a50;
-extern int DAT_060d0a48;
-extern int DAT_060d0a58;
-extern int DAT_060d0a54;
-extern int DAT_060cf474;
-void FUN_0083bdd0(struct task *param_1);
-extern int DAT_060d0ad0;
-extern int DAT_060d0acc;
+extern long cloud_roll;
+extern float EC_targalt;
+extern int cloud_num;
+extern float EC_posy;
+extern int EC_mode;
+extern int windshadow;
+extern int falldead;
+extern int alttimer;
+void SkydeckBGMStart(struct task *tp);
+extern long tAngZ;
+extern long tAngX;
 
 // FUNCTION: SADX 0x00838810
 void InitIntSkyDeck()
 {
-	DAT_060d0ad0 = 0;
-	DAT_060d0acc = 0;
+	tAngZ = 0;
+	tAngX = 0;
 }
 
 // FUNCTION: SADX 0x00838a10
 void Skydeck_SetGravity()
 {
-	*(unsigned short *)((char *)&DAT_060cf49c + 2) = 0;
-	*(unsigned short *)((char *)&DAT_060cf26c + 2) = 0;
-	if ((unsigned int)(DAT_060cf49c - 0xe39) <= 0x71c6)
+	*(unsigned short *)((char *)&cloud_roll + 2) = 0;
+	*(unsigned short *)((char *)&cloud_pitch + 2) = 0;
+	if ((unsigned int)(cloud_roll - 0xe39) <= 0x71c6)
 	{
-		DAT_060cf49c = 0xe38;
+		cloud_roll = 0xe38;
 	}
-	else if ((unsigned int)(DAT_060cf49c - 0x8001) <= 0x71c5)
+	else if ((unsigned int)(cloud_roll - 0x8001) <= 0x71c5)
 	{
-		DAT_060cf49c = 0xf1c7;
+		cloud_roll = 0xf1c7;
 	}
-	if ((unsigned int)(DAT_060cf26c - 0x3f4a) <= 0x40b5)
+	if ((unsigned int)(cloud_pitch - 0x3f4a) <= 0x40b5)
 	{
-		DAT_060cf26c = 0x3f49;
+		cloud_pitch = 0x3f49;
 	}
-	else if ((unsigned int)(DAT_060cf26c - 0x8001) <= 0x40b4)
+	else if ((unsigned int)(cloud_pitch - 0x8001) <= 0x40b4)
 	{
-		DAT_060cf26c = 0xc0b6;
+		cloud_pitch = 0xc0b6;
 	}
-	SetUserGravityXZ(DAT_060cf49c, DAT_060cf26c);
+	SetUserGravityXZ(cloud_roll, cloud_pitch);
 }
 
 // FUNCTION: SADX 0x00838aa0
 void FUN_00838aa0()
 {
 	DAT_060cf4a4 = 120.0f;
-	DAT_060d0a40 = 0;
-	DAT_060d0a44 = 0;
+	pitch_counter = 0;
+	alt_counter = 0;
 	DAT_060cf494 = 0.0f;
 	DAT_060cf498 = 0;
 	DAT_060cf490 = 0.0f;
 	DAT_060cf4a0 = 0;
 	DAT_060cf48c = 0.0f;
-	DAT_060cf26c = 0;
+	cloud_pitch = 0;
 	DAT_060cf268 = 0.0f;
-	DAT_060cf49c = 0;
-	DAT_060d0a4c = 0.0f;
-	DAT_060d08a8 = 0;
-	DAT_060d0a50 = 0.0f;
-	DAT_060d0a48 = 0;
-	DAT_060d0a58 = 0;
-	DAT_060d0a54 = 0;
-	DAT_060cf474 = 0;
+	cloud_roll = 0;
+	EC_targalt = 0.0f;
+	cloud_num = 0;
+	EC_posy = 0.0f;
+	EC_mode = 0;
+	windshadow = 0;
+	falldead = 0;
+	alttimer = 0;
 }
 
 // FUNCTION: SADX 0x008391c0
@@ -110,16 +106,16 @@ void FUN_008391c0()
 	float var1;
 	float var2;
 
-	var1 = DAT_05b42a7c->pos.x;
-	var2 = DAT_05b42a7c->pos.z;
-	if ((char)DAT_05b9d744 == 0)
+	var1 = camera_twp->pos.x;
+	var2 = camera_twp->pos.z;
+	if ((char)ssActNumber == 0)
 	{
-		DAT_05cbef64 = 1;
+		MaskBlock = 1;
 		if (211.0 < var1)
 		{
 			if (var2 < 3570.0)
 			{
-				DAT_05cbef64 = 0;
+				MaskBlock = 0;
 			}
 		}
 	}
@@ -128,7 +124,7 @@ void FUN_008391c0()
 // FUNCTION: SADX 0x00839980
 void Bg_Skydeck_cloud_Exit(struct task *tp)
 {
-	DAT_060d08a8--;
+	cloud_num--;
 }
 
 // STUB: SADX 0x00839d70
@@ -159,7 +155,7 @@ void SysSkydeck_GoAct2(struct task *tp)
 		var1->wtimer = 0x3c;
 		if (GetPlayerNumber() == 0)
 		{
-			if (DAT_05bb00a9 == 0)
+			if (gu8flgPlayingMetalSonic == 0)
 			{
 				dsPlay_oneshot(0x5d5, 0, 0, 0);
 			}
@@ -174,7 +170,7 @@ void SysSkydeck_GoAct2(struct task *tp)
 			AddSetStage(1);
 			AddCameraStage(1);
 			AdvanceAct(1);
-			SetPlayerInitialPosition((struct taskwk *)DAT_05baf368[0]);
+			SetPlayerInitialPosition((struct taskwk *)playertwp[0]);
 			DestroyTask(tp);
 		}
 		break;
@@ -198,9 +194,9 @@ void SysSkydeck_GoAct3(struct task *tp)
 		break;
 	case 1:
 		var1->wtimer--;
-		if (DAT_05b3e344 != 0)
+		if (gpCharPwp != 0)
 		{
-			if ((*(unsigned short *)((char *)DAT_05b3e344 + 6) & 0x4000) != 0)
+			if (((unsigned short)gpCharPwp->item & 0x4000) != 0)
 			{
 				DestroyTask(tp);
 			}
@@ -212,7 +208,7 @@ void SysSkydeck_GoAct3(struct task *tp)
 			AddSetStage(1);
 			AddCameraStage(1);
 			AdvanceAct(1);
-			SetPlayerInitialPosition((struct taskwk *)DAT_05baf368[0]);
+			SetPlayerInitialPosition((struct taskwk *)playertwp[0]);
 			DestroyTask(tp);
 		}
 		break;
@@ -235,7 +231,7 @@ void ObjectSkydeck_hangpole_s_Display(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct obj *var2 = *(struct obj **)((char *)com_objtbl + (var1->smode << 4));
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -260,7 +256,7 @@ void ObjectSkydeck_radder_Display(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct obj *var2 = *(struct obj **)((char *)com_objtbl + (var1->smode << 4));
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_obj_skydeck);
 		njPushMatrix(NULL);
@@ -283,7 +279,7 @@ void ObjectSkydeck_duct0_Display(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct obj *var2 = *(struct obj **)((char *)com_objtbl + (var1->smode << 4));
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_obj_skydeck);
 		njPushMatrix(NULL);
@@ -346,7 +342,7 @@ void ObjectSkydeck_hang_a_Display(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_obj_skydeck);
 		njPushMatrix(NULL);
@@ -425,7 +421,7 @@ void ObjectSkydeck_Wall(struct task *tp)
 			break;
 		case 1:
 			if (var1->cwp->flag & 1)
-				DAT_060d0a58 = 1;
+				windshadow = 1;
 			EntryColliList(var1);
 			break;
 		default:
@@ -456,7 +452,7 @@ void ObjectSkydeck_homing_Exec(struct task *tp)
 }
 
 // STUB: SADX 0x0083bdd0
-void FUN_0083bdd0(struct task *param_1)
+void SkydeckBGMStart(struct task *tp)
 {
 }
 
@@ -490,7 +486,7 @@ void SysSkydeck_actchanger(struct task *tp)
 					AddSetStage(1);
 					AddCameraStage(1);
 					AdvanceAct(1);
-					SetPlayerInitialPosition((struct taskwk *)DAT_05baf368[0]);
+					SetPlayerInitialPosition((struct taskwk *)playertwp[0]);
 				}
 			}
 			var3 = GetPlayerWorkPointer(0);
@@ -588,11 +584,11 @@ void ObjectSkydeck_hang_c(struct task *tp)
 	if (FUN_004c39c0(tp) == 0)
 	{
 		var2 = CreateChildTask(2, PathworkGoWithHangingDownFromBars, tp);
-		var2->twp->timer.w[0] = (unsigned short)(DAT_05b9d724 << 8 | DAT_05b9d744);
+		var2->twp->timer.w[0] = (unsigned short)(ssStageNumber << 8 | ssActNumber);
 		var2->twp->ang.x = 0;
 		var2->twp->ang.y = var1->ang.y;
 		var2->twp->ang.z = 0;
-		DAT_060d0a5c = 0;
+		rot_flg = 0;
 		var1->timer.ptr = MAlloc(0xa0);
 		var1->value.ptr = MAlloc(0x10);
 		var2->twp->value.ptr = var1->value.ptr;
@@ -624,7 +620,7 @@ void ObjectSkydeck_flap_Exec(struct task *tp)
 		var1->pos.y -= 1.7999999523162842;
 		var1->pos.x += 0.800000011920929;
 	}
-	var2 = (int)(njSin(DAT_060d0a40 + 0x1000) * 2048.0);
+	var2 = (int)(njSin(pitch_counter + 0x1000) * 2048.0);
 	var1->ang.z = var2;
 	ObjectSkydeck_com_Display(tp);
 	ObjectSkydeck_com_GC(tp);

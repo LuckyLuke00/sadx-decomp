@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct obj *DAT_060eeaa4;
+extern struct obj **___ADV03_OBJECTS;
 
 // FUNCTION: SADX 0x006c0d10
 void DisplayWell(struct task *tp)
@@ -10,8 +10,8 @@ void DisplayWell(struct task *tp)
 	if (var1->ang.y != 0)
 		njRotateY(0, (unsigned short)var1->ang.y);
 	SetObjectTexture();
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eeaa4 + 0x34), 1.0f);
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eeaa4 + 0x48), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV03_OBJECTS + 0x34), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV03_OBJECTS + 0x48), 1.0f);
 	njPopMatrix(1);
 }
 

@@ -1,7 +1,5 @@
 #include "decls.h"
 #include <stdlib.h>
-void FUN_0080f4e0(struct task *param_1);
-void FUN_0080f4e0(struct task *param_1);
 void FUN_0080e4a0(int param_1, struct task *param_2);
 
 // FUNCTION: SADX 0x007062a0
@@ -17,7 +15,7 @@ static void exec_Lightning(struct task *pTask)
 		FreeTask(pTask);
 		return;
 	}
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		local_18 = (float)(rand() * 0.000030517578125);
 		if (local_18 < 0.5f)
@@ -84,7 +82,7 @@ void jump(struct task *pTask)
 }
 
 // STUB: SADX 0x0080f4e0
-void FUN_0080f4e0(struct task *param_1)
+void FUN_0080f4e0(struct task *pTask)
 {
 }
 

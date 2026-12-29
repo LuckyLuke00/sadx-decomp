@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b3ea28;
+extern struct SEQUENCE *pCurSequence;
 
 // FUNCTION: SADX 0x006aafb0
 void mainSonicMR03(int seqno)
@@ -7,14 +7,14 @@ void mainSonicMR03(int seqno)
 	switch (seqno)
 	{
 	case 0:
-		*(char *)((char *)DAT_05b3ea28 + 0x1) = 2;
+		pCurSequence->emerald = 2;
 		SeqSave();
 		SeqNext();
 		break;
 	case 1:
 		if (SeqCheckStage(0x21, 0))
 		{
-			FUN_004f5550(0x9a);
+			SeqSetFlag(0x9a);
 			SeqNext();
 		}
 		break;

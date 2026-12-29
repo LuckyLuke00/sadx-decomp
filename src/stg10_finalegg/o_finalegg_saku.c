@@ -1,18 +1,19 @@
 #include "decls.h"
-extern int DAT_060dd0c0[21];
+extern struct taskwk *usobanetwp[20];
+extern int nusobaneref;
 
 // FUNCTION: SADX 0x00891720
 void Object_finalegg_saku_End(struct task *tp)
 {
 	int var2;
-	struct task *var1 = (struct task *)tp->twp;
+	struct taskwk *var1 = tp->twp;
 
-	DAT_060dd0c0[20]--;
+	nusobaneref--;
 	for (var2 = 0; var2 < 20; var2++)
 	{
-		if (DAT_060dd0c0[var2] == (int)var1)
+		if (usobanetwp[var2] == var1)
 		{
-			DAT_060dd0c0[var2] = 0;
+			usobanetwp[var2] = 0;
 		}
 	}
 }

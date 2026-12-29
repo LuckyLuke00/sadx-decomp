@@ -7,7 +7,7 @@ static struct TaskInfo ObjectTaskInfo;
 
 extern struct ActionParam DAT_035af6f4;
 extern struct ActionParam DAT_035af6bc;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct ActionParam DAT_035af6d8;
 
 // FUNCTION: SADX 0x007e8920
@@ -69,7 +69,7 @@ void execObject(struct task *task_p)
 // FUNCTION: SADX 0x007e8ad0
 void dispRockyHead(struct task *task_p)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

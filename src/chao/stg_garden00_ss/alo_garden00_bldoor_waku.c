@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_stch_bldoor_waku_waku[1];
 extern struct NJS_MOTION motion_stch_bldoor_waku[1];
 
@@ -8,7 +8,7 @@ void AloG00BldoorWakuDisp(struct task *tp)
 {
 	struct taskwk *var1;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

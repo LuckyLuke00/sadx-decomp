@@ -1,6 +1,6 @@
 #include "decls.h"
-extern int DAT_05b360c8;
-extern int DAT_05cd14d4;
+extern int SummaryFlag;
+extern int pause_flg;
 
 // GLOBAL: SADX 0x02346a00
 static unsigned char DAT_02346a00[7] = {94, 93, 92, 89, 90, 91, 20};
@@ -14,12 +14,12 @@ void calcvsyncsyoriochi()
 long SummaryExit(void *Param)
 {
 	npSetZCompareMode(1);
-	DAT_05cd14d4 = 1;
+	pause_flg = 1;
 	ADX_Close();
 	GenocideTask();
 	LoopTask();
 	FUN_007d21b0((void *)1);
-	DAT_05cd14d4 = 0;
+	pause_flg = 0;
 	return 0;
 }
 
@@ -40,7 +40,7 @@ void SummaryTaskDestructor(struct task *tp)
 		Free(var1);
 		tp->awp = 0;
 	}
-	DAT_05b360c8 |= 1;
+	SummaryFlag |= 1;
 }
 
 // FUNCTION: SADX 0x00494b30

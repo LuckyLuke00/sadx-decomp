@@ -1,12 +1,12 @@
 #include "decls.h"
 struct SAVE_DATA *GetSDp();
 extern unsigned char DAT_05cd14ed;
-extern struct SAVE_DATA DAT_05ccca18;
+extern struct SAVE_DATA SaveData[3];
 
 // FUNCTION: SADX 0x005a4170
 struct SAVE_DATA *GetSDp()
 {
-	return &DAT_05ccca18;
+	return SaveData;
 }
 
 // FUNCTION: SADX 0x005a4180
@@ -124,7 +124,7 @@ long AvaGetTrialBestScore(enum AvaCharEnum chnum, unsigned char stg)
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		local_10 = DAT_05ccca18.M_bestScore[stg - 1];
+		local_10 = SaveData[0].M_bestScore[stg - 1];
 	}
 	else
 	{
@@ -175,7 +175,7 @@ short AvaGetTrialBestRing(enum AvaCharEnum chnum, unsigned char stg)
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		local_10 = DAT_05ccca18.M_bestRing[stg - 1];
+		local_10 = SaveData[0].M_bestRing[stg - 1];
 	}
 	else
 	{
@@ -266,10 +266,10 @@ long AvaGetMiniGameScore(enum AvaCharEnum chnum, unsigned char stg, int rank)
 		switch (stg)
 		{
 		case 8:
-			sc = DAT_05ccca18.M_miniSnowBoard.score[rank];
+			sc = SaveData[0].M_miniSnowBoard.score[rank];
 			break;
 		case 0x26:
-			sc = DAT_05ccca18.M_miniSandBoard.score[rank];
+			sc = SaveData[0].M_miniSandBoard.score[rank];
 			break;
 		}
 	}

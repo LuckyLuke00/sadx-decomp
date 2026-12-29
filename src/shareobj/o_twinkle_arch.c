@@ -1,8 +1,8 @@
 #include "decls.h"
 extern struct obj object_tpobj_arch02b_arch02b[1];
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_05b9d838;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern int loop_count;
 extern struct obj object_tpobj_slight1_slight1[1];
 extern struct obj object_tpobj_slight2_slight2[1];
 
@@ -17,7 +17,7 @@ void dispTPArch(struct task *tp)
 	struct taskwk *local_8g;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	___njSetTexture(&texlist_obj_shareobj);
 	njPushMatrix(0);
@@ -93,9 +93,9 @@ void ObjectTPLightI(struct task *tp)
 	local_8 = tp->twp;
 	if (CheckRangeOutWithR(tp, 9060100.0f) != 0)
 		return;
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) != 0x300)
+	if (((ssStageNumber << 8) | ssActNumber) != 0x300)
 	{
-		if ((((DAT_05b9d724 << 8) | DAT_05b9d744) & 0xff00) != 0x2300)
+		if ((((ssStageNumber << 8) | ssActNumber) & 0xff00) != 0x2300)
 			return;
 	}
 	if (CheckEditMode() != 0)
@@ -125,9 +125,9 @@ void ObjectTPLightII(struct task *tp)
 	local_8 = tp->twp;
 	if (CheckRangeOutWithR(tp, 9060100.0f) != 0)
 		return;
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) != 0x300)
+	if (((ssStageNumber << 8) | ssActNumber) != 0x300)
 	{
-		if ((((DAT_05b9d724 << 8) | DAT_05b9d744) & 0xff00) != 0x2300)
+		if ((((ssStageNumber << 8) | ssActNumber) & 0xff00) != 0x2300)
 			return;
 	}
 	if (CheckEditMode() != 0)

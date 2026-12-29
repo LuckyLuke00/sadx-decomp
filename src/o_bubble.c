@@ -11,14 +11,14 @@ void *MAlloc(unsigned int size);
 void FUN_005b5aa0(...);
 void bbl_ripple_exec(struct task *task_p);
 void bbl_ripple_draw(struct task *task_p);
-void FUN_008d94c0(struct taskwk *param_1, int param_2);
-void FUN_008d94c0(struct taskwk *param_1, int param_2);
+void bubble_small_init_work(struct bbl_small_taskwk *bbls_taskwk_p, long bbl_num);
+void bubble_small_init_work(struct bbl_small_taskwk *bbls_taskwk_p, long bbl_num);
 extern void ___njColorBlendingMode(int, int);
 void bbl_ripple_set(struct NJS_POINT3 *pos_p, float speed, float fade, float size);
 void FUN_008d9e40(struct task *param_1);
 extern void bubble_child_exec_appear(struct task *task_p);
 extern void bubble_child_draw(struct task *task_p);
-void FUN_008d94c0(struct taskwk *param_1, int param_2);
+void bubble_small_init_work(struct bbl_small_taskwk *bbls_taskwk_p, long bbl_num);
 void FUN_008d97e0(struct taskwk *param_1);
 void FUN_008d9000(struct taskwk *param_1, float param_2);
 
@@ -102,13 +102,13 @@ void bubble_small_end(struct task *bbls_task_p)
 }
 
 // STUB: SADX 0x008d93f0
-int FUN_008d93f0(float *param_1)
+long bubble_small_test_die(struct bbl_small_work *bbls_work_p)
 {
 	return (int)0;
 }
 
 // STUB: SADX 0x008d94c0
-void FUN_008d94c0(struct taskwk *param_1, int param_2)
+void bubble_small_init_work(struct bbl_small_taskwk *bbls_taskwk_p, long bbl_num)
 {
 }
 
@@ -129,14 +129,14 @@ void FUN_008d97e0(struct taskwk *param_1)
 }
 
 // STUB: SADX 0x008d9820
-void FUN_008d9820(int param_1, float *param_2, int *param_3, float param_4, float param_5, float param_6, float param_7)
+void bubble_calc_move(enum bubble_mode mode, struct NJS_POINT3 *pos_p, long *ang_p, float radius, float jiku_x, float jiku_z, float spd_y)
 {
 }
 
 // FUNCTION: SADX 0x008d98c0
 void bubble_draw_sprite(struct NJS_POINT3 *pos_p, struct NJS_ARGB *argb_p, float scale_x, float scale_y)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

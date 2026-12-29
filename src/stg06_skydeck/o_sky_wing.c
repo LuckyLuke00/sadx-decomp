@@ -1,7 +1,7 @@
 #include "decls.h"
-extern short DAT_05b9d744;
-extern float DAT_060d0da0;
-extern float DAT_060d0da4;
+extern short ssActNumber;
+extern float wings_break_y;
+extern float wings_break_x;
 
 // STUB: SADX 0x0083f650
 void ObjectSkydeck_wings_init()
@@ -11,7 +11,7 @@ void ObjectSkydeck_wings_init()
 // FUNCTION: SADX 0x0083f690
 int SkydeckCheck_break(float posx, float posy, float posz)
 {
-	if ((char)DAT_05b9d744 != 1)
+	if ((char)ssActNumber != 1)
 	{
 		return 0;
 	}
@@ -19,11 +19,11 @@ int SkydeckCheck_break(float posx, float posy, float posz)
 	{
 		return 0;
 	}
-	if (posx > DAT_060d0da4)
+	if (posx > wings_break_x)
 	{
 		return 0;
 	}
-	if (posy > DAT_060d0da0)
+	if (posy > wings_break_y)
 	{
 		return 0;
 	}

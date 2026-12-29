@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct NJS_TEXLIST texlist_fountain[8];
-extern int DAT_05b9d838;
+extern struct NJS_TEXLIST texlist_fountain[4];
+extern int loop_count;
 float FUN_004a1e90(float *param_1);
 void late_DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl);
 
@@ -40,7 +40,7 @@ void calcPushUp(struct task *tp)
 void dispStream(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -56,7 +56,7 @@ void dispStream(struct task *tp)
 void dispRibon(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

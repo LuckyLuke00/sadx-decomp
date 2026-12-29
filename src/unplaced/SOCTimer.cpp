@@ -2,7 +2,7 @@
 #include "../advertise.h"
 
 // FUNCTION: SADX 0x004caf80
-int SOCTimer::FUN_004caf80()
+int SOCTimer::TimeGetTime() const
 {
-	return (int)FUN_00929760();
+	return (int)GetAbsoluteTime();
 }

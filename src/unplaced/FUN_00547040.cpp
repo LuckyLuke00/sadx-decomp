@@ -1,14 +1,14 @@
 #include "decls.h"
-extern int DAT_05b3e05c;
+extern long ulGlobalMode;
 extern unsigned char DAT_05cd14e1;
-void FUN_00554ca0(int param_1);
+void AddScore(long add);
 
 // FUNCTION: SADX 0x00547040
 void FUN_00547040(int param_1)
 {
-	if ((DAT_05b3e05c == 9) && (DAT_05cd14e1 == 1))
+	if ((ulGlobalMode == 9) && (DAT_05cd14e1 == 1))
 	{
-		FUN_00554ca0(param_1);
+		AddScore(param_1);
 	}
 }
 

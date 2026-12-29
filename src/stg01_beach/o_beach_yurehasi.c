@@ -1,18 +1,18 @@
 #include "decls.h"
-extern struct obj object_col_hasi_a_hasi_a[2];
+extern struct obj object_col_hasi_a_hasi_a[1];
 extern struct CCL_INFO hasi_a0_info[1];
 extern struct CCL_INFO hasi_a1_info[1];
-extern float DAT_060cedec[4];
-extern int DAT_05b9d838;
+extern float hasi_a_posy[2];
+extern int loop_count;
 extern struct obj object_seaobj_hasi_b_hasi_b[];
-extern struct task *DAT_060cee5c;
+extern struct task *yurehasi_tp;
 
 // FUNCTION: SADX 0x00802290
 void DestructYurehasi(void)
 {
-	if (DAT_060cee5c != NULL)
+	if (yurehasi_tp != NULL)
 	{
-		FreeTask(DAT_060cee5c);
+		FreeTask(yurehasi_tp);
 	}
 }
 
@@ -41,7 +41,7 @@ void B_Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		if (var1->smode == 0)
 		{
@@ -68,7 +68,7 @@ void A_Exec(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	A_Disp(tp);
 	{
-		float var2 = DAT_060cedec[var1->btimer];
+		float var2 = hasi_a_posy[var1->btimer];
 		var1->pos.y = var2;
 		*(float *)((char *)var1->counter.ptr + 0xc) = var2;
 	}
@@ -166,7 +166,7 @@ void B_Init(struct task *tp)
 void CreateYurehasi(void)
 {
 	struct task *var1 = CreateElementalTask(2, 3, ObjectBeachYurehasi);
-	DAT_060cee5c = var1;
+	yurehasi_tp = var1;
 	struct taskwk *var2 = var1->twp;
 	var2->pos.x = 2803.0f;
 	var2->pos.y = -1.0f;

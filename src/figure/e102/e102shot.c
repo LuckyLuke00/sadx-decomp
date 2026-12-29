@@ -1,5 +1,5 @@
 #include "decls.h"
-void FUN_005e5770(struct task *param_1);
+void E102KillCursor(struct task *tp);
 struct colliwk;
 struct task;
 void E102EnemyDest(struct task *tp);
@@ -57,7 +57,7 @@ void E102EnemyDest(struct task *tp)
 			}
 		}
 	}
-	FUN_005e5770(tp);
+	E102KillCursor(tp);
 	if (local_8g != 0 && *(void **)((char *)local_8g + 0x44) != 0)
 	{
 		(*(void (**)(struct task *))((char *)local_8g + 0x44))(tp);

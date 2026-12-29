@@ -1,13 +1,13 @@
 #include "decls.h"
 static void Dead_ItemBox(struct task *tp);
 extern struct ITEM_INFOMATION item_info[1];
-extern int DAT_05edd2a0;
+extern unsigned long item_kind;
 void ef_random_ring(struct taskwk *twp);
 extern struct NJS_POINT3 DAT_009c610c;
 extern struct CCL_INFO itembox_colli_info0[1];
 static void Draw(struct task *tp);
 extern struct NJS_MODEL DAT_05a85e0c;
-extern unsigned char DAT_05edd2a4;
+extern char inWaterSw;
 void ObjectItemBox(struct task *tp);
 
 // FUNCTION: SADX 0x005dd600
@@ -31,22 +31,22 @@ void PutItem_ItemBox(struct NJS_POINT3 *putpos, long putItem)
 // FUNCTION: SADX 0x005dd6a0
 void ObjectItemBoxInWater(struct task *tp)
 {
-	DAT_05edd2a4 = 1;
+	inWaterSw = 1;
 	ObjectItemBox(tp);
-	DAT_05edd2a4 = 0;
+	inWaterSw = 0;
 }
 
 // FUNCTION: SADX 0x005dd9e0
-void FUN_005dd9e0(struct task *param_1)
+void FUN_005dd9e0(struct task *tp)
 {
 	struct taskwk *local_cg;
 	struct colliwk *local_8g;
 
-	local_cg = param_1->twp;
+	local_cg = tp->twp;
 	local_8g = local_cg->cwp->hit_cwp;
 	if (CheckEditMode() == 0)
 	{
-		if (DAT_05baf368[0] == 0)
+		if (playertwp[0] == 0)
 			return;
 		if ((local_cg->cwp->flag & 1) != 0)
 		{
@@ -55,14 +55,14 @@ void FUN_005dd9e0(struct task *param_1)
 				if (local_cg->cwp->my_num == 1)
 				{
 					local_cg->mode = 3;
-					if (local_cg->cwp->hit_cwp->mytask == GetPlayerTaskPointer(0) && (DAT_05baf368[0]->flag & 1) == 0)
+					if (local_cg->cwp->hit_cwp->mytask == GetPlayerTaskPointer(0) && (playertwp[0]->flag & 1) == 0)
 						SetVelocityP(0, 0.0f, 2.0f, 0.0f);
-					else if (local_cg->cwp->hit_cwp->mytask == GetPlayerTaskPointer(1) && (DAT_05baf368[0]->flag & 1) == 0)
+					else if (local_cg->cwp->hit_cwp->mytask == GetPlayerTaskPointer(1) && (playertwp[0]->flag & 1) == 0)
 						SetVelocityP(1, 0.0f, 2.0f, 0.0f);
 				}
 				if ((local_cg->flag & 4) != 0)
 					local_cg->mode = 3;
-				if (local_cg->mode == 3 && item_info[DAT_05edd2a0].effect_func != 0)
+				if (local_cg->mode == 3 && item_info[item_kind].effect_func != 0)
 				{
 					if (local_cg->cwp->hit_cwp->mytask == GetPlayerTaskPointer(0)
 						|| GetPlayerNumber() == 6
@@ -71,8 +71,8 @@ void FUN_005dd9e0(struct task *param_1)
 						|| (GetPlayerCharacterName(1) == 2 && GetPlayerCharacterName(0) == 0)
 						|| (GetPlayerCharacterName(0) == 2 && GetPlayerCharacterName(1) != 0))
 					{
-						item_info[DAT_05edd2a0].effect_func(local_cg);
-						EntryItemBoxPanel(DAT_05edd2a0);
+						item_info[item_kind].effect_func(local_cg);
+						EntryItemBoxPanel(item_kind);
 					}
 				}
 			}
@@ -90,13 +90,13 @@ void FUN_005ddbf0(struct task *param_1)
 	local_8 = param_1->twp;
 	if (param_1->ocp != 0)
 	{
-		if (FUN_00551570((int)param_1) != 0)
+		if (CheckBroken(param_1) != 0)
 		{
 			local_8->mode = local_8->mode;
 		}
 		else
 		{
-			FUN_00551530((int)param_1);
+			SetBroken(param_1);
 			FUN_005de120(local_8);
 		}
 	}
@@ -104,8 +104,8 @@ void FUN_005ddbf0(struct task *param_1)
 	{
 		FUN_005de120(local_8);
 	}
-	FUN_005e5770(param_1);
-	FUN_004da910((int)local_8);
+	E102KillCursor(param_1);
+	FreeColliWork(local_8);
 	CCL_Init(param_1, itembox_colli_info1, 2, 4);
 	local_8->mode = 4;
 }
@@ -148,23 +148,29 @@ static void Dead_ItemBox(struct task *tp)
 {
 	if (tp->ocp && 0 < tp->ocp->scUserFlag)
 	{
-		if (FUN_00551570((int)tp) || 3 == tp->twp->mode || 4 == tp->twp->mode)
+		if (CheckBroken(tp) || 3 == tp->twp->mode || 4 == tp->twp->mode)
 		{
-			*(short *)(GetPlayerNumber() * 0xe + (char *)&DAT_05ccc67c + tp->ocp->scUserFlag * 2 + 2) = 4;
+			RecCondObj[GetPlayerNumber()][tp->ocp->scUserFlag - 1] = 4;
 		}
 	}
 }
 
-// STUB: SADX 0x005de1f0
+// FUNCTION: SADX 0x005de1f0
 void ef_speed(struct taskwk *twp)
 {
+	struct colliwk *local_8;
+
+	local_8 = twp->cwp->hit_cwp;
+	GetSpeedUpP(*(unsigned char *)((char *)local_8->mytask->twp + 8));
+	UNKNOWN_ONESHOT_MACRO(0x51b);
+	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
 // FUNCTION: SADX 0x005de260
 void ef_5ring(struct taskwk *twp)
 {
 	AddNumRing(5);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
@@ -172,7 +178,7 @@ void ef_5ring(struct taskwk *twp)
 void ef_10ring(struct taskwk *twp)
 {
 	AddNumRing(0xa);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
@@ -185,7 +191,7 @@ void ef_random_ring(struct taskwk *twp)
 void ef_1up(struct taskwk *twp)
 {
 	AddNumPlayer(1);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
@@ -193,7 +199,7 @@ void ef_1up(struct taskwk *twp)
 void ef_muteki(struct taskwk *twp)
 {
 	GetInvincibleBodyP(0);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
@@ -201,14 +207,14 @@ void ef_muteki(struct taskwk *twp)
 void ef_baria(struct taskwk *twp)
 {
 	GetBarrierP(0);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }
 
 // FUNCTION: SADX 0x005de420
 void ef_explosion(struct taskwk *twp)
 {
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 	ItemBox_Explosion(&twp->pos);
 }
@@ -217,6 +223,6 @@ void ef_explosion(struct taskwk *twp)
 void ef_th_baria(struct taskwk *twp)
 {
 	GetThunderBarrierP(0);
-	UNKNOWN_ONESHOT_MACRO();
+	UNKNOWN_ONESHOT_MACRO(0x51a);
 	dsPlay_oneshot(0xb, 0, 0, 0);
 }

@@ -1,5 +1,5 @@
 #include "decls.h"
-void FUN_0048a4d0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2, long param_3);
+void AlrConfetti_Set(struct NJS_POINT3 *pPos, struct NJS_POINT3 *pVec, int num);
 void ObjectAlrCracker(struct task *pTask);
 extern struct obj object_cr4_nc_crk_nc_crk[1];
 extern struct obj object_cr4_nc_crk2_nc_crk2[1];
@@ -10,20 +10,20 @@ void shotTape(struct task *pTask);
 extern struct NJS_POINT3 unitVecCracker;
 extern struct NJS_POINT3 startPosCracker;
 extern float _nj_unit_matrix_[16];
-extern int DAT_05b35c44;
-extern int DAT_05b35c48;
+extern enum P_LEVEL pLevel;
+extern long flagCrackerStart;
 
 // FUNCTION: SADX 0x00489c90
 void ObjectAlrCracker_Start()
 {
-	DAT_05b35c48 = 1;
-	DAT_05b35c44 = GetGoalProductionLevel();
+	flagCrackerStart = 1;
+	pLevel = GetGoalProductionLevel();
 }
 
 // FUNCTION: SADX 0x00489cb0
 long ObjectAlrCracker_GetFlag()
 {
-	return DAT_05b35c48;
+	return flagCrackerStart;
 }
 
 // FUNCTION: SADX 0x00489cd0
@@ -52,7 +52,7 @@ void shotConfetti(struct task *pTask)
 	local_20.x += var1->pos.x;
 	local_20.y += var1->pos.y;
 	local_20.z += var1->pos.z;
-	FUN_0048a4d0(&local_20, &local_14, (long)var1->scl.y);
+	AlrConfetti_Set(&local_20, &local_14, (int)var1->scl.y);
 }
 
 // FUNCTION: SADX 0x00489dd0
@@ -88,7 +88,7 @@ void shotTape(struct task *pTask)
 void ObjectAlrCracker_Init()
 {
 	const struct obj *table[4];
-	DAT_05b35c48 = 0;
+	flagCrackerStart = 0;
 	table[0] = (const struct obj *)&object_cr4_nc_crk_nc_crk;
 	table[1] = (const struct obj *)&object_cr4_nc_crk2_nc_crk2;
 	table[2] = (const struct obj *)&object_cr4_nc_crk3_nc_crk3;

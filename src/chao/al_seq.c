@@ -4,7 +4,7 @@ void __fastcall FUN_00713b10(enum eCHAO_STAGE_NUMBER param_1);
 // FUNCTION: SADX 0x00713ab0
 int AL_SeqGetPlayerId()
 {
-	struct taskwk *var1 = DAT_05baf368[0];
+	struct taskwk *var1 = playertwp[0];
 	int var2 = -1;
 	switch (var1->counter.b[1])
 	{

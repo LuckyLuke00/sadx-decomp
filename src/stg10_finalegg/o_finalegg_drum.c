@@ -4,7 +4,7 @@
 static void BrokenPieceDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -27,14 +27,14 @@ static void BrokenPieceDisplayer(struct task *tp)
 	}
 }
 
-extern int DAT_05b9d838;
-extern struct obj object_dramcan_can_can;
+extern int loop_count;
+extern struct obj object_dramcan_can_can[];
 
 // FUNCTION: SADX 0x00897b70
 void DrumPartsDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -62,14 +62,14 @@ void DrumDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	SetObjectTexture();
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	ds_DrawObjectClip(&object_dramcan_can_can, 1.0f);
+	ds_DrawObjectClip(object_dramcan_can_can, 1.0f);
 	njPopMatrix(1);
 }
 

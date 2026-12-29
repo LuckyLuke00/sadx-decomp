@@ -1,8 +1,8 @@
 #include "decls.h"
-extern int DAT_05cd14f4;
+extern int NpcMilesStandByFlag;
 extern "C" double atan2(double v, double u);
 void SetInputP(unsigned char pno, signed char mode);
-extern int DAT_05cd14f8;
+extern struct task *pNpcMilesTask;
 void EV_NpcMilesStandByOff();
 
 // STUB: SADX 0x005ac960
@@ -14,7 +14,7 @@ struct task *NpcMilesSet(struct task *tp1p)
 // FUNCTION: SADX 0x005aca60
 void NpcMilesControlDestructor(struct task *tp)
 {
-	DAT_05cd14f8 = 0;
+	pNpcMilesTask = 0;
 	EV_NpcMilesStandByOff();
 }
 
@@ -22,7 +22,7 @@ void NpcMilesControlDestructor(struct task *tp)
 int FUN_005aca80(void)
 {
 	int local_8;
-	local_8 = DAT_05cd14f8;
+	local_8 = (int)pNpcMilesTask;
 	if (local_8 == 0)
 	{
 		return 0;
@@ -36,7 +36,7 @@ long ComeBackNpcMiles()
 {
 	int local_8;
 
-	local_8 = DAT_05cd14f8;
+	local_8 = (int)pNpcMilesTask;
 	if (local_8 == 0)
 	{
 		return 0;
@@ -57,7 +57,7 @@ long FreeNpcMilesPlayerTask()
 struct task *CreateNpcMilesPlayerTask()
 {
 	struct task *local_8;
-	if (DAT_05cd14f8 == 0)
+	if (pNpcMilesTask == 0)
 	{
 		return 0;
 	}
@@ -76,7 +76,7 @@ void SetPlayerFlyMode(unsigned char plno)
 	struct csts *local_8g;
 	struct playerwk *local_cg;
 
-	local_8g = (struct csts *)DAT_05ba3328[plno];
+	local_8g = (struct csts *)playermwp[plno];
 	local_cg = GetPlayerWorkPointer(plno);
 	if ((local_8g != 0) && (local_cg != 0))
 	{
@@ -230,7 +230,7 @@ int FUN_005adf30()
 // FUNCTION: SADX 0x005adfb0
 void NpcMilesSetStandByFlag(long flag)
 {
-	DAT_05cd14f4 = flag;
+	NpcMilesStandByFlag = flag;
 }
 
 // STUB: SADX 0x005ae2a0

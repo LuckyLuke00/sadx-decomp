@@ -1,14 +1,14 @@
 #include "decls.h"
-extern struct task *DAT_060cc4ac;
+extern struct task *p_EfWhiteTask;
 void initEfWhiteTask(struct task *p_task);
 
 // FUNCTION: SADX 0x007d5360
 void FUN_007d5360()
 {
-	if (DAT_060cc4ac)
+	if (p_EfWhiteTask)
 	{
-		FreeTask(DAT_060cc4ac);
-		DAT_060cc4ac = 0;
+		FreeTask(p_EfWhiteTask);
+		p_EfWhiteTask = 0;
 	}
 }
 

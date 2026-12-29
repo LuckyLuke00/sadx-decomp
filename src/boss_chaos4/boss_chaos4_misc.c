@@ -3,12 +3,12 @@ void Chaos4HeadMode(struct taskwk *twp);
 extern "C" double atan2(double v, double u);
 extern struct NJS_TEXLIST texlist_chaos4_shibuki;
 extern struct NJS_TEXANIM anim_chaos4_shibuki[1];
-extern void Tmit_SpriteSetBase(struct NJS_SPRITE *sprite, unsigned char frame, struct NJS_POINT3 *pos, struct NJS_POINT3 *speed, float delay);
+extern void Exe_tmit_sprite(struct task *pTask);
 extern void Dsp_tmit_sprite(struct task *pTask);
 extern void initSpriteSub(struct NJS_SPRITE *sp, const struct NJS_TEXLIST *list, const struct NJS_TEXANIM *anim);
 extern struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern struct NJS_SPRITE DAT_060c20ec;
-extern struct NJS_SPRITE DAT_060c210c;
+extern struct NJS_SPRITE sprite_chaos4_shibuki;
+extern struct NJS_SPRITE sprite_drop_chaos4;
 
 // FUNCTION: SADX 0x006eebb0
 void Chaos4HeadMode(struct taskwk *twp)
@@ -22,7 +22,7 @@ void Chaos4HeadMode(struct taskwk *twp)
 		var2 = (int)var1->value.ptr;
 		break;
 	case 2:
-		var1 = DAT_05baf368[0];
+		var1 = playertwp[0];
 		var2 = (int)(atan2(var1->pos.z - twp->pos.z, var1->pos.x - twp->pos.x) * 65536.0 / 6.283184);
 		break;
 	default:
@@ -45,8 +45,8 @@ void Chaos4EmeraldSet()
 // FUNCTION: SADX 0x006eec60
 void Chaos4EffectInit()
 {
-	initSpriteSub(&DAT_060c20ec, &texlist_chaos4_shibuki, (const struct NJS_TEXANIM *)&anim_chaos4_shibuki);
-	initSpriteSub(&DAT_060c210c, &texlist_chaos_effect, (const struct NJS_TEXANIM *)&anim_drop_chaos4);
+	initSpriteSub(&sprite_chaos4_shibuki, &texlist_chaos4_shibuki, (const struct NJS_TEXANIM *)&anim_chaos4_shibuki);
+	initSpriteSub(&sprite_drop_chaos4, &texlist_chaos_effect, (const struct NJS_TEXANIM *)&anim_drop_chaos4);
 }
 
 // STUB: SADX 0x006eeda0
@@ -55,15 +55,15 @@ void Chaos4TikalSet(int cflg)
 }
 
 // STUB: SADX 0x006eee50
-void Tmit_SpriteSetBase(struct NJS_SPRITE *sprite, unsigned char frame, struct NJS_POINT3 *pos, struct NJS_POINT3 *speed, float delay)
+void Exe_tmit_sprite(struct task *pTask)
 {
 }
 
 // FUNCTION: SADX 0x006eeef0
 void Chaos4Splash_A_Set(struct NJS_POINT3 *pos)
 {
-	initSpriteSub(&DAT_060c20ec, &texlist_chaos4_shibuki, (const struct NJS_TEXANIM *)&anim_chaos4_shibuki);
-	struct task *var1 = CreateElementalTask(2, 5, (void (__cdecl *)(struct task *))Tmit_SpriteSetBase);
+	initSpriteSub(&sprite_chaos4_shibuki, &texlist_chaos4_shibuki, (const struct NJS_TEXANIM *)&anim_chaos4_shibuki);
+	struct task *var1 = CreateElementalTask(2, 5, Exe_tmit_sprite);
 	if (var1 != 0)
 	{
 		struct taskwk *var2 = var1->twp;
@@ -72,12 +72,12 @@ void Chaos4Splash_A_Set(struct NJS_POINT3 *pos)
 		var2->ang.y = 0;
 		var2->counter.f = 0.0f;
 		var2->ang.x = 0;
-		var2->timer.l = (int)&DAT_060c20ec;
+		var2->timer.l = (int)&sprite_chaos4_shibuki;
 		var2->smode = 8;
 		var2->pos.x = pos->x;
 		var2->pos.y = pos->y;
 		var2->pos.z = pos->z;
-		var1->exec = (void (__cdecl *)(struct task *))Tmit_SpriteSetBase;
+		var1->exec = Exe_tmit_sprite;
 		var1->disp = Dsp_tmit_sprite;
 	}
 }

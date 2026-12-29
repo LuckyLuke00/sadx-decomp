@@ -1,7 +1,7 @@
 #include "decls.h"
 #include <string.h>
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
-extern struct NJS_TEXLIST *DAT_05cc34c0[5];
+extern struct NJS_TEXLIST *pTexlist_fixed[32];
 void texLoadTexturePvmFile(char *fname, struct NJS_TEXLIST *ptlo);
 void late_ReleaseTexture(struct NJS_TEXLIST *tl);
 extern struct TEX_PVMTABLE *ListofPlayersPvmList[9];
@@ -9,8 +9,8 @@ extern char DAT_05cc3554[9];
 void PvrLoadtexture(struct NJS_TEXLIST *texlist);
 long FUN_00423e50(const char *param_1, struct NJS_TEXLIST *param_2);
 extern struct NJS_TEXLIST *DAT_05cc3540[5];
-extern struct NJS_TEXLIST *DAT_05cc25b0[1];
-extern struct NJS_TEXNAME DAT_05cc26b0[300];
+extern struct NJS_TEXLIST *pTexlistSpecial[64];
+extern struct NJS_TEXNAME texname_tex[300];
 long LoadPvmMEM(const char *filename, struct NJS_TEXLIST *texlist);
 
 // STUB: SADX 0x005019e0
@@ -120,7 +120,7 @@ void ReleaseTextureForEachGameMode()
 		late_ReleaseTexture(DAT_05cc3540[0]);
 		DAT_05cc3540[0] = 0;
 	}
-	local_8 = DAT_05cc34c0;
+	local_8 = pTexlist_fixed;
 	while (*local_8 != 0)
 	{
 		late_ReleaseTexture(*local_8);
@@ -193,10 +193,10 @@ void ReleaseTexture()
 		DAT_05cc3540[local_8] = 0;
 	}
 	local_8 = 0;
-	while (DAT_05cc25b0[local_8] != 0)
+	while (pTexlistSpecial[local_8] != 0)
 	{
-		late_ReleaseTexture(DAT_05cc25b0[local_8]);
-		DAT_05cc25b0[local_8] = 0;
+		late_ReleaseTexture(pTexlistSpecial[local_8]);
+		pTexlistSpecial[local_8] = 0;
 	}
 	late_execCancel();
 }
@@ -231,7 +231,7 @@ void texLoadTexturePvmFile(char *fname, struct NJS_TEXLIST *ptlo)
 		___OutputDebugString("%s %d : ptlo == 0\n", "..\\..\\src\\texture.cpp", 2908);
 		return;
 	}
-	njSetPvmTextureList((int*)&texlist, (int*)DAT_05cc26b0, (int)filename, 300);
+	njSetPvmTextureList((int*)&texlist, (int*)texname_tex, (int)filename, 300);
 	if (LoadPvmMEM(fname, &texlist) == -1)
 	{
 		return;
@@ -240,8 +240,8 @@ void texLoadTexturePvmFile(char *fname, struct NJS_TEXLIST *ptlo)
 	local_18g = ptlo->textures;
 	for (local_14g = 0; local_14g < local_8g; local_14g++)
 	{
-		local_18g[local_14g].texaddr = DAT_05cc26b0[local_14g].texaddr;
-		local_18g[local_14g].attr = DAT_05cc26b0[local_14g].attr;
+		local_18g[local_14g].texaddr = texname_tex[local_14g].texaddr;
+		local_18g[local_14g].attr = texname_tex[local_14g].attr;
 	}
 	FUN_004b6460(ptlo, fname);
 }

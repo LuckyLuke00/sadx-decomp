@@ -1,31 +1,26 @@
 #include "decls.h"
-extern float DAT_05b42914;
-extern float DAT_05b42918;
-extern float DAT_05b4291c;
-extern float DAT_05b42908;
-extern float DAT_05b4290c;
-extern float DAT_05b42910;
+extern struct CAM_ANYPARAM CamAnyParam;
 
 // FUNCTION: SADX 0x00484cb0
 void CameraALRcam(struct _OBJ_CAMERAPARAM *pParam)
 {
-	*(float *)((char *)camcont_wp + 0xc) = DAT_05b42908;
-	*(float *)((char *)camcont_wp + 0x10) = DAT_05b4290c;
-	*(float *)((char *)camcont_wp + 0x14) = DAT_05b42910;
-	*(int *)((char *)camcont_wp + 0x24) = DAT_05b42920.x;
-	*(int *)((char *)camcont_wp + 0x28) = DAT_05b42920.y;
-	*(int *)((char *)camcont_wp + 0x2c) = DAT_05b42920.z;
+	*(float *)((char *)camcont_wp + 0xc) = CamAnyParam.camAnyParamPos.x;
+	*(float *)((char *)camcont_wp + 0x10) = CamAnyParam.camAnyParamPos.y;
+	*(float *)((char *)camcont_wp + 0x14) = CamAnyParam.camAnyParamPos.z;
+	*(int *)((char *)camcont_wp + 0x24) = CamAnyParam.camAnyParamAng.x;
+	*(int *)((char *)camcont_wp + 0x28) = CamAnyParam.camAnyParamAng.y;
+	*(int *)((char *)camcont_wp + 0x2c) = CamAnyParam.camAnyParamAng.z;
 }
 
 // FUNCTION: SADX 0x00484d10
 void CameraALRlok(struct _OBJ_CAMERAPARAM *pParam)
 {
-	*(float *)((char *)camcont_wp + 0xc) = DAT_05b42908;
-	*(float *)((char *)camcont_wp + 0x10) = DAT_05b4290c;
-	*(float *)((char *)camcont_wp + 0x14) = DAT_05b42910;
-	*(float *)((char *)camcont_wp + 0x18) = DAT_05b42914;
-	*(float *)((char *)camcont_wp + 0x1c) = DAT_05b42918;
-	*(float *)((char *)camcont_wp + 0x20) = DAT_05b4291c;
+	*(float *)((char *)camcont_wp + 0xc) = CamAnyParam.camAnyParamPos.x;
+	*(float *)((char *)camcont_wp + 0x10) = CamAnyParam.camAnyParamPos.y;
+	*(float *)((char *)camcont_wp + 0x14) = CamAnyParam.camAnyParamPos.z;
+	*(float *)((char *)camcont_wp + 0x18) = CamAnyParam.camAnyParamTgt.x;
+	*(float *)((char *)camcont_wp + 0x1c) = CamAnyParam.camAnyParamTgt.y;
+	*(float *)((char *)camcont_wp + 0x20) = CamAnyParam.camAnyParamTgt.z;
 	*(int *)((char *)camcont_wp + 0x2c) = 0;
 }
 

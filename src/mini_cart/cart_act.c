@@ -1,24 +1,24 @@
 #include "decls.h"
-extern short DAT_05b9d744;
-extern unsigned char DAT_060cd268;
+extern short ssActNumber;
+extern signed char ActDiff;
 
 // FUNCTION: SADX 0x007e4ca0
 void CartActInitActDiff()
 {
-	DAT_060cd268 = 0;
+	ActDiff = 0;
 }
 
 // FUNCTION: SADX 0x007e4cb0
 int CartActGetActDiff()
 {
-	return (char)DAT_060cd268;
+	return (char)ActDiff;
 }
 
 // FUNCTION: SADX 0x007e4cc0
 void initControlAct(struct task *task_p, const struct CtrlActParam *param_p)
 {
 	char *var1 = (char *)task_p->mwp;
-	char var2 = (char)DAT_05b9d744;
+	char var2 = (char)ssActNumber;
 
 	var1[0] = var2;
 	var1[1] = var2;

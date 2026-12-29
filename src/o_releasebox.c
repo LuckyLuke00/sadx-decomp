@@ -5,7 +5,7 @@ void FUN_005ac3c0(struct task *param_1);
 void FUN_005ac3c0(struct task *param_1);
 extern struct NJS_MODEL DAT_05a7fd5c;
 void FUN_005ac3c0(struct task *param_1);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_MODEL DAT_05a8005c;
 extern struct NJS_MODEL DAT_05a80684;
 extern struct CCL_INFO relbox_switch_colli_info[1];
@@ -14,19 +14,19 @@ extern void relbox_switch_draw(struct task *task_p);
 extern void relbox_switch_end(struct task *task_p);
 extern long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char id);
 void FUN_005ac3c0(struct task *param_1);
-extern int DAT_05edbde4;
-extern int DAT_05edbde0;
+extern struct task *releasebox_task_p;
+extern long set_flag;
 extern void (*DAT_0099613c[4])(struct task *);
 
 // FUNCTION: SADX 0x005aba60
 long GetReleaseBoxOpenID()
 {
-	long local_8;
+	struct taskwk *local_8;
 
-	if (DAT_05edbde4 != 0)
+	if (releasebox_task_p != 0)
 	{
-		local_8 = *(int *)((char *)DAT_05edbde4 + 0x20);
-		return (long)*(char *)((char *)local_8 + 3);
+		local_8 = releasebox_task_p->twp;
+		return (signed char)local_8->btimer;
 	}
 	else
 	{
@@ -37,8 +37,8 @@ long GetReleaseBoxOpenID()
 // FUNCTION: SADX 0x005aba90
 void InitReleaseBox()
 {
-	DAT_05edbde4 = 0;
-	DAT_05edbde0 = 0;
+	releasebox_task_p = 0;
+	set_flag = 0;
 }
 
 // STUB: SADX 0x005abab0
@@ -49,7 +49,7 @@ void ObjectReleaseBox(struct task *task_p)
 // FUNCTION: SADX 0x005abbb0
 struct task *IsReleaseBoxActive()
 {
-	return (struct task *)DAT_05edbde4;
+	return releasebox_task_p;
 }
 
 // FUNCTION: SADX 0x005abbc0
@@ -89,7 +89,7 @@ void relbox_draw(struct task *task_p)
 {
 	struct taskwk *local_8;
 	local_8 = task_p->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -116,10 +116,10 @@ void relbox_draw(struct task *task_p)
 }
 
 // FUNCTION: SADX 0x005abe10
-void FUN_005abe10(struct task *param_1)
+void relbox_end(struct task *task_p)
 {
-	FUN_005ac3c0(param_1);
-	DAT_05edbde4 = 0;
+	FUN_005ac3c0(task_p);
+	releasebox_task_p = 0;
 }
 
 // FUNCTION: SADX 0x005abe30
@@ -135,8 +135,9 @@ void relbox_switch_init(struct task *task_p)
 }
 
 // STUB: SADX 0x005ac000
-void FUN_005ac000(long param_1, struct NJS_POINT3 *param_2)
+long relbox_switch_test_riding(struct task *task_p)
 {
+	return (long)0;
 }
 
 // FUNCTION: SADX 0x005ac0e0

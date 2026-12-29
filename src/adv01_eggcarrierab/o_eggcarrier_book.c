@@ -5,7 +5,7 @@ void FUN_00694d30(struct task *param_1)
 {
 	struct taskwk *var1 = param_1->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -29,7 +29,7 @@ void ObjectECBook1(struct task *tp)
 void ObjectECBook2(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	struct obj *var2 = (struct obj *)DAT_060eea88;
+	struct obj *var2 = (struct obj *)___ADV01_OBJECTS;
 
 	var1->counter.ptr = var2->child;
 	var1->smode = 0;
@@ -40,7 +40,7 @@ void ObjectECBook2(struct task *tp)
 void ObjectECBook3(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	struct obj *var2 = (struct obj *)DAT_060eea88;
+	struct obj *var2 = (struct obj *)___ADV01_OBJECTS;
 
 	var1->counter.ptr = var2->sibling;
 	var1->smode = 0;

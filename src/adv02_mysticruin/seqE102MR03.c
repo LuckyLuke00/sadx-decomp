@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b3ea28;
+extern struct SEQUENCE *pCurSequence;
 
 // FUNCTION: SADX 0x006aa090
 void initE102MR03()
@@ -20,9 +20,9 @@ void mainE102MR03(int seqno)
 			{
 				if (SeqCheckStage(0x21, 0))
 				{
-					*(char *)((char *)DAT_05b3ea28 + 0x1) = 2;
-					FUN_004f5550(0x192);
-					FUN_004f5550(0x194);
+					pCurSequence->emerald = 2;
+					SeqSetFlag(0x192);
+					SeqSetFlag(0x194);
 					SeqEvent(0x17c);
 					SeqNext();
 					return;

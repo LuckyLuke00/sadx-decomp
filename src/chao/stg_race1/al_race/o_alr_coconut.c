@@ -2,13 +2,15 @@
 static void initObject(struct task *task_p, const struct ActionParam *param_p);
 static void dispObject(struct task *task_p);
 static void execObject(struct task *task_p);
-extern struct TaskInfo DAT_009c8b18;
 extern struct ActionParam DAT_009c8b34;
+
+// GLOBAL: SADX 0x009c8b18
+static struct TaskInfo ObjectTaskInfo = {32, 2, (void (*)(struct task *, void *))initObject, execObject, dispObject, 0};
 
 // FUNCTION: SADX 0x00717790
 void ObjectAlrCoconut(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_009c8b18, &DAT_009c8b34);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_009c8b34);
 }
 
 // STUB: SADX 0x007177b0
@@ -25,6 +27,3 @@ static void dispObject(struct task *task_p)
 static void execObject(struct task *task_p)
 {
 }
-
-// GLOBAL: SADX 0x009c8b18
-struct TaskInfo DAT_009c8b18 = {32, 2, (void (*)(struct task *, void *))initObject, execObject, dispObject, 0};

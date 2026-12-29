@@ -1,7 +1,7 @@
 #include "decls.h"
 extern struct obj object_suimen_wt_j2h_wt_j2h[];
-extern float DAT_05b3df40;
-extern int DAT_05b9d838;
+extern float late_z_ofs___;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008b5090
 void SideExec(struct task *tp)
@@ -20,16 +20,16 @@ void TubeDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	___njSetTexture(&texlist_shelter_suimen);
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	DAT_05b3df40 = -17952.0f;
+	late_z_ofs___ = -17952.0f;
 	late_DrawObjectClipMS(object_suimen_wt_j2h_wt_j2h, 0, 1.0f);
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = 0.0f;
 	njPopMatrix(1);
 }
 

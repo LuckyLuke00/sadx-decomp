@@ -13,7 +13,7 @@ void FUN_008e1ab0(struct task *param_1)
 	njPushMatrix(0);
 	FUN_0067d830(0, local_18->pos.x, local_18->pos.y, local_18->pos.z);
 	FUN_0067d2d0(0, local_14.x, local_14.x, local_14.x);
-	___dsDrawObject(&object_sphere01);
+	___dsDrawObject(object_sphere01);
 	njPopMatrix(1);
 }
 

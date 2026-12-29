@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 
 // FUNCTION: SADX 0x00458120
 struct MOVE_WORK *MOV_Init(struct task *tp)
@@ -114,7 +114,7 @@ float MOV_Dist2FromPlayer(struct task *tp, long player_num)
 	struct taskwk *var2;
 
 	var1 = tp->twp;
-	var2 = DAT_05baf368[player_num];
+	var2 = playertwp[player_num];
 	return (var2->pos.x - var1->pos.x) * (var2->pos.x - var1->pos.x) + (var2->pos.y - var1->pos.y) * (var2->pos.y - var1->pos.y) + (var2->pos.z - var1->pos.z) * (var2->pos.z - var1->pos.z);
 }
 

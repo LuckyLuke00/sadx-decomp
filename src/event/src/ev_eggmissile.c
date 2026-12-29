@@ -6,8 +6,8 @@ void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 void FUN_004a0520(float param_1, float param_2);
 float FUN_00500c70(float param_1, float param_2, float param_3);
 extern struct NJS_TEXLIST texlist_egg_missile;
-extern struct obj _object_missile_body_body;
-extern struct NJS_POINT2 DAT_05b3e050;
+extern struct obj _object_missile_body_body[];
+extern struct ___stcClip gClipMap;
 
 // FUNCTION: SADX 0x007dec40
 static void eggmissile_draw(struct task *tp)
@@ -31,8 +31,8 @@ static void eggmissile_draw(struct task *tp)
 	}
 	FUN_0067d2d0((float *)0, var1->scl.x, var1->scl.y, var1->scl.z);
 	FUN_004a0520(-1.0f, -65535.0f);
-	ds_DrawObjectClip(&_object_missile_body_body, FUN_00500c70(var1->scl.x, var1->scl.y, var1->scl.z));
-	FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
+	ds_DrawObjectClip(_object_missile_body_body, FUN_00500c70(var1->scl.x, var1->scl.y, var1->scl.z));
+	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
 	njPopMatrix(1);
 	npSetZCompare();
 }

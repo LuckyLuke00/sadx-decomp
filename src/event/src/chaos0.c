@@ -5,14 +5,16 @@ static void execChaos0Task(struct task *p_task);
 static void dispChaos0Task(struct task *p_task);
 extern struct PL_JOIN_VERTEX ev_chaos0_jv_list[1];
 extern struct NJS_ACTION _action_c0_wait0[1];
-extern struct task *DAT_060cc140;
+
+// GLOBAL: SADX 0x060cc140
+static struct task *p_Chaos0Task;
 
 // FUNCTION: SADX 0x007d2d60
-void FUN_007d2d60(void)
+void DeleteChaos0(void)
 {
-	if (DAT_060cc140 != NULL)
+	if (p_Chaos0Task != NULL)
 	{
-		FreeTask(DAT_060cc140);
+		FreeTask(p_Chaos0Task);
 	}
 }
 
@@ -29,7 +31,7 @@ void Jump3Chaos0(float pos_x, float pos_y, float pos_z, float jumph, int frame)
 // FUNCTION: SADX 0x007d2f40
 void MoveChaos0(float pos_x, float pos_y, float pos_z, int frame)
 {
-	struct taskwk *var1 = DAT_060cc140->twp;
+	struct taskwk *var1 = p_Chaos0Task->twp;
 	struct motionwk *var2 = (struct motionwk *)var1->value.ptr;
 	*(float *)var2 = pos_x;
 	var2->spd.x = pos_y;
@@ -46,19 +48,19 @@ void MoveChaos0(float pos_x, float pos_y, float pos_z, int frame)
 // FUNCTION: SADX 0x007d2fb0
 struct task *GetChaos0()
 {
-	return DAT_060cc140;
+	return p_Chaos0Task;
 }
 
 // FUNCTION: SADX 0x007d2fc0
 void ChangeMotspd(float mot_spd)
 {
-	*(float *)((char *)DAT_060cc140->twp->value.ptr + 0x3c) = mot_spd;
+	*(float *)((char *)p_Chaos0Task->twp->value.ptr + 0x3c) = mot_spd;
 }
 
 // FUNCTION: SADX 0x007d2fe0
 void FUN_007d2fe0(void)
 {
-	struct taskwk *var1 = DAT_060cc140->twp;
+	struct taskwk *var1 = p_Chaos0Task->twp;
 	var1->timer.l = 0;
 	var1->mode = 3;
 }
@@ -67,7 +69,7 @@ void FUN_007d2fe0(void)
 void SetPositionChaos0(float pos_x, float pos_y, float pos_z)
 {
 	struct taskwk *var1;
-	var1 = DAT_060cc140->twp;
+	var1 = p_Chaos0Task->twp;
 	var1->pos.x = pos_x;
 	var1->pos.y = pos_y;
 	var1->pos.z = pos_z;
@@ -76,7 +78,7 @@ void SetPositionChaos0(float pos_x, float pos_y, float pos_z)
 // FUNCTION: SADX 0x007d3040
 void SetAngleChaos0(long ang_x, long ang_y, long ang_z)
 {
-	struct taskwk *var1 = DAT_060cc140->twp;
+	struct taskwk *var1 = p_Chaos0Task->twp;
 	var1->ang.x = ang_x;
 	var1->ang.y = ang_y;
 	var1->ang.z = ang_z;
@@ -85,7 +87,7 @@ void SetAngleChaos0(long ang_x, long ang_y, long ang_z)
 // FUNCTION: SADX 0x007d3060
 void FUN_007d3060(void)
 {
-	char *var1 = (char *)DAT_060cc140 + 0x20;
+	char *var1 = (char *)p_Chaos0Task + 0x20;
 	char *var2 = *(char **)(var1);
 	char *var3 = *(char **)(var2 + 0x10);
 	*(float *)(var3 + 0x44) = -25.0f;
@@ -100,7 +102,7 @@ void FUN_007d3060(void)
 void SetSclChaos0(float scl_x, float scl_y, float scl_z)
 {
 	struct taskwk *var1;
-	var1 = DAT_060cc140->twp;
+	var1 = p_Chaos0Task->twp;
 	var1->scl.x = scl_x;
 	var1->scl.y = scl_y;
 	var1->scl.z = scl_z;
@@ -109,19 +111,19 @@ void SetSclChaos0(float scl_x, float scl_y, float scl_z)
 // FUNCTION: SADX 0x007d30b0
 void CngMotStand2Chaos0()
 {
-	DAT_060cc140->twp->mode = 7;
+	p_Chaos0Task->twp->mode = 7;
 }
 
 // FUNCTION: SADX 0x007d30c0
 void CngMotStand4Chaos0()
 {
-	DAT_060cc140->twp->mode = 9;
+	p_Chaos0Task->twp->mode = 9;
 }
 
 // FUNCTION: SADX 0x007d30d0
 void CngMotFlyChaos0()
 {
-	DAT_060cc140->twp->mode = 10;
+	p_Chaos0Task->twp->mode = 10;
 }
 
 // STUB: SADX 0x007d30e0
@@ -163,9 +165,9 @@ void CreateChaos0(float pos_x, float pos_y, float pos_z, long ang_x, long ang_y,
 	float var3;
 	float var4;
 
-	DAT_060cc140 = CreateElementalTask(2, 5, initChaos0Task);
+	p_Chaos0Task = CreateElementalTask(2, 5, initChaos0Task);
 	var2 = (char *)MAlloc(0x7c);
-	var1 = DAT_060cc140->twp;
+	var1 = p_Chaos0Task->twp;
 	var1->pos.x = pos_x;
 	var1->ang.x = ang_x;
 	var1->pos.y = pos_y;

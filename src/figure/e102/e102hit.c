@@ -1,19 +1,19 @@
 #include "decls.h"
-extern struct task *DAT_05edc12c;
+extern struct task *pTask_Particle;
 
 // FUNCTION: SADX 0x005b9950
-void FUN_005b9950(struct AlrReal *param_1)
+void E102Hit_Exit()
 {
-	E102Hit_Exit();
+	FUN_005b9960();
 }
 
 // FUNCTION: SADX 0x005b9960
-void E102Hit_Exit()
+void FUN_005b9960()
 {
-	if (DAT_05edc12c != 0)
+	if (pTask_Particle != 0)
 	{
-		FreeTask(DAT_05edc12c);
-		DAT_05edc12c = 0;
+		FreeTask(pTask_Particle);
+		pTask_Particle = 0;
 	}
 }
 

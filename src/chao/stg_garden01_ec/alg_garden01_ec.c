@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
-extern char objLandTableGarden01[36];
+extern struct taskwk *playertwp[8];
+extern struct _OBJ_LANDTABLE objLandTableGarden01;
 
 // STUB: SADX 0x00479ae0
 void AL_G01_SeaScrollExec(struct task *tp)
@@ -26,7 +26,7 @@ void AL_Garden01MasterExecutor(struct task *tp)
 	char *var1;
 
 	LoopTaskC(tp);
-	var1 = (char *)DAT_05baf368[0];
+	var1 = (char *)playertwp[0];
 	if (*(float *)(var1 + 0x24) < -20.0f)
 	{
 		*(float *)(var1 + 0x20) = 80.0f;
@@ -44,7 +44,7 @@ void AL_Garden01MasterDestructor(struct task *tp)
 	AL_ReleaseMessageTable();
 	AL_MinimalExit();
 	AL_ReleaseTex(1);
-	FUN_0044db20();
+	AlMsgFontExit();
 	AL_ReleaseModule((enum EChaoModuleEntry)2);
 }
 
@@ -53,6 +53,6 @@ void _alg_garden01_ec_prolog()
 {
 	___OutputDebugString("ChaoStgGarden01EC Prolog begin\n");
 	CreateElementalTask(2, 2, AL_Garden01Master);
-	LandChangeLandTable((struct _OBJ_LANDTABLE *)&objLandTableGarden01);
+	LandChangeLandTable(&objLandTableGarden01);
 	___OutputDebugString("ChaoStgGarden01EC Prolog end\n");
 }

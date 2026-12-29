@@ -10,7 +10,7 @@ static void Disp(struct task *tp);
 static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture2(0x22);
 		njPushMatrix(NULL);
@@ -28,9 +28,9 @@ static void Disp(struct task *tp)
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
 		njScaleV(NULL, &var1->scl);
-		DAT_05b3df40 = -37952.0f;
+		late_z_ofs___ = -37952.0f;
 		late_DrawModelClip(model_name[var1->mode], 4, FUN_004a1e90((float *)&var1->scl));
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 	}
 }

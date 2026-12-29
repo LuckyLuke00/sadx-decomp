@@ -6,7 +6,7 @@ static void FDisp(struct task *tp)
 {
 	struct anywk *var1;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		var1 = tp->awp;
 		late_exec();
@@ -30,9 +30,10 @@ void FUN_00472120(struct task *param_1)
 }
 
 // FUNCTION: SADX 0x00472160
-void FUN_00472160()
+struct task *ALO_EntSpotlightCreate()
 {
 	struct task *var1 = CreateElementalTask(8, 2, FUN_00472120);
 	var1->dest = (void (__cdecl *)(struct task *))FUN_007d21b0;
 	var1->disp = FDisp;
+	return var1;
 }

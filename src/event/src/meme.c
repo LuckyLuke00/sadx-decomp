@@ -1,12 +1,14 @@
 #include "decls.h"
-extern struct task *DAT_060ccb08;
+
+// GLOBAL: SADX 0x060ccb08
+static struct task *gP;
 
 // FUNCTION: SADX 0x007db720
 void MemeDelete()
 {
-	if (DAT_060ccb08)
+	if (gP)
 	{
-		FreeTask(DAT_060ccb08);
-		DAT_060ccb08 = 0;
+		FreeTask(gP);
+		gP = 0;
 	}
 }

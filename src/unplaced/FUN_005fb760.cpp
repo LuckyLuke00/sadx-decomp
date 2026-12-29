@@ -1,8 +1,8 @@
 #include "decls.h"
 #include "../advertise.h"
 #include <new>
-extern Magic::RenderCore::Texture *DAT_05edd944;
-extern Magic::RenderCore::Texture *DAT_05edd954;
+extern Magic::RenderCore::Texture *LB_MenuBackTex;
+extern Magic::RenderCore::Texture *g_LoadingTipTex;
 extern struct task *DAT_05edd91c;
 
 // FUNCTION: SADX 0x005fb760
@@ -12,18 +12,18 @@ void FUN_005fb760()
 	{
 		DestroyTask(DAT_05edd91c);
 	}
-	if (DAT_05edd944)
+	if (LB_MenuBackTex)
 	{
-		delete DAT_05edd944;
-		DAT_05edd944 = 0;
+		delete LB_MenuBackTex;
+		LB_MenuBackTex = 0;
 	}
-	if (DAT_05edd954)
+	if (g_LoadingTipTex)
 	{
-		FUN_0041c2d0(DAT_05edd954);
-		delete DAT_05edd954;
-		DAT_05edd954 = 0;
+		PopDrawTexture(g_LoadingTipTex);
+		delete g_LoadingTipTex;
+		g_LoadingTipTex = 0;
 	}
-	FUN_005fa060();
+	DestroyLB();
 }
 
 // FUNCTION: SADX 0x005fb820

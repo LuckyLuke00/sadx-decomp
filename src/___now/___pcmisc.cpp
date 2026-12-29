@@ -2,13 +2,12 @@
 #include <stdarg.h>
 #include <stdio.h>
 extern char DAT_0629c100[256];
-extern unsigned char DAT_05b39db0;
-extern int zcompflag;
+extern unsigned char gu8lightfixednumber;
 
 void FUN_00422560(int param_1);
 
 // GLOBAL: SADX 0x05ab1564
-int zcompflag;
+static int zcompflag;
 
 // FUNCTION: SADX 0x00404ef0
 void ___OutputDebugString(char *str, ...)
@@ -50,5 +49,5 @@ long dsSimpleDrawModel(struct NJS_MODEL *model)
 // FUNCTION: SADX 0x00405380
 void FUN_00405380(int param_1)
 {
-	DAT_05b39db0 = (unsigned char)param_1;
+	gu8lightfixednumber = (unsigned char)param_1;
 }

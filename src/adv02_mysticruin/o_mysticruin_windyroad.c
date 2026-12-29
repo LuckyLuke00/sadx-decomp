@@ -1,16 +1,14 @@
 #include "decls.h"
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 void late_DrawModelClip(struct NJS_MODEL *mdl, int flgs, float clipScl);
-extern int DAT_05b9d838;
-extern unsigned char DAT_05bafb94;
-extern unsigned char DAT_05bafbd3;
-extern unsigned char DAT_05bafc90;
-extern int DAT_060b9104;
+extern int loop_count;
+extern unsigned char seqVars[512];
+extern struct taskwk *windy_twp;
 
 // FUNCTION: SADX 0x006b0d60
 void WindyValleyDestructor(struct task *tp)
 {
-	DAT_060b9104 = 0;
+	windy_twp = 0;
 }
 
 // FUNCTION: SADX 0x006b0d70
@@ -21,15 +19,15 @@ int chk_windyvalley()
 		case 0:
 			if (SeqCheckFlag(0xa7))
 				return SeqCheckFlag(0xa8);
-			return DAT_05bafb94;
+			return seqVars[148];
 		case 2:
 			if (SeqCheckFlag(0xe1))
 				return SeqCheckFlag(0xe2);
-			return DAT_05bafbd3;
+			return seqVars[211];
 		case 6:
 			if (SeqCheckFlag(0x19c))
 				return SeqCheckFlag(0x19d);
-			return DAT_05bafc90;
+			return seqVars[400];
 	}
 	return 0;
 }
@@ -50,7 +48,7 @@ void WoodyTrashDisplayer(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	float var2;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -70,13 +68,13 @@ void FUN_006b1360(void)
 	switch (GetPlayerNumber())
 	{
 	case 0:
-		FUN_004f5550(0x95);
+		SeqSetFlag(0x95);
 		break;
 	case 2:
-		FUN_004f5550(0xd4);
+		SeqSetFlag(0xd4);
 		break;
 	case 6:
-		FUN_004f5550(0x191);
+		SeqSetFlag(0x191);
 		break;
 	}
 }

@@ -61,13 +61,26 @@ struct SystemTime_t
 		njSetZUpdateMode(param_2); \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_ONESHOT_MACRO: likely a macro, since the code is a do-while (0) block that plays sound 0x51a when the player number is 6.
-#define UNKNOWN_ONESHOT_MACRO() \
+// PLACEHOLDER: UNKNOWN_PALETTE_MACRO: likely a macro, since the code is a do-while (0) block that calls FUN_00598720 only when the palette number changes, also when the number is a constant.
+#define UNKNOWN_PALETTE_MACRO(param_1) \
+	do \
+	{ \
+		if ((param_1) != lig_curGjPaletteNo___) \
+		{ \
+			FUN_00598720(param_1); \
+		} \
+	} while (0)
+
+// PLACEHOLDER: UNKNOWN_FLAG_MACRO: likely a macro, since the code tests a constant and keeps the unused value of both assignments, as a ?: does.
+#define UNKNOWN_FLAG_MACRO(param_1) ((param_1) ? (gFogEmu.u8Emulation |= 2) : (gFogEmu.u8Emulation &= 0xfd))
+
+// PLACEHOLDER: UNKNOWN_ONESHOT_MACRO: likely a macro, since the code is a do-while (0) block that plays a sound when the player number is 6.
+#define UNKNOWN_ONESHOT_MACRO(param_1) \
 	do \
 	{ \
 		if (GetPlayerNumber() == 6) \
 		{ \
-			dsPlay_oneshot(0x51a, 0, 0, 0); \
+			dsPlay_oneshot((param_1), 0, 0, 0); \
 		} \
 	} while (0)
 
@@ -77,10 +90,19 @@ struct SystemTime_t
 // PLACEHOLDER: UNKNOWN_ROTATE_Y_MACRO: likely a macro, since the code tests the angle against 0 before it calls njRotateY, also when the angle is a constant.
 #define UNKNOWN_ROTATE_Y_MACRO(param_1, param_2) if ((param_2) != 0) njRotateY((param_1), (unsigned short)(param_2))
 
+// PLACEHOLDER: UNKNOWN_COPY_MACRO: likely a macro, since the code tests two constants to choose between copies that count in units of 4, 2 or 1 bytes, and keeps the unused result as a ?: does.
+#define UNKNOWN_COPY_MACRO(param_1, param_2, param_3, param_4) \
+	(sizeof(param_3) % 4 == 0 ? memcpy((param_1), (param_2), (param_4) * (sizeof(param_3) / 4) << 2) : \
+	sizeof(param_3) % 2 == 0 ? memcpy((param_1), (param_2), (param_4) * (sizeof(param_3) / 2) << 1) : \
+	memcpy((param_1), (param_2), (param_4) * sizeof(param_3)))
+
+// PLACEHOLDER: UNKNOWN_ABS_MACRO: likely a macro, since the code computes its argument again in both branches of a test against 0.
+#define UNKNOWN_ABS_MACRO(param_1) ((param_1) > 0 ? (param_1) : -(param_1))
+
 // PLACEHOLDER: UNKNOWN_DOUBLE_MACRO: the bytes do this math in double precision; the source form of the conversion is unknown.
 #define UNKNOWN_DOUBLE_MACRO(param_1) (double)(param_1)
 
-namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; class Material; class LockedSurface; } }
+namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; class Material; class LockedSurface; class InputLayout; class RenderDevice; } namespace MEDIA { class MC_MovieSystem; } }
 namespace Magic { namespace Base { template<class T> class Singleton; } }
 class SOCSystem;
 class SOCTimer;

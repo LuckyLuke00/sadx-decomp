@@ -52,6 +52,9 @@
 // LIBRARY: SADX 0x00408240
 // std::locale::~locale
 
+// LIBRARY: SADX 0x0040afa0
+// IsEqualGUID
+
 // LIBRARY: SADX 0x0040b010
 // ==
 

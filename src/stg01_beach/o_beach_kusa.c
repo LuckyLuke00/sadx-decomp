@@ -1,15 +1,15 @@
 #include "decls.h"
-extern struct taskwk *DAT_05b42a7c;
+extern struct taskwk *camera_twp;
 extern struct obj object_seaobj_kusa7_kusa7[1];
 float FUN_007f6280(struct NJS_POINT3 *param_1);
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x007fbfc0
 void DrawKusa(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -26,7 +26,7 @@ void DrawKusa(struct task *tp)
 		{
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
-		if (DAT_05b42a7c != 0)
+		if (camera_twp != 0)
 		{
 			float var2 = FUN_007f6280(&var1->pos);
 

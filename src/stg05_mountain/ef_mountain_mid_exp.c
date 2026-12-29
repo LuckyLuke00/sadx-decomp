@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_mexplosion_mountain;
 extern struct obj object_mexplosion_mountain[1];
 
@@ -8,7 +8,7 @@ void dispBigBomb(struct task *pTask)
 {
 	struct anywk *var1 = pTask->awp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

@@ -38,7 +38,7 @@ static void Exec(struct task *tp)
 		switch (var1->mode)
 		{
 		case 0:
-			if (isRangeMission((struct NJS_POINT3 *)((char *)DAT_05baf368[0] + 0x20), &var1->pos, 1600.0f))
+			if (isRangeMission((struct NJS_POINT3 *)((char *)playertwp[0] + 0x20), &var1->pos, 1600.0f))
 			{
 				pos.x = var1->pos.x;
 				pos.y = var1->pos.y + 5.0;
@@ -48,7 +48,7 @@ static void Exec(struct task *tp)
 			}
 			break;
 		case 1:
-			if (!isRangeMission((struct NJS_POINT3 *)((char *)DAT_05baf368[0] + 0x20), &var1->pos, 1640.0f))
+			if (!isRangeMission((struct NJS_POINT3 *)((char *)playertwp[0] + 0x20), &var1->pos, 1640.0f))
 			{
 				CancelLookingAtP(0);
 				var1->mode = 0;

@@ -1,8 +1,8 @@
 #include "decls.h"
-extern float DAT_05b3df40;
-extern int DAT_05b9d838;
-extern struct obj *DAT_060eea9c;
-extern int DAT_060eeaac;
+extern float late_z_ofs___;
+extern int loop_count;
+extern struct obj **___ADV02_OBJECTS;
+extern struct NJS_ACTION **___ADV02_ACTIONS;
 void FUN_007d21b0(...);
 
 // FUNCTION: SADX 0x006b2450
@@ -10,7 +10,7 @@ void GrassDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -24,11 +24,11 @@ void GrassDisplayer(struct task *tp)
 	if (var1->flag & 0x100)
 	{
 		var1->flag &= 0xfeff;
-		late_ActionClipEx((struct NJS_ACTION *)(*(int *)((char *)DAT_060eeaac + 0x80)), var1->value.f, 0, 1.0f);
+		late_ActionClipEx((struct NJS_ACTION *)((int)___ADV02_ACTIONS[32]), var1->value.f, 0, 1.0f);
 	}
 	else
 	{
-		late_DrawObjectClipEx((struct obj *)*(int *)((char *)DAT_060eea9c + 0x190), 0, 1.0f);
+		late_DrawObjectClipEx((struct obj *)*(int *)((char *)___ADV02_OBJECTS + 0x190), 0, 1.0f);
 	}
 	njPopMatrix(1);
 }
@@ -38,7 +38,7 @@ void BigGrassDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -49,17 +49,17 @@ void BigGrassDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	DAT_05b3df40 = -37952.0f;
+	late_z_ofs___ = -37952.0f;
 	if (var1->flag & 0x100)
 	{
 		var1->flag &= 0xfeff;
-		late_ActionClipEx((struct NJS_ACTION *)(*(int *)((char *)DAT_060eeaac + 0x7c)), var1->value.f, 1, 1.0f);
+		late_ActionClipEx((struct NJS_ACTION *)((int)___ADV02_ACTIONS[31]), var1->value.f, 1, 1.0f);
 	}
 	else
 	{
-		late_DrawObjectClip((struct obj *)*(int *)((char *)DAT_060eea9c + 0x18c), 1, 1.0f);
+		late_DrawObjectClip((struct obj *)*(int *)((char *)___ADV02_OBJECTS + 0x18c), 1, 1.0f);
 	}
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = 0.0f;
 	njPopMatrix(1);
 }
 

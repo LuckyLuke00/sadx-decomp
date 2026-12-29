@@ -12,7 +12,7 @@ void njScaleV(NJS_MATRIX *m, NJS_VECTOR *v)
 	fVar3 = v->z;
 	if (m == NULL)
 	{
-		m = (NJS_MATRIX *)DAT_0629c518;
+		m = (NJS_MATRIX *)_nj_current_matrix_ptr_;
 	}
 	(*m)[0] *= fVar1;
 	(*m)[1] *= fVar1;

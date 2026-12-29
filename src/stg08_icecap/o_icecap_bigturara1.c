@@ -1,15 +1,15 @@
 #include "decls.h"
 extern "C" int rand(void);
-extern int DAT_060dbbb0;
+extern struct task *turaratask;
 
 // FUNCTION: SADX 0x00861120
 long GetBigturaraStatus()
 {
-	if (DAT_060dbbb0 != 0)
+	if (turaratask != 0)
 	{
-		int *var1 = *(int **)((char *)DAT_060dbbb0 + 0x20);
-		int *var2 = *(int **)((char *)var1 + 0x10);
-		if (*(int *)((char *)var2 + 0x27c) == 0 || *(int *)((char *)var2 + 0x20) == 2 || *(int *)((char *)var2 + 0x20) == 3)
+		struct taskwk *var1 = turaratask->twp;
+		struct TURARAINFO *var2 = (struct TURARAINFO *)var1->value.ptr;
+		if (var2->bHikari == 0 || var2->understat == STAT_ZZZ || var2->understat == STAT_FIX)
 		{
 			return 1;
 		}
@@ -27,9 +27,9 @@ void Object_IcecapBigturaraEnd(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_060dbbb0 == (int)tp)
+	if (turaratask == tp)
 	{
-		DAT_060dbbb0 = 0;
+		turaratask = 0;
 	}
 	if (var1->counter.ptr != 0)
 	{
@@ -68,9 +68,9 @@ void ObjectIcecapBigturara(struct task *tp)
 {
 	if (CheckRangeOutWithR(tp, 4410100.0f) == 0)
 	{
-		if (DAT_060dbbb0 == 0)
+		if (turaratask == 0)
 		{
-			DAT_060dbbb0 = (int)tp;
+			turaratask = tp;
 		}
 		Object_IcecapBigturaraInit(tp);
 	}

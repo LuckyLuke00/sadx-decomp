@@ -7,7 +7,7 @@ void minigame_sel_sub_exec(struct MiniGameSelWk *wkp);
 void FUN_00600f70(void *param_1);
 extern unsigned char DAT_00982ec0[];
 extern unsigned char DAT_05cd14ed;
-extern struct task *DAT_05edd9b0;
+extern struct task *MiniGameSelTp;
 
 // FUNCTION: SADX 0x00600e90
 struct task *SetAdvaMiniGameSelTask(struct ModeSelPrmType *prmp)
@@ -16,8 +16,8 @@ struct task *SetAdvaMiniGameSelTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 4, minigame_sel_exec);
-	DAT_05edd9b0 = local_8g;
-	if (DAT_05edd9b0)
+	MiniGameSelTp = local_8g;
+	if (MiniGameSelTp)
 	{
 		local_cg = CAlloc(1, 0xd0);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -64,13 +64,13 @@ void minigame_sel_exec(struct task *tp)
 	struct MiniGameSelWk *local_8;
 
 	local_8 = (struct MiniGameSelWk *)tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 9 && *(int *)local_8 == 0)
+	if (SeqTp->awp->work.sl[1] == 9 && *(int *)local_8 == 0)
 	{
 		FUN_006011c0((void *)local_8);
 		local_8->T = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 9 && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 9 && *(int *)local_8 == 2)
 	{
 		FUN_00606a50((struct task *)local_8);
 		local_8->T = 0.0f;
@@ -91,7 +91,7 @@ void minigame_sel_exec(struct task *tp)
 		break;
 	case 2:
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 9;
+		SeqTp->awp->work.sl[3] = 9;
 		minigame_sel_sub_exec(local_8);
 		break;
 	case 3:
@@ -100,7 +100,7 @@ void minigame_sel_exec(struct task *tp)
 		if (local_8->T >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)9);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -190,8 +190,8 @@ void DrawMiniGameSelEmblem(struct MiniGameSelWk *wkp)
 // FUNCTION: SADX 0x00602340
 void FreeAdvaMiniGameSelTask()
 {
-	if (DAT_05edd9b0)
+	if (MiniGameSelTp)
 	{
-		DestroyTask(DAT_05edd9b0);
+		DestroyTask(MiniGameSelTp);
 	}
 }

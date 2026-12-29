@@ -1,15 +1,15 @@
 #include "decls.h"
-extern void FUN_004f5550(int param_1);
-extern unsigned char DAT_05bb00a8;
-void FUN_004f5550(int param_1);
-extern int DAT_05cd0f24;
+extern void SeqSetFlag(long no);
+extern unsigned char flgPlayingSuperSonic;
+void SeqSetFlag(long no);
+extern int GB_demomode;
 extern int DAT_05cd0f1c;
-extern int DAT_05cd0f18;
+extern int sl_timer;
 extern char DAT_0098c030[11];
-extern int DAT_05cd0f2c;
-extern int DAT_05cd0f28;
-extern int DAT_05cda174;
-extern int DAT_05cc3620;
+extern int GB_endflag;
+extern int GB_demoevent;
+extern long DemoStage;
+extern int GB_playnum;
 
 // FUNCTION: SADX 0x005734b0
 void InitSegaLogo()
@@ -21,7 +21,7 @@ void InitSegaLogo()
 	___njSetBackColor(0, 0, 0);
 	texLoadTexturePvmFile(DAT_0098c030, &texlist_segalogo);
 	DAT_05cd0f1c = 0x10;
-	DAT_05cd0f18 = 0;
+	sl_timer = 0;
 	dsInitInt(1, 1);
 	njSetWaitVsyncCount(1);
 	col.argb.a = 0;
@@ -37,10 +37,10 @@ void InitSegaLogo()
 void InitDemoSequence()
 {
 	InitSegaLogo();
-	DAT_05cda174 = 0;
-	DAT_05cd0f24 = 0;
-	DAT_05cd0f28 = 0;
-	DAT_05cc3620 = 0;
+	DemoStage = 0;
+	GB_demomode = 0;
+	GB_demoevent = 0;
+	GB_playnum = 0;
 	CreateInitData();
 }
 
@@ -53,14 +53,14 @@ long SegaLogo()
 // FUNCTION: SADX 0x00573740
 void FUN_00573740(void)
 {
-	FUN_004f5550(0xa6);
-	FUN_004f5550(0x119);
-	if (DAT_05cd0f28 < 0)
+	SeqSetFlag(0xa6);
+	SeqSetFlag(0x119);
+	if (GB_demoevent < 0)
 	{
-		FUN_004f5550(0x189);
+		SeqSetFlag(0x189);
 	}
-	FUN_004f5550(0x1d0);
-	DAT_05bb00a8 = 0;
+	SeqSetFlag(0x1d0);
+	flgPlayingSuperSonic = 0;
 }
 
 // STUB: SADX 0x00573790
@@ -74,17 +74,17 @@ void dsInitTitle()
 	union NJS_COLOR col;
 	InitMemory();
 	InitTask();
-	DAT_05cd0f24 = 0;
-	DAT_05cd0f28 = 0;
-	DAT_05cd0f2c = 0;
-	DAT_05cda168 = 0;
-	DAT_05cda170 = 0;
+	GB_demomode = 0;
+	GB_demoevent = 0;
+	GB_endflag = 0;
+	DemoFlag = 0;
+	DemoPause = 0;
 	ClearDownload();
-	DAT_05b3ea16 = 0;
-	DAT_05cd14d4 = 0;
+	score_display = 0;
+	pause_flg = 0;
 	SeqStop();
-	DAT_05baf53c = 0;
-	DAT_05cd0f30 = DAT_05ccca18;
+	evfade = 0;
+	SAVDAT = SaveData[0];
 	ExtractLoadData();
 	col.argb.a = 0;
 	col.argb.r = 0;
@@ -105,7 +105,7 @@ void GM_WaitEventDemo(struct task *tp)
 {
 	tp->exec = GM_WaitEventDemo_exec;
 	ADX_Close();
-	EV_Load2(DAT_05cd0f28);
+	EV_Load2(GB_demoevent);
 	EV_Exec2();
 	if (tp->exec != GM_WaitEventDemo_exec)
 	{
@@ -120,7 +120,7 @@ void GM_WaitEventDemo_exec(struct task *tp)
 	{
 		FreeTask(tp);
 		DemoInputDestructor();
-		DAT_05cd0f2c = 0xffffffff;
+		GB_endflag = 0xffffffff;
 	}
 }
 

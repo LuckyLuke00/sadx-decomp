@@ -5,7 +5,7 @@ void initBootTask(struct task *p_task);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
 void *MAlloc(unsigned int size);
 void FUN_007d6940(struct task *param_1);
-extern struct task *DAT_060cc95c;
+extern struct task *p_BootTask;
 
 // STUB: SADX 0x007d8d50
 void sandStorm(int frame, int alpha)
@@ -15,10 +15,10 @@ void sandStorm(int frame, int alpha)
 // FUNCTION: SADX 0x007d8d80
 void deleteBoot()
 {
-	if (DAT_060cc95c)
+	if (p_BootTask)
 	{
-		FreeTask(DAT_060cc95c);
-		DAT_060cc95c = 0;
+		FreeTask(p_BootTask);
+		p_BootTask = 0;
 	}
 }
 
@@ -110,9 +110,9 @@ void FUN_007d91a0(void)
 	void *var3;
 
 	var1 = CreateElementalTask(2, 5, initBootTask);
-	DAT_060cc95c = var1;
+	p_BootTask = var1;
 	var3 = MAlloc(0x18);
-	var2 = DAT_060cc95c->twp;
+	var2 = p_BootTask->twp;
 	var2->value.ptr = var3;
 	var2->mode = 4;
 	var2->counter.l = 0;

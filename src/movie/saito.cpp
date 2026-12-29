@@ -1,5 +1,5 @@
 #include "decls.h"
-extern void *DAT_05edf79c;
+extern struct CMoviePolyWork *CMoviePoly_gWorkP;
 
 // STUB: SADX 0x0061f920
 void saito_initX(struct CMoviePolyTag *tagp)
@@ -9,5 +9,5 @@ void saito_initX(struct CMoviePolyTag *tagp)
 // FUNCTION: SADX 0x0061fb00
 void saito_exit()
 {
-	syFree(DAT_05edf79c);
+	syFree(CMoviePoly_gWorkP);
 }

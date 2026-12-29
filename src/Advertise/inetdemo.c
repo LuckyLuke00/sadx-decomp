@@ -4,7 +4,7 @@ void inetdemo_sub_exec(struct InetDemoWk *wkp);
 void FUN_005fe110(struct task *param_1, struct ModeSelPrmType *param_2);
 void inetdemo_disp(struct task *tp);
 void FUN_005fe110(struct task *param_1, struct ModeSelPrmType *param_2);
-extern struct task *DAT_05edd9a4;
+extern struct task *InetDemoTp;
 
 // FUNCTION: SADX 0x005fe0a0
 struct task *SetAdvaInetDemoTask(struct ModeSelPrmType *prmp)
@@ -13,8 +13,8 @@ struct task *SetAdvaInetDemoTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(8, 3, inetdemo_exec);
-	DAT_05edd9a4 = local_8g;
-	if (DAT_05edd9a4)
+	InetDemoTp = local_8g;
+	if (InetDemoTp)
 	{
 		local_cg = CAlloc(1, 0x28);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -43,13 +43,13 @@ void inetdemo_exec(struct task *tp)
 	struct InetDemoWk *local_8;
 
 	local_8 = (struct InetDemoWk *)tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 0xb && *(int *)local_8 == 0)
+	if (SeqTp->awp->work.sl[1] == 0xb && *(int *)local_8 == 0)
 	{
 		FUN_005fe2f0((int)local_8);
 		local_8->T = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 0xb && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 0xb && *(int *)local_8 == 2)
 	{
 		FUN_005b5aa0((int)local_8);
 		local_8->T = 0.0f;
@@ -70,7 +70,7 @@ void inetdemo_exec(struct task *tp)
 		break;
 	case 2:
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 0xb;
+		SeqTp->awp->work.sl[3] = 0xb;
 		inetdemo_sub_exec(local_8);
 		break;
 	case 3:
@@ -79,7 +79,7 @@ void inetdemo_exec(struct task *tp)
 		if (local_8->T >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)0xb);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -137,8 +137,8 @@ void DrawSprite2DRA(unsigned long material, struct NJS_TEXLIST *tlist, short pvr
 // FUNCTION: SADX 0x005ff890
 void FreeAdvaInetDemoTask()
 {
-	if (DAT_05edd9a4)
+	if (InetDemoTp)
 	{
-		DestroyTask(DAT_05edd9a4);
+		DestroyTask(InetDemoTp);
 	}
 }

@@ -3,8 +3,8 @@
 
 extern signed char DAT_060f4ae0[0x40000];
 extern float DAT_060eead0;
-extern NJS_MATRIX DAT_06274b18[0x80];
-extern NJS_TEXMEMLIST DAT_06276c48[0x800];
+extern NJS_MATRIX MatrixBuff[0x80];
+extern struct NJS_TEXMEMLIST TexBuff[];
 
 void FUN_004b6140();
 
@@ -32,8 +32,8 @@ void initinit()
 	njPrintSize(0xc);
 	njInit3D((NJS_VERTEX_BUF *)DAT_060f4ae0, 0x6000);
 	njInitShape(&DAT_060eead0);
-	njInitMatrix(DAT_06274b18, 0x80, 0);
-	njInitTexture(DAT_06276c48, 0x800);
+	njInitMatrix(MatrixBuff, 0x80, 0);
+	njInitTexture(TexBuff, 0x800);
 	syTmrGenStart();
 	njControl3D(8);
 	___njSetBackColor(0, 0, 0);

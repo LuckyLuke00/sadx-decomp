@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct NJS_POINT2 DAT_05b3e050;
-extern struct NJS_POINT2 DAT_05b3e080;
+extern struct ___stcClip gClipMap;
+extern struct ___stcClip gClipSky;
 void FUN_004a0520(float param_1, float param_2);
 void ___njFogEnable();
 void ___njFogDisable();
@@ -9,21 +9,21 @@ void Dsp_Air();
 // FUNCTION: SADX 0x006ede20
 void FUN_006ede20(struct task *param_1)
 {
-	unsigned int local_8 = (unsigned char)DAT_05b9d744 * 4;
-	DAT_05b3e040 = (*(struct NJS_ARGB **)((char *)pFogTable_Chaos04 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080 = (*(struct NJS_POINT2 **)((char *)pClipSky_Chaos04 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080.y -= 1000.0;
-	DAT_05b3e050 = (*(struct NJS_POINT2 **)((char *)pClipMap_Chaos04 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e074 = (*(struct NJS_POINT3 **)((char *)pScale_Chaos04 + local_8))[DAT_05b3e0d0];
+	unsigned char local_8 = (unsigned char)ssActNumber;
+	gFog = pFogTable_Chaos04[local_8][ClipLevel];
+	gClipSky = pClipSky_Chaos04[local_8][ClipLevel];
+	gClipSky.f32Far -= 1000.0;
+	gClipMap = pClipMap_Chaos04[local_8][ClipLevel];
+	gSkyScale = pScale_Chaos04[local_8][ClipLevel];
 }
 
 // FUNCTION: SADX 0x006edf00
 void RdChaos4_Dsp_Air(struct task *tp)
 {
 	___njFogDisable();
-	FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 	Dsp_Air();
-	FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
+	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
 	___njFogEnable();
 }
 
@@ -33,7 +33,7 @@ void Bg_Chaos4(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 	switch (var1->mode)
 	{
 	case 0:
@@ -55,5 +55,5 @@ void Bg_Chaos4(struct task *tp)
 		Free(tp);
 		break;
 	}
-	FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
+	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
 }

@@ -23,7 +23,7 @@ void mainBigPast01(int seqno)
 		case 2:
 			if (SeqCheckStage(0x22, 1))
 			{
-				if (CheckCollisionP(&pos_tical, 40.0f) == 1 || DAT_05baf368[0]->pos.z < 285.0f)
+				if (CheckCollisionP(&pos_tical, 40.0f) == 1 || playertwp[0]->pos.z < 285.0f)
 				{
 					SeqEvent(0xdc);
 					SeqNext();

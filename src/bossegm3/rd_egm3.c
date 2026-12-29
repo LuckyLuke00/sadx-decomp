@@ -1,12 +1,12 @@
 #include "decls.h"
-void FUN_006cc5e0(void);
+void FUN_006cc5e0();
 void FUN_004a0520(float, float);
-extern struct NJS_POINT2 DAT_05b3e080;
+extern struct ___stcClip gClipSky;
 
 // FUNCTION: SADX 0x006cc9a0
-void FUN_006cc9a0(struct task *param_1)
+void Bg_Bossegm3(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
 	switch (var1->mode)
 	{
@@ -21,10 +21,10 @@ void FUN_006cc9a0(struct task *param_1)
 		var1->mode = 0;
 		break;
 	default:
-		Free(param_1);
+		Free(tp);
 		break;
 	}
-	FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 }
 
 // STUB: SADX 0x006cca10

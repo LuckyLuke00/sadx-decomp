@@ -2,20 +2,18 @@
 #include <math.h>
 #include <stdlib.h>
 void PGetAngleXZFromNormal(float x, float y, float z, long *ax, long *az);
-void FUN_004e2cb0(struct task *param_1, struct NJS_POINT3 *param_2, struct taskwk *param_3);
-void FUN_004e2ec0(struct taskwk *param_1, struct NJS_POINT3 *param_2);
+void PLimitMaxSpeed(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
+void PLimitMinSpeed(struct taskwk *twp, struct motionwk2 *mwp);
 void PGetAccelerationAirAuto(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
 void PAdjustAngleY(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp, long angy);
 long GetPlayerNumber();
 extern long PCheckPushAngle(struct taskwk *twp, struct motionwk2 *mwp);
 extern void PConvertVector_G2P(struct taskwk *twp, struct NJS_POINT3 *vp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 void PConvertVector_P2G(struct taskwk *twp, struct NJS_POINT3 *vp);
 extern long PCheckPower(struct taskwk *twp, long *angle, float *stroke);
-extern float DAT_05b3ebc8;
-extern float DAT_05b3ebcc;
-extern float DAT_05b3ebd0;
+extern struct NJS_POINT3 vG;
 void PConvertVector_G2P(struct taskwk *twp, struct NJS_POINT3 *vp);
 long PCheckPower(struct taskwk *twp, long *angle, float *stroke);
 void PAdjustAngleYS(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp, long angy);
@@ -33,27 +31,26 @@ void DestructBreathCounterP(struct task *tp);
 struct mtnjvwk;
 void Free(void *mp);
 void FUN_004f2630(void *param_1);
-extern char DAT_05ba3320[];
+extern signed char PlayerHoldingItemID[8];
 static void MomentMuteki(struct task *tp);
 static void PlayerSpeedUp(struct task *tp);
 static void LoopSECallForTheMode(struct task *tp);
-extern long DAT_05ba32e0[4];
-extern char DAT_05ba3320[1];
-extern int DAT_05ba32b8[8];
-extern int DAT_05baf3a8[8];
+extern long gMovableY[8];
+extern void *pExecSave[8];
+extern void *pDispSave[8];
 void SetVelocityP(unsigned char pno, float x, float y, float z);
 void SetFreeCameraMode(long sw);
 void FreeTask(struct task *tp);
 extern long SCPathPntnmbToOnpos(struct pathtag *tag, unsigned long pntnmb, float *onpos);
 static void GamePlayerMissed(struct task *tp);
-extern struct PDS_PERIPHERAL DAT_05b932e8[8];
-extern int DAT_05ba0bf0;
-extern int DAT_05b9f528;
+extern struct PDS_PERIPHERAL perG[8];
+extern struct colaround around_enemy_list_p0[];
+extern struct colaround around_enemy_list_p1[];
 extern long jump_button;
-extern struct taskwk *DAT_05baf368[8];
-extern int DAT_05baf388[8];
-extern int DAT_05ba3328[8];
-extern int DAT_05ba9348[8];
+extern struct taskwk *playertwp[8];
+extern struct task *playertp[8];
+extern struct motionwk2 *playermwp[8];
+extern struct playerwk *playerpwp[8];
 
 // FUNCTION: SADX 0x004da9a0
 void SetUpPlayerWork()
@@ -61,10 +58,10 @@ void SetUpPlayerWork()
 	int local_8;
 	for (local_8 = 0; local_8 < 8; local_8++)
 	{
-		DAT_05baf388[local_8] = 0;
-		DAT_05baf368[local_8] = 0;
-		DAT_05ba3328[local_8] = 0;
-		DAT_05ba9348[local_8] = 0;
+		playertp[local_8] = 0;
+		playertwp[local_8] = 0;
+		playermwp[local_8] = 0;
+		playerpwp[local_8] = 0;
 	}
 }
 
@@ -74,13 +71,13 @@ void PDestruct(long num)
 	struct taskwk *local_10;
 	struct motionwk2 *local_8g;
 	struct playerwk *local_cj;
-	local_10 = DAT_05baf368[num];
-	local_8g = (struct motionwk2 *)DAT_05ba3328[num];
-	local_cj = (struct playerwk *)DAT_05ba9348[num];
-	DAT_05baf388[num] = 0;
-	DAT_05baf368[num] = 0;
-	DAT_05ba3328[num] = 0;
-	DAT_05ba9348[num] = 0;
+	local_10 = playertwp[num];
+	local_8g = playermwp[num];
+	local_cj = playerpwp[num];
+	playertp[num] = 0;
+	playertwp[num] = 0;
+	playermwp[num] = 0;
+	playerpwp[num] = 0;
 	if (local_cj->cstsp != 0)
 	{
 		Free(local_cj->cstsp);
@@ -166,7 +163,7 @@ long PCheckJump(struct taskwk *twp, struct playerwk *pwp)
 	{
 		return 0;
 	}
-	if ((DAT_05b932e8[twp->counter.b[0]].press & jump_button) != 0)
+	if ((perG[twp->counter.b[0]].press & jump_button) != 0)
 	{
 		if (CanIMakePanelJump(twp) > 0)
 		{
@@ -187,7 +184,7 @@ long PCheckJump2(struct taskwk *twp, struct playerwk *pwp)
 	{
 		return 0;
 	}
-	if ((DAT_05b932e8[twp->counter.b[0]].on & jump_button) != 0)
+	if ((perG[twp->counter.b[0]].on & jump_button) != 0)
 	{
 		if (pwp->jumptimer++ < pwp->p.jump2_timer)
 		{
@@ -212,14 +209,14 @@ long PCheckPushAngle(struct taskwk *twp, struct motionwk2 *mwp)
 // FUNCTION: SADX 0x004dbca0
 long PCheckTargetEnemy(unsigned char pno)
 {
-	int *local_8;
+	struct colaround *local_8;
 
 	if (pno == 0)
-		local_8 = &DAT_05ba0bf0;
+		local_8 = around_enemy_list_p0;
 	else
-		local_8 = &DAT_05b9f528;
+		local_8 = around_enemy_list_p1;
 
-	if (*local_8 == 0)
+	if (local_8->twp == 0)
 		return 0;
 	else
 		return 1;
@@ -251,9 +248,9 @@ void PGetAcceleration1D(struct taskwk *twp, struct motionwk2 *mwp, struct player
 		return;
 	}
 	v.x = v.y = v.z = 0.0f;
-	v.x = DAT_05b3ebc8 * pwp->p.weight + v.x;
-	v.y = DAT_05b3ebcc * pwp->p.weight + v.y;
-	v.z = DAT_05b3ebd0 * pwp->p.weight + v.z;
+	v.x = vG.x * pwp->p.weight + v.x;
+	v.y = vG.y * pwp->p.weight + v.y;
+	v.z = vG.z * pwp->p.weight + v.z;
 	PConvertVector_G2P(twp, &v);
 	v.x = pwp->p.air_resist * pwp->spd.x + v.x;
 	local_1c = PCheckPower(twp, 0, &local_18);
@@ -297,9 +294,9 @@ void PGetAccelerationFly(struct taskwk *twp, struct motionwk2 *mwp, struct playe
 	{
 		return;
 	}
-	v.x = DAT_05b3ebc8 * *(float *)((char *)pwp + 0x114) + v.x;
-	v.y = DAT_05b3ebcc * *(float *)((char *)pwp + 0x114) + v.y;
-	v.z = DAT_05b3ebd0 * *(float *)((char *)pwp + 0x114) + v.z;
+	v.x = vG.x * *(float *)((char *)pwp + 0x114) + v.x;
+	v.y = vG.y * *(float *)((char *)pwp + 0x114) + v.y;
+	v.z = vG.z * *(float *)((char *)pwp + 0x114) + v.z;
 	PConvertVector_G2P(twp, &v);
 	v.x = *(float *)((char *)pwp + 0xec) * pwp->spd.x + v.x;
 	v.y = *(float *)((char *)pwp + 0xf4) * pwp->spd.y + v.y;
@@ -351,9 +348,9 @@ void PGetAccelerationGliK(struct taskwk *twp, struct motionwk2 *mwp, struct play
 	}
 	mwp->acc.y = pwp->p.weight * 0.949999988079071;
 	v = mwp->acc;
-	v.x = DAT_05b3ebc8 * pwp->p.weight + v.x;
-	v.y = DAT_05b3ebcc * pwp->p.weight + v.y;
-	v.z = DAT_05b3ebd0 * pwp->p.weight + v.z;
+	v.x = vG.x * pwp->p.weight + v.x;
+	v.y = vG.y * pwp->p.weight + v.y;
+	v.z = vG.z * pwp->p.weight + v.z;
 	PConvertVector_G2P(twp, &v);
 	v.x = pwp->p.air_resist * 0.5 * pwp->spd.x + v.x;
 	v.y = pwp->p.air_resist_y * 0.5 * pwp->spd.y + v.y;
@@ -374,7 +371,7 @@ void PGetAccelerationGliK(struct taskwk *twp, struct motionwk2 *mwp, struct play
 }
 
 // STUB: SADX 0x004df580
-void FUN_004df580(struct task *param_1, int param_2, struct NJS_POINT3 *param_3)
+void PGetPowerOfClimbing(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
 }
 
@@ -395,9 +392,9 @@ void PGetGravity(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp
 	v = mwp->acc;
 	if (twp->flag & 0x4000)
 		return;
-	v.x = DAT_05b3ebc8 * pwp->p.weight + v.x;
-	v.y = DAT_05b3ebcc * pwp->p.weight + v.y;
-	v.z = DAT_05b3ebd0 * pwp->p.weight + v.z;
+	v.x = vG.x * pwp->p.weight + v.x;
+	v.y = vG.y * pwp->p.weight + v.y;
+	v.z = vG.z * pwp->p.weight + v.z;
 	PConvertVector_G2P(twp, &v);
 	pwp->acc = v;
 }
@@ -432,8 +429,8 @@ void PResetAngle(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp
 		}
 	}
 	PConvertVector_P2G(twp, &v2);
-	twp->ang.x = AdjustAngle(twp->ang.x, DAT_05b3ebdc, 0x800);
-	twp->ang.z = AdjustAngle(twp->ang.z, DAT_05b3ebc4, 0x800);
+	twp->ang.x = AdjustAngle(twp->ang.x, angGx, 0x800);
+	twp->ang.z = AdjustAngle(twp->ang.z, angGz, 0x800);
 	PConvertVector_G2P(twp, &v2);
 	pwp->spd = v2;
 }
@@ -549,84 +546,84 @@ void PGetSpeed(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 }
 
 // FUNCTION: SADX 0x004e2cb0
-void FUN_004e2cb0(struct task *param_1, struct NJS_POINT3 *param_2, struct taskwk *param_3)
+void PLimitMaxSpeed(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (*(short *)((char *)param_1 + 4) & 0x800)
+	if (twp->flag & 0x800)
 	{
-		if (*(float *)((char *)param_3 + 0xa4) < param_2->y)
+		if (pwp->p.lim_h_spd < mwp->spd.x)
 		{
-			param_2->y = *(float *)((char *)param_3 + 0xa4);
+			mwp->spd.x = pwp->p.lim_h_spd;
 		}
-		if (param_2->y < -*(float *)((char *)param_3 + 0xa4))
+		if (mwp->spd.x < -pwp->p.lim_h_spd)
 		{
-			param_2->y = -*(float *)((char *)param_3 + 0xa4);
+			mwp->spd.x = -pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_3 + 0xa4) < *(float *)((char *)param_2 + 0xc))
+		if (pwp->p.lim_h_spd < mwp->spd.z)
 		{
-			*(float *)((char *)param_2 + 0xc) = *(float *)((char *)param_3 + 0xa4);
+			mwp->spd.z = pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_2 + 0xc) < -*(float *)((char *)param_3 + 0xa4))
+		if (mwp->spd.z < -pwp->p.lim_h_spd)
 		{
-			*(float *)((char *)param_2 + 0xc) = -*(float *)((char *)param_3 + 0xa4);
+			mwp->spd.z = -pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_3 + 0xa8) < param_2->z)
+		if (pwp->p.lim_v_spd < mwp->spd.y)
 		{
-			param_2->z = *(float *)((char *)param_3 + 0xa8);
+			mwp->spd.y = pwp->p.lim_v_spd;
 		}
-		if (param_2->z < -*(float *)((char *)param_3 + 0xa8))
+		if (mwp->spd.y < -pwp->p.lim_v_spd)
 		{
-			param_2->z = -*(float *)((char *)param_3 + 0xa8);
+			mwp->spd.y = -pwp->p.lim_v_spd;
 		}
 	}
 	else
 	{
-		if (*(float *)((char *)param_3 + 0xa4) < param_2->y)
+		if (pwp->p.lim_h_spd < mwp->spd.x)
 		{
-			param_2->y = *(float *)((char *)param_3 + 0xa4);
+			mwp->spd.x = pwp->p.lim_h_spd;
 		}
-		if (param_2->y < -*(float *)((char *)param_3 + 0xa4))
+		if (mwp->spd.x < -pwp->p.lim_h_spd)
 		{
-			param_2->y = -*(float *)((char *)param_3 + 0xa4);
+			mwp->spd.x = -pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_3 + 0xa4) < *(float *)((char *)param_2 + 0xc))
+		if (pwp->p.lim_h_spd < mwp->spd.z)
 		{
-			*(float *)((char *)param_2 + 0xc) = *(float *)((char *)param_3 + 0xa4);
+			mwp->spd.z = pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_2 + 0xc) < -*(float *)((char *)param_3 + 0xa4))
+		if (mwp->spd.z < -pwp->p.lim_h_spd)
 		{
-			*(float *)((char *)param_2 + 0xc) = -*(float *)((char *)param_3 + 0xa4);
+			mwp->spd.z = -pwp->p.lim_h_spd;
 		}
-		if (*(float *)((char *)param_3 + 0xa8) < param_2->z)
+		if (pwp->p.lim_v_spd < mwp->spd.y)
 		{
-			param_2->z = *(float *)((char *)param_3 + 0xa8);
+			mwp->spd.y = pwp->p.lim_v_spd;
 		}
-		if (param_2->z < -*(float *)((char *)param_3 + 0xa8))
+		if (mwp->spd.y < -pwp->p.lim_v_spd)
 		{
-			param_2->z = -*(float *)((char *)param_3 + 0xa8);
+			mwp->spd.y = -pwp->p.lim_v_spd;
 		}
 	}
 	return;
 }
 
 // STUB: SADX 0x004e2ec0
-void FUN_004e2ec0(struct taskwk *param_1, struct NJS_POINT3 *param_2)
+void PLimitMinSpeed(struct taskwk *twp, struct motionwk2 *mwp)
 {
 }
 
 // FUNCTION: SADX 0x004e2f70
-void FUN_004e2f70(int param_1, int param_2)
+void PClearSpeed(struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (param_2 != 0)
+	if (pwp != 0)
 	{
-		*(float *)(param_2 + 0x40) = 0.0f;
-		*(float *)(param_2 + 0x3c) = 0.0f;
-		*(float *)(param_2 + 0x38) = 0.0f;
+		pwp->spd.z = 0.0f;
+		pwp->spd.y = 0.0f;
+		pwp->spd.x = 0.0f;
 	}
-	if (param_1 != 0)
+	if (mwp != 0)
 	{
-		*(float *)(param_1 + 0xc) = 0.0f;
-		*(float *)(param_1 + 8) = 0.0f;
-		*(float *)(param_1 + 4) = 0.0f;
+		mwp->spd.z = 0.0f;
+		mwp->spd.y = 0.0f;
+		mwp->spd.x = 0.0f;
 	}
 }
 
@@ -647,14 +644,14 @@ void PGetPushSpeed(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *p
 }
 
 // FUNCTION: SADX 0x004e3420
-void FUN_004e3420(struct task *param_1, struct NJS_POINT3 *param_2, struct taskwk *param_3)
+void FUN_004e3420(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
 {
-	NJS_POINT3 local_14;
-	*(NJS_POINT3 *)((char *)param_3 + 0x38) = param_3->scl;
-	local_14 = *(NJS_POINT3 *)((char *)param_3 + 0x38);
-	PConvertVector_P2G((struct taskwk *)param_1, &local_14);
-	*(NJS_POINT3 *)((char *)param_2 + 4) = local_14;
-	FUN_004e2cb0(param_1, param_2, param_3);
+	struct NJS_POINT3 local_14;
+	param_3->spd = param_3->acc;
+	local_14 = param_3->spd;
+	PConvertVector_P2G(param_1, &local_14);
+	param_2->spd = local_14;
+	PLimitMaxSpeed(param_1, param_2, param_3);
 }
 
 // FUNCTION: SADX 0x004e34b0
@@ -679,13 +676,13 @@ void PGetSpeedGliK(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *p
 	v = pwp->spd;
 	PConvertVector_P2G(twp, &v);
 	mwp->spd = v;
-	FUN_004e2cb0((struct task *)twp, (struct NJS_POINT3 *)mwp, (struct taskwk *)pwp);
+	PLimitMaxSpeed(twp, mwp, pwp);
 }
 
 // FUNCTION: SADX 0x004e4110
 void FUN_004e4110(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
 {
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x902 || ((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x903)
+	if (((ssStageNumber << 8) | ssActNumber) == 0x902 || ((ssStageNumber << 8) | ssActNumber) == 0x903)
 	{
 		PSGCollisionPinball(param_1, param_2, param_3);
 		return;
@@ -1040,10 +1037,10 @@ void PlayerFaceModelInterpolateSub(struct obj *objbufp, struct PL_FACE *pfp, sho
 // FUNCTION: SADX 0x004ef640
 void PFaceChange(unsigned char pno, long face)
 {
-	int local_8;
-	if (DAT_05ba9348[pno] != 0)
+	struct PL_FACE *local_8;
+	if (playerpwp[pno] != 0)
 	{
-		local_8 = *(int *)((char *)DAT_05ba9348[pno] + 0x70);
+		local_8 = playerpwp[pno]->pfp;
 		if (local_8 != 0)
 		{
 			*(int *)((char *)local_8 + 0xc) = *(int *)((char *)faceTbl + face * 4);
@@ -1054,10 +1051,10 @@ void PFaceChange(unsigned char pno, long face)
 // FUNCTION: SADX 0x004ef680
 void PFaceCancel(unsigned char pno)
 {
-	int *local_8;
-	if (DAT_05ba9348[pno] != 0)
+	struct PL_FACE *local_8;
+	if (playerpwp[pno] != 0)
 	{
-		local_8 = *(int **)(DAT_05ba9348[pno] + 0x70);
+		local_8 = playerpwp[pno]->pfp;
 		if (local_8 != 0)
 		{
 			*(int *)((char *)local_8 + 0xc) = 0;
@@ -1108,7 +1105,7 @@ static void LoopSECallForTheMode(struct task *tp)
 void KillHimP(unsigned char pno)
 {
 	short *local_8;
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	if (*(unsigned char *)((char *)local_8 + 8) == 1)
 	{
 		return;
@@ -1117,7 +1114,7 @@ void KillHimP(unsigned char pno)
 	{
 		*(short *)((char *)local_8 + 4) = *(short *)((char *)local_8 + 4) | 0x1000;
 		*(unsigned char *)((char *)local_8 + 1) = 0x32;
-		*(short *)((char *)DAT_05ba9348[pno] + 6) = *(short *)((char *)DAT_05ba9348[pno] + 6) | 0x4000;
+		playerpwp[pno]->item = playerpwp[pno]->item | 0x4000;
 		CreateElementalTask(8, 0, GamePlayerMissed);
 	}
 }
@@ -1188,11 +1185,11 @@ void DestructBreathCounterP(struct task *tp)
 void RunAlongPathP(unsigned char pno, struct pathtag *pp)
 {
 	short *local_8;
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	*(short *)((char *)local_8 + 4) |= 0x1000;
 	*(char *)((char *)local_8 + 1) = 1;
 	*(struct pathtag **)((char *)local_8 + 0x10) = pp;
-	*(float *)((char *)DAT_05ba9348[pno] + 0x38) += 5.0;
+	playerpwp[pno]->spd.x += 5.0;
 }
 
 // FUNCTION: SADX 0x004f0680
@@ -1200,7 +1197,7 @@ void RunWithSeeingPathP(unsigned char pno, struct pathtag *pp)
 {
 	struct pathtag *local_8;
 
-	local_8 = (struct pathtag *)DAT_05baf368[pno];
+	local_8 = (struct pathtag *)playertwp[pno];
 	if (local_8 == 0)
 	{
 		return;
@@ -1208,37 +1205,37 @@ void RunWithSeeingPathP(unsigned char pno, struct pathtag *pp)
 	*(short *)((char *)local_8 + 4) = *(short *)((char *)local_8 + 4) | 0x1000;
 	*(unsigned char *)((char *)local_8 + 1) = 0x1a;
 	*(void **)((char *)local_8 + 0x10) = pp;
-	SCPathPntNearToOnpos(pp, (struct NJS_POINT3 *)((char *)local_8 + 0x20), 0, (float *)(DAT_05ba9348[pno] + 0x18));
+	SCPathPntNearToOnpos(pp, (struct NJS_POINT3 *)((char *)local_8 + 0x20), 0, &playerpwp[pno]->hpos);
 }
 
 // FUNCTION: SADX 0x004f06f0
 void HangDownFromPathP(unsigned char pno, struct pathtag *pp, long point)
 {
-	char *local_cg;
-	char *local_8g;
+	struct taskwk *local_cg;
+	struct playerwk *local_8g;
 
-	local_cg = (char *)DAT_05baf368[pno];
-	local_8g = (char *)DAT_05ba9348[pno];
-	*(short *)(local_cg + 4) = *(short *)(local_cg + 4) | 0x1000;
-	local_cg[1] = 0x1d;
-	*(int *)(local_cg + 0x10) = (int)pp;
-	*(short *)(local_8g + 0x14) = (short)point;
-	SCPathPntnmbToOnpos(pp, point, (float *)(local_8g + 0x18));
+	local_cg = playertwp[pno];
+	local_8g = playerpwp[pno];
+	local_cg->flag = local_cg->flag | 0x1000;
+	local_cg->smode = 0x1d;
+	local_cg->value.ptr = pp;
+	local_8g->path_point = (short)point;
+	SCPathPntnmbToOnpos(pp, point, &local_8g->hpos);
 }
 
 // FUNCTION: SADX 0x004f0760
 void LadderingPathP(unsigned char pno, struct pathtag *pp, long point, struct Angle3 *ang)
 {
-	char *local_cg;
-	char *local_8g;
+	struct taskwk *local_cg;
+	struct playerwk *local_8g;
 
-	local_cg = (char *)DAT_05baf368[pno];
-	local_8g = (char *)DAT_05ba9348[pno];
-	*(short *)(local_cg + 4) = *(short *)(local_cg + 4) | 0x1000;
-	local_cg[1] = 0x1f;
-	*(int *)(local_cg + 0x10) = (int)pp;
-	*(short *)(local_8g + 0x14) = (short)point;
-	SCPathPntnmbToOnpos(pp, point, (float *)(local_8g + 0x18));
+	local_cg = playertwp[pno];
+	local_8g = playerpwp[pno];
+	local_cg->flag = local_cg->flag | 0x1000;
+	local_cg->smode = 0x1f;
+	local_cg->value.ptr = pp;
+	local_8g->path_point = (short)point;
+	SCPathPntnmbToOnpos(pp, point, &local_8g->hpos);
 	SetRotationP(pno, ang->x, ang->y, ang->z);
 }
 
@@ -1252,7 +1249,7 @@ int FUN_004f07f0(int param_1)
 	local_10 = 0;
 	for (local_8g = 0; local_8g < 2; local_8g++)
 	{
-		local_cj = (short *)DAT_05baf368[local_8g];
+		local_cj = (short *)playertwp[local_8g];
 		if (local_cj != 0)
 		{
 			if (((*(short *)((char *)local_cj + 4)) & 0x2000) != 0)
@@ -1268,57 +1265,57 @@ int FUN_004f07f0(int param_1)
 }
 
 // FUNCTION: SADX 0x004f0860
-void FUN_004f0860(unsigned char param_1, float param_2, float param_3)
+void SetAutoPilotForXZPositionP(unsigned char pno, float x, float z)
 {
-	if (DAT_05baf368[param_1] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
 	int local_8;
-	local_8 = (int)DAT_05baf368[param_1]->ewp;
+	local_8 = (int)playertwp[pno]->ewp;
 	*(unsigned char *)(local_8 + 0x24) = 2;
-	*(float *)(local_8 + 0x28) = param_2;
-	*(float *)(local_8 + 0x30) = param_3;
+	*(float *)(local_8 + 0x28) = x;
+	*(float *)(local_8 + 0x30) = z;
 	*(float *)(local_8 + 0x34) = 0.0f;
 	*(float *)(local_8 + 0x38) = 0.0f;
-	DAT_05baf368[param_1]->flag |= 0x4000;
+	playertwp[pno]->flag |= 0x4000;
 }
 
 // FUNCTION: SADX 0x004f08e0
 void SetAutoPilotForBreakP(unsigned char pno)
 {
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
 	int local_8;
-	local_8 = (int)DAT_05baf368[pno]->ewp;
+	local_8 = (int)playertwp[pno]->ewp;
 	*(unsigned char *)(local_8 + 0x24) = 1;
-	DAT_05baf368[pno]->flag |= 0x4000;
+	playertwp[pno]->flag |= 0x4000;
 }
 
 // FUNCTION: SADX 0x004f0940
 void SetAutoPilotForYRotationP(unsigned char pno, long y)
 {
-	SetRotationP(pno, DAT_05baf368[pno]->ang.x, y, DAT_05baf368[pno]->ang.z);
-	DAT_05baf368[pno]->ewp->move.mode = 0;
+	SetRotationP(pno, playertwp[pno]->ang.x, y, playertwp[pno]->ang.z);
+	playertwp[pno]->ewp->move.mode = 0;
 }
 
 // FUNCTION: SADX 0x004f0990
 void CancelAutoPilotP(unsigned char pno)
 {
-	DAT_05baf368[pno]->ewp->move.mode = 0;
+	playertwp[pno]->ewp->move.mode = 0;
 }
 
 // FUNCTION: SADX 0x004f09b0
 void SetLookingTaskP(unsigned char pno, struct task *ttp, struct NJS_POINT3 *offset)
 {
 	int local_8;
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
-	local_8 = (int)DAT_05baf368[pno]->ewp;
+	local_8 = (int)playertwp[pno]->ewp;
 	*(unsigned char *)((char *)local_8 + 4) = 3;
 	*(int *)((char *)local_8 + 0x20) = (int)ttp;
 	if (offset != 0)
@@ -1332,9 +1329,9 @@ void SetLookingTaskP(unsigned char pno, struct task *ttp, struct NJS_POINT3 *off
 // FUNCTION: SADX 0x004f0a20
 void SetLookingPointP(unsigned char pno, struct NJS_POINT3 *point)
 {
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 		return;
-	int local_8 = (int)DAT_05baf368[pno]->ewp;
+	int local_8 = (int)playertwp[pno]->ewp;
 	*(unsigned char *)((char *)local_8 + 4) = 2;
 	if (point == 0)
 		return;
@@ -1347,9 +1344,9 @@ void SetLookingPointP(unsigned char pno, struct NJS_POINT3 *point)
 void SetLookingAngleP(unsigned char pno, long *ang)
 {
 	long *local_8;
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 		return;
-	local_8 = (long *)DAT_05baf368[pno]->ewp;
+	local_8 = (long *)playertwp[pno]->ewp;
 	*(char *)(local_8 + 1) = 1;
 	if (ang == 0)
 		return;
@@ -1361,12 +1358,12 @@ void SetLookingAngleP(unsigned char pno, long *ang)
 // FUNCTION: SADX 0x004f0ae0
 void CancelLookingAtP(unsigned char pno)
 {
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
 	int local_8;
-	local_8 = (int)DAT_05baf368[pno]->ewp;
+	local_8 = (int)playertwp[pno]->ewp;
 	*(unsigned char *)(local_8 + 4) = 0;
 }
 
@@ -1376,7 +1373,7 @@ void KeepPlayersEyesOnTheTaskP(unsigned char pno, struct task *ttp, unsigned lon
 	struct NJS_POINT3 local_18m;
 	struct task *local_8g;
 
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
@@ -1413,7 +1410,7 @@ void KeepPlayersEyesOnThePointP(unsigned char pno, struct NJS_POINT3 *point, uns
 {
 	struct task *local_8g;
 
-	if (DAT_05baf368[pno] == 0)
+	if (playertwp[pno] == 0)
 	{
 		return;
 	}
@@ -1432,29 +1429,29 @@ void KeepPlayersEyesOnThePointP(unsigned char pno, struct NJS_POINT3 *point, uns
 }
 
 // FUNCTION: SADX 0x004f0c90
-void FUN_004f0c90(unsigned char param_1, int param_2)
+void HoldOnPillarP(unsigned char pno, struct task *ttp)
 {
 	short *local_8;
 
-	local_8 = (short *)DAT_05baf368[param_1];
+	local_8 = (short *)playertwp[pno];
 	if ((local_8[2] & 0x800) == 0)
 	{
 		local_8[2] |= 0x1000;
 		((char *)local_8)[1] = 0x20;
-		*(int *)((char *)DAT_05ba9348[param_1] + 0x68) = param_2;
+		playerpwp[pno]->htp = (struct task *)ttp;
 	}
 }
 
 // FUNCTION: SADX 0x004f0ce0
-void FUN_004f0ce0(unsigned char param_1, int param_2)
+void HoldOnIcicleP(unsigned char pno, struct task *ttp)
 {
-	char *local_8 = (char *)DAT_05baf368[param_1];
+	char *local_8 = (char *)playertwp[pno];
 	if ((*(short *)(local_8 + 4) & 0x800) == 0)
 	{
 		SetFreeCameraMode(0);
 		*(short *)(local_8 + 4) |= 0x1000;
 		*(char *)(local_8 + 1) = 0x1e;
-		*(int *)(DAT_05ba9348[param_1] + 0x68) = param_2;
+		playerpwp[pno]->htp = (struct task *)ttp;
 	}
 }
 
@@ -1463,7 +1460,7 @@ void CrashPlayerP(unsigned char pno, float x, float y, float z)
 {
 	short *local_8;
 
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	*(short *)((char *)local_8 + 4) |= 0x1000;
 	*(unsigned char *)((char *)local_8 + 1) = 0x23;
 	SetRotationByVectorP(pno, -x, 0.0f, -z);
@@ -1474,7 +1471,7 @@ void CrashPlayerP(unsigned char pno, float x, float y, float z)
 void SetInputP(unsigned char pno, signed char mode)
 {
 	short *local_8;
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	if (local_8 != 0)
 	{
 		*(short *)((char *)local_8 + 4) = *(short *)((char *)local_8 + 4) | 0x1000;
@@ -1492,7 +1489,7 @@ void SetSpringVelocityP(unsigned char pno, float x, float y, float z)
 {
 	short *local_8;
 
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	local_8[2] |= 0x1000;
 	((char *)local_8)[1] = 3;
 	SetVelocityP(pno, x, y, z);
@@ -1503,7 +1500,7 @@ void SetTrampolineVelocityP(unsigned char pno, unsigned char time, float x, floa
 {
 	int local_8;
 
-	local_8 = (int)DAT_05baf368[pno];
+	local_8 = (int)playertwp[pno];
 	*(short *)((char *)local_8 + 4) |= 0x1000;
 	if (time == 3)
 	{
@@ -1525,24 +1522,24 @@ void SetVelocityYAndRotationAndNoconTimeP(unsigned char pno, float y, long *ang,
 {
 	struct NJS_POINT3 v;
 	struct taskwk *local_20;
-	int local_18;
-	int local_1c;
-	local_20 = DAT_05baf368[pno];
-	local_18 = DAT_05ba3328[pno];
-	local_1c = DAT_05ba9348[pno];
-	*(short *)((char *)local_1c + 0x0a) = tm;
+	struct motionwk2 *local_18;
+	struct playerwk *local_1c;
+	local_20 = playertwp[pno];
+	local_18 = playermwp[pno];
+	local_1c = playerpwp[pno];
+	local_1c->nocontimer = tm;
 	local_20->flag = local_20->flag | 0x1000;
 	local_20->smode = 4;
 	v.x = 0.0f;
 	v.y = y;
 	v.z = 0.0f;
-	*(struct NJS_POINT3 *)((char *)local_1c + 0x38) = v;
+	local_1c->spd = v;
 	local_20->ang.x = ang[0];
 	local_20->ang.y = 0x4000 - ang[1];
-	*(int *)((char *)local_18 + 0x20) = local_20->ang.y;
+	local_18->ang_aim.y = local_20->ang.y;
 	local_20->ang.z = ang[2];
 	PConvertVector_P2G(local_20, &v);
-	*(struct NJS_POINT3 *)((char *)local_18 + 4) = v;
+	local_18->spd = v;
 }
 
 // STUB: SADX 0x004f10d0
@@ -1555,20 +1552,20 @@ void SetVelocityAndRotationAndNoconTimeP(unsigned char pno, struct NJS_POINT3 *v
 {
 	struct NJS_POINT3 w;
 	struct taskwk *local_20;
-	int local_18;
-	int local_1c;
-	local_20 = DAT_05baf368[pno];
-	local_18 = DAT_05ba3328[pno];
-	local_1c = DAT_05ba9348[pno];
-	*(short *)((char *)local_1c + 0xa) = (short)tm;
-	*(struct NJS_POINT3 *)((char *)local_1c + 0x38) = *v;
+	struct motionwk2 *local_18;
+	struct playerwk *local_1c;
+	local_20 = playertwp[pno];
+	local_18 = playermwp[pno];
+	local_1c = playerpwp[pno];
+	local_1c->nocontimer = (short)tm;
+	local_1c->spd = *v;
 	local_20->ang.x = ang[0];
 	local_20->ang.y = 0x4000 - ang[1];
-	*(int *)((char *)local_18 + 0x20) = local_20->ang.y;
+	local_18->ang_aim.y = local_20->ang.y;
 	local_20->ang.z = ang[2];
 	w = *v;
 	PConvertVector_P2G(local_20, &w);
-	*(struct NJS_POINT3 *)((char *)local_18 + 4) = w;
+	local_18->spd = w;
 }
 
 // FUNCTION: SADX 0x004f12d0
@@ -1576,36 +1573,36 @@ void SetVelocityAndRotationAndNoconTimeWithSpinDashP(unsigned char pno, struct N
 {
 	struct NJS_POINT3 w;
 	struct taskwk *local_20;
-	int local_1c;
-	int local_18;
-	local_20 = DAT_05baf368[pno];
-	local_18 = DAT_05ba3328[pno];
-	local_1c = DAT_05ba9348[pno];
-	*(short *)((char *)local_1c + 0xa) = (short)tm;
+	struct playerwk *local_1c;
+	struct motionwk2 *local_18;
+	local_20 = playertwp[pno];
+	local_18 = playermwp[pno];
+	local_1c = playerpwp[pno];
+	local_1c->nocontimer = (short)tm;
 	local_20->flag = local_20->flag | 0x1000;
 	local_20->smode = 0x19;
-	*(struct NJS_POINT3 *)((char *)local_1c + 0x38) = *v;
+	local_1c->spd = *v;
 	local_20->ang.x = *ang;
 	local_20->ang.y = 0x4000 - ang[1];
-	*(int *)((char *)local_18 + 0x20) = local_20->ang.y;
+	local_18->ang_aim.y = local_20->ang.y;
 	local_20->ang.z = ang[2];
 	w = *v;
 	PConvertVector_P2G(local_20, &w);
-	*(struct NJS_POINT3 *)((char *)local_18 + 4) = w;
+	local_18->spd = w;
 }
 
 // FUNCTION: SADX 0x004f13d0
 void SetRotationP(unsigned char pno, long angx, long angy, long angz)
 {
-	char *local_cg;
-	char *local_8g;
+	struct taskwk *local_cg;
+	struct motionwk2 *local_8g;
 
-	local_cg = (char *)DAT_05baf368[pno];
-	local_8g = (char *)DAT_05ba3328[pno];
-	*(int *)(local_cg + 0x14) = angx;
-	*(int *)(local_cg + 0x18) = 0x4000 - angy;
-	*(int *)(local_8g + 0x20) = *(int *)(local_cg + 0x18);
-	*(int *)(local_cg + 0x1c) = angz;
+	local_cg = playertwp[pno];
+	local_8g = playermwp[pno];
+	local_cg->ang.x = angx;
+	local_cg->ang.y = 0x4000 - angy;
+	local_8g->ang_aim.y = local_cg->ang.y;
+	local_cg->ang.z = angz;
 }
 
 // STUB: SADX 0x004f1430
@@ -1618,7 +1615,7 @@ void SetAscendPowerP(unsigned char pno, float x, float y, float z)
 {
 	short *local_8;
 
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	*(short *)(local_8 + 2) |= 0x1000;
 	*(unsigned char *)((char *)local_8 + 1) = 0xb;
 	SetAccelerationP(pno, x, y, z);
@@ -1627,22 +1624,22 @@ void SetAscendPowerP(unsigned char pno, float x, float y, float z)
 // FUNCTION: SADX 0x004f1640
 void SetPowerP(unsigned char pno, float x, float y, float z)
 {
-	int *local_8;
+	struct playerwk *local_8;
 
-	local_8 = (int *)DAT_05ba9348[pno];
-	x = x / *(float *)((char *)local_8 + 0x114);
-	y = y / *(float *)((char *)local_8 + 0x114);
-	z = z / *(float *)((char *)local_8 + 0x114);
+	local_8 = playerpwp[pno];
+	x = x / local_8->p.weight;
+	y = y / local_8->p.weight;
+	z = z / local_8->p.weight;
 	SetAccelerationP(pno, x, y, z);
 }
 
 // FUNCTION: SADX 0x004f16b0
 void SetAccelerationP(unsigned char pno, float x, float y, float z)
 {
-	int local_8 = DAT_05ba3328[pno];
-	*(float *)((char *)local_8 + 0x10) = x;
-	*(float *)((char *)local_8 + 0x14) = y;
-	*(float *)((char *)local_8 + 0x18) = z;
+	struct motionwk2 *local_8 = playermwp[pno];
+	local_8->acc.x = x;
+	local_8->acc.y = y;
+	local_8->acc.z = z;
 }
 
 // STUB: SADX 0x004f16f0
@@ -1653,7 +1650,7 @@ void SetPositionP(unsigned char pno, float x, float y, float z)
 // FUNCTION: SADX 0x004f17a0
 void ChangeModePlaceWithTrampolineP(unsigned char pno, unsigned char time)
 {
-	short *local_8 = (short *)DAT_05baf368[pno];
+	short *local_8 = (short *)playertwp[pno];
 	*(short *)(local_8 + 2) = *(short *)(local_8 + 2) | 0x1000;
 	if (time == 3)
 	{
@@ -1674,7 +1671,7 @@ void GetOutOfCartP(unsigned char pno, float x, float y, float z)
 {
 	char *local_8;
 
-	local_8 = (char *)DAT_05baf368[pno];
+	local_8 = (char *)playertwp[pno];
 	*(short *)(local_8 + 4) |= 0x1000;
 	*(char *)(local_8 + 1) = 0x1c;
 	SetVelocityP(pno, x, y, z);
@@ -1696,7 +1693,7 @@ long CheckCollisionCylinderP(struct NJS_POINT3 *vp, float r, float h)
 long GetPlayerCharacterName(unsigned char pno)
 {
 	short *local_8;
-	local_8 = (short *)DAT_05baf368[pno];
+	local_8 = (short *)playertwp[pno];
 	if (local_8 == 0)
 	{
 		return GetPlayerNumber();
@@ -1725,11 +1722,11 @@ long SetPlayerPosition(unsigned char pno, unsigned char frame, struct NJS_POINT3
 // FUNCTION: SADX 0x004f1c70
 struct task *GetPlayerTaskPointer(unsigned char pno)
 {
-	return (struct task *)DAT_05baf388[pno];
+	return playertp[pno];
 }
 
 // FUNCTION: SADX 0x004f1c80
-int FUN_004f1c80(int param_1)
+int FUN_004f1c80(struct task *param_1)
 {
 	int local_cg;
 	int local_8g;
@@ -1740,9 +1737,9 @@ int FUN_004f1c80(int param_1)
 	}
 	for (local_8g = 0; local_8g < 8; local_8g++)
 	{
-		if (DAT_05baf388[local_8g] == param_1)
+		if (playertp[local_8g] == param_1)
 		{
-			local_cg = *(unsigned char *)((char *)(*(int *)(param_1 + 0x20)) + 9);
+			local_cg = param_1->twp->counter.b[1];
 			break;
 		}
 	}
@@ -1752,7 +1749,7 @@ int FUN_004f1c80(int param_1)
 // FUNCTION: SADX 0x004f1ce0
 struct playerwk *GetPlayerWorkPointer(unsigned char pno)
 {
-	return (struct playerwk *)DAT_05ba9348[pno];
+	return playerpwp[pno];
 }
 
 // FUNCTION: SADX 0x004f1cf0
@@ -1762,7 +1759,7 @@ long CountCharacters()
 	int local_8g = 0;
 	for (; local_8g < 8; local_8g++)
 	{
-		if (DAT_05baf388[local_8g])
+		if (playertp[local_8g])
 		{
 			local_cg++;
 		}
@@ -1782,7 +1779,7 @@ long GetRivalPlayerNumber(unsigned char pno)
 	int local_8g;
 	int local_cg;
 
-	if (DAT_05baf368[pno]->id == 3)
+	if (playertwp[pno]->id == 3)
 	{
 		local_8g = 1;
 	}
@@ -1792,7 +1789,7 @@ long GetRivalPlayerNumber(unsigned char pno)
 	}
 	for (local_cg = 0; local_cg < 8; local_cg++)
 	{
-		if (DAT_05baf368[local_cg] != 0 && DAT_05baf368[local_cg]->id == local_8g)
+		if (playertwp[local_cg] != 0 && playertwp[local_cg]->id == local_8g)
 		{
 			return local_cg;
 		}
@@ -1803,16 +1800,16 @@ long GetRivalPlayerNumber(unsigned char pno)
 // FUNCTION: SADX 0x004f1e60
 long CheckPlayerRideOnMobileLandObjectP(unsigned char pno, struct task *ttp)
 {
-	struct task *local_cg;
-	struct task *local_8g;
+	struct taskwk *local_cg;
+	struct playerwk *local_8g;
 
-	local_cg = (struct task *)DAT_05baf368[pno];
-	local_8g = (struct task *)DAT_05ba9348[pno];
+	local_cg = playertwp[pno];
+	local_8g = playerpwp[pno];
 	if (local_8g == 0 || local_cg == 0)
 	{
 		return 0;
 	}
-	if ((*(short *)((char *)local_cg + 4) & 1) != 0 && *(struct task **)((char *)local_8g + 0x6c) == ttp)
+	if ((local_cg->flag & 1) != 0 && local_8g->ttp == ttp)
 	{
 		return 1;
 	}
@@ -1822,29 +1819,29 @@ long CheckPlayerRideOnMobileLandObjectP(unsigned char pno, struct task *ttp)
 // FUNCTION: SADX 0x004f1ec0
 void PlayerDisable(unsigned char pno)
 {
-	int local_8;
-	local_8 = DAT_05baf388[pno];
+	struct task *local_8;
+	local_8 = playertp[pno];
 	if (local_8 == 0)
 	{
 		return;
 	}
-	DAT_05ba32b8[pno] = *(int *)(local_8 + 0x10);
-	DAT_05baf3a8[pno] = *(int *)(local_8 + 0x14);
-	*(int *)(local_8 + 0x10) = 0;
-	*(int *)(local_8 + 0x14) = 0;
+	pExecSave[pno] = local_8->exec;
+	pDispSave[pno] = local_8->disp;
+	local_8->exec = 0;
+	local_8->disp = 0;
 }
 
 // FUNCTION: SADX 0x004f1f20
 void PlayerEnable(unsigned char pno)
 {
-	int local_8;
-	local_8 = DAT_05baf388[pno];
+	struct task *local_8;
+	local_8 = playertp[pno];
 	if (local_8 == 0)
 	{
 		return;
 	}
-	*(int *)(local_8 + 0x10) = DAT_05ba32b8[pno];
-	*(int *)(local_8 + 0x14) = DAT_05baf3a8[pno];
+	local_8->exec = (void (*)(struct task *))pExecSave[pno];
+	local_8->disp = (void (*)(struct task *))pDispSave[pno];
 }
 
 // FUNCTION: SADX 0x004f1f60
@@ -1852,7 +1849,7 @@ void GetSpeedUpP(unsigned char pno)
 {
 	struct task *local_8;
 
-	if (pno >= 1 && (pno > 7 || DAT_05baf368[pno] == 0))
+	if (pno >= 1 && (pno > 7 || playertwp[pno] == 0))
 	{
 		pno = 0;
 	}
@@ -1866,21 +1863,21 @@ void GetSpeedUpP(unsigned char pno)
 // FUNCTION: SADX 0x004f1fc0
 void PlayerSpeedUp(struct task *tp)
 {
-	int local_8;
-	local_8 = DAT_05ba9348[tp->awp->work.ub[0]];
+	struct playerwk *local_8;
+	local_8 = playerpwp[tp->awp->work.ub[0]];
 	if (local_8 == 0)
 	{
 		FreeTask(tp);
 	}
 	else
 	{
-		tp->awp->work.f[1] = *(float *)(local_8 + 0xd8);
-		tp->awp->work.f[2] = *(float *)(local_8 + 0xac);
-		tp->awp->work.f[3] = *(float *)(local_8 + 0x104);
-		*(float *)(local_8 + 0xd8) = *(float *)(local_8 + 0xd8) * 2.0f;
-		*(float *)(local_8 + 0xac) = *(float *)(local_8 + 0xac) * 2.0f;
-		*(float *)(local_8 + 0x104) = *(float *)(local_8 + 0x104) * 2.0f;
-		if (((DAT_05b9d724 << 8) | DAT_05b9d744) != 0x401)
+		tp->awp->work.f[1] = local_8->p.run_accel;
+		tp->awp->work.f[2] = local_8->p.max_x_spd;
+		tp->awp->work.f[3] = local_8->p.lim_frict;
+		local_8->p.run_accel = local_8->p.run_accel * 2.0f;
+		local_8->p.max_x_spd = local_8->p.max_x_spd * 2.0f;
+		local_8->p.lim_frict = local_8->p.lim_frict * 2.0f;
+		if (((ssStageNumber << 8) | ssActNumber) != 0x401)
 		{
 			Jingle_Play(0x55);
 		}
@@ -1892,9 +1889,9 @@ void PlayerSpeedUp(struct task *tp)
 // FUNCTION: SADX 0x004f20a0
 void PlayerSpeedUpMan(struct task *tp)
 {
-	int local_8;
+	struct playerwk *local_8;
 
-	local_8 = DAT_05ba9348[tp->awp->work.ub[0]];
+	local_8 = playerpwp[tp->awp->work.ub[0]];
 	if (local_8 == 0 || tp->awp->work.uw[1]++ >= 0x258)
 	{
 		FreeTask(tp);
@@ -1904,14 +1901,14 @@ void PlayerSpeedUpMan(struct task *tp)
 // FUNCTION: SADX 0x004f2100
 void PlayerSpeedUpDest(struct task *tp)
 {
-	int local_8;
+	struct playerwk *local_8;
 
-	local_8 = DAT_05ba9348[*(unsigned char *)tp->awp];
+	local_8 = playerpwp[tp->awp->work.ub[0]];
 	if (local_8 != 0)
 	{
-		*(float *)(local_8 + 0xd8) = tp->awp->work.f[1];
-		*(float *)(local_8 + 0xac) = tp->awp->work.f[2];
-		*(float *)(local_8 + 0x104) = tp->awp->work.f[3];
+		local_8->p.run_accel = tp->awp->work.f[1];
+		local_8->p.max_x_spd = tp->awp->work.f[2];
+		local_8->p.lim_frict = tp->awp->work.f[3];
 	}
 }
 
@@ -1919,18 +1916,18 @@ void PlayerSpeedUpDest(struct task *tp)
 void GetThunderBarrierP(unsigned char pno)
 {
 	struct task *local_cg;
-	struct task *local_8g;
+	struct playerwk *local_8g;
 
-	if (pno >= 1 && pno > 7 && DAT_05baf368[pno] == 0)
+	if (pno >= 1 && pno > 7 && playertwp[pno] == 0)
 	{
 		pno = 0;
 	}
-	local_8g = (struct task *)DAT_05ba9348[pno];
+	local_8g = playerpwp[pno];
 	if (local_8g == 0)
 	{
 		return;
 	}
-	if ((*(short *)((char *)local_8g + 6) & 2) != 0)
+	if ((local_8g->item & 2) != 0)
 	{
 		return;
 	}
@@ -1938,8 +1935,8 @@ void GetThunderBarrierP(unsigned char pno)
 	if (local_cg != 0)
 	{
 		local_cg->twp->counter.b[0] = pno;
-		*(short *)((char *)local_8g + 6) = *(short *)((char *)local_8g + 6) & 0xfffffffc;
-		*(short *)((char *)local_8g + 6) = *(short *)((char *)local_8g + 6) | 2;
+		local_8g->item = local_8g->item & 0xfffffffc;
+		local_8g->item = local_8g->item | 2;
 	}
 }
 
@@ -1947,18 +1944,18 @@ void GetThunderBarrierP(unsigned char pno)
 void GetBarrierP(unsigned char pno)
 {
 	struct task *local_cg;
-	struct task *local_8g;
+	struct playerwk *local_8g;
 
-	if (pno >= 1 && pno > 7 && DAT_05baf368[pno] == 0)
+	if (pno >= 1 && pno > 7 && playertwp[pno] == 0)
 	{
 		pno = 0;
 	}
-	local_8g = (struct task *)DAT_05ba9348[pno];
+	local_8g = playerpwp[pno];
 	if (local_8g == 0)
 	{
 		return;
 	}
-	if ((*(short *)((char *)local_8g + 6) & 1) != 0)
+	if ((local_8g->item & 1) != 0)
 	{
 		return;
 	}
@@ -1966,8 +1963,8 @@ void GetBarrierP(unsigned char pno)
 	if (local_cg != 0)
 	{
 		local_cg->twp->counter.b[0] = pno;
-		*(short *)((char *)local_8g + 6) = *(short *)((char *)local_8g + 6) & 0xfffffffc;
-		*(short *)((char *)local_8g + 6) = *(short *)((char *)local_8g + 6) | 1;
+		local_8g->item = local_8g->item & 0xfffffffc;
+		local_8g->item = local_8g->item | 1;
 	}
 }
 
@@ -1975,18 +1972,18 @@ void GetBarrierP(unsigned char pno)
 void GetInvincibleBodyP(unsigned char pno)
 {
 	struct task *local_cg;
-	struct task *local_8g;
+	struct playerwk *local_8g;
 
-	if (pno >= 1 && pno > 7 && DAT_05baf368[pno] == 0)
+	if (pno >= 1 && pno > 7 && playertwp[pno] == 0)
 	{
 		pno = 0;
 	}
-	local_8g = (struct task *)DAT_05ba9348[pno];
+	local_8g = playerpwp[pno];
 	if (local_8g == 0)
 	{
 		return;
 	}
-	if ((*(short *)((char *)local_8g + 6) & 0x8000) != 0)
+	if ((local_8g->item & 0x8000) != 0)
 	{
 		return;
 	}
@@ -1994,7 +1991,7 @@ void GetInvincibleBodyP(unsigned char pno)
 	if (local_cg != 0)
 	{
 		local_cg->twp->counter.b[0] = pno;
-		*(short *)((char *)local_8g + 6) = *(short *)((char *)local_8g + 6) | 0x8000;
+		local_8g->item = local_8g->item | 0x8000;
 		Jingle_Play(0x37);
 	}
 }
@@ -2004,7 +2001,7 @@ void GetInvincibleBodyForAMomentP(unsigned char pno)
 {
 	struct task *local_8;
 
-	if (pno >= 1 && pno > 7 && DAT_05baf368[pno] == 0)
+	if (pno >= 1 && pno > 7 && playertwp[pno] == 0)
 	{
 		pno = 0;
 	}
@@ -2025,8 +2022,8 @@ void SetHoldingItemIDP(unsigned char pno, long itemID)
 {
 	short *local_8;
 
-	local_8 = (short *)DAT_05baf368[pno];
-	DAT_05ba3320[*(unsigned char *)((char *)local_8 + 9)] = (char)itemID;
+	local_8 = (short *)playertwp[pno];
+	PlayerHoldingItemID[*(unsigned char *)((char *)local_8 + 9)] = (char)itemID;
 }
 
 // STUB: SADX 0x004f2470
@@ -2040,7 +2037,7 @@ void HoldTaskP(unsigned char pno, struct task *htp)
 {
 	struct taskwk *local_8;
 
-	local_8 = DAT_05baf368[pno];
+	local_8 = playertwp[pno];
 	local_8->flag = local_8->flag | 0x1000;
 	local_8->smode = 0x25;
 	local_8->value.ptr = htp;
@@ -2081,7 +2078,7 @@ void EntryIslandForP(float x, float y, float z, float r)
 }
 
 // STUB: SADX 0x004f2dc0
-void FUN_004f2dc0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2, struct NJS_POINT3 *param_3)
+void PPutHeldObject(struct taskwk *twp, struct taskwk *htwp, struct playerwk *pwp)
 {
 }
 
@@ -2093,16 +2090,16 @@ void PPlayADXAsWaiting(struct taskwk *twp)
 // FUNCTION: SADX 0x004f31c0
 void PDisableDamage(unsigned char u8Pno)
 {
-	int local_cg = (int)DAT_05baf368[u8Pno];
-	int local_8g = DAT_05ba9348[u8Pno];
+	struct taskwk *local_cg = playertwp[u8Pno];
+	struct playerwk *local_8g = playerpwp[u8Pno];
 	if (local_cg == 0 || local_8g == 0)
 	{
 		return;
 	}
-	*(short *)(local_cg + 4) = *(short *)(local_cg + 4) & (short)0xfffffffb;
-	*(short *)(local_cg + 6) = 1;
-	*(float *)(local_8g + 0x3c) = 0.0f;
-	*(float *)(local_8g + 0x38) = 0.0f;
+	local_cg->flag = local_cg->flag & (short)0xfffffffb;
+	local_cg->wtimer = 1;
+	local_8g->spd.y = 0.0f;
+	local_8g->spd.x = 0.0f;
 	pdVibMxStop(0);
 }
 
@@ -2121,11 +2118,11 @@ long NP_PCheckNade(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *p
 // FUNCTION: SADX 0x004f3440
 void SetMovableYButtonP(unsigned char pno, long movable)
 {
-	DAT_05ba32e0[pno] = movable;
+	gMovableY[pno] = movable;
 }
 
 // FUNCTION: SADX 0x004f3460
 long GetMovableYButtonP(unsigned char pno)
 {
-	return DAT_05ba32e0[pno];
+	return gMovableY[pno];
 }

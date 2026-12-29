@@ -1,5 +1,5 @@
 #include "decls.h"
-extern unsigned char DAT_060dbca1;
+extern unsigned char LineKnucklesCounter;
 static void Exit(struct task *tp);
 
 // GLOBAL: SADX 0x0480d240
@@ -30,13 +30,13 @@ void cNormal1(struct task *ctp)
 			{
 				case 0:
 					var3->flag |= 0x100;
-					if ((DAT_060dbcb0 & 0x400000) != 0)
+					if ((PinballFlag & 0x400000) != 0)
 					{
-						if (DAT_060dbca1 >= 3)
+						if (LineKnucklesCounter >= 3)
 						{
-							DAT_060dbcb0 |= 0x1800;
-							DAT_060dbca1++;
-							SetGetRing((unsigned char)(DAT_060dbca1 - 2) ^ 0x50);
+							PinballFlag |= 0x1800;
+							LineKnucklesCounter++;
+							SetGetRing((unsigned char)(LineKnucklesCounter - 2) ^ 0x50);
 						}
 					}
 					break;

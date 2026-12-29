@@ -5,7 +5,7 @@ static void Exit(struct task *tp);
 // GLOBAL: SADX 0x045dab08
 static struct CCL_INFO object_c_info[5];
 
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_MODEL model__obj_hasira_c_obj_hasira_c[];
 
 // FUNCTION: SADX 0x008665e0
@@ -26,7 +26,7 @@ void Normal1(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	if (CheckRangeOut(tp) == 0)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			if (FUN_004c39c0(tp) == 0)
 			{
@@ -77,7 +77,7 @@ static void Normal2(struct task *tp)
 		{
 			var1->flag &= 0xfeff;
 		}
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			SetObjectTexture();
 			njPushMatrix(NULL);

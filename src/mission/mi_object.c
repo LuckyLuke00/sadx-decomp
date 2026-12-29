@@ -3,9 +3,9 @@ void ReSetMiStatus(unsigned char u8MissionNo, unsigned char u8Flag);
 void SetTaskMissionClear(struct task *tp);
 extern void MissionClearDest(struct task *);
 void FUN_004998c0();
-extern void *DAT_05b37394;
-extern void *DAT_05b37390;
-extern unsigned char DAT_05b3739a;
+extern void *gpFile_ObjCtrlTable;
+extern void *gpFile_ObjEditTable;
+extern unsigned char gu8MissionClearDisp;
 void ReleaseMiMessage();
 
 // STUB: SADX 0x00499ab0
@@ -23,7 +23,7 @@ unsigned char isRangeMission(struct NJS_POINT3 *src, struct NJS_POINT3 *trg, flo
 void MissionClearDest(struct task *tp)
 {
 	ReleaseMiMessage();
-	DAT_05b3739a = 0;
+	gu8MissionClearDisp = 0;
 }
 
 // STUB: SADX 0x0049a0d0
@@ -59,15 +59,15 @@ void InitMissionObject()
 void ReleaseMissionObject()
 {
 	FUN_004998c0();
-	if (DAT_05b37394 != 0)
+	if (gpFile_ObjCtrlTable != 0)
 	{
-		syFree(DAT_05b37394);
-		DAT_05b37394 = 0;
+		syFree(gpFile_ObjCtrlTable);
+		gpFile_ObjCtrlTable = 0;
 	}
-	if (DAT_05b37390 != 0)
+	if (gpFile_ObjEditTable != 0)
 	{
-		syFree(DAT_05b37390);
-		DAT_05b37390 = 0;
+		syFree(gpFile_ObjEditTable);
+		gpFile_ObjEditTable = 0;
 	}
 	ReleaseMissionCamera();
 }

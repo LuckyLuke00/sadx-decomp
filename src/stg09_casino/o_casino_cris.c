@@ -3,15 +3,15 @@
 // GLOBAL: SADX 0x0480c704
 static struct CCL_INFO object_c_info[1];
 
-extern struct obj object_cas_obj_cris_cris;
-extern int DAT_05b9d838;
+extern struct obj object_cas_obj_cris_cris[];
+extern int loop_count;
 
 // FUNCTION: SADX 0x0087e360
 void ObjectCasinoCrisDraw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -26,7 +26,7 @@ void ObjectCasinoCrisDraw(struct task *tp)
 	{
 		njRotateY(0, (Uint16)(var1->counter.w[0] + (unsigned short)var1->ang.y));
 	}
-	ds_DrawModelClip(object_cas_obj_cris_cris.model, 1.0f);
+	ds_DrawModelClip(object_cas_obj_cris_cris[0].model, 1.0f);
 	njPopMatrix(1);
 }
 

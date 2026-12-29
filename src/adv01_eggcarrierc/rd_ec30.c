@@ -1,21 +1,23 @@
 #include "decls.h"
-extern struct task *DAT_060b85a8[10];
-extern struct NJS_POINT2 DAT_05b3e050;
-extern short DAT_05b9d744;
-extern struct NJS_ARGB **pFogTable_Adv01C[2];
-extern struct NJS_POINT2 **pClipSky_Adv01C[2];
-extern struct NJS_POINT2 **pClipMap_Adv01C[2];
-extern struct NJS_POINT3 **pScale_Adv01C[2];
+extern struct ___stcClip gClipMap;
+extern short ssActNumber;
+extern struct ___stcFog *pFogTable_Adv01C[6];
+extern struct ___stcClip *pClipSky_Adv01C[6];
+extern struct ___stcClip *pClipMap_Adv01C[6];
+extern struct NJS_POINT3 *pScale_Adv01C[6];
+
+// GLOBAL: SADX 0x060b85a8
+static void *TaskPointerTable[8];
 
 // FUNCTION: SADX 0x0069da90
-void BgActInit(struct task *tp)
+void FUN_0069da90(struct task *param_1)
 {
-	unsigned int local_8 = (unsigned char)DAT_05b9d744 * 4;
-	DAT_05b3e040 = (*(struct NJS_ARGB **)((char *)pFogTable_Adv01C + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080 = (*(struct NJS_POINT2 **)((char *)pClipSky_Adv01C + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080.y -= 1000.0;
-	DAT_05b3e050 = (*(struct NJS_POINT2 **)((char *)pClipMap_Adv01C + local_8))[DAT_05b3e0d0];
-	DAT_05b3e074 = (*(struct NJS_POINT3 **)((char *)pScale_Adv01C + local_8))[DAT_05b3e0d0];
+	unsigned char local_8 = (unsigned char)ssActNumber;
+	gFog = pFogTable_Adv01C[local_8][ClipLevel];
+	gClipSky = pClipSky_Adv01C[local_8][ClipLevel];
+	gClipSky.f32Far -= 1000.0;
+	gClipMap = pClipMap_Adv01C[local_8][ClipLevel];
+	gSkyScale = pScale_Adv01C[local_8][ClipLevel];
 }
 
 // FUNCTION: SADX 0x0069db40
@@ -25,16 +27,16 @@ void FUN_0069db40(void)
 
 	for (var1 = 0; var1 < 8; var1++)
 	{
-		if (DAT_060b85a8[var1] != 0)
+		if (TaskPointerTable[var1] != 0)
 		{
-			DestroyTask(DAT_060b85a8[var1]);
-			DAT_060b85a8[var1] = 0;
+			DestroyTask((struct task *)TaskPointerTable[var1]);
+			TaskPointerTable[var1] = 0;
 		}
 	}
 }
 
 // STUB: SADX 0x0069dbe0
-void FUN_0069dbe0(struct task *param_1)
+void BgActInit(struct task *tp)
 {
 }
 

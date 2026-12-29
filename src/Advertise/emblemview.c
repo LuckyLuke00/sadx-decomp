@@ -3,7 +3,7 @@ void FUN_005ff920(struct task *param_1, struct ModeSelPrmType *param_2);
 void FUN_005ff9b0(struct anywk *param_1);
 void FUN_005ff970(struct anywk *param_1);
 void FUN_005ff920(struct task *param_1, struct ModeSelPrmType *param_2);
-extern struct task *DAT_05edd9ac;
+extern struct task *EmblemViewTp;
 
 // FUNCTION: SADX 0x005ff8b0
 struct task *SetAdvaEmblemViewTask(struct ModeSelPrmType *prmp)
@@ -12,8 +12,8 @@ struct task *SetAdvaEmblemViewTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 4, emblem_view_exec);
-	DAT_05edd9ac = local_8g;
-	if (DAT_05edd9ac)
+	EmblemViewTp = local_8g;
+	if (EmblemViewTp)
 	{
 		local_cg = CAlloc(1, 0x3c);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -58,13 +58,13 @@ void emblem_view_exec(struct task *tp)
 	struct anywk *local_8;
 
 	local_8 = tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 0xa && *(int *)local_8 == 0)
+	if (SeqTp->awp->work.sl[1] == 0xa && *(int *)local_8 == 0)
 	{
 		FUN_005ffba0(local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 0xa && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 0xa && *(int *)local_8 == 2)
 	{
 		FUN_005b5aa0(local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
@@ -87,7 +87,7 @@ void emblem_view_exec(struct task *tp)
 	case 2:
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
 		*(int *)((char *)local_8 + 0x14) = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 0xa;
+		SeqTp->awp->work.sl[3] = 0xa;
 		emblem_view_sub_exec((struct EmblemViewWk *)local_8);
 		break;
 	case 3:
@@ -96,7 +96,7 @@ void emblem_view_exec(struct task *tp)
 		if (*(float *)((char *)local_8 + 0x10) >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)0xa);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -155,8 +155,8 @@ void DrawEmblemViewBg(struct EmblemViewWk *wkp)
 // FUNCTION: SADX 0x00600aa0
 void FreeAdvaEmblemViewTask()
 {
-	if (DAT_05edd9ac)
+	if (EmblemViewTp)
 	{
-		DestroyTask(DAT_05edd9ac);
+		DestroyTask(EmblemViewTp);
 	}
 }

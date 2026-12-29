@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060ccb48;
+extern struct task *p_Chaos1Task;
 void FreeTask(struct task *tp);
 
 // FUNCTION: SADX 0x007dbfd0
@@ -35,16 +35,16 @@ void FUN_007dbfd0(int param_1)
 // FUNCTION: SADX 0x007dc010
 void FUN_007dc010(void)
 {
-	if (DAT_060ccb48 != NULL)
+	if (p_Chaos1Task != NULL)
 	{
-		FreeTask(DAT_060ccb48);
+		FreeTask(p_Chaos1Task);
 	}
 }
 
 // FUNCTION: SADX 0x007dc030
 void FUN_007dc030(void)
 {
-	struct taskwk *var1 = DAT_060ccb48->twp;
+	struct taskwk *var1 = p_Chaos1Task->twp;
 	var1->timer.l = 0;
 	var1->mode = 1;
 }

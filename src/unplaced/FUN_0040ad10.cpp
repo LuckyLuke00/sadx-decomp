@@ -68,12 +68,6 @@ unsigned char __fastcall FUN_0040af90(int param_1)
 	return *(unsigned char *)(param_1 + 0xc);
 }
 
-// STUB: SADX 0x0040afa0
-int FUN_0040afa0(char *param_1, char *param_2)
-{
-	return (int)0;
-}
-
 // STUB: SADX 0x0040b020
 void * __fastcall FUN_0040b020(void *param_1, int param_2)
 {

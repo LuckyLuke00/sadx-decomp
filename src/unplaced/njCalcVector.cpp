@@ -1,6 +1,6 @@
 #include "decls.h"
-extern int DAT_0629c518;
-extern int DAT_0629c4ac;
+extern int _nj_current_matrix_ptr_;
+extern int _nj_matrix_flag_;
 
 // FUNCTION: SADX 0x004309b0
 void njCalcVector(NJS_MATRIX *m, NJS_VECTOR *vs, NJS_VECTOR *vd)
@@ -16,7 +16,7 @@ void njCalcVector(NJS_MATRIX *m, NJS_VECTOR *vs, NJS_VECTOR *vd)
 	var3 = vs->z;
 	if (m == 0)
 	{
-		var5 = (float *)DAT_0629c518;
+		var5 = (float *)_nj_current_matrix_ptr_;
 	}
 	else
 	{
@@ -25,7 +25,7 @@ void njCalcVector(NJS_MATRIX *m, NJS_VECTOR *vs, NJS_VECTOR *vd)
 	vd->x = var1 * var5[0] + var2 * var5[4] + var3 * var5[8];
 	vd->y = var1 * var5[1] + var2 * var5[5] + var3 * var5[9];
 	vd->z = var1 * var5[2] + var2 * var5[6] + var3 * var5[10];
-	if (DAT_0629c4ac != 0)
+	if (_nj_matrix_flag_ != 0)
 	{
 		var1 = vd->x;
 		var2 = vd->y;

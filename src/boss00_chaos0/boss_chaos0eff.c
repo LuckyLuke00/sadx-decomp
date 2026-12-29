@@ -1,10 +1,10 @@
 #include "decls.h"
-extern void *DAT_06276c40;
+extern struct obj **___BOSSCHAOS0_OBJECTS;
 
 // FUNCTION: SADX 0x006e6a90
 void changeHeadColorChaos0(int flag)
 {
-	void *var1 = *(void **)((char *)DAT_06276c40 + 0x18);
+	void *var1 = *(void **)((char *)___BOSSCHAOS0_OBJECTS + 0x18);
 	void *var2 = *(void **)((char *)var1 + 4);
 	void *var3 = *(void **)((char *)var2 + 0x10);
 	if (flag & 1)

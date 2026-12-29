@@ -10,11 +10,11 @@ void FUN_0056ab30()
 }
 
 // FUNCTION: SADX 0x0056ab50
-int FUN_0056ab50(int *param_1)
+int FUN_0056ab50(struct EVINFO2 *param_1)
 {
-	if (*(int *)(param_1 + 1) != 0)
+	if (param_1->tp != 0)
 	{
-		return FUN_005a5190(*(int *)(param_1 + 1));
+		return TH_GetStatus((struct thread *)param_1->tp);
 	}
 	else
 	{

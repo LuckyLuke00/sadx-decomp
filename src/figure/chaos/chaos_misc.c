@@ -1,5 +1,5 @@
 #include "decls.h"
-extern short DAT_060dfc80;
+extern short chaos_surface_meshno;
 extern struct NJS_TEXNAME texture_chaos_surface[];
 
 // STUB: SADX 0x008c74a0
@@ -24,10 +24,10 @@ void CalcChaosObjectPos(struct taskwk *twp, struct CHAOS_OBJPVTBL *tbl, float yo
 }
 
 // FUNCTION: SADX 0x008c7fd0
-struct task *CreateTaskSetPos(int level, void (*func)(struct task *), struct task *tp, struct NJS_POINT3 *offset)
+struct task *CreateTaskSetPos(int level, void *func, struct task *tp, struct NJS_POINT3 *offset)
 {
 	struct task *local_8;
-	local_8 = CreateElementalTask(2, level, func);
+	local_8 = CreateElementalTask(2, level, (void (*)(struct task *))func);
 	if (local_8 != 0)
 	{
 		local_8->twp->pos = tp->twp->pos;
@@ -59,7 +59,7 @@ struct task *CreateChildTaskSetPos(unsigned short im, void *func, struct task *t
 void ChaosSurfacePatternChange(struct chaoswk *chwp)
 {
 	int local_8;
-	local_8 = (int)chwp->texlist->textures + DAT_060dfc80 * 0xc;
+	local_8 = (int)chwp->texlist->textures + chaos_surface_meshno * 0xc;
 	chwp->txchg_tmr++;
 	if (chwp->txchg_tmr >= 4)
 	{

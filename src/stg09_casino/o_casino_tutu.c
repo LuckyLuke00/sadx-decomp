@@ -11,7 +11,7 @@ void ObjectCasinoTutuADraw(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -40,7 +40,7 @@ void ObjectCasinoTutuBDraw(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -69,7 +69,7 @@ void ObjectCasinoTutuCDraw(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

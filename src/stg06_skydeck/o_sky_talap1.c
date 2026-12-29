@@ -1,7 +1,7 @@
 #include "decls.h"
 extern struct obj object_sky_cl_obj_maruyoko_obj_maruyoko[];
 extern struct obj object_sky_cl_obj_maruyoko_obj_maruyoko[1];
-extern int DAT_05cbef64;
+extern int MaskBlock;
 
 // FUNCTION: SADX 0x00848060
 void ObjectSkydeck_c_talap1_End(struct task *tp)
@@ -25,7 +25,7 @@ void ObjectSkydeck_c_talap1_Exec(struct task *tp)
 {
 	if (CheckRangeOutWithR(tp, 4410100.0f) == 0)
 	{
-		if (DAT_05cbef64 & 1)
+		if (MaskBlock & 1)
 		{
 			ObjectSkydeck_c_talap1_Draw(tp);
 			FUN_004c39c0(tp);

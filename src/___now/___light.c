@@ -1,8 +1,8 @@
 #include "decls.h"
-extern int DAT_05cd4078;
+extern int lig_curGjPaletteNo___;
 extern "C" void *memcpy(void *param_1, const void *param_2, unsigned int param_3);
-extern char DAT_05cd4080[24612];
-void lig_flashPalette(int no);
+extern unsigned long LSPAL_0[10][512];
+static __inline void lig_flashPalette(int no);
 void lig_calcPalette(int no);
 void FUN_00598720(int param_1);
 void FUN_00405380(int param_1);
@@ -47,7 +47,7 @@ void lig_resetGjPaletteNo(int no)
 // FUNCTION: SADX 0x00598720
 void FUN_00598720(int param_1)
 {
-	DAT_05cd4078 = param_1;
+	lig_curGjPaletteNo___ = param_1;
 	FUN_00405380((unsigned short)param_1);
 }
 
@@ -56,9 +56,19 @@ void FUN_00598740(int param_1)
 {
 }
 
-// STUB: SADX 0x00598890
-void lig_flashPalette(int no)
+// FUNCTION: SADX 0x00598890
+static __inline void lig_flashPalette(int no)
 {
+	int local_8g;
+	int local_cg;
+
+	local_8g = no & 0x7f;
+	local_cg = lig_curGjPaletteNo___;
+	if (local_8g == 0 || local_8g == 2 || local_8g == 4 || local_8g == 6)
+	{
+		lig_calcPalette(no);
+		UNKNOWN_PALETTE_MACRO(local_cg);
+	}
 }
 
 // FUNCTION: SADX 0x005988f0
@@ -76,11 +86,10 @@ void lig_fillOffsetPalette(int no, unsigned long spe, int num)
 {
 }
 
-// DIFF: frame: the original frame has 8 more bytes; their source is unknown.
 // FUNCTION: SADX 0x005989a0
 void lig_cpyPalette(int dstNo, int srcNo)
 {
-	memcpy((char *)DAT_05cd4080 + (dstNo << 0xb), (char *)DAT_05cd4080 + (srcNo << 0xb), 0x800);
+	memcpy(LSPAL_0[dstNo], LSPAL_0[srcNo], 0x800);
 	lig_flashPalette(dstNo);
 }
 
@@ -96,8 +105,8 @@ void lig_convHalfBrightPalette(int no, float rate)
 	int local_cg;
 	for (local_8g = 0; local_8g < 256; local_8g++)
 	{
-		local_cg = *(int *)((char *)DAT_05cd4080 + (no << 11) + (local_8g << 1) * 4);
-		*(int *)((char *)DAT_05cd4080 + (no << 11) + (local_8g << 1) * 4) = ((unsigned int)local_cg >> 1) & 0x7f7f7f | 0xff000000;
-		*(int *)((char *)DAT_05cd4080 + (no << 11) + (local_8g << 1) * 4 + 4) = 0xff000000;
+		local_cg = LSPAL_0[no][local_8g * 2];
+		LSPAL_0[no][local_8g * 2] = ((unsigned int)local_cg >> 1) & 0x7f7f7f | 0xff000000;
+		LSPAL_0[no][local_8g * 2 + 1] = 0xff000000;
 	}
 }

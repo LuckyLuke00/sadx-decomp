@@ -17,20 +17,20 @@ void FUN_005ca750(struct taskwk *param_1, struct enemywk *param_2);
 void UniTogeADraw(struct taskwk *twp, struct enemywk *ewp);
 void EnemyCheckGroundCollision(struct taskwk *twp, struct enemywk *ewp);
 void FUN_005ccf30(struct task *param_1, struct motionwk *param_2);
-void FUN_005cd2c0(struct task *param_1, struct enemywk *param_2);
-void FUN_005cc030(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_005cc0a0(struct task *param_1, struct enemywk *param_2);
+void UniTogeCBound(struct task *tp, struct enemywk *ewp);
+void UniBWait(struct taskwk *twp, struct enemywk *ewp);
+void FUN_005cc0a0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_005cad80(struct task *param_1, struct taskwk *param_2, struct motionwk *param_3);
-void FUN_005cae50(struct taskwk *param_1, struct enemywk *param_2);
+void UniAWait(struct taskwk *twp, struct enemywk *ewp);
 void FUN_005cafa0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_005cad80(struct task *param_1, struct taskwk *param_2, struct motionwk *param_3);
-void FUN_005caab0(struct taskwk *param_1, struct enemywk *param_2);
+void UniCollision(struct taskwk *twp, struct enemywk *ewp);
 static void UniCDraw(struct taskwk *twp, struct enemywk *ewp);
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 extern struct NJS_TEXLIST texlist_uni_c_unibody;
 extern struct obj object_uni_c_fireball_fireball[1];
 extern struct NJS_TEXLIST texlist_togeball_togeball;
-extern struct obj object_togeball_togeball_togeball;
+extern struct obj object_togeball_togeball_togeball[];
 struct task;
 struct enemywk;
 void FUN_005ca750(struct taskwk *param_1, struct enemywk *param_2);
@@ -137,7 +137,7 @@ void UniAExecutor(struct task *tp)
 }
 
 // FUNCTION: SADX 0x005caab0
-void FUN_005caab0(struct taskwk *param_1, struct enemywk *param_2)
+void UniCollision(struct taskwk *twp, struct enemywk *ewp)
 {
 	short local_18;
 	short local_14;
@@ -145,18 +145,18 @@ void FUN_005caab0(struct taskwk *param_1, struct enemywk *param_2)
 	struct taskwk *local_cj;
 	struct colliwk *local_8g;
 
-	local_cj = DAT_05baf368[0];
+	local_cj = playertwp[0];
 	local_18 = local_cj->flag;
-	local_14 = param_1->cwp->hit_num;
-	local_10 = param_1->cwp;
-	local_8g = param_1->cwp->hit_cwp;
-	if (EnemyCheckDamage(param_1, param_2))
+	local_14 = twp->cwp->hit_num;
+	local_10 = twp->cwp;
+	local_8g = twp->cwp->hit_cwp;
+	if (EnemyCheckDamage(twp, ewp))
 	{
-		param_1->mode = 9;
-		param_1->counter.b[1] = 0;
-		param_1->counter.b[2] = 1;
-		param_1->scl.z = 0.35f;
-		param_1->cwp->mytask->disp = 0;
+		twp->mode = 9;
+		twp->counter.b[1] = 0;
+		twp->counter.b[2] = 1;
+		twp->scl.z = 0.35f;
+		twp->cwp->mytask->disp = 0;
 	}
 }
 
@@ -171,7 +171,7 @@ void FUN_005cad80(struct task *param_1, struct taskwk *param_2, struct motionwk 
 	FUN_005b5aa0(param_1, param_2, param_3);
 	DeadOut(param_1);
 	param_1->exec = FreeTaskC;
-	FUN_005e5770(param_1);
+	E102KillCursor(param_1);
 }
 
 // FUNCTION: SADX 0x005cadc0
@@ -183,17 +183,17 @@ void UniDead(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // FUNCTION: SADX 0x005cae50
-void FUN_005cae50(struct taskwk *param_1, struct enemywk *param_2)
+void UniAWait(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct colliwk *local_8;
-	local_8 = param_1->cwp;
-	FUN_005caec0(param_1, param_2);
-	UniADraw(param_1, param_2);
-	if (EnemySearchPlayer(param_1, param_2) != 0)
+	local_8 = twp->cwp;
+	FUN_005caec0(twp, ewp);
+	UniADraw(twp, ewp);
+	if (EnemySearchPlayer(twp, ewp) != 0)
 	{
-		param_2->old_mode = param_1->mode;
-		param_1->mode = 2;
-		param_1->wtimer = 0;
+		ewp->old_mode = twp->mode;
+		twp->mode = 2;
+		twp->wtimer = 0;
 	}
 }
 
@@ -230,7 +230,7 @@ void FUN_005cafa0(struct taskwk *param_1, struct enemywk *param_2)
 	param_2->acc.x = njCos(param_1->ang.y) * 0.02f;
 	param_2->acc.z = njSin(-param_1->ang.y) * 0.02f;
 	FUN_005caec0(param_1, param_2);
-	FUN_005cb190((struct task *)param_1, param_2);
+	UniRectifyPosition(param_1, param_2);
 	UniADraw(param_1, param_2);
 }
 
@@ -278,7 +278,7 @@ void FUN_005cb140(struct taskwk *param_1, struct enemywk *param_2)
 }
 
 // STUB: SADX 0x005cb190
-void FUN_005cb190(struct task *param_1, struct enemywk *param_2)
+void UniRectifyPosition(struct taskwk *twp, struct enemywk *ewp)
 {
 }
 
@@ -290,11 +290,11 @@ void FUN_005cb270(struct taskwk *param_1, struct enemywk *param_2)
 	FUN_005cb140(param_1, param_2);
 	FUN_005cb0d0(param_1, param_2);
 	FUN_005cb070(param_1, param_2);
-	FUN_005caab0(param_1, param_2);
+	UniCollision(param_1, param_2);
 	param_2->acc.x = njCos(param_1->ang.y) * 0.02f;
 	param_2->acc.z = njSin(-param_1->ang.y) * 0.02f;
 	FUN_005caec0(param_1, param_2);
-	FUN_005cb190((struct task *)param_1, param_2);
+	UniRectifyPosition(param_1, param_2);
 	UniADraw(param_1, param_2);
 }
 
@@ -327,7 +327,7 @@ void UniTogeADisplayer(struct task *tp)
 	{
 		njRotateX(0, (Uint16)local_cg->ang.x);
 	}
-	___dsDrawObject(&object_togeball_togeball_togeball);
+	___dsDrawObject(object_togeball_togeball_togeball);
 	njPopMatrix(1);
 	dispPoliceShadow(local_cg, local_8g);
 }
@@ -363,7 +363,7 @@ void UniTogeADraw(struct taskwk *twp, struct enemywk *ewp)
 	{
 		njRotateX(0, (unsigned short)twp->ang.x);
 	}
-	___dsDrawObject(&object_togeball_togeball_togeball);
+	___dsDrawObject(object_togeball_togeball_togeball);
 	njPopMatrix(1);
 }
 
@@ -393,34 +393,34 @@ void UniBExecutor(struct task *tp)
 }
 
 // FUNCTION: SADX 0x005cc030
-void FUN_005cc030(struct taskwk *param_1, struct enemywk *param_2)
+void UniBWait(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct colliwk *local_8;
-	local_8 = param_1->cwp;
-	FUN_005caec0(param_1, param_2);
-	UniADraw(param_1, param_2);
-	if (EnemySearchPlayer(param_1, param_2) != 0)
+	local_8 = twp->cwp;
+	FUN_005caec0(twp, ewp);
+	UniADraw(twp, ewp);
+	if (EnemySearchPlayer(twp, ewp) != 0)
 	{
-		param_2->old_mode = param_1->mode;
-		param_1->mode = 6;
-		param_1->wtimer = 0;
+		ewp->old_mode = twp->mode;
+		twp->mode = 6;
+		twp->wtimer = 0;
 	}
 }
 
 // FUNCTION: SADX 0x005cc0a0
-void FUN_005cc0a0(struct task *param_1, struct enemywk *param_2)
+void FUN_005cc0a0(struct taskwk *param_1, struct enemywk *param_2)
 {
-	struct taskwk *local_8;
+	struct colliwk *local_8;
 
-	local_8 = *(struct taskwk **)((char *)param_1 + 0x38);
-	FUN_005cb140((struct taskwk *)param_1, param_2);
-	FUN_005cb0d0((struct taskwk *)param_1, param_2);
-	FUN_005cb070((struct taskwk *)param_1, param_2);
-	param_2->acc.x = njCos((int)param_1->dest) * 0.019999999552965164;
-	param_2->acc.z = njSin(-(int)param_1->dest) * 0.019999999552965164;
-	FUN_005caec0((struct taskwk *)param_1, param_2);
-	FUN_005cb190(param_1, param_2);
-	UniADraw((struct taskwk *)param_1, param_2);
+	local_8 = param_1->cwp;
+	FUN_005cb140(param_1, param_2);
+	FUN_005cb0d0(param_1, param_2);
+	FUN_005cb070(param_1, param_2);
+	param_2->acc.x = njCos(param_1->ang.y) * 0.02f;
+	param_2->acc.z = njSin(-param_1->ang.y) * 0.02f;
+	FUN_005caec0(param_1, param_2);
+	UniRectifyPosition(param_1, param_2);
+	UniADraw(param_1, param_2);
 }
 
 // STUB: SADX 0x005cc150
@@ -459,7 +459,7 @@ void UniTogeCDisplayer(struct task *tp)
 }
 
 // STUB: SADX 0x005cc6c0
-void FUN_005cc6c0(struct task *param_1)
+void UniTogeCExecutor(struct task *tp)
 {
 }
 
@@ -489,18 +489,18 @@ void FUN_005cd0c0(struct task *param_1, struct motionwk *param_2)
 }
 
 // FUNCTION: SADX 0x005cd2c0
-void FUN_005cd2c0(struct task *param_1, struct enemywk *param_2)
+void UniTogeCBound(struct task *tp, struct enemywk *ewp)
 {
 	struct taskwk *local_cg;
 	struct colliwk *local_8g;
-	local_cg = param_1->twp;
+	local_cg = tp->twp;
 	local_8g = local_cg->cwp;
-	FUN_005cd340((float *)local_cg, (float *)param_2);
-	EnemyCheckGroundCollision(local_cg, param_2);
-	UniTogeCDraw(local_cg, param_2);
-	if ((param_2->flag & 0x10) != 0)
+	FUN_005cd340((float *)local_cg, (float *)ewp);
+	EnemyCheckGroundCollision(local_cg, ewp);
+	UniTogeCDraw(local_cg, ewp);
+	if ((ewp->flag & 0x10) != 0)
 	{
-		param_2->old_mode = local_cg->mode;
+		ewp->old_mode = local_cg->mode;
 		local_cg->mode = 5;
 		local_cg->wtimer = 0;
 	}
@@ -575,7 +575,7 @@ void UniCNormal(struct taskwk *twp, struct enemywk *ewp)
 	ewp->acc.x = njCos(twp->ang.y) * 0.00800000037997961;
 	ewp->acc.z = njSin(-twp->ang.y) * 0.00800000037997961;
 	FUN_005caec0(twp, ewp);
-	FUN_005cb190((struct task *)twp, ewp);
+	UniRectifyPosition(twp, ewp);
 	UniCDraw(twp, ewp);
 	dsPlay_timer_v(0x35a, (int)twp, 1, 0, 1, twp->pos.x, twp->pos.y, twp->pos.z);
 	ewp->sub_angle[0] += 0x300;

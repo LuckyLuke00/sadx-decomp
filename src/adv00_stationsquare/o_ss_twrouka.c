@@ -1,5 +1,5 @@
 #include "decls.h"
-extern short DAT_05b9d744;
+extern short ssActNumber;
 void SSTwrouka(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
 
@@ -20,7 +20,7 @@ void SSTwrouka(struct task *tp)
 // FUNCTION: SADX 0x00682040
 void CreateSSTwrouka()
 {
-	if ((char)DAT_05b9d744 == 5)
+	if ((char)ssActNumber == 5)
 	{
 		CreateElementalTask(2, 3, SSTwrouka);
 	}

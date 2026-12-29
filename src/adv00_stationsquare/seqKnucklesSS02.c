@@ -22,7 +22,7 @@ void mainKnucklesSS02(int seqno)
 		if (SeqCheckStage(0x1a, 4))
 		{
 			SeqEvent(0xa0);
-			FUN_004f5550(0x12c);
+			SeqSetFlag(0x12c);
 			SeqNext();
 			return;
 		}
@@ -32,9 +32,9 @@ void mainKnucklesSS02(int seqno)
 			goto end;
 		break;
 	case 4:
-		FUN_004f5550(0x108);
-		FUN_004f5550(0x109);
-		FUN_004f5550(0x11b);
+		SeqSetFlag(0x108);
+		SeqSetFlag(0x109);
+		SeqSetFlag(0x11b);
 		SeqChangeStage(0x21, 0);
 		SeqEndSection();
 	end:

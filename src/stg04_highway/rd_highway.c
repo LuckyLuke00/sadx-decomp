@@ -1,7 +1,7 @@
 #include "decls.h"
 void DestroyTask(struct task *tp);
 void late_ReleaseTexture(struct NJS_TEXLIST *tl);
-extern short DAT_05b9d744;
+extern short ssActNumber;
 void DisplayBg(struct task *tp);
 extern struct NJS_TEXLIST texlist_highway_car;
 static void ExecuteBg(struct task *tp);
@@ -70,7 +70,7 @@ void Rd_Highway(struct task *tp)
 		var2->twp->counter.l = (long)tp;
 		tp->dest = Rd_HighwayE;
 	}
-	if ((char)DAT_05b9d744 == 2 && var1->mode != 3)
+	if ((char)ssActNumber == 2 && var1->mode != 3)
 	{
 		var1->mode = 3;
 		ADX_Close();

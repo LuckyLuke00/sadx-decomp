@@ -1,7 +1,7 @@
 #include "decls.h"
 void FUN_008bbd00(struct task *param_1, struct taskwk *param_2, struct forcewk *param_3);
 void FUN_008bbea0(struct taskwk *param_1, struct forcewk *param_2);
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // STUB: SADX 0x008bb9b0
 void ObjectCmnKusa(struct task *tp)
@@ -87,7 +87,7 @@ void DrawCmnKusa(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -114,7 +114,7 @@ void DrawCmnKusaParts(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

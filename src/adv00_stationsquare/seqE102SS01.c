@@ -6,8 +6,8 @@ void mainE102SS01(int seqno)
 	switch (seqno)
 	{
 		case 0:
-			FUN_004f5550(0x180);
-			FUN_004f5550(0x56);
+			SeqSetFlag(0x180);
+			SeqSetFlag(0x56);
 			SeqSave();
 			CreateCreamManager(4);
 			SeqNext();

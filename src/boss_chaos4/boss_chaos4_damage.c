@@ -1,8 +1,8 @@
 #include "decls.h"
-extern int DAT_05b9d838;
-extern float DAT_05b3df40;
+extern int loop_count;
+extern float late_z_ofs___;
 extern struct NJS_TEXLIST texlist_chaos4_common;
-extern struct obj object_chaos4ball_s;
+extern struct obj object_chaos4ball_s[];
 void MirenEffSaveState();
 void MirenEffLoadState();
 void MirenEffChangeAlpha(float alpha);
@@ -17,7 +17,7 @@ void Dsp_damage_ball(struct task *pTask)
 	struct taskwk *var1 = pTask->twp;
 	struct anywk *var2 = pTask->awp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -30,9 +30,9 @@ void Dsp_damage_ball(struct task *pTask)
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
 	FUN_0067d2d0(0, var1->scl.x, var1->scl.y, var1->scl.z);
-	DAT_05b3df40 = 100.0f;
-	late_DrawObjectClip(&object_chaos4ball_s, 0, FUN_004a1e90(&var1->scl.x));
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = 100.0f;
+	late_DrawObjectClip(object_chaos4ball_s, 0, FUN_004a1e90(&var1->scl.x));
+	late_z_ofs___ = 0.0f;
 	njPopMatrix(1);
 	MirenEffLoadState();
 }

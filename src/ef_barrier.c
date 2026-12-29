@@ -5,7 +5,7 @@ extern struct NJS_TEXLIST texlist_barrier_cup[2];
 extern struct NJS_MODEL DAT_05a6401c;
 extern struct NJS_TEXLIST texlist_muteki_sphere[1];
 extern struct NJS_MODEL DAT_05a79e44;
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x005b4c50
 void EffectThunderBarrier(struct task *tp)
@@ -17,7 +17,7 @@ void EffectThunderBarrier(struct task *tp)
 }
 
 // STUB: SADX 0x005b4db0
-void FUN_005b4db0(struct obj *param_1, struct csts *param_2)
+void EffBarrierPosSet(struct taskwk *twp, struct taskwk *ptwp)
 {
 }
 
@@ -73,7 +73,7 @@ void NBarrierDisp(struct task *tp)
 	struct taskwk *local_8g;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -111,7 +111,7 @@ void MutekiDisp(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -160,7 +160,7 @@ void CMutekiDisp(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

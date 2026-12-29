@@ -1,13 +1,13 @@
 #include "decls.h"
 extern long CamBackDelay;
 extern long CamBackTarget;
-extern int DAT_060ce418;
-extern int DAT_060ce4a8;
+extern long FlyingPoint;
+extern long ShtDeadFrame;
 
 // FUNCTION: SADX 0x007ec4f0
 void CameraDeadSet()
 {
-	DAT_060ce4a8 = DAT_060ce418 - 0xa;
+	ShtDeadFrame = FlyingPoint - 0xa;
 	CameraSetNormalCamera(0x44, 3);
 }
 

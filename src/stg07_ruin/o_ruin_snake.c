@@ -1,13 +1,13 @@
 #include "decls.h"
 void ObjectRuinSnakeEv(struct task *tp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 
 // FUNCTION: SADX 0x00858f00
 void ObjectRuinSnakeEv(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (((int)DAT_05b9d724 << 8 | (int)DAT_05b9d744) != (int)var1->timer.w[0])
+	if (((int)ssStageNumber << 8 | (int)ssActNumber) != (int)var1->timer.w[0])
 	{
 		FreeTask(tp);
 		return;

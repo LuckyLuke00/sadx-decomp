@@ -7,19 +7,19 @@ extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 void FUN_00441c20(int param_1, int param_2);
 struct chao_save_info;
 void FUN_004419d0(void *param_1);
-extern struct task *DAT_05b06828;
+extern struct GBA_MANAGER_WORK *pGBAManager;
 
 // FUNCTION: SADX 0x004419b0
 void AL_GBAManagerKill()
 {
-	struct task *var1;
-	var1 = DAT_05b06828;
-	if (var1 == 0)
-		return;
-	var1 = var1->ctp;
-	if (var1 == 0)
-		return;
-	DestroyTask(var1);
+	if (pGBAManager)
+	{
+		struct task *var1 = pGBAManager->tp;
+		if (var1)
+		{
+			DestroyTask(var1);
+		}
+	}
 }
 
 #pragma optimize("", off)
@@ -49,9 +49,9 @@ void FUN_00441a80(void)
 // FUNCTION: SADX 0x00441be0
 long AL_GBAManagerIsExist(int PortNum, int ItemNum)
 {
-	if (DAT_05b06828 != NULL)
+	if (pGBAManager != NULL)
 	{
-		return *(long *)((char *)DAT_05b06828 + (PortNum * 0x421 + ItemNum) * 4 + 0x5c);
+		return pGBAManager->PortInfo[PortNum].ExistFlag[ItemNum];
 	}
 	return 0;
 }
@@ -59,9 +59,9 @@ long AL_GBAManagerIsExist(int PortNum, int ItemNum)
 // FUNCTION: SADX 0x00441c00
 long AL_GBAManagerIsSelected(int PortNum, int ItemNum)
 {
-	if (DAT_05b06828 != NULL)
+	if (pGBAManager != NULL)
 	{
-		return *(int *)((char *)DAT_05b06828 + 0x30 + (PortNum * 0x421 + ItemNum) * 4);
+		return pGBAManager->PortInfo[PortNum].ToridasuFlag[ItemNum];
 	}
 	return 0;
 }
@@ -69,20 +69,20 @@ long AL_GBAManagerIsSelected(int PortNum, int ItemNum)
 // FUNCTION: SADX 0x00441c20
 void FUN_00441c20(int param_1, int param_2)
 {
-	struct task *var1;
+	struct GBA_MANAGER_WORK *var1;
 
-	var1 = DAT_05b06828;
+	var1 = pGBAManager;
 	if (var1 != 0)
 	{
 		if (AL_GBAManagerIsExist(param_1, param_2) != 0)
 		{
 			if (AL_GBAManagerIsSelected(param_1, param_2) != 0)
 			{
-				*(int *)((char *)var1 + 0x30 + (param_1 * 0x421 + param_2) * 4) = 0;
+				var1->PortInfo[param_1].ToridasuFlag[param_2] = 0;
 			}
 			else
 			{
-				*(int *)((char *)var1 + 0x30 + (param_1 * 0x421 + param_2) * 4) = 1;
+				var1->PortInfo[param_1].ToridasuFlag[param_2] = 1;
 			}
 		}
 	}
@@ -91,21 +91,21 @@ void FUN_00441c20(int param_1, int param_2)
 // FUNCTION: SADX 0x00441f60
 struct CHAO_PARAM_GC *AL_GBAManagerGetPortParam(long PortNum)
 {
-	if (DAT_05b06828 == NULL)
+	if (pGBAManager == NULL)
 	{
 		return NULL;
 	}
-	return (struct CHAO_PARAM_GC *)(((char *)DAT_05b06828) + (PortNum * 0x1084) + 0x9c);
+	return &pGBAManager->PortInfo[PortNum].data.param;
 }
 
 // FUNCTION: SADX 0x00441f80
 void AL_GBAManagerDestructor(struct task *tp)
 {
 	___OutputDebugString("\nGBAManagerDestruct\n\n");
-	if (DAT_05b06828)
+	if (pGBAManager)
 	{
-		Free(DAT_05b06828);
-		DAT_05b06828 = 0;
+		Free(pGBAManager);
+		pGBAManager = 0;
 	}
 	FUN_007d21b0(tp);
 }
@@ -113,18 +113,18 @@ void AL_GBAManagerDestructor(struct task *tp)
 // FUNCTION: SADX 0x00441ff0
 void AL_GBAManagerSleep()
 {
-	if (DAT_05b06828)
+	if (pGBAManager)
 	{
-		DAT_05b06828->next = 0;
+		pGBAManager->mode = MD_GBAMAN_SLEEP;
 	}
 }
 
 // FUNCTION: SADX 0x00442000
 long AL_GBAManagerIsBusy()
 {
-	if (DAT_05b06828 != 0)
+	if (pGBAManager != 0)
 	{
-		return (long)DAT_05b06828->ptp;
+		return pGBAManager->IsBusy;
 	}
 	return 1;
 }
@@ -132,8 +132,8 @@ long AL_GBAManagerIsBusy()
 // FUNCTION: SADX 0x00442020
 enum GBAPortKind AL_GBAManagerGetPortKind(int PortNum)
 {
-	if (DAT_05b06828 != 0)
-		return (enum GBAPortKind)*(unsigned short *)((char *)DAT_05b06828 + PortNum * 0x1084 + 0x20);
+	if (pGBAManager != 0)
+		return (enum GBAPortKind)pGBAManager->PortInfo[PortNum].kind;
 	return (enum GBAPortKind)0;
 }
 
@@ -145,20 +145,20 @@ void AL_GBAManagerSetOdekakeChaoParam(struct CHAO_PARAM_GC *pParam)
 // FUNCTION: SADX 0x00442060
 void AL_GBAManagerClearChaoParam()
 {
-	struct task *var1 = DAT_05b06828;
+	struct GBA_MANAGER_WORK *var1 = pGBAManager;
 	if (var1 != NULL)
 	{
-		var1->exec = NULL;
-		var1->disp = NULL;
+		var1->IsOdekake = 0;
+		var1->pChaoParam = NULL;
 	}
 }
 
 // FUNCTION: SADX 0x00442080
 long AL_GBAManagerIsOdekake()
 {
-	if (DAT_05b06828)
+	if (pGBAManager)
 	{
-		return (long)DAT_05b06828->exec;
+		return pGBAManager->IsOdekake;
 	}
 	return 0;
 }
@@ -166,9 +166,9 @@ long AL_GBAManagerIsOdekake()
 // FUNCTION: SADX 0x00442090
 struct CHAO_PARAM_GC *AL_GBAManagerGetChaoParam()
 {
-	if (DAT_05b06828)
+	if (pGBAManager)
 	{
-		return (struct CHAO_PARAM_GC *)DAT_05b06828->disp;
+		return pGBAManager->pChaoParam;
 	}
 	return NULL;
 }
@@ -190,13 +190,13 @@ void AL_GBAManagerCreate()
 {
 	struct task *var1;
 
-	if (DAT_05b06828 == 0)
+	if (pGBAManager == 0)
 	{
-		DAT_05b06828 = (struct task *)CAlloc(1, 0x4228);
-		if (DAT_05b06828 != 0)
+		pGBAManager = (struct GBA_MANAGER_WORK *)CAlloc(1, sizeof(struct GBA_MANAGER_WORK));
+		if (pGBAManager != 0)
 		{
 			var1 = CreateElementalTask(2, 8, AL_GBAManagerExecutor);
-			DAT_05b06828->ctp = var1;
+			pGBAManager->tp = var1;
 			var1->dest = AL_GBAManagerDestructor;
 			FUN_007d21b0();
 		}

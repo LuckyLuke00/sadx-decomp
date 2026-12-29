@@ -1,35 +1,35 @@
 #include "decls.h"
-extern int DAT_060cea0c;
-extern float DAT_060cea10;
-extern float DAT_060cea14;
-extern float DAT_060cea18;
-extern struct task *DAT_060cea1c;
-extern struct task *DAT_060ce9f8;
-extern int DAT_060ce9fc;
+extern long OrukaFlag;
+extern struct NJS_POINT3 attackoruka_head_pos;
+extern struct task *OrukaTask;
+extern long pier_se_flag;
+
+// GLOBAL: SADX 0x060ce9f8
+struct task *WaveTask;
 
 // FUNCTION: SADX 0x007f75f0
 void orInitOrukaSequence()
 {
-	DAT_060cea1c = 0;
-	DAT_060cea10 = 0.0f;
-	DAT_060cea14 = 0.0f;
-	DAT_060cea18 = 0.0f;
+	OrukaTask = 0;
+	attackoruka_head_pos.x = 0.0f;
+	attackoruka_head_pos.y = 0.0f;
+	attackoruka_head_pos.z = 0.0f;
 	CreateYurehasi();
-	DAT_060ce9f8 = CreateElementalTask(6, 6, ObjectBeachWave25);
-	DAT_060ce9fc = 0;
+	WaveTask = CreateElementalTask(6, 6, ObjectBeachWave25);
+	pier_se_flag = 0;
 }
 
 // FUNCTION: SADX 0x007f7640
 void orDestructOrukaSequence()
 {
 	DestructYurehasi();
-	if (DAT_060cea1c != 0)
+	if (OrukaTask != 0)
 	{
-		FreeTask(DAT_060cea1c);
+		FreeTask(OrukaTask);
 	}
-	if (DAT_060ce9f8 != 0)
+	if (WaveTask != 0)
 	{
-		FreeTask(DAT_060ce9f8);
+		FreeTask(WaveTask);
 	}
 }
 
@@ -38,13 +38,13 @@ long orCreateAttackOruka(float pos_x, float pos_y, float pos_z, long ang_y)
 {
 	struct task *var1;
 	struct taskwk *var2;
-	if (DAT_060cea1c != 0)
+	if (OrukaTask != 0)
 	{
-		FreeTask(DAT_060cea1c);
+		FreeTask(OrukaTask);
 	}
-	DAT_060cea0c = 0;
+	OrukaFlag = 0;
 	var1 = CreateElementalTask(3, 3, ObjectBeachAttackoruka);
-	DAT_060cea1c = var1;
+	OrukaTask = var1;
 	var2 = var1->twp;
 	var2->pos.x = pos_x;
 	var2->ang.y = ang_y;
@@ -56,49 +56,49 @@ long orCreateAttackOruka(float pos_x, float pos_y, float pos_z, long ang_y)
 // FUNCTION: SADX 0x007f76d0
 long orDeleteAttackOruka()
 {
-	if (DAT_060cea1c == 0)
+	if (OrukaTask == 0)
 		return 0;
-	DAT_060cea0c = 1;
+	OrukaFlag = 1;
 	return 1;
 }
 
 // FUNCTION: SADX 0x007f76f0
 void orFreeAttackOruka(struct task *o_tp)
 {
-	if (DAT_060cea1c == o_tp)
+	if (OrukaTask == o_tp)
 	{
-		DAT_060cea10 = 0.0f;
-		DAT_060cea14 = 0.0f;
-		DAT_060cea18 = 0.0f;
-		DAT_060cea1c = 0;
+		attackoruka_head_pos.x = 0.0f;
+		attackoruka_head_pos.y = 0.0f;
+		attackoruka_head_pos.z = 0.0f;
+		OrukaTask = 0;
 	}
 }
 
 // FUNCTION: SADX 0x007f7720
 long orCreatePathOruka()
 {
-	if (DAT_060cea1c != 0)
+	if (OrukaTask != 0)
 	{
 		return 0;
 	}
-	DAT_060cea0c = 0;
-	DAT_060cea1c = CreateElementalTask(3, 3, ObjectBeachPathoruka);
+	OrukaFlag = 0;
+	OrukaTask = CreateElementalTask(3, 3, ObjectBeachPathoruka);
 	return 1;
 }
 
 // FUNCTION: SADX 0x007f7760
 void orFreePathOruka(struct task *o_tp)
 {
-	if (DAT_060cea1c == o_tp)
+	if (OrukaTask == o_tp)
 	{
-		DAT_060cea1c = 0;
+		OrukaTask = 0;
 	}
 }
 
 // FUNCTION: SADX 0x007f7780
 long orCreateRippleSource(float pos_x, float pos_z, float start_rad, float end_rad, float scl)
 {
-	CreateRippleSource25(DAT_060ce9f8, pos_x, pos_z, start_rad, end_rad, scl);
+	CreateRippleSource25(WaveTask, pos_x, pos_z, start_rad, end_rad, scl);
 	return 1;
 }
 
@@ -107,9 +107,9 @@ float orGetWaveHeight(float pos_x, float pos_z)
 {
 	float local_8;
 	local_8 = 0.0;
-	if (DAT_060ce9f8 != NULL)
+	if (WaveTask != NULL)
 	{
-		local_8 = (float)GetWaveHeight25(DAT_060ce9f8, pos_x, pos_z);
+		local_8 = (float)GetWaveHeight25(WaveTask, pos_x, pos_z);
 	}
 	return local_8;
 }

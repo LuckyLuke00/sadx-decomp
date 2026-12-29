@@ -6,7 +6,7 @@ long Chaos4PlayerFlyingCheck()
 	switch (GetPlayerNumber())
 	{
 		case 2:
-			return DAT_05baf368[0]->timer.b[2] & 1;
+			return playertwp[0]->timer.b[2] & 1;
 		case 3:
 			return Knuckles_Status(0) == 7;
 		default:

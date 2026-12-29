@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct obj *DAT_060eea9c;
+extern struct obj **___ADV02_OBJECTS;
 
 // FUNCTION: SADX 0x006b7b80
 void ReserveColli(struct task *tp)
@@ -15,7 +15,7 @@ void ReserveColli(struct task *tp)
 	((int *)var2)[1] = 0;
 	((int *)var2)[2] = 0;
 	((int *)var2)[3] = 0;
-	var4 = *(struct obj **)((char *)DAT_060eea9c + 0x40);
+	var4 = *(struct obj **)((char *)___ADV02_OBJECTS + 0x40);
 	var3 = GetMobileLandObject();
 	var1->value.ptr = var3;
 	var3->evalflags = var4->evalflags;

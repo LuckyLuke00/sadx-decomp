@@ -2,16 +2,16 @@
 void RingNumRunning(float xpos, float ypos, float zpos, int num);
 extern struct NJS_TEXLIST texlist_ring;
 extern struct NJS_TEXANIM anim_ring[1];
-extern int DAT_05b9d838;
-extern float DAT_05b3df40;
-extern int DAT_05b3df4c;
-extern struct NJS_MODEL DAT_05a7b20c;
-extern unsigned long DAT_05edbcfc;
+extern int loop_count;
+extern float late_z_ofs___;
+extern int late_suimen_draw_flag;
+extern struct NJS_MODEL model_obj_ring_ring[];
+extern int colli_timer;
 
 // FUNCTION: SADX 0x005a6b00
 void InitRing()
 {
-	DAT_05edbcfc = 0;
+	colli_timer = 0;
 }
 
 // FUNCTION: SADX 0x005a7030
@@ -19,7 +19,7 @@ void RingDraw(struct task *tp)
 {
 	struct taskwk *local_8;
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -43,15 +43,15 @@ void RingDraw(struct task *tp)
 	{
 		njRotateY(0, (unsigned short)local_8->ang.y);
 	}
-	if (DAT_05b3df4c != 0)
+	if (late_suimen_draw_flag != 0)
 	{
-		DAT_05b3df40 = 32.0f;
-		late_DrawModel(&DAT_05a7b20c, 1);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 32.0f;
+		late_DrawModel(model_obj_ring_ring, 1);
+		late_z_ofs___ = 0.0f;
 	}
 	else
 	{
-		___dsDrawModel(&DAT_05a7b20c);
+		___dsDrawModel(model_obj_ring_ring);
 	}
 	njPopMatrix(1);
 	LoadConstantAttr();

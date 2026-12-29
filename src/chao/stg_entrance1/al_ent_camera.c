@@ -14,12 +14,12 @@ void AL_EntCameraFunc()
 	{
 		posz = -11.0;
 	}
-	*(int *)((char *)camcont_wp + 0x24) = angx;
-	*(int *)((char *)camcont_wp + 0x28) = 0;
-	*(int *)((char *)camcont_wp + 0x2c) = 0;
-	*(float *)((char *)camcont_wp + 0xc) = 0.0;
-	*(float *)((char *)camcont_wp + 0x10) = posy;
-	*(float *)((char *)camcont_wp + 0x14) = posz;
+	camcont_wp->angx = angx;
+	camcont_wp->angy = 0;
+	camcont_wp->angz = 0;
+	camcont_wp->camxpos = 0.0;
+	camcont_wp->camypos = posy;
+	camcont_wp->camzpos = posz;
 }
 
 // FUNCTION: SADX 0x00472b10

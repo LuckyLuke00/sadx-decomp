@@ -1,6 +1,6 @@
 #include "decls.h"
-extern unsigned char DAT_05edd131;
-extern unsigned char DAT_05edd13c;
+extern signed char chaos_oldmode;
+extern signed char chaos_reqmode;
 
 // STUB: SADX 0x006f4f40
 void setChaos6ColliParam(struct taskwk *twp, int mode)
@@ -11,7 +11,7 @@ void setChaos6ColliParam(struct taskwk *twp, int mode)
 int Chaos6AttackStatus()
 {
 	int local_8;
-	local_8 = *(char *)DAT_05edd128;
+	local_8 = *(char *)chaostwp;
 	if (local_8 == 1)
 	{
 		return 0;
@@ -31,11 +31,11 @@ int Chaos6AttackStatus()
 void Chaos6ChangeMode(int mode)
 {
 	long var1;
-	if ((long)mode != *(char *)((char *)DAT_05edd128 + 0x0))
+	if ((long)mode != *(char *)((char *)chaostwp + 0x0))
 	{
 		var1 = mode;
-		DAT_05edd13c = (char)mode;
-		DAT_05edd131 = *(char *)((char *)DAT_05edd128 + 0x0);
+		chaos_reqmode = (char)mode;
+		chaos_oldmode = *(char *)((char *)chaostwp + 0x0);
 	}
 }
 

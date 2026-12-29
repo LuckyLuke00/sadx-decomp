@@ -4,9 +4,9 @@ void E102AddSecTotalNew(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
 void AddTime(int sec);
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
-extern int DAT_05edc134;
-extern unsigned char DAT_05cc43a1;
-extern int DAT_05edc138;
+extern struct task *addsecnew_tp;
+extern signed char e102_timeover_check_flag;
+extern int e102_time_add_tp_cnt;
 
 // FUNCTION: SADX 0x005b9b20
 void AddTimeComboAfter(struct task *tp)
@@ -29,7 +29,7 @@ void AddTimeComboAfter(struct task *tp)
 		}
 		if (((short)local_8->timer.w[0]) == 0)
 		{
-			DAT_05cc43a1 = 1;
+			e102_timeover_check_flag = 1;
 			DestroyTask(tp);
 		}
 	}
@@ -82,7 +82,7 @@ void E102AddRestTime(int add_time)
 {
 	struct task *local_8;
 
-	if (DAT_05edc134 == 0)
+	if (addsecnew_tp == 0)
 	{
 		local_8 = CreateElementalTask(2, 2, E102AddSecTotalNew);
 		if (local_8 == 0)
@@ -94,7 +94,7 @@ void E102AddRestTime(int add_time)
 	}
 	else
 	{
-		local_8 = (struct task *)DAT_05edc134;
+		local_8 = (struct task *)addsecnew_tp;
 	}
 	local_8->twp->timer.b[1]++;
 }
@@ -104,7 +104,7 @@ void E102AddRestTimeNew(struct task *atp)
 {
 	if (atp == 0)
 	{
-		if (DAT_05edc134 == 0)
+		if (addsecnew_tp == 0)
 		{
 			atp = CreateElementalTask(2, 2, E102AddSecTotalNew);
 			if (atp == 0)
@@ -116,7 +116,7 @@ void E102AddRestTimeNew(struct task *atp)
 		}
 		else
 		{
-			atp = (struct task *)DAT_05edc134;
+			atp = (struct task *)addsecnew_tp;
 		}
 		if (atp->twp != 0)
 		{
@@ -132,7 +132,7 @@ void E102AddRestTimeNew(struct task *atp)
 // FUNCTION: SADX 0x005ba1d0
 void AddTimeComboAfterDest(struct task *tp)
 {
-	DAT_05edc138--;
+	e102_time_add_tp_cnt--;
 }
 
 // STUB: SADX 0x005ba1f0
@@ -143,10 +143,10 @@ void E102AddSecTotalNewDisplay(struct task *tp)
 // FUNCTION: SADX 0x005ba3b0
 void E102AddSecTotalNewDest(struct task *tp)
 {
-	DAT_05edc134 = 0;
-	DAT_05cc43a1 = 1;
+	addsecnew_tp = 0;
+	e102_timeover_check_flag = 1;
 	if (((signed char)tp->twp->mode) != 0x7f)
 	{
-		DAT_05edc138 = DAT_05edc138 - 1;
+		e102_time_add_tp_cnt = e102_time_add_tp_cnt - 1;
 	}
 }

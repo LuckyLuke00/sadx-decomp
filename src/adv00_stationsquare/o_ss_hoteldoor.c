@@ -9,25 +9,15 @@ extern void ObjectClosed(struct task *tp);
 extern struct obj object_sscasinosikake_hnakagen_hnakagen[];
 extern struct obj object_sscasinosikake_hnakagen_2_hnakagen[];
 extern struct NJS_ACTION action_sscasinosikake_hnakagen[];
-extern short DAT_05b9d744;
-extern int DAT_05b9d838;
-extern unsigned char DAT_05bafb86;
-extern unsigned char DAT_05bafbc2;
-extern unsigned char DAT_05bafc02;
-extern unsigned char DAT_05bafc41;
-extern unsigned char DAT_05bafcc1;
-extern unsigned char DAT_05bafb81;
-extern unsigned char DAT_05bafbc1;
-extern unsigned char DAT_05bafc01;
-extern unsigned char DAT_05bafc40;
-extern unsigned char DAT_05bafc80;
-extern unsigned char DAT_05bafcc0;
-extern int DAT_060b56a0;
+extern short ssActNumber;
+extern int loop_count;
+extern unsigned char seqVars[512];
+extern int ssHotelPoolDoor_mode;
 
 // FUNCTION: SADX 0x00681150
 int getSsHotelPoolDoorMode()
 {
-	return DAT_060b56a0;
+	return ssHotelPoolDoor_mode;
 }
 
 // FUNCTION: SADX 0x00681160
@@ -37,17 +27,17 @@ long SeqCheckFront()
 	switch (var1)
 	{
 		case 0:
-			return DAT_05bafb81;
+			return seqVars[129];
 		case 2:
-			return DAT_05bafbc1;
+			return seqVars[193];
 		case 3:
-			return DAT_05bafc01;
+			return seqVars[257];
 		case 5:
-			return DAT_05bafc40;
+			return seqVars[320];
 		case 6:
-			return DAT_05bafc80;
+			return seqVars[384];
 		case 7:
-			return DAT_05bafcc0;
+			return seqVars[448];
 		default:
 			return 0;
 	}
@@ -62,15 +52,15 @@ long SeqCheckBack()
 	switch (var1)
 	{
 		case 0:
-			return DAT_05bafb86;
+			return seqVars[134];
 		case 2:
-			return DAT_05bafbc2;
+			return seqVars[194];
 		case 3:
-			return DAT_05bafc02;
+			return seqVars[258];
 		case 5:
-			return DAT_05bafc41;
+			return seqVars[321];
 		case 7:
-			return DAT_05bafcc1;
+			return seqVars[449];
 		default:
 			return 0;
 	}
@@ -88,7 +78,7 @@ static void ObjectDisplay(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);
@@ -96,7 +86,7 @@ static void ObjectDisplay(struct task *tp)
 		{
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
-		if (DAT_05b9d744 == 1 || DAT_05b9d744 == 3)
+		if (ssActNumber == 1 || ssActNumber == 3)
 		{
 			action_sscasinosikake_hnakagen[0].object = &object_sscasinosikake_hnakagen_2_hnakagen[0];
 		}

@@ -6,8 +6,8 @@ static char *KindMes[5];
 static void InitData(struct task *tp);
 static void ExecATask(struct task *tp);
 static void DispATask(struct task *tp);
-extern int DAT_05b3e05c;
-extern unsigned char *DAT_05b37314;
+extern long ulGlobalMode;
+extern unsigned char *gpu8MiStatus;
 void FUN_0058ac40(struct task *param_1);
 void FUN_0058b190(struct task *param_1);
 void FUN_0058b210(struct task *param_1);
@@ -25,8 +25,8 @@ void FUN_0058b190(struct task *param_1);
 void FUN_0058b210(struct task *param_1);
 void FUN_0058b270(struct task *param_1);
 void FUN_0058b4e0(struct task *param_1);
-void FUN_0058b860(int param_1, int param_2);
-extern unsigned char DAT_05cd290c[48];
+void SetSwitchOnOff(unsigned int ID, int OnOff);
+extern unsigned char SwitchFlg[48];
 void FUN_0058b160(struct task *);
 
 // FUNCTION: SADX 0x0058aab0
@@ -34,11 +34,11 @@ void ObjectSwitch(struct task *tp)
 {
 	struct taskwk *local_8;
 	local_8 = tp->twp;
-	if (DAT_05b3e05c == 0xa)
+	if (ulGlobalMode == 0xa)
 	{
 		if (IsMissionStatus(tp->ocp) != 0)
 		{
-			if (*(unsigned char *)((char *)*(int *)((char *)tp->ocp + 0x10) + 1) != (*(unsigned char *)(DAT_05b37314 + *(unsigned char *)(*(int *)((char *)tp->ocp + 0x10))) & 1))
+			if (*(unsigned char *)((char *)*(int *)((char *)tp->ocp + 0x10) + 1) != (*(unsigned char *)(gpu8MiStatus + *(unsigned char *)(*(int *)((char *)tp->ocp + 0x10))) & 1))
 			{
 				DestroyTask(tp);
 				return;
@@ -226,13 +226,13 @@ void FUN_0058b5a0(int param_1, int param_2)
 	{
 		if (GetSwitchOnOff(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe)) == 0)
 			dsPlay_oneshot(0xd, 0, 0, 0);
-		FUN_0058b860(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe), 1);
+		SetSwitchOnOff(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe), 1);
 	}
 	else
 	{
 		if (GetSwitchOnOff(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe)) != 0)
 			dsPlay_oneshot(0xd, 0, 0, 0);
-		FUN_0058b860(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe), 0);
+		SetSwitchOnOff(*(short *)((char *)*(int *)((char *)param_1 + 0x20) + 0xe), 0);
 	}
 }
 
@@ -257,23 +257,23 @@ void ExecRidingTime(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0058b860
-void FUN_0058b860(int param_1, int param_2)
+void SetSwitchOnOff(unsigned int ID, int OnOff)
 {
-	if (param_2 != 0)
+	if (OnOff != 0)
 	{
-		DAT_05cd290c[param_1] |= 1;
+		SwitchFlg[ID] |= 1;
 	}
 	else
 	{
-		DAT_05cd290c[param_1] &= 0xfffffffe;
+		SwitchFlg[ID] &= 0xfffffffe;
 	}
-	DAT_05cd290c[param_1] |= 2;
+	SwitchFlg[ID] |= 2;
 }
 
 // FUNCTION: SADX 0x0058b8b0
 int GetSwitchOnOff(unsigned int ID)
 {
-	if ((DAT_05cd290c[ID] & 1) != 0)
+	if ((SwitchFlg[ID] & 1) != 0)
 		return 1;
 	else
 		return 0;
@@ -282,7 +282,7 @@ int GetSwitchOnOff(unsigned int ID)
 // FUNCTION: SADX 0x0058b8d0
 int FUN_0058b8d0(int param_1)
 {
-	if ((DAT_05cd290c[param_1] & 2) != 0)
+	if ((SwitchFlg[param_1] & 2) != 0)
 		return 1;
 	else
 		return 0;
@@ -294,6 +294,6 @@ void ClearAllSwitches()
 	int local_8;
 	for (local_8 = 0; local_8 < 0x30; local_8 = local_8 + 1)
 	{
-		DAT_05cd290c[local_8] = 0;
+		SwitchFlg[local_8] = 0;
 	}
 }

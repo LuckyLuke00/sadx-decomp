@@ -5,7 +5,7 @@ static void ObjectDisplay(struct task *tp);
 // GLOBAL: SADX 0x0286e0dc
 static struct CCL_INFO ccinfo[1];
 
-extern void *DAT_060eea80;
+extern struct obj **___BOSSCHAOS0LAND_OBJECTS;
 
 // FUNCTION: SADX 0x006e5c60
 static void ObjectDisplay(struct task *tp)
@@ -15,7 +15,7 @@ static void ObjectDisplay(struct task *tp)
 	SetObjectTexture();
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	ds_DrawObjectClip((struct obj *)*(void **)((char *)DAT_060eea80 + 0x11c), 1.0f);
+	ds_DrawObjectClip((struct obj *)*(void **)((char *)___BOSSCHAOS0LAND_OBJECTS + 0x11c), 1.0f);
 	njPopMatrix(1);
 }
 

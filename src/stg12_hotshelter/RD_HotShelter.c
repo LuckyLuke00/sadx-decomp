@@ -1,8 +1,8 @@
 #include "decls.h"
 void FUN_008a2300();
-extern int DAT_060dd394;
-extern int DAT_060dd388;
-extern int DAT_060dd38c;
+extern long sen_flag;
+extern int BigAquariumFlag;
+extern int BigSenFlag;
 
 // FUNCTION: SADX 0x008a2240
 void ACT1_init(struct task *tp)
@@ -14,13 +14,13 @@ void ACT1_init(struct task *tp)
 	ClearAllSwitches();
 	if (GetPlayerNumber() == 7)
 	{
-		if (DAT_060dd388 != 0)
+		if (BigAquariumFlag != 0)
 		{
-			FUN_0058b860(0, 1);
+			SetSwitchOnOff(0, 1);
 		}
-		if (DAT_060dd38c != 0)
+		if (BigSenFlag != 0)
 		{
-			DAT_060dd394 |= 1;
+			sen_flag |= 1;
 		}
 	}
 }
@@ -57,8 +57,8 @@ void FUN_008a22d0()
 // FUNCTION: SADX 0x008a22f0
 void InitInitShelter()
 {
-	DAT_060dd388 = 0;
-	DAT_060dd38c = 0;
+	BigAquariumFlag = 0;
+	BigSenFlag = 0;
 }
 
 // FUNCTION: SADX 0x008a2300

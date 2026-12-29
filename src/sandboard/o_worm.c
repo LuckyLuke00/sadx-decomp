@@ -4,7 +4,7 @@ extern char DAT_035af714[1];
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 long SetObjectTexture();
 void ds_DrawObjectClip(struct obj *obj, float clipScl);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern char DAT_035af7e0[1];
 extern void *DAT_035af79c;
 // GLOBAL: SADX 0x00a0ee64
@@ -37,7 +37,7 @@ struct task *SetSmallWorm01Task()
 // FUNCTION: SADX 0x007e8fe0
 void dispWorm(struct task *task_p)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

@@ -1,15 +1,15 @@
 #include "decls.h"
 #include "advertise.h"
 extern struct sp_task *DAT_05edbcc0;
-extern int DAT_05edbc8c;
+extern unsigned long sp_free_task_number;
 extern struct sp_task *DAT_05edbcb4;
 extern unsigned long DAT_05edbcc4;
 extern struct sp_link *DAT_05edbcb8;
-extern int DAT_05edbcbc;
+extern unsigned long sp_link_number;
 extern void FUN_005a63e0(struct sp_task *param_1, unsigned long param_2);
-extern float DAT_05edbcc8;
+extern float sp_zoffset;
 extern struct NJS_SPRITE DAT_05edbc90;
-extern int DAT_05edbcb0;
+extern unsigned long sp_task_drawn_number;
 
 // FUNCTION: SADX 0x005a6390
 void SpInitialize(struct sp_task *buffer, unsigned long size)
@@ -18,8 +18,8 @@ void SpInitialize(struct sp_task *buffer, unsigned long size)
 	DAT_05edbcc4 = size;
 	FUN_005a63e0(DAT_05edbcb4, DAT_05edbcc4);
 	DAT_05edbcb8 = 0;
-	DAT_05edbcbc = 0;
-	DAT_05edbcc8 = 0.0f;
+	sp_link_number = 0;
+	sp_zoffset = 0.0f;
 }
 
 // FUNCTION: SADX 0x005a63e0
@@ -28,7 +28,7 @@ void FUN_005a63e0(struct sp_task *param_1, unsigned long param_2)
 	int local_8;
 
 	DAT_05edbcc0 = param_1;
-	DAT_05edbc8c = param_2;
+	sp_free_task_number = param_2;
 	for (local_8 = 0; local_8 < (unsigned long)param_2 - 1; local_8++)
 	{
 		*(struct sp_task **)((char *)param_1 + local_8 * 0x50) = (struct sp_task *)((char *)param_1 + (local_8 + 1) * 0x50);
@@ -51,12 +51,12 @@ struct sp_task *SpCreateTask(struct sp_link *link, void (*exec)(struct sp_task *
 	}
 	local_8 = DAT_05edbcc0;
 	DAT_05edbcc0 = local_8->next;
-	DAT_05edbc8c = DAT_05edbc8c - 1;
+	sp_free_task_number = sp_free_task_number - 1;
 	local_8->next = link->head;
 	link->head = local_8;
 	link->numtask = link->numtask + 1;
 	local_8->exec = exec;
-	local_8->offset = DAT_05edbcc8;
+	local_8->offset = sp_zoffset;
 	local_8->wrtZflg = 0;
 	return local_8;
 }
@@ -83,7 +83,7 @@ struct sp_link *SpCreateLinkW(struct sp_info *info, unsigned long wksize)
 	}
 	local_8->next = DAT_05edbcb8;
 	DAT_05edbcb8 = local_8;
-	DAT_05edbcbc = DAT_05edbcbc + 1;
+	sp_link_number = sp_link_number + 1;
 	if (wksize > 0)
 	{
 		local_8->work = (void *)((char *)local_8 + 0x1c);
@@ -115,7 +115,7 @@ void SpLoopOnlyDisplay()
 	struct sp_link *local_10g;
 
 	___njFogDisable();
-	DAT_05ab39ac->SetSpecularEnable(false);
+	g_pSOCRender->SetSpecularEnable(false);
 	local_10g = DAT_05edbcb8;
 	while (local_10g != 0)
 	{
@@ -137,9 +137,9 @@ void SpLoopOnlyDisplay()
 				local_cg->sx = local_cg->sy;
 				local_cg->ang = local_18g->ang;
 				local_1cg = local_18g->offset;
-				DAT_05b3df40 = local_1cg;
+				late_z_ofs___ = local_1cg;
 				late_DrawSprite3D(local_cg, local_18g->no, 0x33, local_18g->wrtZflg | 4);
-				DAT_05b3df40 = 0.0f;
+				late_z_ofs___ = 0.0f;
 				local_8g = local_8g + 1;
 			}
 			local_18g = local_18g->next;
@@ -150,7 +150,7 @@ void SpLoopOnlyDisplay()
 	___njColorBlendingMode(0, 8);
 	___njColorBlendingMode(1, 6);
 	___njFogEnable();
-	DAT_05edbcb0 = local_8g;
+	sp_task_drawn_number = local_8g;
 }
 
 // FUNCTION: SADX 0x005a6940
@@ -168,7 +168,7 @@ void SpDestroyAll()
 		local_cg = local_8g;
 	}
 	DAT_05edbcb8 = 0;
-	DAT_05edbcbc = 0;
+	sp_link_number = 0;
 }
 
 // STUB: SADX 0x005a69a0
@@ -179,5 +179,5 @@ void SpDestroyTaskAll()
 // FUNCTION: SADX 0x005a6a30
 void SpSetZOffset(float offset)
 {
-	DAT_05edbcc8 = offset;
+	sp_zoffset = offset;
 }

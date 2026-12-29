@@ -1,15 +1,15 @@
 #include "decls.h"
 extern struct u4s DAT_0098fcf0[];
-extern int DAT_05b3e320[6];
-extern int DAT_05cd2948[8];
+extern struct _OBJ_EDITTABLE *gpvSetData[];
+extern struct _OBJ_EDITTABLE *objEditTable[8];
 
 // FUNCTION: SADX 0x0058b920
 void Init_objEditTable(unsigned long u32StageNo)
 {
-	DAT_05cd2948[0] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT1];
-	DAT_05cd2948[1] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT2];
-	DAT_05cd2948[2] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT3];
-	DAT_05cd2948[3] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT4];
-	DAT_05cd2948[4] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT5];
-	DAT_05cd2948[5] = DAT_05b3e320[DAT_0098fcf0[u32StageNo].u4_ACT6];
+	objEditTable[0] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT1];
+	objEditTable[1] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT2];
+	objEditTable[2] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT3];
+	objEditTable[3] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT4];
+	objEditTable[4] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT5];
+	objEditTable[5] = gpvSetData[DAT_0098fcf0[u32StageNo].u4_ACT6];
 }

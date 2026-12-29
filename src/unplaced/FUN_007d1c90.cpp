@@ -1,14 +1,13 @@
 #include "decls.h"
 
 // FUNCTION: SADX 0x007d1c90
-void FUN_007d1c90(int param_1, int param_2, float param_3, int param_4)
+void playModel(int model_id, int mot_id, float mot_spd, int loop_num)
 {
-	int *var1 = (int *)DAT_060cbfdc[param_1];
-	int *var2 = *(int **)((char *)var1 + 0x20);
-	int *var3 = *(int **)((char *)var2 + 0x10);
-	*(float *)((char *)var3 + 0x34) = param_3;
-	*(int *)((char *)var3 + 0x3c) = param_2;
-	*(float *)((char *)var2 + 8) = 0.0f;
-	*(int *)((char *)var2 + 0xc) = param_4;
-	*(char *)var2 = 1;
+	struct taskwk *var1 = p_ModelTask[model_id]->twp;
+	char *var2 = (char *)var1->value.ptr;
+	*(float *)(var2 + 0x34) = mot_spd;
+	*(int *)(var2 + 0x3c) = mot_id;
+	var1->counter.f = 0.0f;
+	var1->timer.l = loop_num;
+	var1->mode = 1;
 }

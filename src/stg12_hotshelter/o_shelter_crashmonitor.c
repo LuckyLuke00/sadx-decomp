@@ -12,7 +12,7 @@ static void DesertATask(struct task *tp)
 	ReleaseMobileLandObject((struct obj *)twp->value.ptr);
 }
 void FUN_008af650(struct task *param_1);
-extern struct task *DAT_060dd688;
+extern struct task *RoboTvTask;
 
 // FUNCTION: SADX 0x008af040
 static void FUN_008af040(struct task *param_1)
@@ -51,7 +51,7 @@ static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -71,7 +71,7 @@ void DispBTask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -114,7 +114,7 @@ static void InitBTask(struct task *tp)
 static void ShutterPartsDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -182,7 +182,7 @@ static void BrokenPieceDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -236,7 +236,6 @@ static void CreateShutterParticles(struct taskwk *twp)
 	njPopMatrix(1);
 }
 
-// DIFF: code: the counter clear uses a new zero register instead of reusing the earlier zero register.
 // FUNCTION: SADX 0x008af6f0
 static void InitATask(struct task *tp)
 {
@@ -249,8 +248,8 @@ static void InitATask(struct task *tp)
 	var1->ang.x = 0;
 	var1->ang.y = 0x4000;
 	var1->ang.z = 0;
-	DAT_060dd688 = CreateChildTask(3, ObjShelterRoboMonitor, tp);
-	struct taskwk *var3 = DAT_060dd688->twp;
+	RoboTvTask = CreateChildTask(3, ObjShelterRoboMonitor, tp);
+	struct taskwk *var3 = RoboTvTask->twp;
 	var3->pos.x = 540.0f;
 	var3->ang.x = 0;
 	var3->pos.y = 228.0f;
@@ -412,7 +411,7 @@ void ObjShelterCrashMonitor(struct task *tp)
 			tp->disp = DispBTask;
 			CreateShutterParts(tp);
 			CreateShutterParticles(var1);
-			DestroyTask(DAT_060dd688);
+			DestroyTask(RoboTvTask);
 			InitBTask(tp);
 			FUN_008af650(tp);
 			var1->mode = 3;

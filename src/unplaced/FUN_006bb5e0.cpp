@@ -1,13 +1,13 @@
 #include "decls.h"
-extern int DAT_060eeac8;
-extern int DAT_060eeaac;
+extern struct NJS_TEXLIST **___ADV02_TEXLISTS;
+extern struct NJS_ACTION **___ADV02_ACTIONS;
 void late_ActionMesh(NJS_ACTION *action, float frame, int flgs);
 
 // FUNCTION: SADX 0x006bb5e0
-void FUN_006bb5e0(struct task *param_1)
+void FUN_006bb5e0(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
-	struct forcewk *var2 = param_1->fwp;
+	struct taskwk *var1 = tp->twp;
+	struct forcewk *var2 = tp->fwp;
 	struct obj *var3;
 	struct obj *var4;
 
@@ -17,7 +17,7 @@ void FUN_006bb5e0(struct task *param_1)
 	((int *)var2)[1] = 0;
 	((int *)var2)[2] = 0;
 	((int *)var2)[3] = 0;
-	var4 = *(struct obj **)((char *)DAT_060eea9c + 0xd0);
+	var4 = *(struct obj **)((char *)___ADV02_OBJECTS + 0xd0);
 	var3 = GetMobileLandObject();
 	var1->counter.ptr = var3;
 	var3->evalflags = var4->evalflags;
@@ -33,8 +33,8 @@ void FUN_006bb5e0(struct task *param_1)
 	var3->model = var4->model;
 	var3->child = 0;
 	var3->sibling = 0;
-	RegisterCollisionEntry(0x40000000, param_1, var3);
-	var4 = *(struct obj **)((char *)DAT_060eea9c + 0xd4);
+	RegisterCollisionEntry(0x40000000, tp, var3);
+	var4 = *(struct obj **)((char *)___ADV02_OBJECTS + 0xd4);
 	var3 = GetMobileLandObject();
 	var1->timer.ptr = var3;
 	var3->evalflags = var4->evalflags;
@@ -50,24 +50,24 @@ void FUN_006bb5e0(struct task *param_1)
 	var3->model = var4->model;
 	var3->child = 0;
 	var3->sibling = 0;
-	RegisterCollisionEntry(0x40000100, param_1, var3);
+	RegisterCollisionEntry(0x40000100, tp, var3);
 }
 
 // FUNCTION: SADX 0x006bb800
-void FUN_006bb800(struct task *param_1)
+void FUN_006bb800(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
 	if (CheckCollisionP(&var1->pos, 500.0f))
 	{
-		___njSetTexture(*(struct NJS_TEXLIST **)((char *)DAT_060eeac8 + 0x54));
+		___njSetTexture(___ADV02_TEXLISTS[21]);
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);
 		if (var1->ang.y)
 		{
 			njRotateY(0, (Uint16)var1->ang.y);
 		}
-		late_ActionMesh(*(NJS_ACTION **)((char *)DAT_060eeaac + 0x3c), var1->value.f, 1);
+		late_ActionMesh(___ADV02_ACTIONS[15], var1->value.f, 1);
 		njPopMatrix(1);
 	}
 }

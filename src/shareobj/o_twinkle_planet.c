@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_obj_shareobj;
 extern struct obj object_tp_obj_planet01_planet01[1];
 extern struct obj object_tp_obj_planet02_planet02[1];
@@ -24,7 +24,7 @@ void dispTPPlanet(struct task *tp)
 {
 	struct taskwk *local_8;
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

@@ -12,8 +12,8 @@ void mainBigSS02(int seqno)
 	switch (seqno)
 	{
 	case 0:
-		FUN_004f5550(0x1c0);
-		FUN_004f5550(0x1c6);
+		SeqSetFlag(0x1c0);
+		SeqSetFlag(0x1c6);
 		SeqSave();
 		SeqNext();
 		return;

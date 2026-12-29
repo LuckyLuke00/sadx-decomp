@@ -31,7 +31,7 @@ void Term(struct task *tp)
 void CollisionAttackBox(struct task *tp)
 {
 	struct taskwk *var2 = tp->twp;
-	struct taskwk *var1 = DAT_05baf368[0];
+	struct taskwk *var1 = playertwp[0];
 	switch (var2->mode)
 	{
 	case 0:

@@ -6,18 +6,17 @@ static struct TEX_PVMTABLE evpvm[12];
 // GLOBAL: SADX 0x02c22c20
 static char * *strtbl[5];
 
-extern struct task *DAT_060cb654;
-extern struct task *DAT_060cb658;
-extern unsigned char DAT_05bafb25;
-extern struct NJS_TEXLIST DAT_05a9238c;
-extern struct NJS_ACTION DAT_060cc220;
-extern struct NJS_ACTION DAT_060cc840;
-extern struct NJS_ACTION DAT_060cc848;
-extern struct NJS_ACTION DAT_060cc850;
-extern struct NJS_ACTION DAT_060cc858;
-extern struct NJS_ACTION DAT_060cc860;
-extern struct NJS_ACTION DAT_060cc878;
-extern struct NJS_ACTION DAT_060cc890;
+extern struct task *KURAYAMI;
+extern unsigned char seqVars[512];
+extern struct NJS_TEXLIST texlist_eggman;
+extern struct NJS_ACTION action_k_k0006_knuckles[];
+extern struct NJS_ACTION action_k_k0028_knuckles[];
+extern struct NJS_ACTION action_k_k0025_knuckles[];
+extern struct NJS_ACTION action_k_k0026_knuckles[];
+extern struct NJS_ACTION action_k_k0027_knuckles[];
+extern struct NJS_ACTION action_k_k0022_knuckles[];
+extern struct NJS_ACTION action_k_k0023_knuckles[];
+extern struct NJS_ACTION action_k_k0024_knuckles[];
 void FUN_0056a2a0();
 void FUN_0056a2b0();
 void FUN_0056a2c0();
@@ -31,20 +30,23 @@ void FUN_0056d0b0(struct task *param_1, char *param_2);
 void FUN_00717f90(int param_1);
 void FUN_00717fc0();
 void FUN_00718010(int param_1, int param_2, int param_3);
-void FUN_00718050(int param_1);
-void FUN_00718120(int param_1, int param_2, int param_3, int param_4);
+void EventSe_Stop(int id);
+void EventSe_Oneshot(int se, int volume, int pan, int pitch);
 void FUN_00731880();
-void FUN_007d1cf0(int param_1);
-void FUN_007d2030(float param_1, float param_2, float param_3, long param_4, long param_5, long param_6, float param_7, float param_8, float param_9, struct obj *param_10, struct NJS_TEXLIST *param_11, int param_12);
-struct task *FUN_007d4c80(float param_1, float param_2, float param_3, float param_4, float param_5);
-void FUN_007d4cd0(struct task *param_1, float param_2);
+void deleteModel(int model_id);
+void createModel(float pos_x, float pos_y, float pos_z, long ang_x, long ang_y, long ang_z, float scl_x, float scl_y, float scl_z, struct obj *model, struct NJS_TEXLIST *texlist, int model_id);
+struct task *COverlayCreate(float s, float a, float r, float g, float b);
+void COverlaySetSpeed(struct task *_this, float s);
 void FUN_007d6280(float param_1, float param_2, float param_3, long param_4, long param_5, long param_6);
 void FUN_007d6940(struct task *param_1);
+
+// GLOBAL: SADX 0x060cb654
+static struct task *p_Chaos0Task;
 
 // FUNCTION: SADX 0x007318d0
 static void dispChaos0Task(struct task *p_task)
 {
-	struct taskwk *var1 = DAT_060cb654->twp;
+	struct taskwk *var1 = p_Chaos0Task->twp;
 
 	*((unsigned char *)&object_c0_manju_c0_manju->model->mats->diffuse + 3) = *((unsigned char *)var1->value.ptr + 0x1c);
 	SetParamDispChaosWater(&var1->pos, &var1->scl);
@@ -111,9 +113,9 @@ static void createChaos0(float pos_x, float pos_y, float pos_z, long ang)
 	char *var2;
 	struct task *var3;
 
-	DAT_060cb654 = CreateElementalTask(2, 5, initChaos0Task);
+	p_Chaos0Task = CreateElementalTask(2, 5, initChaos0Task);
 	var2 = (char *)MAlloc(0x20);
-	var1 = DAT_060cb654->twp;
+	var1 = p_Chaos0Task->twp;
 	var1->pos.x = pos_x;
 	var1->value.ptr = var2;
 	var1->pos.y = pos_y;
@@ -135,8 +137,8 @@ static void evmain(int code)
 {
 	if (code == 1)
 	{
-		DAT_060cb654 = 0;
-		DAT_060cb658 = 0;
+		p_Chaos0Task = 0;
+		KURAYAMI = 0;
 	}
 	switch (code)
 	{
@@ -150,41 +152,41 @@ static void evmain(int code)
 		EV_CameraPos(1, 0, -28.67f, 14.19f, 2386.76f);
 		EV_CameraAng(1,0,0x700,0xfc00,0);
 		EV_CameraAng(0,0x78,0xe600,0xfc00,0);
-		FUN_007d2030(-5.7f, -152.58f, 2169.71f, 0x1900, 0x3000, 0x1000, 1.0f, 1.0f, 1.0f, object_m_em_blue_m_em_blue, &texlist_m_em_blue, 0);
-		FUN_007d2030(-11.3f, -152.58f, 2168.5f, 0x700, 0x7000, 0xe00, 1.0f, 1.0f, 1.0f, object_m_em_green_m_em_green, &texlist_m_em_green, 1);
-		FUN_007d2030(-15.2f, -152.58f, 2166.4f, 0x1200, 0x5000, 0xd00, 1.0f, 1.0f, 1.0f, object_m_em_purple_m_em_purple, &texlist_m_em_purple, 2);
-		FUN_007d2030(0.8f, -152.58f, 2169.73f, 0x1000, 0xb000, 0x1000, 1.0f, 1.0f, 1.0f, object_m_em_sky_m_em_sky, &texlist_m_em_sky, 3);
-		FUN_007d2030(6.0f, -152.58f, 2168.63f, 0x1200, 0x9000, 0x300, 1.0f, 1.0f, 1.0f, object_m_em_white_m_em_white, &texlist_m_em_white, 4);
-		FUN_007d2030(10.8f, -152.58f, 2165.63f, 0xef00, 0xb000, 0x600, 1.0f, 1.0f, 1.0f, object_m_em_yellow_m_em_yellow, &texlist_m_em_yellow, 5);
+		createModel(-5.7f, -152.58f, 2169.71f, 0x1900, 0x3000, 0x1000, 1.0f, 1.0f, 1.0f, object_m_em_blue_m_em_blue, &texlist_m_em_blue, 0);
+		createModel(-11.3f, -152.58f, 2168.5f, 0x700, 0x7000, 0xe00, 1.0f, 1.0f, 1.0f, object_m_em_green_m_em_green, &texlist_m_em_green, 1);
+		createModel(-15.2f, -152.58f, 2166.4f, 0x1200, 0x5000, 0xd00, 1.0f, 1.0f, 1.0f, object_m_em_purple_m_em_purple, &texlist_m_em_purple, 2);
+		createModel(0.8f, -152.58f, 2169.73f, 0x1000, 0xb000, 0x1000, 1.0f, 1.0f, 1.0f, object_m_em_sky_m_em_sky, &texlist_m_em_sky, 3);
+		createModel(6.0f, -152.58f, 2168.63f, 0x1200, 0x9000, 0x300, 1.0f, 1.0f, 1.0f, object_m_em_white_m_em_white, &texlist_m_em_white, 4);
+		createModel(10.8f, -152.58f, 2165.63f, 0xef00, 0xb000, 0x600, 1.0f, 1.0f, 1.0f, object_m_em_yellow_m_em_yellow, &texlist_m_em_yellow, 5);
 		FUN_0056b370(FUN_0056b1f0(0), 151.09f, -179.73f, 2154.86f);
 		EV_CreatePlayer(2, KnucklesTheEchidna, -2.96f, -157.08f, 2208.78f, 0, 0, 0);
 		EV_CreatePlayer(5, Eggman, -38.05f, -262.58f, 2623.56f, 0x884, 0x8000, 0x44);
 		EV_SetMode(FUN_0056b1f0(5),0);
 		FUN_007d6280(-22.02f, -258.52f, 2651.15f, 0x884, 0xa000, 0x6000);
 		FUN_0056aea0(2);
-		DAT_05bafb25 = 3;
-		FUN_0056b650(FUN_0056b1f0(5), action_g_g0023_eggman, &DAT_05a9238c, 1.0f, 1, 0);
+		seqVars[37] = 3;
+		FUN_0056b650(FUN_0056b1f0(5), action_g_g0023_eggman, &texlist_eggman, 1.0f, 1, 0);
 		FUN_0056aea0(1);
 		BGM_Play(0x5c);
 		ChgEggMobleMod(5);
 		FUN_0056aea0(0x76);
 		EV_CameraPos(0, 0xb4, -17.73f, -68.6f, 2275.62f);
 		FUN_0056d0b0(FUN_0056b1f0(2),"FAFB");
-		EV_Msg(strtbl[DAT_05b3ebbc][0]);
+		EV_Msg(strtbl[Language][0]);
 		EV_SerifPlay(0x574);
 		FUN_0056aea0(1);
 		FUN_0056d110();
 		EV_MsgCls();
 		EV_ClrFace(FUN_0056b1f0(2));
 		FUN_0056aea0(0x1e);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc860, &texlist_knuckles, 0.3f, 0, 0);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc220, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0022_knuckles, &texlist_knuckles, 0.3f, 0, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0006_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		EV_CameraPos(1, 0, -6.23f, -154.14f, 2215.12f);
 		EV_CameraAng(1,0,0xf100,64000,0);
 		EV_CameraPerspective(1,1,0x1c72);
 		FUN_0056aea0(1);
 		FUN_0056d0b0(FUN_0056b1f0(2),"CAFAFB");
-		EV_Msg(strtbl[DAT_05b3ebbc][1]);
+		EV_Msg(strtbl[Language][1]);
 		EV_SerifPlay(0x575);
 		FUN_0056aea0(0x3c);
 		EV_CameraPos(0, 100, -3.39f, -150.72f, 2223.22f);
@@ -196,17 +198,17 @@ static void evmain(int code)
 		FUN_0056aea0(0x1e);
 		FUN_0056d0b0(FUN_0056b1f0(2),"CDEB");
 		EV_SerifPlay(0x576);
-		EV_Msg(strtbl[DAT_05b3ebbc][2]);
+		EV_Msg(strtbl[Language][2]);
 		FUN_0056aea0(1);
 		FUN_0056d110();
 		EV_MsgCls();
 		EV_ClrFace(FUN_0056b1f0(2));
 		FUN_0056aea0(0x1e);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc878, &texlist_knuckles, 1.0f, 0, 0);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc890, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0023_knuckles, &texlist_knuckles, 1.0f, 0, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0024_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		FUN_0056aea0(10);
 		FUN_0056d0b0(FUN_0056b1f0(2),"AAED");
-		EV_Msg(strtbl[DAT_05b3ebbc][3]);
+		EV_Msg(strtbl[Language][3]);
 		EV_SerifPlay(0x577);
 		FUN_0056aea0(1);
 		FUN_0056d110();
@@ -219,18 +221,18 @@ static void evmain(int code)
 		FUN_0056b6d0(FUN_0056b1f0(2));
 		EV_MovePoint2(FUN_0056b1f0(2), -1.52f, -157.08f, 2180.37f, 0.3f, 0.0f);
 		FUN_0056aea0(10);
-		EV_Msg(strtbl[DAT_05b3ebbc][4]);
+		EV_Msg(strtbl[Language][4]);
 		EV_SerifPlay(0x578);
 		FUN_0056aea0(1);
 		FUN_0056d110();
 		EV_MsgCls();
 		FUN_0056bb50(FUN_0056b1f0(2));
 		FUN_0056aea0(10);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc858, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0027_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		EV_CameraPos(0, 0x78, 20.08f, -149.77f, 2189.74f);
 		EV_CameraAng(0,0x78,0,0x2000,0);
 		FUN_0056d0b0(FUN_0056b1f0(2),"ED");
-		EV_Msg(strtbl[DAT_05b3ebbc][5]);
+		EV_Msg(strtbl[Language][5]);
 		EV_SerifPlay(0x579);
 		FUN_0056aea0(1);
 		FUN_0056d110();
@@ -238,14 +240,14 @@ static void evmain(int code)
 		EV_MsgCls();
 		FUN_0056aea0(0x1e);
 		FUN_0056d0b0(FUN_0056b1f0(2),"EADC");
-		EV_Msg(strtbl[DAT_05b3ebbc][6]);
+		EV_Msg(strtbl[Language][6]);
 		EV_SerifPlay(0x57a);
 		FUN_0056aea0(0x3c);
 		EV_MsgCls();
 		FUN_0056aea0(0x32);
 		EV_ClrFace(FUN_0056b1f0(2));
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc848, &texlist_knuckles, 1.0f, 0, 0x10);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc850, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0025_knuckles, &texlist_knuckles, 1.0f, 0, 0x10);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0026_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		FUN_0056aea0(0x3c);
 		EV_CameraPos(0, 0, -20.23f, -124.58f, 2273.54f);
 		EV_CameraAng(0,0,0xf100,0x7e00,0);
@@ -255,15 +257,15 @@ static void evmain(int code)
 		FUN_0056b3e0(FUN_0056b1f0(2),0,0,0);
 		FUN_0056aea0(1);
 		FUN_0056b6d0(FUN_0056b1f0(2));
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc858, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0027_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		FUN_0056aea0(0x28);
 		EV_CameraPos(0, 0, -5.82f, -143.55f, 2277.51f);
 		EV_CameraAng(0,0,0xf000,0xfd00,0);
 		EV_CameraPerspective(1,1,0x31c7);
 		FUN_0056aea0(1);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc858, &texlist_knuckles, 1.0f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0027_knuckles, &texlist_knuckles, 1.0f, 1, 0);
 		FUN_0056d0b0(FUN_0056b1f0(2),"H");
-		EV_Msg(strtbl[DAT_05b3ebbc][7]);
+		EV_Msg(strtbl[Language][7]);
 		EV_SerifPlay(0x57b);
 		FUN_0056aea0(1);
 		FUN_0056d110();
@@ -278,23 +280,23 @@ static void evmain(int code)
 		EV_CameraAng(0,0,0xfe00,0x2200,0);
 		FUN_0056b370(FUN_0056b1f0(2), -19.96f, -257.14f, 2606.0f);
 		FUN_0056b3e0(FUN_0056b1f0(2),0,0xd000,0);
-		FUN_0056b650(FUN_0056b1f0(2), *(struct NJS_ACTION **)(DAT_06274afc + 0x14c), &texlist_knuckles, 0.8f, 1, 0);
+		FUN_0056b650(FUN_0056b1f0(2), ___KNUCKLES_ACTIONS[83], &texlist_knuckles, 0.8f, 1, 0);
 		createChaos0(12.58f, -264.7f, 2644.47f, 0);
 		FUN_0056aea0(1);
 		EV_MovePoint2(FUN_0056b1f0(2), -29.0f, -260.6f, 2614.18f, 0.03f, 1.0f);
 		FUN_0056bb50(FUN_0056b1f0(2));
 		FUN_0056b6d0(FUN_0056b1f0(2));
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc858, &texlist_knuckles, 1.0f, 1, 8);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0027_knuckles, &texlist_knuckles, 1.0f, 1, 8);
 		FUN_0056aea0(0x3c);
-		EV_Msg(strtbl[DAT_05b3ebbc][8]);
+		EV_Msg(strtbl[Language][8]);
 		EV_SerifPlay(0x57c);
 		FUN_0056aea0(1);
 		FUN_0056d110();
 		EV_MsgCls();
 		FUN_0056aea0(10);
-		FUN_0056b650(FUN_0056b1f0(2), &DAT_060cc840, &texlist_knuckles, 1.0f, 1, 0x10);
+		FUN_0056b650(FUN_0056b1f0(2), action_k_k0028_knuckles, &texlist_knuckles, 1.0f, 1, 0x10);
 		FUN_0056d0b0(FUN_0056b1f0(2),"F");
-		EV_Msg(strtbl[DAT_05b3ebbc][9]);
+		EV_Msg(strtbl[Language][9]);
 		EV_SerifPlay(0x57d);
 		FUN_0056aea0(1);
 		FUN_0056d110();
@@ -305,38 +307,38 @@ static void evmain(int code)
 		EV_CameraPerspective(0,0x5a,0x1d28);
 		FUN_0056aea0(0x6e);
 		EV_MsgClose();
-		FUN_00718050(0);
-		DAT_060cb658 = FUN_007d4c80(0.016666668f, 0.0f, 0.0f, 0.0f, 0.0f);
+		EventSe_Stop(0);
+		KURAYAMI = COverlayCreate(0.016666668f, 0.0f, 0.0f, 0.0f, 0.0f);
 		FUN_0056aea0(0x5a);
-		FUN_00718120(0x536,0,0,0);
-		if ((DAT_060cb658 != 0) && (FUN_007d4cd0(DAT_060cb658, -1.0f), DAT_060cb658 != 0))
+		EventSe_Oneshot(0x536,0,0,0);
+		if ((KURAYAMI != 0) && (COverlaySetSpeed(KURAYAMI, -1.0f), KURAYAMI != 0))
 		{
-			FUN_007d4cd0(DAT_060cb658, 1.0f);
+			COverlaySetSpeed(KURAYAMI, 1.0f);
 		}
 		FUN_0056aea0(0x3c);
-		FUN_00718120(0x535,0,0,0);
+		EventSe_Oneshot(0x535,0,0,0);
 		FUN_0056aea0(10);
-		if (DAT_060cb658 != 0)
+		if (KURAYAMI != 0)
 		{
-			FreeTask(DAT_060cb658);
-			DAT_060cb658 = 0;
+			FreeTask(KURAYAMI);
+			KURAYAMI = 0;
 		}
 		break;
 	case 2:
 		FUN_00717fc0();
 		FUN_007d62e0();
-		if (DAT_060cb658 != 0)
+		if (KURAYAMI != 0)
 		{
-			FreeTask(DAT_060cb658);
-			DAT_060cb658 = 0;
+			FreeTask(KURAYAMI);
+			KURAYAMI = 0;
 		}
 		FUN_00731880();
-		FUN_007d1cf0(0);
-		FUN_007d1cf0(1);
-		FUN_007d1cf0(2);
-		FUN_007d1cf0(3);
-		FUN_007d1cf0(4);
-		FUN_007d1cf0(5);
+		deleteModel(0);
+		deleteModel(1);
+		deleteModel(2);
+		deleteModel(3);
+		deleteModel(4);
+		deleteModel(5);
 		EV_InitPlayer(0);
 		FUN_0056b510(2);
 		FUN_0056b510(5);

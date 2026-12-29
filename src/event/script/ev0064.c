@@ -2,15 +2,17 @@
 static void initShadowTask(struct task *p_task);
 static void execShadowTask(struct task *p_task);
 static void dispShadowTask(struct task *p_task);
-extern struct task *DAT_060cba88[16];
+
+// GLOBAL: SADX 0x060cba88
+static struct task *p_ShadowTask[2];
 
 // FUNCTION: SADX 0x0077e8b0
 void shadowOff(signed char num)
 {
-	if (DAT_060cba88[num] != 0)
+	if (p_ShadowTask[num] != 0)
 	{
-		DestroyTask(DAT_060cba88[num]);
-		DAT_060cba88[num] = 0;
+		DestroyTask(p_ShadowTask[num]);
+		p_ShadowTask[num] = 0;
 	}
 }
 
@@ -24,7 +26,7 @@ static void dispShadowTask(struct task *p_task)
 	njPushMatrix(0);
 	FUN_0067d830(0, var1->pos.x, var1->pos.y, (*(float *)((char *)var2 + 8)) - 1.0f + var1->pos.z);
 	FUN_0067d2d0(0, (*(float *)((char *)var2 + 8)) * 0.5f, 1.0f, *(float *)((char *)var2 + 8));
-	ds_DrawObjectClip(&DAT_05a862dc, FUN_00500c70((*(float *)((char *)var2 + 8)) * 0.5f, 1.0f, *(float *)((char *)var2 + 8)));
+	ds_DrawObjectClip(object_shadow, FUN_00500c70((*(float *)((char *)var2 + 8)) * 0.5f, 1.0f, *(float *)((char *)var2 + 8)));
 	njPopMatrix(1);
 }
 
@@ -52,9 +54,9 @@ void shadowOn(signed char num, float pos_x, float pos_y, float pos_z, int bigInt
 	struct motionwk *var3;
 
 	var1 = CreateElementalTask(2, 6, initShadowTask);
-	DAT_060cba88[num] = var1;
+	p_ShadowTask[num] = var1;
 	initShadowTask(var1);
-	var2 = DAT_060cba88[num]->twp;
+	var2 = p_ShadowTask[num]->twp;
 	var2->mode = 1;
 	var2->pos.x = pos_x;
 	var2->pos.y = pos_y;

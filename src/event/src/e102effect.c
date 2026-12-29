@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060cc9ac;
+extern struct task *E102Effect;
 
 // FUNCTION: SADX 0x007d94a0
 void e102effect_init(struct task *tp)
@@ -16,7 +16,7 @@ void e102effect_init(struct task *tp)
 void SetE102Effect(float x, float y, float z)
 {
 	struct task *var1 = CreateElementalTask(2, 5, e102effect_init);
-	DAT_060cc9ac = var1;
+	E102Effect = var1;
 	if (var1 != 0)
 	{
 		struct taskwk *var2 = var1->twp;
@@ -29,18 +29,18 @@ void SetE102Effect(float x, float y, float z)
 // FUNCTION: SADX 0x007d9500
 void ChgEffectMod(signed char mode)
 {
-	if (DAT_060cc9ac)
+	if (E102Effect)
 	{
-		DAT_060cc9ac->twp->mode = mode;
+		E102Effect->twp->mode = mode;
 	}
 }
 
 // FUNCTION: SADX 0x007d9520
 void DelE102Effect()
 {
-	if (DAT_060cc9ac)
+	if (E102Effect)
 	{
-		FreeTask(DAT_060cc9ac);
-		DAT_060cc9ac = 0;
+		FreeTask(E102Effect);
+		E102Effect = 0;
 	}
 }

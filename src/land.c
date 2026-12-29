@@ -1,7 +1,7 @@
 #include "decls.h"
 extern long boolLandCollision;
-extern unsigned char DAT_05b3e065;
-extern unsigned char DAT_05cb5630[256];
+extern unsigned char gu8FogEnbale;
+extern unsigned char boolMobileLandObject[256];
 extern void FUN_004fdaf0();
 extern void FUN_004feb40();
 extern void FUN_004fdae0(struct task *param_1);
@@ -13,29 +13,27 @@ void FUN_004fdae0(struct task *param_1);
 void FUN_004feb30(struct task *param_1);
 void LandLoad(long stage, long act);
 float FUN_004fd8e0(float *param_1, float *param_2);
-extern int DAT_05b9d838;
-extern int DAT_05b42a84;
-extern int DAT_05b3e0d0;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern float DAT_05b3ebc8;
-extern float DAT_05b3ebcc;
-extern float DAT_05b3ebd0;
-extern int DAT_05b3ebdc;
-extern int DAT_05b3ebc4;
-extern struct obj DAT_05cbbb50[256];
-extern struct _OBJ_LANDTABLE *objLandTable[43][8];
-extern short DAT_05cba940;
-extern char DAT_05cbef5c;
-extern char DAT_05cbef5d;
-extern int DAT_05cb7938;
-extern int DAT_05cbaf4c;
+extern int loop_count;
+extern long cameraready;
+extern int ClipLevel;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern struct NJS_POINT3 vG;
+extern long angGx;
+extern long angGz;
+extern struct obj objMobileLandObject[256];
+extern struct _OBJ_LANDTABLE *objLandTable[][8];
+extern short numLandCollList;
+extern signed char ssLandStage;
+extern signed char ssLandAct;
+extern struct _OBJ_LANDTABLE *pObjLandTable;
+extern struct taskwk *pLandTaskWork;
 extern int DAT_05cb793c;
 extern float DAT_05cba944;
-extern short DAT_05cb5730;
-extern short DAT_05cbaf48;
-extern int DAT_05cbef54;
-extern int DAT_05cbef58;
+extern short numMobileEntry;
+extern short numDisplayEntry;
+extern long ri_landcoll_nmb;
+extern long ri_landentry_nmb;
 
 // FUNCTION: SADX 0x004fcd50
 void SetLandform(struct task *pTask)
@@ -47,12 +45,12 @@ void SetLandform(struct task *pTask)
 	{
 		case 0:
 			InitializeLandWork(pTask);
-			DAT_05cbaf4c = (int)local_8g;
+			pLandTaskWork = local_8g;
 			FUN_004fed30();
 			pTask->disp = ManageGroundDisplayer;
 			pTask->dest = EndGround;
 			SetMleriRangeRad(400.0f);
-			DAT_05b3e065 = 0;
+			gu8FogEnbale = 0;
 		case 2:
 			InitializeGround();
 			local_8g->mode = 1;
@@ -68,19 +66,19 @@ void SetLandform(struct task *pTask)
 // FUNCTION: SADX 0x004fcdf0
 void InitializeLandWork(struct task *pTask)
 {
-	DAT_05cba940 = 0;
-	DAT_05cbef5c = 0;
-	DAT_05cbef5d = 0;
-	DAT_05cb7938 = 0;
-	DAT_05cbaf4c = 0;
+	numLandCollList = 0;
+	ssLandStage = 0;
+	ssLandAct = 0;
+	pObjLandTable = 0;
+	pLandTaskWork = 0;
 	DAT_05cb793c = 0;
 	DAT_05cba944 = 0.0f;
 	boolLandDisplay = 1;
 	boolLandCollision = 1;
-	DAT_05cb5730 = 0;
-	DAT_05cbaf48 = 0;
-	DAT_05cbef54 = 0;
-	DAT_05cbef58 = 0;
+	numMobileEntry = 0;
+	numDisplayEntry = 0;
+	ri_landcoll_nmb = 0;
+	ri_landentry_nmb = 0;
 }
 
 // STUB: SADX 0x004fce70
@@ -98,12 +96,12 @@ void LandChangeStage(short ssGap)
 {
 	if (ChkGameMode() == 0)
 		return;
-	LandRelease((long)DAT_05cbef5c, (long)DAT_05cbef5d);
-	if (DAT_05cbaf4c != 0)
+	LandRelease((long)ssLandStage, (long)ssLandAct);
+	if (pLandTaskWork != 0)
 	{
-		*(char *)DAT_05cbaf4c = 2;
+		*(char *)pLandTaskWork = 2;
 	}
-	DAT_05cbef5d += ssGap;
+	ssLandAct += ssGap;
 }
 
 // FUNCTION: SADX 0x004fd230
@@ -115,10 +113,10 @@ void LandClearLandTable(long stage, long act)
 // FUNCTION: SADX 0x004fd250
 void LandChangeLandTable(struct _OBJ_LANDTABLE *pOLT)
 {
-	objLandTable[(int)DAT_05cbef5c][(int)DAT_05cbef5d] = pOLT;
-	*(char *)DAT_05cbaf4c = 2;
-	DAT_05cbef54 = 0;
-	DAT_05cbef58 = 0;
+	objLandTable[(int)ssLandStage][(int)ssLandAct] = pOLT;
+	*(char *)pLandTaskWork = 2;
+	ri_landcoll_nmb = 0;
+	ri_landentry_nmb = 0;
 }
 
 // STUB: SADX 0x004fd290
@@ -129,7 +127,7 @@ void InitializeGround()
 // FUNCTION: SADX 0x004fd360
 void EndGround(struct task *pTask)
 {
-	LandRelease((long)DAT_05cbef5c, (long)DAT_05cbef5d);
+	LandRelease((long)ssLandStage, (long)ssLandAct);
 	InitializeLandWork(pTask);
 }
 
@@ -140,19 +138,19 @@ void ManageGround(struct task *pTask)
 	local_8 = pTask->twp;
 	ResetMaterial();
 	SaveConstantAttr();
-	if (boolLandDisplay == 1 && DAT_05b9d838 == 0)
+	if (boolLandDisplay == 1 && loop_count == 0)
 	{
-		if (DAT_05b42a84 != 0)
+		if (cameraready != 0)
 		{
 			ListGroundForDrawing();
 			npSetZCompareMode(3);
 			npSetZCompare();
 			DrawGround();
-			if (DAT_05b3e0d0 < 1)
+			if (ClipLevel < 1)
 			{
 				MotionGround();
 			}
-			if (DAT_05b3e0d0 < 2 || ((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x2103)
+			if (ClipLevel < 2 || ((ssStageNumber << 8) | ssActNumber) == 0x2103)
 			{
 				DrawMotionGround();
 			}
@@ -161,7 +159,7 @@ void ManageGround(struct task *pTask)
 		}
 		else
 		{
-			if (DAT_05b3e0d0 < 1)
+			if (ClipLevel < 1)
 			{
 				MotionGround();
 			}
@@ -178,13 +176,13 @@ void ManageGroundDisplayer(struct task *pTask)
 	local_8 = pTask->twp;
 	ResetMaterial();
 	SaveConstantAttr();
-	if (boolLandDisplay == 1 && DAT_05b9d838 == 0)
+	if (boolLandDisplay == 1 && loop_count == 0)
 	{
 		npSetZCompareMode(3);
 		npSetZCompare();
 		ListGroundForDrawing();
 		DrawGround();
-		if (DAT_05b3e0d0 < 2 || ((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x2103)
+		if (ClipLevel < 2 || ((ssStageNumber << 8) | ssActNumber) == 0x2103)
 		{
 			DrawMotionGround();
 		}
@@ -270,7 +268,7 @@ void FUN_004fed30()
 
 	for (sVar1 = 0xff; sVar1 >= 0; sVar1--)
 	{
-		DAT_05cb5630[sVar1] = 0;
+		boolMobileLandObject[sVar1] = 0;
 	}
 }
 
@@ -286,23 +284,23 @@ void ReleaseMobileLandObject(struct obj *pObjLandObject)
 	short local_8;
 	for (local_8 = 0xff; local_8 >= 0; local_8--)
 	{
-		if (pObjLandObject == &DAT_05cbbb50[local_8])
+		if (pObjLandObject == &objMobileLandObject[local_8])
 			break;
 	}
 	if (local_8 >= 0)
 	{
-		DAT_05cb5630[local_8] = 0;
+		boolMobileLandObject[local_8] = 0;
 	}
 }
 
 // FUNCTION: SADX 0x004fee60
 void SetDefaultGravity()
 {
-	DAT_05b3ebc8 = 0.0f;
-	DAT_05b3ebcc = -1.0f;
-	DAT_05b3ebd0 = 0.0f;
-	DAT_05b3ebdc = 0;
-	DAT_05b3ebc4 = 0;
+	vG.x = 0.0f;
+	vG.y = -1.0f;
+	vG.z = 0.0f;
+	angGx = 0;
+	angGz = 0;
 }
 
 // STUB: SADX 0x004feea0

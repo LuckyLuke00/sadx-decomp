@@ -1,5 +1,6 @@
 #include "decls.h"
-extern int DAT_060c3540[16];
+extern struct task *rsaterite_tp[6];
+extern short chaos6_eisei_num;
 
 // FUNCTION: SADX 0x006f9380
 void objExit(struct task *tp)
@@ -8,12 +9,12 @@ void objExit(struct task *tp)
 	EraseDolbyCtrl(var1);
 	if (var1->value.b[0] >= 0)
 	{
-		DAT_060c3540[var1->value.b[0]] = 0;
+		rsaterite_tp[var1->value.b[0]] = 0;
 	}
-	*(short *)(DAT_060c3540 + 7) -= 1;
-	if (*(short *)(DAT_060c3540 + 7) < 0)
+	chaos6_eisei_num--;
+	if (chaos6_eisei_num < 0)
 	{
-		*(short *)(DAT_060c3540 + 7) = 0;
+		chaos6_eisei_num = 0;
 	}
 }
 

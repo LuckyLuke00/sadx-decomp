@@ -4,32 +4,32 @@
 extern int DAT_05a92378;
 extern unsigned char DAT_05ab834c;
 extern float DAT_05ab4248;
-extern int DAT_05b9d854;
-extern unsigned char DAT_05cc3636;
-extern unsigned char DAT_05cc3631;
-extern unsigned long DAT_05b3e338;
-extern unsigned long DAT_05b3e33c;
-extern unsigned char DAT_05b3e354;
-extern unsigned char DAT_05b3e357;
-extern struct MSGC DAT_05b3e088;
-extern Magic::RenderCore::Texture *DAT_05b3e360;
-extern Magic::RenderCore::Texture *DAT_05b3e364;
-extern Magic::RenderCore::Texture *DAT_05b3e368;
-extern Magic::RenderCore::Texture *DAT_05b3e370;
-extern Magic::RenderCore::Texture *DAT_05b3e374;
-extern Magic::RenderCore::Texture *DAT_05b3e380;
-extern int DAT_05b3e058;
-extern int DAT_05b3e060;
+extern int vsync_syoriOchiTaisakuFlgRq;
+extern unsigned char SaveCount;
+extern unsigned char SaveReady;
+extern unsigned long gu32GameCnt;
+extern unsigned long gu32LocalCnt;
+extern unsigned char SaveExecFlag;
+extern unsigned char TEXTURE_FLAG;
+extern struct MSGC savemsgc;
+extern Magic::RenderCore::Texture *MenuBackTex;
+extern Magic::RenderCore::Texture *ExitTipsTex;
+extern Magic::RenderCore::Texture *MenuTipsTex;
+extern Magic::RenderCore::Texture *DCTitleTex;
+extern Magic::RenderCore::Texture *DCTitleTex1;
+extern Magic::RenderCore::Texture *NewExitTipTex;
+extern unsigned long ulFrame;
+extern unsigned long ulFrame_s;
 void FUN_007d21b0(...);
 void FUN_004cb840();
 void FUN_0056a5d0();
 void FUN_00573280(int param_1);
 void FUN_004ade40();
-extern void *DAT_05cda188;
-extern struct MSGC *DAT_05b92e20;
-extern int DAT_05b3e388;
-extern short DAT_05ccde90;
-extern int DAT_05b3e0e0;
+extern char *AlertMsgBuf;
+extern struct MSGC *pMsgDVD;
+extern int YesNoDialog;
+extern short ssEditorStatus;
+extern float fog_table[128];
 extern void voicevolresume();
 extern void npSetZCompareMode(int flag);
 extern void late_execCancel();
@@ -46,45 +46,42 @@ extern void l_edit_Init();
 extern void ___njFogEnable();
 extern "C" void srand(unsigned int param_1);
 extern void MSG_Disp(struct MSGC *msgc);
-extern int DAT_05b3e05c;
-extern int DAT_05b3e070;
+extern long ulGlobalMode;
+extern long GD_Door_Open;
 void FUN_004addf0();
 void ADX_Init();
 int le_load_stagelight();
-void FUN_004c3310(int *param_1);
-extern int DAT_05b3e38c;
+void NH_MSG_Close(struct MSGC *msgc);
+extern void *jimakubuf;
 extern int DAT_05b3e06c;
-extern unsigned short DAT_05b3e00e;
-extern unsigned short DAT_05b3e010;
-extern int DAT_05b3e018;
-extern int DAT_05b3e390;
-extern int DAT_05b3dff8[4];
+extern int jimakucnt;
+extern struct MSGC jimakumsgc;
 
 // DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004abe70
 void _prolog()
 {
 	njUserInit();
-	DAT_05b3e0d8 = 0;
+	mesdatareserve = 0;
 	FUN_005b5aa0();
-	if (!DAT_05b3e370)
+	if (!DCTitleTex)
 	{
 		SOCFileStream local_b4;
 
 		if (local_b4.ReadFile("system\\DC\\DC_Title2.dds"))
 		{
-			DAT_05b3e370 = new Magic::RenderCore::Texture;
-			DAT_05b3e370->Load(local_b4.FUN_00424960(), 1, local_b4.FUN_0040b8a0(), 0, 1, 0);
+			DCTitleTex = new Magic::RenderCore::Texture;
+			DCTitleTex->Load(local_b4.GetBuffer(), 1, local_b4.GetSize(), 0, 1, 0);
 		}
 	}
-	if (!DAT_05b3e374)
+	if (!DCTitleTex1)
 	{
 		SOCFileStream local_bc;
 
 		if (local_bc.ReadFile("system\\DC\\DC_Title0.dds"))
 		{
-			DAT_05b3e374 = new Magic::RenderCore::Texture;
-			DAT_05b3e374->Load(local_bc.FUN_00424960(), 1, local_bc.FUN_0040b8a0(), 0, 1, 0);
+			DCTitleTex1 = new Magic::RenderCore::Texture;
+			DCTitleTex1->Load(local_bc.GetBuffer(), 1, local_bc.GetSize(), 0, 1, 0);
 		}
 	}
 	npSetZCompareMode(1);
@@ -102,7 +99,7 @@ void _prolog()
 	{
 		MSG local_d8;
 
-		if (DAT_05b3e384)
+		if (giExit)
 			break;
 		if (PeekMessageA(&local_d8, 0, 0, 0, 1))
 		{
@@ -112,7 +109,7 @@ void _prolog()
 		else if (DAT_05a92378 || !DAT_05ab834c)
 		{
 			FUN_004b5ad0();
-			local_54h = FUN_0041a800()->FUN_004caf80();
+			local_54h = FUN_0041a800()->TimeGetTime();
 			if (local_9c)
 			{
 				local_a8i -= local_98g[local_a4k];
@@ -128,7 +125,7 @@ void _prolog()
 			{
 				UNKNOWN_NO_CODE();
 			}
-			DAT_05b9d854 = 1;
+			vsync_syoriOchiTaisakuFlgRq = 1;
 			FUN_007d21b0();
 			input_padUpdate();
 			if (!DAT_05a92378)
@@ -137,122 +134,122 @@ void _prolog()
 				FUN_00422e70();
 				continue;
 			}
-			FUN_00598b90();
+			gc_draw_start();
 			FUN_004a27c0();
 			FUN_00422560(3);
 			njUserMain();
-			FUN_004af7e0();
-			if ((DAT_025acd84 & 2) >> 1 && DAT_025acd84 & 1 && DAT_05b3e065)
+			dsSoundServer();
+			if ((gFogEmu.u8Emulation & 2) >> 1 && gFogEmu.u8Emulation & 1 && gu8FogEnbale)
 			{
 				FUN_00573280(0);
-				FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+				FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 			}
 			late_exec();
-			if ((DAT_025acd84 & 2) >> 1 && DAT_025acd84 & 1 && DAT_05b3e065)
-				FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
-			if (DAT_05cc3631)
+			if ((gFogEmu.u8Emulation & 2) >> 1 && gFogEmu.u8Emulation & 1 && gu8FogEnbale)
+				FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+			if (SaveReady)
 			{
-				DAT_05cc3636++;
-				DAT_05cc3628 = 1;
-				DAT_05b3e354 = 1;
+				SaveCount++;
+				now_saving = 1;
+				SaveExecFlag = 1;
 			}
-			if (DAT_05cc3628 == 1 || DAT_05cc3628 == -1)
+			if (now_saving == 1 || now_saving == -1)
 			{
 				UNKNOWN_NO_CODE();
 			}
-			else if (DAT_05b3e357)
+			else if (TEXTURE_FLAG)
 			{
-				FUN_004c3310((int *)&DAT_05b3e088);
-				DAT_05b3e357 = 0;
+				NH_MSG_Close(&savemsgc);
+				TEXTURE_FLAG = 0;
 			}
-			if (DAT_05b3e388)
-				FUN_005761f0();
+			if (YesNoDialog)
+				DialogDisplay();
 			MSG_Disp2();
-			FUN_004c3560();
+			drawmouseshot();
 			FUN_0056a5d0();
-			FUN_004c1c20();
-			FUN_00598ba0();
+			MSG_ReleaseTexture2();
+			gc_draw_end();
 			FUN_004cb840();
-			if (DAT_05b3e354)
+			if (SaveExecFlag)
 			{
-				DAT_05b3e354 = 0;
+				SaveExecFlag = 0;
 				FUN_00503160();
 			}
-			if (DAT_05cc3628 == 0)
+			if (now_saving == 0)
 			{
-				if (DAT_05b3e357)
+				if (TEXTURE_FLAG)
 				{
-					FUN_004c3310((int *)&DAT_05b3e088);
-					DAT_05b3e357 = 0;
+					NH_MSG_Close(&savemsgc);
+					TEXTURE_FLAG = 0;
 				}
-				if (DAT_05cd14d4 == 2)
-					DAT_05cd14d4 = 1;
+				if (pause_flg == 2)
+					pause_flg = 1;
 			}
-			DAT_05b3e338++;
-			if (DAT_05b9d73c != 16)
-				DAT_05b3e33c++;
-			if (FUN_004c38d0() & 0x44 && FUN_004c38b0(0x3d))
-				DAT_05b3e384 = 1;
+			gu32GameCnt++;
+			if (ssGameMode != 16)
+				gu32LocalCnt++;
+			if (KeyCtrlGetOn() & 0x44 && KeyGetOn(0x3d))
+				giExit = 1;
 		}
 		else if (DAT_05ab834c)
-			DAT_05ab39ac->FUN_004207c0();
+			g_pSOCRender->FUN_004207c0();
 	}
-	if (DAT_05b3e360)
+	if (MenuBackTex)
 	{
-		delete DAT_05b3e360;
-		DAT_05b3e360 = 0;
+		delete MenuBackTex;
+		MenuBackTex = 0;
 	}
-	if (DAT_05b3e368)
+	if (MenuTipsTex)
 	{
-		FUN_0041c2d0(DAT_05b3e368);
-		delete DAT_05b3e368;
-		DAT_05b3e368 = 0;
+		PopDrawTexture(MenuTipsTex);
+		delete MenuTipsTex;
+		MenuTipsTex = 0;
 	}
-	if (DAT_05b3e36c)
+	if (ButtonTex)
 	{
-		FUN_004b5e70(&DAT_05b3e36c);
-		FUN_0041c2d0(DAT_05b3e36c);
-		delete DAT_05b3e36c;
-		DAT_05b3e36c = 0;
+		FUN_004b5e70(&ButtonTex);
+		PopDrawTexture(ButtonTex);
+		delete ButtonTex;
+		ButtonTex = 0;
 	}
-	if (DAT_05b3e364)
+	if (ExitTipsTex)
 	{
-		FUN_0041c2d0(DAT_05b3e364);
-		delete DAT_05b3e364;
-		DAT_05b3e364 = 0;
+		PopDrawTexture(ExitTipsTex);
+		delete ExitTipsTex;
+		ExitTipsTex = 0;
 	}
-	if (DAT_05b3e370)
+	if (DCTitleTex)
 	{
-		FUN_0041c2d0(DAT_05b3e370);
-		delete DAT_05b3e370;
-		DAT_05b3e370 = 0;
+		PopDrawTexture(DCTitleTex);
+		delete DCTitleTex;
+		DCTitleTex = 0;
 	}
-	if (DAT_05b3e374)
+	if (DCTitleTex1)
 	{
-		FUN_0041c2d0(DAT_05b3e374);
-		delete DAT_05b3e374;
-		DAT_05b3e374 = 0;
+		PopDrawTexture(DCTitleTex1);
+		delete DCTitleTex1;
+		DCTitleTex1 = 0;
 	}
-	if (DAT_05b3e378)
+	if (NewFileTex1)
 	{
-		FUN_0041c2d0(DAT_05b3e378);
-		delete DAT_05b3e378;
-		DAT_05b3e378 = 0;
+		PopDrawTexture(NewFileTex1);
+		delete NewFileTex1;
+		NewFileTex1 = 0;
 	}
-	if (DAT_05b3e37c)
+	if (NewFileTex2)
 	{
-		FUN_0041c2d0(DAT_05b3e37c);
-		delete DAT_05b3e37c;
-		DAT_05b3e37c = 0;
+		PopDrawTexture(NewFileTex2);
+		delete NewFileTex2;
+		NewFileTex2 = 0;
 	}
-	if (DAT_05b3e380)
+	if (NewExitTipTex)
 	{
-		FUN_0041c2d0(DAT_05b3e380);
-		delete DAT_05b3e380;
-		DAT_05b3e380 = 0;
+		PopDrawTexture(NewExitTipTex);
+		delete NewExitTipTex;
+		NewExitTipTex = 0;
 	}
 	njDirectReleaseAll();
-	if (DAT_060ce75c)
+	if (InGameGear)
 		FUN_007f2150();
 	FUN_004adc90();
 }
@@ -260,37 +257,37 @@ void _prolog()
 // FUNCTION: SADX 0x004ac820
 void DialogJimakuInit()
 {
-	if (DAT_05b3e38c == 0)
+	if (jimakubuf == 0)
 	{
-		DAT_05b3e38c = (int)syMalloc(0x40040);
+		jimakubuf = syMalloc(0x40040);
 		DAT_05b3e06c = 0;
-		NH_MSG_Open((struct MSGC *)DAT_05b3dff8, 0x40, 0x190, 0x200, 0x28, 0xd0000030, (char *)DAT_05b3e38c);
-		DAT_05b3e00e = 0;
-		DAT_05b3e010 = 0;
-		DAT_05b3e018 = 0x80000000;
-		DAT_05b3e390 = 1;
+		NH_MSG_Open(&jimakumsgc, 0x40, 0x190, 0x200, 0x28, 0xd0000030, (char *)jimakubuf);
+		jimakumsgc.sx = 0;
+		jimakumsgc.sy = 0;
+		jimakumsgc.bc.color = 0x80000000;
+		jimakucnt = 1;
 	}
 }
 
 // FUNCTION: SADX 0x004ac8a0
 void DialogJimakuEnd()
 {
-	if (DAT_05b3e390 > 0)
+	if (jimakucnt > 0)
 	{
-		DAT_05b3e390 = DAT_05b3e390 - 1;
+		jimakucnt = jimakucnt - 1;
 	}
-	if (DAT_05b3e38c != 0 && DAT_05b3e390 == 0)
+	if (jimakubuf != 0 && jimakucnt == 0)
 	{
-		FUN_004c3310(DAT_05b3dff8);
-		syFree((void *)DAT_05b3e38c);
-		DAT_05b3e38c = 0;
+		NH_MSG_Close(&jimakumsgc);
+		syFree((void *)jimakubuf);
+		jimakubuf = 0;
 	}
 }
 
 // FUNCTION: SADX 0x004ac900
 void DialogJimakuPut(char *str)
 {
-	if (!DAT_05b3e38c)
+	if (!jimakubuf)
 	{
 		return;
 	}
@@ -302,24 +299,24 @@ void DialogJimakuPut(char *str)
 	{
 		return;
 	}
-	DAT_05b3e390 = 2;
+	jimakucnt = 2;
 	if ((char *)DAT_05b3e06c != str)
 	{
-		MSG_Cls((struct MSGC *)&DAT_05b3dff8[0]);
-		MSG_Puts((struct MSGC *)&DAT_05b3dff8[0], str);
-		MSG_LoadTexture((struct MSGC *)&DAT_05b3dff8[0]);
+		MSG_Cls(&jimakumsgc);
+		MSG_Puts(&jimakumsgc, str);
+		MSG_LoadTexture(&jimakumsgc);
 		DAT_05b3e06c = (int)str;
 	}
-	MSG_Disp((struct MSGC *)&DAT_05b3dff8[0]);
+	MSG_Disp(&jimakumsgc);
 }
 
 // FUNCTION: SADX 0x004ac980
 void njUserInit()
 {
 	FUN_004addf0();
-	DAT_05b3e05c = 0;
+	ulGlobalMode = 0;
 	ADX_Init();
-	DAT_05b3e070 = 0;
+	GD_Door_Open = 0;
 	le_load_stagelight();
 }
 
@@ -345,8 +342,8 @@ void Reset()
 	voicevolresume();
 	npSetZCompareMode(1);
 	pdVibMxStop(0);
-	DAT_05b3e388 = 0;
-	DAT_05ccde90 = 0;
+	YesNoDialog = 0;
+	ssEditorStatus = 0;
 	late_execCancel();
 	BGM_RequestClear();
 	Serif_RequestClear();
@@ -363,20 +360,20 @@ void Reset()
 		ReleaseModule(local_8);
 	}
 	l_edit_Init();
-	if (DAT_05cda188 != 0)
+	if (AlertMsgBuf != 0)
 	{
-		syFree(DAT_05cda188);
-		DAT_05cda188 = 0;
+		syFree(AlertMsgBuf);
+		AlertMsgBuf = 0;
 	}
-	if (DAT_05b92e20 != 0)
+	if (pMsgDVD != 0)
 	{
-		syFree(DAT_05b92e20);
-		DAT_05b92e20 = 0;
+		syFree(pMsgDVD);
+		pMsgDVD = 0;
 	}
 	FUN_005b5aa0(-1);
 	FUN_005b5aa0(0xff12);
-	FUN_005b5aa0(&DAT_05b3e0e0);
-	FUN_005b5aa0(&DAT_05b3e0e0);
+	FUN_005b5aa0(fog_table);
+	FUN_005b5aa0(fog_table);
 	___njFogEnable();
 	srand(0xdead0cab);
 }
@@ -384,8 +381,8 @@ void Reset()
 // FUNCTION: SADX 0x004addf0
 void FUN_004addf0()
 {
-	DAT_05b3e060 = 0;
-	DAT_05b3e058 = DAT_05b3e060;
+	ulFrame_s = 0;
+	ulFrame = ulFrame_s;
 	InitSystemTV();
 	FUN_007d21b0(0);
 	dsInitInt(1, 1);

@@ -1,27 +1,23 @@
 #include "decls.h"
-extern void *DAT_06298ca0;
-extern void *DAT_060eea78;
-extern int DAT_05cc3b18;
+extern struct NJS_MOTION **___BIG_MOTIONS;
+extern struct obj **___BIG_OBJECTS;
+extern struct NJS_MODEL *h_list[2];
 void FUN_0050ce80(char *param_1, int param_2, char *param_3);
 long PAdjustHoldingPosition(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
 long PCheckHoldObject(struct taskwk *twp);
 long PCheckColliAngle(struct taskwk *twp, struct motionwk2 *mwp);
 long FUN_0050aa70(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern struct taskwk *DAT_05b42a7c;
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *camera_twp;
+extern struct taskwk *playertwp[8];
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
 long FUN_0050aa70(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern unsigned short DAT_05cd296c;
+extern unsigned short Big_Fish_Flag;
 void CameraReleaseCollisionCamera();
 long FUN_0050aa70(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_06298cac;
-extern int DAT_05cc3fe0;
-extern int DAT_05cc3ff0;
-extern int DAT_05cc4000;
-extern int DAT_05cc4010;
-extern int DAT_05cc4020;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern struct NJS_ACTION **___BIG_ACTIONS;
+extern struct PL_ACTION big_action[];
 
 // FUNCTION: SADX 0x00508980
 void BigDestruct(struct task *tp)
@@ -31,7 +27,7 @@ void BigDestruct(struct task *tp)
 	local_8 = tp->twp;
 	PDestruct(local_8->counter.b[0]);
 	dsStop_id((int)local_8);
-	if ((((DAT_05b9d724 << 8) | (short)DAT_05b9d744) & 0xff00) == 0x1300)
+	if ((((ssStageNumber << 8) | (short)ssActNumber) & 0xff00) == 0x1300)
 	{
 		late_ReleaseTexture(&texlist_big);
 	}
@@ -93,7 +89,7 @@ long BigCheckAtack(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *p
 // FUNCTION: SADX 0x00509a00
 long BigCheckAtack_W(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (BigCheckWater(twp, mwp, pwp) != 0 && (DAT_05b932e8[twp->counter.b[0]].press & action_button) != 0)
+	if (BigCheckWater(twp, mwp, pwp) != 0 && (perG[twp->counter.b[0]].press & action_button) != 0)
 	{
 		pwp->mj.reqaction = 0x42;
 		twp->mode = 0x28;
@@ -287,10 +283,10 @@ void FUN_0050bd30(struct task *param_1)
 		return;
 	}
 	param_1->mwp = local_8;
-	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)DAT_060eea78 + 0x68);
-	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)DAT_060eea78 + 0x6c);
-	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)DAT_060eea78 + 0x70);
-	local_8->ang_aim.x = *(long *)DAT_06298ca0;
+	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)___BIG_OBJECTS + 0x68);
+	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)___BIG_OBJECTS + 0x6c);
+	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)___BIG_OBJECTS + 0x70);
+	local_8->ang_aim.x = *(long *)___BIG_MOTIONS;
 	param_1->dest = PlayerFaceMotionEnd;
 	param_1->exec = PlayerFaceMotionExec;
 }
@@ -298,7 +294,7 @@ void FUN_0050bd30(struct task *param_1)
 // FUNCTION: SADX 0x0050c310
 void BigEarsSwingEnd(struct task *tp)
 {
-	*(int *)((char *)*(void **)((char *)DAT_060eea78 + 0x6c) + 4) = DAT_05cc3b18;
+	___BIG_OBJECTS[27]->model = h_list[1];
 }
 
 // FUNCTION: SADX 0x0050c330
@@ -346,7 +342,7 @@ long ChkFishingThrowNow(struct task *tp)
 	char *local_8g;
 
 	local_cg = tp->twp;
-	local_8g = (char *)DAT_05baf368[0];
+	local_8g = (char *)playertwp[0];
 	if (((*local_8g >= ' ') && (*local_8g <= '%')) || ((*local_8g >= '(') && (*local_8g <= '-')))
 	{
 		return 0;
@@ -373,9 +369,9 @@ void FUN_0050cbf0(struct playerwk *param_1, int param_2, int param_3)
 void bigActMissSet(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
 	CameraReleaseCollisionCamera();
-	DAT_05b42a7c->pos.y = DAT_05baf368[0]->pos.y + 10.0f;
-	DAT_05b42a7c->pos.x = (DAT_05b42a7c->pos.x - DAT_05baf368[0]->pos.x) * 0.009999999776482582 + DAT_05baf368[0]->pos.x;
-	DAT_05b42a7c->pos.z = (DAT_05b42a7c->pos.z - DAT_05baf368[0]->pos.z) * 0.009999999776482582 + DAT_05baf368[0]->pos.z;
+	camera_twp->pos.y = playertwp[0]->pos.y + 10.0f;
+	camera_twp->pos.x = (camera_twp->pos.x - playertwp[0]->pos.x) * 0.009999999776482582 + playertwp[0]->pos.x;
+	camera_twp->pos.z = (camera_twp->pos.z - playertwp[0]->pos.z) * 0.009999999776482582 + playertwp[0]->pos.z;
 	pwp->mj.reqaction = 0x3f;
 	twp->mode = 0x27;
 	dsPlay_oneshot(0x350, 0, 0, 0);
@@ -398,7 +394,7 @@ void BigCameraSetFishingCamera()
 // FUNCTION: SADX 0x0050ce60
 void FUN_0050ce60()
 {
-	if ((DAT_05cd296c & 0x40) != 0)
+	if ((Big_Fish_Flag & 0x40) != 0)
 	{
 		CameraReleaseCollisionCamera();
 	}
@@ -446,9 +442,9 @@ long checkturipoint2()
 // FUNCTION: SADX 0x0050d320
 void _bigmot_init()
 {
-	DAT_05cc3fe0 = *(int *)(DAT_06298cac + 0x10);
-	DAT_05cc3ff0 = *(int *)(DAT_06298cac + 0x10);
-	DAT_05cc4000 = *(int *)(DAT_06298cac + 0x74);
-	DAT_05cc4020 = *(int *)(DAT_06298cac + 0x78);
-	DAT_05cc4010 = DAT_05cc4020;
+	big_action[50].actptr = ___BIG_ACTIONS[4];
+	big_action[51].actptr = ___BIG_ACTIONS[4];
+	big_action[52].actptr = ___BIG_ACTIONS[29];
+	big_action[54].actptr = ___BIG_ACTIONS[30];
+	big_action[53].actptr = big_action[54].actptr;
 }

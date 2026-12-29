@@ -68,8 +68,7 @@ extern int DAT_05b42400;
 struct _GUID DAT_05b42404;
 // GLOBAL: SADX 0x025adbd8
 struct _GUID DAT_025adbd8 = {0x01010101, 0x0101, 0x0101, {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01}};
-// GLOBAL: SADX 0x05ad9654
-struct _GUID DAT_05ad9654;
+extern struct _GUID DAT_05ad9654;
 // GLOBAL: SADX 0x05b40a4c
 struct _GUID DAT_05b40a4c;
 // GLOBAL: SADX 0x025adbf8
@@ -77,8 +76,7 @@ struct _GUID DAT_025adbf8 = {0x11111111, 0x1111, 0x1111, {0x11, 0x11, 0x11, 0x11
 extern unsigned char DAT_025addd8;
 extern unsigned char DAT_05b423fc;
 extern char DAT_025adde0[0x20e][0x12c];
-extern char *DAT_0629948c;
-extern char *DAT_06299490;
+extern struct FUN_0040edc0_2 DAT_0629948c;
 
 // FUNCTION: SADX 0x004b1a40
 int FUN_004b1a40(int *param_1, int param_2)
@@ -117,7 +115,7 @@ FUN_004b2330_0::FUN_004b2330_0()
 
 // DIFF: code: the allocation temporaries use different stack offsets and the inner vector call resolves to a different specialization.
 // FUNCTION: SADX 0x004b23e0
-void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned int param_3, const char *param_4, int param_5)
+void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned long param_3, const char *param_4, int param_5)
 {
 	Magic::RenderCore::Texture **local_c = param_1;
 	std::string local_30(param_4);
@@ -141,11 +139,11 @@ void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned 
 			local_dc->field_0x114->Load(param_2, 1, param_3, 2, 1, 0);
 			local_dc->field_0x118 = new Magic::RenderCore::Texture;
 			local_dc->field_0x118->Load(param_2, 1, param_3, 2, 1, 0);
-			for (local_a0 = 0; FUN_0040efd0(), local_a0 < (unsigned int)((DAT_06299490 - DAT_0629948c) / 0x94); local_a0++)
+			for (local_a0 = 0; FUN_0040efd0(), local_a0 < DAT_0629948c.field_0x0.size(); local_a0++)
 			{
 				local_9c = new FUN_004b6590_0;
 				FUN_0040efd0();
-				local_9c->field_0x0 = *(GUID *)(DAT_0629948c + local_a0 * 0x94);
+				local_9c->field_0x0 = DAT_0629948c.field_0x0[local_a0].field_0x0;
 				local_9c->field_0x10 = new Magic::RenderCore::Texture;
 				local_9c->field_0x10->Load(param_2, 1, param_3, 2, 1, 0);
 				local_dc->field_0x11c.push_back(local_9c);
@@ -203,105 +201,105 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 							case 0:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_50g = local_40.FUN_009225a0();
-									int local_54 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_50g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_50g = local_40.GetLockedTexture();
+									int local_54 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_50g->GetFormat()), 8);
 
-									FUN_004b2740(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_50g->FUN_00922870(), local_50g->FUN_00922850(), local_40.FUN_009225b0(), local_54);
+									FUN_004b2740(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_50g->GetWidth(), local_50g->GetHeight(), local_40.GetPitch(), local_54);
 								}
 								break;
 							case 1:
 							{
-								Magic::RenderCore::Texture *local_58g = local_40.FUN_009225a0();
-								int local_5c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_58g->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_58g = local_40.GetLockedTexture();
+								int local_5c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_58g->GetFormat()), 8);
 
-								FUN_004b2e50(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x120, local_58g->FUN_00922870(), local_58g->FUN_00922850(), local_40.FUN_009225b0(), local_5c);
+								FUN_004b2e50(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x120, local_58g->GetWidth(), local_58g->GetHeight(), local_40.GetPitch(), local_5c);
 								break;
 							}
 							case 2:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_60g = local_40.FUN_009225a0();
-									int local_64 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_60g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_60g = local_40.GetLockedTexture();
+									int local_64 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_60g->GetFormat()), 8);
 
-									FUN_004b2cd0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_60g->FUN_00922870(), local_60g->FUN_00922850(), local_40.FUN_009225b0(), local_64);
+									FUN_004b2cd0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_60g->GetWidth(), local_60g->GetHeight(), local_40.GetPitch(), local_64);
 								}
 								break;
 							case 3:
 							{
-								Magic::RenderCore::Texture *local_68g = local_40.FUN_009225a0();
-								int local_6c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_68g->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_68g = local_40.GetLockedTexture();
+								int local_6c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_68g->GetFormat()), 8);
 
-								FUN_004b2f10(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x120, local_68g->FUN_00922870(), local_68g->FUN_00922850(), local_40.FUN_009225b0(), local_6c);
+								FUN_004b2f10(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x120, local_68g->GetWidth(), local_68g->GetHeight(), local_40.GetPitch(), local_6c);
 								break;
 							}
 							case 4:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_70g = local_40.FUN_009225a0();
-									int local_74 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_70g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_70g = local_40.GetLockedTexture();
+									int local_74 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_70g->GetFormat()), 8);
 
-									FUN_004b3060(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_70g->FUN_00922870(), local_70g->FUN_00922850(), local_40.FUN_009225b0(), local_74);
+									FUN_004b3060(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_70g->GetWidth(), local_70g->GetHeight(), local_40.GetPitch(), local_74);
 								}
 								break;
 							case 5:
 							{
-								Magic::RenderCore::Texture *local_78g = local_40.FUN_009225a0();
-								int local_7c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_78g->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_78g = local_40.GetLockedTexture();
+								int local_7c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_78g->GetFormat()), 8);
 
-								FUN_004b3260(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x124, local_48->field_0x128, local_78g->FUN_00922870(), local_78g->FUN_00922850(), local_40.FUN_009225b0(), local_7c);
+								FUN_004b3260(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x124, local_48->field_0x128, local_78g->GetWidth(), local_78g->GetHeight(), local_40.GetPitch(), local_7c);
 								break;
 							}
 							case 6:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_80g = local_40.FUN_009225a0();
-									int local_84 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_80g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_80g = local_40.GetLockedTexture();
+									int local_84 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_80g->GetFormat()), 8);
 
-									FUN_004b3590(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_80g->FUN_00922870(), local_80g->FUN_00922850(), local_40.FUN_009225b0(), local_84);
+									FUN_004b3590(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_80g->GetWidth(), local_80g->GetHeight(), local_40.GetPitch(), local_84);
 								}
 								break;
 							case 7:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_88q = local_40.FUN_009225a0();
-									int local_8c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_88q->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_88q = local_40.GetLockedTexture();
+									int local_8c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_88q->GetFormat()), 8);
 
-									FUN_004b3390(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_88q->FUN_00922870(), local_88q->FUN_00922850(), local_40.FUN_009225b0(), local_8c);
+									FUN_004b3390(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_88q->GetWidth(), local_88q->GetHeight(), local_40.GetPitch(), local_8c);
 								}
 								break;
 							case 8:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_90 = local_40.FUN_009225a0();
-									int local_94g = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_90->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_90 = local_40.GetLockedTexture();
+									int local_94g = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_90->GetFormat()), 8);
 
-									FUN_004b28d0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_90->FUN_00922870(), local_90->FUN_00922850(), local_40.FUN_009225b0(), local_94g, 0, 0);
+									FUN_004b28d0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_90->GetWidth(), local_90->GetHeight(), local_40.GetPitch(), local_94g, 0, 0);
 								}
 								break;
 							case 9:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_98 = local_40.FUN_009225a0();
-									int local_9c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_98->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_98 = local_40.GetLockedTexture();
+									int local_9c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_98->GetFormat()), 8);
 
-									FUN_004b2ab0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_98->FUN_00922870(), local_98->FUN_00922850(), local_40.FUN_009225b0(), local_9c);
+									FUN_004b2ab0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_98->GetWidth(), local_98->GetHeight(), local_40.GetPitch(), local_9c);
 								}
 								break;
 							case 10:
 							{
-								Magic::RenderCore::Texture *local_a0k = local_40.FUN_009225a0();
-								int local_a4 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_a0k->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_a0k = local_40.GetLockedTexture();
+								int local_a4 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_a0k->GetFormat()), 8);
 
-								FUN_004b3260(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x124, local_48->field_0x128, local_a0k->FUN_00922870(), local_a0k->FUN_00922850(), local_40.FUN_009225b0(), local_a4);
+								FUN_004b3260(&local_40, local_48->field_0x10c, local_48->field_0x110, local_48->field_0x118, local_48->field_0x11c, local_48->field_0x124, local_48->field_0x128, local_a0k->GetWidth(), local_a0k->GetHeight(), local_40.GetPitch(), local_a4);
 								break;
 							}
 							case 11:
 								if (local_4c->field_0x10)
 								{
-									Magic::RenderCore::Texture *local_a8g = local_40.FUN_009225a0();
-									int local_ac = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_a8g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_a8g = local_40.GetLockedTexture();
+									int local_ac = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_a8g->GetFormat()), 8);
 
-									FUN_004b3710(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_a8g->FUN_00922870(), local_a8g->FUN_00922850(), local_40.FUN_009225b0(), local_ac);
+									FUN_004b3710(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_a8g->GetWidth(), local_a8g->GetHeight(), local_40.GetPitch(), local_ac);
 								}
 								break;
 							}
@@ -332,105 +330,105 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 							case 0:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_ccg = local_bc.FUN_009225a0();
-									int local_d0 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_ccg->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_ccg = local_bc.GetLockedTexture();
+									int local_d0 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_ccg->GetFormat()), 8);
 
-									FUN_004b2740(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_ccg->FUN_00922870(), local_ccg->FUN_00922850(), local_bc.FUN_009225b0(), local_d0);
+									FUN_004b2740(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_ccg->GetWidth(), local_ccg->GetHeight(), local_bc.GetPitch(), local_d0);
 								}
 								break;
 							case 1:
 							{
-								Magic::RenderCore::Texture *local_d4j = local_bc.FUN_009225a0();
-								int local_d8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_d4j->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_d4j = local_bc.GetLockedTexture();
+								int local_d8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_d4j->GetFormat()), 8);
 
-								FUN_004b2e50(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x120, local_d4j->FUN_00922870(), local_d4j->FUN_00922850(), local_bc.FUN_009225b0(), local_d8);
+								FUN_004b2e50(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x120, local_d4j->GetWidth(), local_d4j->GetHeight(), local_bc.GetPitch(), local_d8);
 								break;
 							}
 							case 2:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_dc = local_bc.FUN_009225a0();
-									int local_e0 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_dc->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_dc = local_bc.GetLockedTexture();
+									int local_e0 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_dc->GetFormat()), 8);
 
-									FUN_004b2cd0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_dc->FUN_00922870(), local_dc->FUN_00922850(), local_bc.FUN_009225b0(), local_e0);
+									FUN_004b2cd0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_dc->GetWidth(), local_dc->GetHeight(), local_bc.GetPitch(), local_e0);
 								}
 								break;
 							case 3:
 							{
-								Magic::RenderCore::Texture *local_e4i = local_bc.FUN_009225a0();
-								int local_e8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_e4i->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_e4i = local_bc.GetLockedTexture();
+								int local_e8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_e4i->GetFormat()), 8);
 
-								FUN_004b2f10(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x120, local_e4i->FUN_00922870(), local_e4i->FUN_00922850(), local_bc.FUN_009225b0(), local_e8);
+								FUN_004b2f10(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x120, local_e4i->GetWidth(), local_e4i->GetHeight(), local_bc.GetPitch(), local_e8);
 								break;
 							}
 							case 4:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_ec = local_bc.FUN_009225a0();
-									int local_f0h = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_ec->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_ec = local_bc.GetLockedTexture();
+									int local_f0h = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_ec->GetFormat()), 8);
 
-									FUN_004b3060(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_ec->FUN_00922870(), local_ec->FUN_00922850(), local_bc.FUN_009225b0(), local_f0h);
+									FUN_004b3060(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_ec->GetWidth(), local_ec->GetHeight(), local_bc.GetPitch(), local_f0h);
 								}
 								break;
 							case 5:
 							{
-								Magic::RenderCore::Texture *local_f4o = local_bc.FUN_009225a0();
-								int local_f8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_f4o->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_f4o = local_bc.GetLockedTexture();
+								int local_f8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_f4o->GetFormat()), 8);
 
-								FUN_004b3260(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x124, local_c4->field_0x128, local_f4o->FUN_00922870(), local_f4o->FUN_00922850(), local_bc.FUN_009225b0(), local_f8);
+								FUN_004b3260(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x124, local_c4->field_0x128, local_f4o->GetWidth(), local_f4o->GetHeight(), local_bc.GetPitch(), local_f8);
 								break;
 							}
 							case 6:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_fcu = local_bc.FUN_009225a0();
-									int local_100 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_fcu->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_fcu = local_bc.GetLockedTexture();
+									int local_100 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_fcu->GetFormat()), 8);
 
-									FUN_004b3590(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_fcu->FUN_00922870(), local_fcu->FUN_00922850(), local_bc.FUN_009225b0(), local_100);
+									FUN_004b3590(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_fcu->GetWidth(), local_fcu->GetHeight(), local_bc.GetPitch(), local_100);
 								}
 								break;
 							case 7:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_104 = local_bc.FUN_009225a0();
-									int local_108 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_104->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_104 = local_bc.GetLockedTexture();
+									int local_108 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_104->GetFormat()), 8);
 
-									FUN_004b3390(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_104->FUN_00922870(), local_104->FUN_00922850(), local_bc.FUN_009225b0(), local_108);
+									FUN_004b3390(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_104->GetWidth(), local_104->GetHeight(), local_bc.GetPitch(), local_108);
 								}
 								break;
 							case 8:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_10c = local_bc.FUN_009225a0();
-									int local_110 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_10c->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_10c = local_bc.GetLockedTexture();
+									int local_110 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_10c->GetFormat()), 8);
 
-									FUN_004b28d0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_10c->FUN_00922870(), local_10c->FUN_00922850(), local_bc.FUN_009225b0(), local_110, 0, 0);
+									FUN_004b28d0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_10c->GetWidth(), local_10c->GetHeight(), local_bc.GetPitch(), local_110, 0, 0);
 								}
 								break;
 							case 9:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_114x = local_bc.FUN_009225a0();
-									int local_118 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_114x->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_114x = local_bc.GetLockedTexture();
+									int local_118 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_114x->GetFormat()), 8);
 
-									FUN_004b2ab0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_114x->FUN_00922870(), local_114x->FUN_00922850(), local_bc.FUN_009225b0(), local_118);
+									FUN_004b2ab0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_114x->GetWidth(), local_114x->GetHeight(), local_bc.GetPitch(), local_118);
 								}
 								break;
 							case 10:
 							{
-								Magic::RenderCore::Texture *local_11cg = local_bc.FUN_009225a0();
-								int local_120 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_11cg->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_11cg = local_bc.GetLockedTexture();
+								int local_120 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_11cg->GetFormat()), 8);
 
-								FUN_004b3260(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x124, local_c4->field_0x128, local_11cg->FUN_00922870(), local_11cg->FUN_00922850(), local_bc.FUN_009225b0(), local_120);
+								FUN_004b3260(&local_bc, local_c4->field_0x10c, local_c4->field_0x110, local_c4->field_0x118, local_c4->field_0x11c, local_c4->field_0x124, local_c4->field_0x128, local_11cg->GetWidth(), local_11cg->GetHeight(), local_bc.GetPitch(), local_120);
 								break;
 							}
 							case 11:
 								if (local_c8->field_0x18)
 								{
-									Magic::RenderCore::Texture *local_124g = local_bc.FUN_009225a0();
-									int local_128 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_124g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_124g = local_bc.GetLockedTexture();
+									int local_128 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_124g->GetFormat()), 8);
 
-									FUN_004b3710(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_124g->FUN_00922870(), local_124g->FUN_00922850(), local_bc.FUN_009225b0(), local_128);
+									FUN_004b3710(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_124g->GetWidth(), local_124g->GetHeight(), local_bc.GetPitch(), local_128);
 								}
 								break;
 							}
@@ -465,19 +463,19 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_14c != -1)
 								{
-									Magic::RenderCore::Texture *local_150l = local_13c.FUN_009225a0();
-									int local_154 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_150l->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_150l = local_13c.GetLockedTexture();
+									int local_154 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_150l->GetFormat()), 8);
 
-									FUN_004b2740(&local_13c, local_148->field_0x20[local_14c].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_150l->FUN_00922870(), local_150l->FUN_00922850(), local_13c.FUN_009225b0(), local_154);
+									FUN_004b2740(&local_13c, local_148->field_0x20[local_14c].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_150l->GetWidth(), local_150l->GetHeight(), local_13c.GetPitch(), local_154);
 								}
 								break;
 							}
 							case 1:
 							{
-								Magic::RenderCore::Texture *local_158 = local_13c.FUN_009225a0();
-								int local_15c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_158->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_158 = local_13c.GetLockedTexture();
+								int local_15c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_158->GetFormat()), 8);
 
-								FUN_004b2e50(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x120, local_158->FUN_00922870(), local_158->FUN_00922850(), local_13c.FUN_009225b0(), local_15c);
+								FUN_004b2e50(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x120, local_158->GetWidth(), local_158->GetHeight(), local_13c.GetPitch(), local_15c);
 								break;
 							}
 							case 2:
@@ -486,19 +484,19 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_160 != -1)
 								{
-									Magic::RenderCore::Texture *local_164 = local_13c.FUN_009225a0();
-									int local_168 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_164->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_164 = local_13c.GetLockedTexture();
+									int local_168 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_164->GetFormat()), 8);
 
-									FUN_004b2cd0(&local_13c, local_148->field_0x20[local_160].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_164->FUN_00922870(), local_164->FUN_00922850(), local_13c.FUN_009225b0(), local_168);
+									FUN_004b2cd0(&local_13c, local_148->field_0x20[local_160].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_164->GetWidth(), local_164->GetHeight(), local_13c.GetPitch(), local_168);
 								}
 								break;
 							}
 							case 3:
 							{
-								Magic::RenderCore::Texture *local_16c = local_13c.FUN_009225a0();
-								int local_170g = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_16c->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_16c = local_13c.GetLockedTexture();
+								int local_170g = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_16c->GetFormat()), 8);
 
-								FUN_004b2f10(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x120, local_16c->FUN_00922870(), local_16c->FUN_00922850(), local_13c.FUN_009225b0(), local_170g);
+								FUN_004b2f10(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x120, local_16c->GetWidth(), local_16c->GetHeight(), local_13c.GetPitch(), local_170g);
 								break;
 							}
 							case 4:
@@ -507,19 +505,19 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_174 != -1)
 								{
-									Magic::RenderCore::Texture *local_178t = local_13c.FUN_009225a0();
-									int local_17c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_178t->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_178t = local_13c.GetLockedTexture();
+									int local_17c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_178t->GetFormat()), 8);
 
-									FUN_004b3060(&local_13c, local_148->field_0x20[local_174].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_178t->FUN_00922870(), local_178t->FUN_00922850(), local_13c.FUN_009225b0(), local_17c);
+									FUN_004b3060(&local_13c, local_148->field_0x20[local_174].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_178t->GetWidth(), local_178t->GetHeight(), local_13c.GetPitch(), local_17c);
 								}
 								break;
 							}
 							case 5:
 							{
-								Magic::RenderCore::Texture *local_180h = local_13c.FUN_009225a0();
-								int local_184 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_180h->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_180h = local_13c.GetLockedTexture();
+								int local_184 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_180h->GetFormat()), 8);
 
-								FUN_004b3260(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x124, local_144->field_0x128, local_180h->FUN_00922870(), local_180h->FUN_00922850(), local_13c.FUN_009225b0(), local_184);
+								FUN_004b3260(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x124, local_144->field_0x128, local_180h->GetWidth(), local_180h->GetHeight(), local_13c.GetPitch(), local_184);
 								break;
 							}
 							case 6:
@@ -528,10 +526,10 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_188 != -1)
 								{
-									Magic::RenderCore::Texture *local_18c = local_13c.FUN_009225a0();
-									int local_190 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_18c->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_18c = local_13c.GetLockedTexture();
+									int local_190 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_18c->GetFormat()), 8);
 
-									FUN_004b3590(&local_13c, local_148->field_0x20[local_188].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_18c->FUN_00922870(), local_18c->FUN_00922850(), local_13c.FUN_009225b0(), local_190);
+									FUN_004b3590(&local_13c, local_148->field_0x20[local_188].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_18c->GetWidth(), local_18c->GetHeight(), local_13c.GetPitch(), local_190);
 								}
 								break;
 							}
@@ -541,10 +539,10 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_194 != -1)
 								{
-									Magic::RenderCore::Texture *local_198i = local_13c.FUN_009225a0();
-									int local_19c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_198i->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_198i = local_13c.GetLockedTexture();
+									int local_19c = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_198i->GetFormat()), 8);
 
-									FUN_004b3390(&local_13c, local_148->field_0x20[local_194].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_198i->FUN_00922870(), local_198i->FUN_00922850(), local_13c.FUN_009225b0(), local_19c);
+									FUN_004b3390(&local_13c, local_148->field_0x20[local_194].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_198i->GetWidth(), local_198i->GetHeight(), local_13c.GetPitch(), local_19c);
 								}
 								break;
 							}
@@ -554,10 +552,10 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_1a0 != -1)
 								{
-									Magic::RenderCore::Texture *local_1a4 = local_13c.FUN_009225a0();
-									int local_1a8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1a4->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_1a4 = local_13c.GetLockedTexture();
+									int local_1a8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1a4->GetFormat()), 8);
 
-									FUN_004b28d0(&local_13c, local_148->field_0x20[local_1a0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1a4->FUN_00922870(), local_1a4->FUN_00922850(), local_13c.FUN_009225b0(), local_1a8, 0, 0);
+									FUN_004b28d0(&local_13c, local_148->field_0x20[local_1a0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1a4->GetWidth(), local_1a4->GetHeight(), local_13c.GetPitch(), local_1a8, 0, 0);
 								}
 								break;
 							}
@@ -567,19 +565,19 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_1ac != -1)
 								{
-									Magic::RenderCore::Texture *local_1b0g = local_13c.FUN_009225a0();
-									int local_1b4 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1b0g->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_1b0g = local_13c.GetLockedTexture();
+									int local_1b4 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1b0g->GetFormat()), 8);
 
-									FUN_004b2ab0(&local_13c, local_148->field_0x20[local_1ac].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1b0g->FUN_00922870(), local_1b0g->FUN_00922850(), local_13c.FUN_009225b0(), local_1b4);
+									FUN_004b2ab0(&local_13c, local_148->field_0x20[local_1ac].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1b0g->GetWidth(), local_1b0g->GetHeight(), local_13c.GetPitch(), local_1b4);
 								}
 								break;
 							}
 							case 10:
 							{
-								Magic::RenderCore::Texture *local_1b8j = local_13c.FUN_009225a0();
-								int local_1bcg = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1b8j->FUN_009227f0()), 8);
+								Magic::RenderCore::Texture *local_1b8j = local_13c.GetLockedTexture();
+								int local_1bcg = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1b8j->GetFormat()), 8);
 
-								FUN_004b3260(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x124, local_144->field_0x128, local_1b8j->FUN_00922870(), local_1b8j->FUN_00922850(), local_13c.FUN_009225b0(), local_1bcg);
+								FUN_004b3260(&local_13c, local_144->field_0x10c, local_144->field_0x110, local_144->field_0x118, local_144->field_0x11c, local_144->field_0x124, local_144->field_0x128, local_1b8j->GetWidth(), local_1b8j->GetHeight(), local_13c.GetPitch(), local_1bcg);
 								break;
 							}
 							case 11:
@@ -588,10 +586,10 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 								if (param_1->field_0x11c[local_12c]->field_0x10 && local_1c0 != -1)
 								{
-									Magic::RenderCore::Texture *local_1c4 = local_13c.FUN_009225a0();
-									int local_1c8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1c4->FUN_009227f0()), 8);
+									Magic::RenderCore::Texture *local_1c4 = local_13c.GetLockedTexture();
+									int local_1c8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1c4->GetFormat()), 8);
 
-									FUN_004b3710(&local_13c, local_148->field_0x20[local_1c0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1c4->FUN_00922870(), local_1c4->FUN_00922850(), local_13c.FUN_009225b0(), local_1c8);
+									FUN_004b3710(&local_13c, local_148->field_0x20[local_1c0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1c4->GetWidth(), local_1c4->GetHeight(), local_13c.GetPitch(), local_1c8);
 								}
 								break;
 							}
@@ -605,7 +603,6 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 	}
 }
 
-// DIFF: code: the original puts the stack slot of the size test before the two element locals; the source that gives this order is unknown.
 // FUNCTION: SADX 0x004b5ad0
 void FUN_004b5ad0(void)
 {
@@ -640,9 +637,7 @@ void FUN_004b5ad0(void)
 				local_10hk = DAT_05b422dc[local_ci];
 				for (local_14k = 0; local_14k < local_10hk->field_0x11c.size(); local_14k++)
 				{
-					FUN_004b6590_0 **local_30 = &local_10hk->field_0x11c[local_14k];
-					FUN_004b6590_0 *local_34g = *local_30;
-					if (local_34g->field_0x0 == DAT_05ad9654)
+					if (local_10hk->field_0x11c[local_14k]->field_0x0 == DAT_05ad9654)
 					{
 						local_8gk = local_14k;
 					}
@@ -721,19 +716,19 @@ void FUN_004b5e70(Magic::RenderCore::Texture **param_1)
 			*local_14->field_0x108 = local_14->field_0x10c;
 			if (local_14->field_0x114 != 0)
 			{
-				(local_14->field_0x114)->FUN_00922750();
+				(local_14->field_0x114)->Unload();
 				delete local_14->field_0x114;
 				local_14->field_0x114 = 0;
 			}
 			if (local_14->field_0x118 != 0)
 			{
-				(local_14->field_0x118)->FUN_00922750();
+				(local_14->field_0x118)->Unload();
 				delete local_14->field_0x118;
 				local_14->field_0x118 = 0;
 			}
 			if (local_14->field_0x110 != 0)
 			{
-				(local_14->field_0x110)->FUN_00922750();
+				(local_14->field_0x110)->Unload();
 				delete local_14->field_0x110;
 				local_14->field_0x110 = 0;
 			}
@@ -742,7 +737,7 @@ void FUN_004b5e70(Magic::RenderCore::Texture **param_1)
 				local_1c = local_14->field_0x11c[local_18i];
 				if (local_1c->field_0x10 != 0)
 				{
-					(local_1c->field_0x10)->FUN_00922750();
+					(local_1c->field_0x10)->Unload();
 					delete local_1c->field_0x10;
 					local_1c->field_0x10 = 0;
 				}

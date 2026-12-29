@@ -5,7 +5,7 @@ void FUN_005d3b80(struct task *param_1);
 extern struct NJS_TEXLIST texlist_e102_beam;
 struct task;
 struct taskwk;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_ARGB DAT_02671d74;
 
 // STUB: SADX 0x005d2d60
@@ -20,7 +20,7 @@ void E102BeamDisplay(struct task *tp)
 	struct taskwk *local_8g;
 	int local_cg;
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -74,7 +74,7 @@ void E102BeamAtoDisplay(struct task *tp)
 	struct obj *local_10;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -108,12 +108,12 @@ void E102BeamAtoDisplay(struct task *tp)
 	___njSetTexture(&texlist_e102_beam);
 	if (local_8g->smode != 0)
 	{
-		local_cj = (struct obj *)*(void **)((char *)DAT_06276b18 + 0x18);
+		local_cj = (struct obj *)*(void **)((char *)___E102_OBJECTS + 0x18);
 		late_DrawObject(local_cj, 4);
 	}
 	else
 	{
-		local_10 = (struct obj *)*(void **)((char *)DAT_06276b18 + 0x18);
+		local_10 = (struct obj *)*(void **)((char *)___E102_OBJECTS + 0x18);
 		late_DrawObject(local_10, 4);
 	}
 	njPopMatrix(1);
@@ -144,11 +144,11 @@ void E102FireEffect(struct task *tp, struct playerwk *pwp, struct E102WK *ewk)
 }
 
 // FUNCTION: SADX 0x005d3b00
-void FUN_005d3b00(struct task *param_1)
+void E102BeamFlash(struct task *tp)
 {
 	struct taskwk *local_8;
 
-	local_8 = param_1->twp;
+	local_8 = tp->twp;
 	switch (local_8->mode)
 	{
 		case 0:
@@ -158,11 +158,11 @@ void FUN_005d3b00(struct task *param_1)
 			local_8->counter.f -= 0.5;
 			if (local_8->counter.f <= 0.0)
 			{
-				DestroyTask(param_1);
+				DestroyTask(tp);
 				return;
 			}
 	}
-	FUN_005d3b80(param_1);
+	FUN_005d3b80(tp);
 }
 
 // FUNCTION: SADX 0x005d3b80
@@ -171,7 +171,7 @@ void FUN_005d3b80(struct task *param_1)
 	struct taskwk *local_8g;
 	int local_cg;
 	local_8g = param_1->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

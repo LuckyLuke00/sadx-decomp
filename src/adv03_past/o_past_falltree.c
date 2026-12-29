@@ -1,13 +1,13 @@
 #include "decls.h"
-extern struct obj *DAT_060eeaa4;
-extern struct NJS_ACTION *DAT_060eea54;
+extern struct obj **___ADV03_OBJECTS;
+extern struct NJS_ACTION **___ADV03_ACTIONS;
 
 // FUNCTION: SADX 0x006c0de0
 void DisplayTree(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -20,11 +20,11 @@ void DisplayTree(struct task *tp)
 	}
 	if (var1->value.f <= 0.01f)
 	{
-		late_DrawObjectClipEx(DAT_060eeaa4->child, 1, 1.0f);
+		late_DrawObjectClipEx(___ADV03_OBJECTS[11], 1, 1.0f);
 	}
 	else
 	{
-		late_ActionClipEx((struct NJS_ACTION *)(*(struct obj **)((char *)DAT_060eea54 + 0x20)), var1->value.f, 1, 1.0f);
+		late_ActionClipEx((struct NJS_ACTION *)(*(struct obj **)((char *)___ADV03_ACTIONS + 0x20)), var1->value.f, 1, 1.0f);
 	}
 	njPopMatrix(1);
 }

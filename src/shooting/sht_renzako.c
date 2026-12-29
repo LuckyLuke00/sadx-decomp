@@ -5,7 +5,7 @@ extern struct NJS_ACTION action_stene_s_renzako[1];
 void RenzakoDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		if (StageEventCheck() == 0)
 		{

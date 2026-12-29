@@ -1,12 +1,12 @@
 #include "decls.h"
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 
 // FUNCTION: SADX 0x0067da10
 void njUnitTransPortion(int m)
 {
 	if (m == 0)
 	{
-		m = DAT_0629c518;
+		m = _nj_current_matrix_ptr_;
 	}
 	*(float *)((char *)m + 0x30) = 0.0f;
 	*(float *)((char *)m + 0x34) = 0.0f;

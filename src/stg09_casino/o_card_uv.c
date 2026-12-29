@@ -5,7 +5,7 @@ static struct TEXUVINFO2 texuv2info[7];
 
 static void Normal(struct task *tp);
 static void Exit(struct task *tp);
-extern short DAT_060dc444;
+extern short NowTimer;
 static void Disp(struct task *tp);
 
 // FUNCTION: SADX 0x0087fde0
@@ -27,7 +27,7 @@ static void Normal(struct task *tp)
 // FUNCTION: SADX 0x0087ffb0
 void ObjectCardUV(struct task *tp)
 {
-	DAT_060dc444 = 0;
+	NowTimer = 0;
 	ObjCasino_InitTexUvInfo2((struct TEXUVINFO2 *)&texuv2info, 7);
 	tp->exec = Normal;
 	tp->disp = Disp;

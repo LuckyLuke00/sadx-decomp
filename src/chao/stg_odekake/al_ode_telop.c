@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_05b33104;
+extern struct task *gspTask;
 void FreeTask(struct task *tp);
 
 // STUB: SADX 0x00481920
@@ -10,13 +10,13 @@ void AL_OdeTelopCreate()
 // FUNCTION: SADX 0x00481a10
 void AL_OdeTelopDelete()
 {
-	FreeTask(DAT_05b33104);
+	FreeTask(gspTask);
 }
 
 // FUNCTION: SADX 0x00481a20
 void AL_OdeTelopClear()
 {
-	AlMsgTelopClear((struct SAlMsgTelop *)DAT_05b33104->awp->work.ptr[0]);
+	AlMsgTelopClear((struct SAlMsgTelop *)gspTask->awp->work.ptr[0]);
 }
 
 // STUB: SADX 0x00481a40

@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
-extern char DAT_05edc45c[1];
+extern struct taskwk *playertwp[8];
+extern struct amyhndlstr amyhndlstatus;
 
 // STUB: SADX 0x005d55f0
 long AmyHndlGetHandleAngle(long *ang)
@@ -19,7 +19,7 @@ int FUN_005d5740()
 {
 	int local_8;
 
-	local_8 = (int)DAT_05baf368[0];
+	local_8 = (int)playertwp[0];
 	if (local_8 == 0 || GetPlayerNumber() != 5)
 		return 0;
 	return local_8;
@@ -28,5 +28,5 @@ int FUN_005d5740()
 // FUNCTION: SADX 0x005d5770
 struct amyhndlstr *AmyHndlGetInfoStrP()
 {
-	return (struct amyhndlstr *)DAT_05edc45c;
+	return &amyhndlstatus;
 }

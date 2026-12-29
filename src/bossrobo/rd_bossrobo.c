@@ -1,9 +1,9 @@
 #include "decls.h"
-extern struct NJS_POINT2 DAT_05b3e050;
-extern struct NJS_POINT2 DAT_05b3e080;
-extern struct taskwk *DAT_05b42a7c;
-extern struct obj object_ecsc_s_sora_hare_robo;
-extern int DAT_05b9d838;
+extern struct ___stcClip gClipMap;
+extern struct ___stcClip gClipSky;
+extern struct taskwk *camera_twp;
+extern struct obj object_ecsc_s_sora_hare_robo[];
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_b_robo_bg;
 
 // FUNCTION: SADX 0x006d6660
@@ -15,9 +15,9 @@ void BgDestructor(struct task *tp)
 // FUNCTION: SADX 0x006d6670
 void DisplayFineSky(struct taskwk *twp)
 {
-	if (!DAT_05b9d838)
+	if (!loop_count)
 	{
-		FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+		FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 		SaveControl3D();
 		SaveConstantAttr();
 		OffControl3D(0x40);
@@ -27,13 +27,13 @@ void DisplayFineSky(struct taskwk *twp)
 		___njSetTexture(&texlist_b_robo_bg);
 		SetMaterial(0, 0.8f, 0.8f, 0.8f);
 		njPushMatrix(0);
-		FUN_0067d830(0, DAT_05b42a7c->pos.x, 0, DAT_05b42a7c->pos.z);
-		ds_DrawObjectClip(&object_ecsc_s_sora_hare_robo, 1.0f);
+		FUN_0067d830(0, camera_twp->pos.x, 0, camera_twp->pos.z);
+		ds_DrawObjectClip(object_ecsc_s_sora_hare_robo, 1.0f);
 		njPopMatrix(1);
 		___njFogEnable();
 		LoadConstantAttr();
 		LoadControl3D();
-		FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
+		FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
 	}
 	ResetMaterial();
 }

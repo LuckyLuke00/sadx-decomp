@@ -1,24 +1,24 @@
 #include "decls.h"
-extern struct DAT_05b35c40 *DAT_05b35c40;
+extern struct task *pWhiteTask;
 
 // FUNCTION: SADX 0x00489870
 void AlrWhite_In(int nCount)
 {
-	struct DAT_05b35c40 *var1;
-	struct DAT_05b35c40 *var2;
+	struct task *var1;
+	struct taskwk *var2;
 
-	var1 = DAT_05b35c40;
+	var1 = pWhiteTask;
 	if (var1 != 0)
 	{
-		var2 = *(struct DAT_05b35c40 **)((char *)var1 + 0x20);
-		*(char *)var2 = 1;
+		var2 = var1->twp;
+		var2->mode = 1;
 		if (nCount > 0)
 		{
-			*(float *)((char *)var2 + 0x30) = -*(float *)((char *)var2 + 0x2c) / (float)nCount;
+			var2->scl.y = -var2->scl.x / (float)nCount;
 		}
 		else
 		{
-			*(float *)((char *)var2 + 0x30) = -*(float *)((char *)var2 + 0x2c);
+			var2->scl.y = -var2->scl.x;
 		}
 	}
 }
@@ -26,22 +26,22 @@ void AlrWhite_In(int nCount)
 // FUNCTION: SADX 0x004898a0
 void AlrWhite_Out(int nCount)
 {
-	struct DAT_05b35c40 *var1;
-	struct DAT_05b35c40 *var2;
+	struct task *var1;
+	struct taskwk *var2;
 
-	var1 = DAT_05b35c40;
+	var1 = pWhiteTask;
 	if (var1 != 0)
 	{
-		var2 = *(struct DAT_05b35c40 **)((char *)var1 + 0x20);
+		var2 = var1->twp;
 		if (nCount > 0)
 		{
-			*(char *)var2 = 2;
-			*(float *)((char *)var2 + 0x30) = (1.0f - *(float *)((char *)var2 + 0x2c)) / (float)nCount;
+			var2->mode = 2;
+			var2->scl.y = (1.0f - var2->scl.x) / (float)nCount;
 		}
 		else
 		{
-			*(char *)var2 = 2;
-			*(float *)((char *)var2 + 0x30) = 1.0f - *(float *)((char *)var2 + 0x2c);
+			var2->mode = 2;
+			var2->scl.y = 1.0f - var2->scl.x;
 		}
 	}
 }

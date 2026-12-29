@@ -4,10 +4,10 @@ void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 void late_ActionEx(struct NJS_ACTION *action, float frame, int flgs);
 extern struct NJS_ACTION action_beamev_s_beam[1];
 struct task;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_shooting0;
-extern struct NJS_ACTION action_shot_bf_s_bodya;
-extern struct NJS_ACTION action_shot_s_ecfire;
+extern struct NJS_ACTION action_shot_bf_s_bodya[];
+extern struct NJS_ACTION action_shot_s_ecfire[];
 void FUN_00422560(int param_1);
 void ___njFogDisable();
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
@@ -21,7 +21,7 @@ void EggDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -31,8 +31,8 @@ void EggDisp(struct task *tp)
 	njPushMatrix(0);
 	FUN_0067d830(0, var1->pos.x, var1->pos.y, var1->pos.z);
 	njRotateXYZ(0, var1->ang.x, var1->ang.y, var1->ang.z);
-	FUN_004a88c0(&action_shot_bf_s_bodya, var1->value.f);
-	late_ActionEx(&action_shot_s_ecfire, var1->counter.f, 4);
+	FUN_004a88c0(action_shot_bf_s_bodya, var1->value.f);
+	late_ActionEx(action_shot_s_ecfire, var1->counter.f, 4);
 	njPopMatrix(1);
 	npSetZCompare();
 }
@@ -47,7 +47,7 @@ void EggDisp2(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -65,8 +65,8 @@ void EggDisp2(struct task *tp)
 	FUN_0067d830(0, var1->pos.x, var1->pos.y, var1->pos.z);
 	njRotateXYZ(0, var1->ang.x, var1->ang.y, var1->ang.z);
 	FUN_0067d2d0(0, 0.5, 0.5, 0.5);
-	FUN_004a88c0(&action_shot_bf_s_bodya, var1->value.f);
-	late_ActionEx(&action_shot_s_ecfire, var1->counter.f, 4);
+	FUN_004a88c0(action_shot_bf_s_bodya, var1->value.f);
+	late_ActionEx(action_shot_s_ecfire, var1->counter.f, 4);
 	njPopMatrix(1);
 	LoadConstantAttr();
 }

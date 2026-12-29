@@ -2,9 +2,12 @@
 
 Status: **open**. Written 2026-11-12. Read this before any new work on `padconfig`.
 
-Newest result (2026-12-24, third part, right before "The full record"): the tree now has 68 candidates and a score of
-95.89%. Only stack offsets differ, because the frame is 8 bytes short. The compiler's count is at least 199 nodes too
-high at the deciding call, and the source cause is unknown. One node less in the constructor of
+Newest result (2026-12-29, item 25 at the end): the variable types are corrected, and the score is 95.89% again.
+Only stack offsets differ, because the frame is 12 bytes short. The compiler's count is at least 213 nodes too high at
+the deciding call, and the source cause is unknown.
+
+Before that (2026-12-24, third part, right before "The full record"): 68 candidates, the same score, a frame 8 bytes
+short and a count at least 199 nodes too high. One node less in the constructor of
 `std::_List_unchecked_const_iterator` is enough to give the game's bytes. That is one sufficient change, not the
 known cause: smaller sizes of several other callees fit too, and so does the `const` access.
 The tests without `!= 0` rest on the counts and on the style of `DisplayPauseMenu`, not on proof. A `const` access
@@ -34,7 +37,7 @@ Items 2 to 4 are from 2026-11-12 and use a wrong candidate count. The results of
 1. **The stock compiler gives the game's bytes.** VS2010 SP1 `c2.dll` needs no patch and no other build.
 2. **One small constructor decides.** `_List_unchecked_const_iterator(node, list)` has 41 nodes with the stock
    `<list>`. Its body is one call, `this->_Adopt(_Plist);` (line 42), and `_Adopt` is empty. Three lines of
-   `padconfig` use it: `DAT_05cd2820 = DAT_05cd2828.begin();`.
+   `padconfig` use it: `ItOnData = lstOnData.begin();`.
 3. **Without that call the function equals the game.** A copy of `<list>` without line 42 gives a constructor of
    24 nodes. `padconfig` then has 22072 bytes and 0 differences, and all 22 annotated functions of the file
    equal the game. With the stock header 21 of 22 do.
@@ -63,7 +66,7 @@ Items 2 to 4 are from 2026-11-12 and use a wrong candidate count. The results of
 
 ## A form that forces the match, and why the tree does not have it
 
-This block, placed before the declaration of `DAT_05cd2820`, gives 22072 bytes and 0 differences with the stock
+This block, placed before the declaration of `ItOnData`, gives 22072 bytes and 0 differences with the stock
 headers (tested in a scratch copy, 22 of 22 functions equal):
 
 ```cpp
@@ -204,15 +207,15 @@ Add each result to this file.
 | 5 | `InitLB`: see items 8, 10 and 12 above. In the tree at 99.83% with the game's bytes. The getter types are a choice between equal fits. | The missing nodes are plain source. |
 | 6 | `InitStaff` is in the tree at 100% with `n = n + 1` and no `MAYBE_ASSERT()` line. | The missing nodes are plain source. |
 | 7 | The bytes equal the game (235, frame 0xa4). The score is 98.55%. `clear` (0x005fb840) is one folded copy for two list types, and the scorer knows one name per address (item 12). In the tree. | Needed for row 2 only. |
-| 8 | `InitLBOn` is in the tree at 100% with no `MAYBE_ASSERT()` line. Its `begin()` line is `DAT_05cd2820 = DAT_05cd2828.begin();`, as in `padconfig`. | The `begin()` form and the conversion form hold. |
+| 8 | `InitLBOn` is in the tree at 100% with no `MAYBE_ASSERT()` line. Its `begin()` line is `ItOnData = lstOnData.begin();`, as in `padconfig`. | The `begin()` form and the conversion form hold. |
 | 9, 10, 11 | See "Result of 2026-11-14" below. | The chain form of `padconfig` is the game's form. |
-| 12, 13 | Both frames equal the game (0x14 and 0x44). The extra `xor edx, edx` lines are gone: the callees are methods now (item 5 below). Row 12 scores 100%. Row 13 scores 97.56%: the lines left read an address inside `DAT_05b3e320`, and the scorer names it in another way. | Neutral. |
+| 12, 13 | Both frames equal the game (0x14 and 0x44). The extra `xor edx, edx` lines are gone: the callees are methods now (item 5 below). Row 12 scores 100%. Row 13 scores 97.56%: the lines left read an address inside `gpvSetData`, and the scorer names it in another way. | Neutral. |
 
 ### Result of 2026-11-14: the call chain is not the cause
 
 Rows 9 to 11 are three small functions with the chain of `padconfig` (13 getter calls in total).
 
-1. **The plain chain form gives the game's slots.** The form is `FUN_00405f00()->FUN_00424b40()->...` in one
+1. **The plain chain form gives the game's slots.** The form is `FUN_00405f00()->GetActiveController()->...` in one
    statement. The game stores the 13 getter results at `ebp-0x24`, `-0x30`, `-0x3c`, `-0x48`, `-0x54`. Our build
    stores each one exactly 4 bytes higher. The step of 0xc is the same.
 2. **One 4-byte slot is missing in each function.** The frames are 0x64, 0x64 and 0x48 (game 0x68, 0x68 and
@@ -225,11 +228,11 @@ Rows 9 to 11 are three small functions with the chain of `padconfig` (13 getter 
    77.24%, but it moves that result to `ebp-0x14`, out of the row of 0xc steps. The tree has the plain form.
 5. **Five callees are methods.** The tree had them as `__fastcall` functions with an unused second argument.
    The game's callers load the object in `ecx` and write no `xor edx, edx`. The callees read `ecx` and end
-   with `ret` or `ret 4`. They are members now: `SOCInput::FUN_00424910`, `FUN_00424950`, `FUN_00424a70`,
-   `FUN_00424a80` and `SOCRender::FUN_00419d00`. `FUN_00424a70` and `FUN_00424a80` return `int`: the callers
-   push `eax` with no sign extension. Four score 100%. `FUN_00424910` is a stub.
+   with `ret` or `ret 4`. They are members now: `SOCInput::WhoPress`, `SetActiveIndex`, `GetEnterButtonAssign`,
+   `FUN_00424a80` and `SOCRender::SetDrawLoadingCount`. `GetEnterButtonAssign` and `FUN_00424a80` return `int`: the callers
+   push `eax` with no sign extension. Four score 100%. `WhoPress` is a stub.
 6. **A call with a result that no code reads is an `if` with an empty body.** Rows 9 and 11 hold the line
-   `...->FUN_00431d10(7)` or `...->FUN_00431c60(7)`. As a plain statement, each later instruction takes the
+   `...->IsDown(7)` or `...->IsPress(7)`. As a plain statement, each later instruction takes the
    next register of the game's order, so all of them differ. 12 forms are tested in row 9. `if (call) { }`
    and `if (call);` give the game's registers and no extra code. The other 10 do not: plain, `(void)`, `!`,
    `== true`, `!= 0`, `(int)`, `(bool)`, a ternary, `&& 0` and a comma. Row 10 has no such line and no such
@@ -244,7 +247,7 @@ Rows 9 to 11 are three small functions with the chain of `padconfig` (13 getter 
    4-byte slot of item 2 is left. Rows 10 and 11 also have the save-data copy (`rep movsd` in the game,
    `memcpy` in the tree, as row 2).
 9. **The empty `if` does not belong in `padconfig`.** Line 1787 has a call of this kind
-   (`...->FUN_00432100(30000,30000,500.0)`). With the empty `if` the score goes from 82.63% to 85.09%. That
+   (`...->Vib(30000,30000,500.0)`). With the empty `if` the score goes from 82.63% to 85.09%. That
    gain is false. The game's registers at that call differ before the `if` can act. The shift starts at the
    default-case constructor (line 1112), which the game inlines and our build calls. The `if` only moves
    later code back by chance. A byte compare shows the same: 10282 bytes differ with the `if`, 10316 without
@@ -473,7 +476,7 @@ diagnosis and never a build step.
    and frame 0x9e4, as the tree does. With stack offsets blanked it differs from the game in 68 places, the
    first at instruction 1283. The `-GL` build differs in 99 places, the first at instruction 426 (other
    exception state numbers). An optimized first `-GL` module makes it worse (frame 0x9d8).
-2. **`SOCRender::FUN_00419cf0` is not an inline function.** `FUN_00501ce0` (472 bytes, group F) calls it, and
+2. **`SOCRender::SetSkipPresent` is not an inline function.** `FUN_00501ce0` (472 bytes, group F) calls it, and
    so do `FUN_004c5390` (4 calls) and `FUN_004c9e40`. This setter has 21 nodes, and a callee that small is
    refused under the cap only for its arguments (second part of 2026-12-24, item 9). The tree defines it in the class. That gives `padconfig` 6 inline
    candidates too many, all after the deciding constructor.
@@ -583,7 +586,7 @@ the tree (a callee size or the candidate list), with a pair of errors that cance
 ### Result of 2026-11-14, eighth part: the right list is in the tree; two more readings are ruled out
 
 1. **The candidate fix is in `src/`.**
-   - `SOCRender::FUN_00419cf0` is declared in the class and defined in `src/unplaced/SOCRender.cpp`.
+   - `SOCRender::SetSkipPresent` is declared in the class and defined in `src/unplaced/SOCRender.cpp`.
    - `FUN_0041a7d0` moved to that file. The game stores the field there without a call. That code group is
      `/O2`, which inlines a small function of the same file without the `inline` keyword. So the setter is a
      plain member, and the three `/Od /Ob1` callers of the sixth part call it. All 16 annotated functions of
@@ -655,8 +658,8 @@ and frame 0x9f8.
 
    | Fix | `padconfig` | `InitLBOn` |
    | --- | --- | --- |
-   | `FUN_0041c2d0` takes `Texture*`, not `void*` | -13 | not measured |
-   | `DAT_05ab39ac` is a `SOCRender*`, so the six casts go | -6 | not measured |
+   | `PopDrawTexture` takes `Texture*`, not `void*` | -13 | not measured |
+   | `g_pSOCRender` is a `SOCRender*`, so the six casts go | -6 | not measured |
    | The three name arrays at 0x02606b1c hold `const char*` | -6 | not measured |
    | `FUN_004b23e0` takes `Texture**` first | -3 | 0 |
    | `FUN_004b5e70` takes a pointer, so the three `(int)` casts go | -3 | not measured |
@@ -709,8 +712,8 @@ helper, any inline helper after the cap, a lighter `delete`, and the comma form.
 The six fixes of the ninth part are applied to the sources, and `check.py decls` wrote the shared
 declarations again.
 
-- `FUN_0041c2d0` takes `Magic::RenderCore::Texture*`.
-- `DAT_05ab39ac` is a `SOCRender*`. The casts at its method calls are gone in all files.
+- `PopDrawTexture` takes `Magic::RenderCore::Texture*`.
+- `g_pSOCRender` is a `SOCRender*`. The casts at its method calls are gone in all files.
 - The three name arrays at 0x02606b1c, 0x02606b34 and 0x02606b4c hold `const char*`.
 - `FUN_004b23e0` and `FUN_004b5e70` take `Magic::RenderCore::Texture**` as first parameter. The second
   parameter of `FUN_004b23e0` stays `char*`, which gives the same count as the `void*` form of the test.
@@ -907,7 +910,7 @@ plain form: 14 file loads with `Load`, 6 calls of `FUN_004b23e0`, two `switch` b
    `Load` call. They belong to this function.
 6. **The getter and `Load` types hold.** With exact argument types the count is 1888, 28 lower. The four
    functions of item 5 match with the present types, so their conversions are real.
-7. **The function has a static that nothing reads:** `static int DAT_05b422ec = DAT_05b3ebbc;`. `padconfig` has
+7. **The function has a static that nothing reads:** `static int DAT_05b422ec = Language;`. `padconfig` has
    statics that hold a time stamp. This fits code that measures or reports the loads and that the build
    compiles out.
 8. **The other two controls have the game's code as scratch drafts.** 0x004c67f0 (3524 bytes) and 0x004b38e0
@@ -940,7 +943,7 @@ A count of the source forms that carry nodes and make no code, per function, as 
    more `(int)` casts, but they equal the game at every own count. So no control pins the price of a cast.
 3. **`x = x + 1` is a form of the game's source.** `InitStaff` and `InitStaff2` hold 30 such lines each and
    are inside their windows.
-4. **Three calls of a base class method.** `padconfig` calls `FUN_0092b1b0`, a method of `IniFile`, on a
+4. **Three calls of a base class method.** `padconfig` calls `SetString`, a method of `IniFile`, on a
    `SOCIniFile` local three times. Such a call costs 7 nodes more than a call of a method of the object's own
    class. So these calls hold 21 nodes at most. No control has this call, so the price is not tested there.
 
@@ -984,7 +987,7 @@ relocations and frame 0x9f8. The scripts are in `build/witness/dec24/` (local).
    - `atanf`, `AngleUniform` and the `SOCIniFile` constructor and destructor add 188 in total.
 5. **A `const` access of the list fits.** `begin() const` returns a `const_iterator`, so one constructor level
    is missing: 246 in place of 323, and 231 less for the three lines. The code is the same. With
-   `DAT_05cd2820` as a `const_iterator` and `((const std::list<LBOnData>&)DAT_05cd2828).begin()`, `padconfig` is
+   `ItOnData` as a `const_iterator` and `((const std::list<LBOnData>&)lstOnData).begin()`, `padconfig` is
    equal at 10702 to 10722 own nodes with the stock cap (10698 and 10726 fail; 10699 is equal in item 6).
 6. **Source that equals the game with no changed counter.** The tree's text with the GUID compares and the
    `const` access has 10794 own nodes, 74 to 94 too many. Its 38 lines with a `!= 0` or `== 0` test were a form
@@ -1153,6 +1156,9 @@ that the test tool changes a number inside the running compiler. Such a run is a
 14. **0x00424be0 is the best next step for the GUID operator.** It is the only one of the three callers of item 11 that
     uses the GUID at 0x05ad9654, the one that `padconfig` compares. It also writes it. This does not change item 11: a
     match of it cannot prove `==`.
+    - Result: it is `SOCInput::Update`, and it is in the tree at 100% with `==` and `!=`. Its file now supplies the
+      optimized copy, so `FUN_0040b010` and 0x0040afa0 are at 100% too. `padconfig` stays at 95.89%, as the probe in
+      item 11 predicted. The limits in item 11 still hold: the game's own copy probably came from an earlier file.
 15. **The exact window for the honest source.** Real compiles in single steps. The results hold for this baseline:
     68 candidates, plain list access and the callee sizes of the stock headers.
     - The running count at candidate 43 must be 34458 to 34642. 34457 gives 10303 differences and 34643 gives 217.
@@ -1256,7 +1262,7 @@ that the test tool changes a number inside the running compiler. Such a run is a
     - The compiler and its library differ, so the counts of the 2014 build do not carry over, and this build does not
       explain the 8 bytes.
     - It has 3 calls of the checked-iterator error function (0x0067f9e4). All 3 are in the inlined code of
-      `DAT_05cd2820 = DAT_05cd2828.begin();`, so this line is easy to see there.
+      `ItOnData = lstOnData.begin();`, so this line is easy to see there.
     - **It cannot tell `iterator` from `const_iterator`.** The line was compiled with VS2008 SP1 (cl 15.00.30729.01, `/Od`
       `/Ob1`) in 3 forms: `iterator`, `const_iterator` from a const list, and `const_iterator` from a plain list. All 3
       give the same instructions, and the same instruction sequence as the game. A named `const` reference to the list
@@ -1268,7 +1274,7 @@ that the test tool changes a number inside the running compiler. Such a run is a
       (`operator*` of the string and the vector iterator, and one number formatter), and `padconfig` uses none. With the
       macro and with an empty one, all 68 inline decisions, the sizes and the 219 differences are the same.
     - **The later uses of the list position do not help either.** `DrawLBOn` (0x00585530 there, 16903 bytes) uses `--`,
-      `++` and `!= end()` on `DAT_05cd2820`. In small test functions, both types give the same instructions for each.
+      `++` and `!= end()` on `ItOnData`. In small test functions, both types give the same instructions for each.
     - Its drawing loop has a local list position. There the start tells some forms apart: the game calls `begin()`
       (0x0058b3f0) straight into the local. That fits `iterator` from the plain list and `const_iterator` from a const
       list, and both versions of `begin()` have the same code. A `const_iterator` from the plain list, and an assignment
@@ -1352,3 +1358,17 @@ the repo root:
       could be equal. A new order should not change the inline decisions, so it was not run again.
     - **Open:** in those 623 builds only stack places and the frame size differ. The frame has 32 unused bytes too many. The
       cause is not known.
+25. **The variable types were wrong, and the correction keeps the score (2026-12-29).** The key state `SWDATAE` was a plain
+    variable in the source. The exe shows an array: 0x004c3a50, 0x00712310 and 0x009087d0 index it with `[reg*4]` (12 reads,
+    7 writes), and other functions read elements 1 and 2.
+    - An array access costs 3 nodes more than a plain variable. `padconfig` has 19 of them, so 57 nodes. With the text of
+      that day the own count went to 10768, outside the window of item 15, and the score fell to 81.62%.
+    - So the 95.89% of item 9 needed the wrong type.
+    - Other forms in the text were drafts that no person writes, or did not follow the code. Where a branch of a menu ends
+      with `break;`, the game still has the jump over its `else`. Its target is right before the test of the next key, so
+      only one test belongs to that `else`, and it is an `else if` now. The menu pictures have the names of their enum
+      in place of casts on numbers. `x = x - 2.0` and the character constants on a number are gone.
+    - The own count is now 10717, inside the window. The running count at candidate 43 is 34855, so the limit of 34642 is
+      still 213 away. Result: 221 differences, frame 0x9ec, 95.89%.
+    - No byte shows where braces around a single statement stand. Each pair costs 2 nodes. So the own count agrees with this
+      text, but does not prove its braces.

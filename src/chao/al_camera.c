@@ -1,19 +1,13 @@
 #include "decls.h"
 extern float DAT_025d4f40;
-extern float DAT_060cae38;
-extern long DAT_060cae34;
-extern float DAT_060cae58;
-extern float DAT_060cae5c;
-extern float DAT_060cae60;
-extern float DAT_060caea0;
-extern float DAT_060caea4;
-extern float DAT_060caea8;
-extern int DAT_060cb31c;
+extern struct AL_CAMERA_WORK AL_CameraWork[];
+extern long IsLookingAtHomepage;
+extern struct task *pCamTask;
 
 // FUNCTION: SADX 0x00714c00
 long ALCAM_SetLookingFlag(long flag)
 {
-	return DAT_060cae34 = flag;
+	return IsLookingAtHomepage = flag;
 }
 
 // STUB: SADX 0x00714c10
@@ -25,7 +19,7 @@ long AL_NormalCameraCheckSwingingTree()
 // FUNCTION: SADX 0x007151f0
 void AL_NormalCameraDestructor(struct task *tp)
 {
-	DAT_060cb31c = 0;
+	pCamTask = 0;
 	if (tp->mwp != 0)
 	{
 		syFree(tp->mwp);
@@ -42,36 +36,36 @@ void ALCAM_CameraManagerExecutor(struct task *tp)
 // FUNCTION: SADX 0x00715340
 void ALCAM_ClearCameraWork()
 {
-	DAT_060cae58 = 0.0;
-	DAT_060cae5c = 0.0;
-	DAT_060cae60 = 0.0;
-	DAT_060caea0 = 0.0;
-	DAT_060caea4 = 0.0;
-	DAT_060caea8 = -1.0;
+	AL_CameraWork[0].pos.x = 0.0;
+	AL_CameraWork[0].pos.y = 0.0;
+	AL_CameraWork[0].pos.z = 0.0;
+	AL_CameraWork[0].target.x = 0.0;
+	AL_CameraWork[0].target.y = 0.0;
+	AL_CameraWork[0].target.z = -1.0;
 }
 
 // FUNCTION: SADX 0x00715370
 void ALCAM_ModeSystem(struct _OBJ_CAMERAPARAM *pParam)
 {
-	char *var1;
-	if (DAT_060cb31c != 0)
+	struct AL_CAMERA_WORK *var1;
+	if (pCamTask != 0)
 	{
-		var1 = (char *)*(int *)((char *)DAT_060cb31c + 0x20);
+		var1 = (struct AL_CAMERA_WORK *)pCamTask->twp;
 	}
 	else
 	{
-		var1 = (char *)&DAT_060cae38;
+		var1 = AL_CameraWork;
 	}
-	*(float *)((char *)camcont_wp + 0xc) = *(float *)(var1 + 0x20);
-	*(float *)((char *)camcont_wp + 0x10) = *(float *)(var1 + 0x24);
-	*(float *)((char *)camcont_wp + 0x14) = *(float *)(var1 + 0x28);
-	*(float *)((char *)camcont_wp + 0x18) = *(float *)(var1 + 0x68);
-	*(float *)((char *)camcont_wp + 0x1c) = *(float *)(var1 + 0x6c);
-	*(float *)((char *)camcont_wp + 0x20) = *(float *)(var1 + 0x70);
-	*(int *)((char *)camcont_wp + 0x24) = *(int *)(var1 + 0x14);
-	*(int *)((char *)camcont_wp + 0x28) = *(int *)(var1 + 0x18);
-	*(int *)((char *)camcont_wp + 0x2c) = *(int *)(var1 + 0x1c);
-	*(float *)((char *)camcont_wp + 8) = *(float *)(var1 + 0x80) * DAT_025d4f40;
+	*(float *)((char *)camcont_wp + 0xc) = var1->pos.x;
+	*(float *)((char *)camcont_wp + 0x10) = var1->pos.y;
+	*(float *)((char *)camcont_wp + 0x14) = var1->pos.z;
+	*(float *)((char *)camcont_wp + 0x18) = var1->target.x;
+	*(float *)((char *)camcont_wp + 0x1c) = var1->target.y;
+	*(float *)((char *)camcont_wp + 0x20) = var1->target.z;
+	*(int *)((char *)camcont_wp + 0x24) = var1->ang.x;
+	*(int *)((char *)camcont_wp + 0x28) = var1->ang.y;
+	*(int *)((char *)camcont_wp + 0x2c) = var1->ang.z;
+	*(float *)((char *)camcont_wp + 8) = var1->dist * DAT_025d4f40;
 }
 
 // STUB: SADX 0x00715410

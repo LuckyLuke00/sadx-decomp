@@ -3,11 +3,11 @@ extern struct CCL_INFO head_colli_info[1];
 extern struct CCL_INFO parts0_colli_info[4];
 extern struct CCL_INFO parts1_colli_info[3];
 extern struct CCL_INFO tail_colli_info[1];
-extern char snake_parts[132];
-void SnakePartsDead(struct task *tp);
+extern struct SNAKE_PARTS snake_parts[];
+void FUN_008dad60(struct task *param_1);
 void SnakeHeadMotion(struct taskwk *head, struct enemywk *ewp);
 void SnakeBodyMotion(struct taskwk *pre, struct taskwk *curr);
-extern int DAT_05b9d838;
+extern int loop_count;
 void SnakePartsFire(struct taskwk *twp);
 void FUN_008da730(struct task *param_1);
 
@@ -46,7 +46,7 @@ void CreateSnake(struct task *tp)
 		if (local_14 != 0)
 		{
 			local_8g = local_14->twp;
-			local_ci += *(float *)(snake_parts + local_10 * 0xc + 8);
+			local_ci += snake_parts[local_10].pos;
 			local_8g->pos.x = local_18->pos.x - njCos(local_18->ang.y) * local_ci;
 			local_8g->pos.y = njSin((long)(local_10 * 45.0 * 65536.0 / 360.0)) * 12.0 + local_18->pos.y;
 			local_8g->pos.z = local_18->pos.z - njSin(local_18->ang.y) * local_ci;
@@ -141,24 +141,24 @@ void FUN_008dacb0(int param_1)
 }
 
 // FUNCTION: SADX 0x008dad00
-void FUN_008dad00(struct task *param_1)
+void SnakePartsDead(struct task *tp)
 {
 	struct taskwk *local_8;
 
-	local_8 = param_1->twp;
+	local_8 = tp->twp;
 	if (local_8->btimer++ < local_8->wtimer)
 	{
 		SnakePartsDraw(local_8);
 	}
 	else
 	{
-		SnakePartsDead(param_1);
+		FUN_008dad60(tp);
 	}
 	SnakePartsDraw(local_8);
 }
 
 // STUB: SADX 0x008dad60
-void SnakePartsDead(struct task *tp)
+void FUN_008dad60(struct task *param_1)
 {
 }
 
@@ -236,7 +236,7 @@ void SnakeBodyMotion(struct taskwk *pre, struct taskwk *curr)
 void FUN_008db3d0(struct obj *param_1)
 {
 	float local_8;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

@@ -7,12 +7,12 @@ extern struct NJS_POINT3 *DAT_0480e444[];
 // FUNCTION: SADX 0x0088df20
 void FUN_0088df20(struct task *param_1)
 {
-	unsigned int local_8 = (unsigned char)DAT_05b9d744 * 4;
-	DAT_05b3e040 = (*(struct NJS_ARGB **)((char *)DAT_0480e468 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080 = (*(struct NJS_POINT2 **)((char *)DAT_0480e450 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080.y -= 1000.0;
-	DAT_05b3e050 = (*(struct NJS_POINT2 **)((char *)DAT_0480e45c + local_8))[DAT_05b3e0d0];
-	DAT_05b3e074 = (*(struct NJS_POINT3 **)((char *)DAT_0480e444 + local_8))[DAT_05b3e0d0];
+	unsigned int local_8 = (unsigned char)ssActNumber * 4;
+	gFog = (*(struct ___stcFog **)((char *)DAT_0480e468 + local_8))[ClipLevel];
+	gClipSky = (*(struct ___stcClip **)((char *)DAT_0480e450 + local_8))[ClipLevel];
+	gClipSky.f32Far -= 1000.0;
+	gClipMap = (*(struct ___stcClip **)((char *)DAT_0480e45c + local_8))[ClipLevel];
+	gSkyScale = (*(struct NJS_POINT3 **)((char *)DAT_0480e444 + local_8))[ClipLevel];
 }
 
 // FUNCTION: SADX 0x0088dfd0

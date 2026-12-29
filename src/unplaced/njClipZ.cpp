@@ -1,6 +1,6 @@
 #include "decls.h"
-extern float DAT_0629c508;
-extern float DAT_0629c668;
+extern float _nj_near_clip_;
+extern float _nj_far_clip_;
 
 // FUNCTION: SADX 0x0067e580
 void njClipZ(float param_1, float param_2)
@@ -21,6 +21,6 @@ void njClipZ(float param_1, float param_2)
 	{
 		param_2 = -65535.0f;
 	}
-	DAT_0629c508 = -param_1;
-	DAT_0629c668 = -param_2;
+	_nj_near_clip_ = -param_1;
+	_nj_far_clip_ = -param_2;
 }

@@ -1,15 +1,15 @@
 #include "decls.h"
 extern unsigned char DAT_04c2e568[7];
 extern int DAT_04c2e570[8];
-extern int DAT_05b3ea10;
-extern int DAT_05b3e350;
-extern int DAT_05cd14d4;
+extern long TV_System;
+extern int FlagHiresoWaku;
+extern int pause_flg;
 extern struct task *DAT_060dd870;
-extern int DAT_060dd88c;
+extern struct task *pEmblemTask;
 extern struct GH_FONT_INFO StaffRollFontInfo[];
 extern float ScreenRaitoX;
 extern float ScreenRaitoY;
-extern int DAT_060dd888;
+extern int CancelFade;
 void late_DrawBoxFill2D(float x, float y, float x2, float y2, float pri, unsigned long argb, int flgs);
 
 // FUNCTION: SADX 0x008b7850
@@ -103,7 +103,7 @@ void FUN_008b8140(void)
 
 	var2 = ScreenRaitoX * 640.0f;
 	var3 = ScreenRaitoY * 480.0f;
-	var1 = (int)((float)DAT_060dd888 / 300.0f * 255.0f);
+	var1 = (int)((float)CancelFade / 300.0f * 255.0f);
 	late_DrawBoxFill2D(0.0f, 0.0f, var2, var3, 22047.0f, (unsigned long)((unsigned char)var1) << 0x18, 1);
 }
 
@@ -112,7 +112,7 @@ long StaffRollExit(void *Param)
 {
 	int var1;
 
-	DAT_05cd14d4 = 1;
+	pause_flg = 1;
 	var1 = GetAdvertisePlayerNumber((unsigned char)GetPlayerNumber());
 	ADX_Close();
 	if (DAT_060dd870 != 0)
@@ -123,15 +123,15 @@ long StaffRollExit(void *Param)
 	GenocideTask();
 	LoopTask();
 	ReleaseSnapShotTexture(&SnapShotDataTbl[var1]);
-	if (DAT_060dd88c == 0)
+	if (pEmblemTask == 0)
 	{
 		late_ReleaseTexture(&texlist_endbg_logo);
 	}
 	ghReleaseFontTexture(&StaffRollFontInfo[0]);
 	___njReleaseTextureAll();
 	FUN_007d21b0((void *)1);
-	DAT_05b3e350 = 0;
-	DAT_05cd14d4 = 0;
+	FlagHiresoWaku = 0;
+	pause_flg = 0;
 	return 0;
 }
 
@@ -157,7 +157,7 @@ struct task *CreateStaffRollTask(struct STAFFROLL_DATA *data, int plno)
 		*(void **)((char *)var2 + 0x2c) = data;
 		local_10 = plno;
 		*(char *)((char *)var2 + 2) = (char)local_10;
-		if (DAT_05b3ea10 == 1)
+		if (TV_System == 1)
 		{
 			local_c = (DAT_04c2e570[local_10] * 0x32) / 0x3c;
 		}

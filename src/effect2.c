@@ -5,23 +5,23 @@ void ___njSetConstantMaterial(struct NJS_ARGB *argb);
 struct NJS_POINT3;
 struct NJS_ARGB;
 
-extern struct NJS_ARGB DAT_05b9d7dc;
+extern struct NJS_ARGB matmatargb;
 extern struct NJS_ARGB DAT_05b9d7ec;
 
 // FUNCTION: SADX 0x004cb0e0
 void SetMaterial(float a, float r, float g, float b)
 {
-	DAT_05b9d7dc.a = a;
-	DAT_05b9d7dc.r = r;
-	DAT_05b9d7dc.g = g;
-	DAT_05b9d7dc.b = b;
-	___njSetConstantMaterial(&DAT_05b9d7dc);
+	matmatargb.a = a;
+	matmatargb.r = r;
+	matmatargb.g = g;
+	matmatargb.b = b;
+	___njSetConstantMaterial(&matmatargb);
 }
 
 // FUNCTION: SADX 0x004cb120
 void SetMatMatMaterial()
 {
-	___njSetConstantMaterial(&DAT_05b9d7dc);
+	___njSetConstantMaterial(&matmatargb);
 }
 
 // FUNCTION: SADX 0x004cb140

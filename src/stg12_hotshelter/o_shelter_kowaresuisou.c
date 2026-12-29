@@ -4,14 +4,14 @@
 // GLOBAL: SADX 0x04ad8624
 static struct NJS_SPRITE sprite_o_bubble;
 
-extern int DAT_05b9d838;
+extern int loop_count;
 extern "C" int rand(void);
 
 // FUNCTION: SADX 0x008b2a40
 void PieceDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -36,7 +36,7 @@ void BubbleDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		sprite_o_bubble.p.x = var1->pos.x;
 		sprite_o_bubble.p.y = var1->pos.y;

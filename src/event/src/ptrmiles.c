@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060cceb0;
+extern struct task *miles;
 
 // STUB: SADX 0x007e0400
 void ptrmiles_exec(struct task *tp)
@@ -34,7 +34,7 @@ void miles_motchg(long num, float spd)
 {
 	struct task *var1;
 
-	var1 = DAT_060cceb0;
+	var1 = miles;
 	if (var1 != 0)
 	{
 		var1->twp->value.l = num;

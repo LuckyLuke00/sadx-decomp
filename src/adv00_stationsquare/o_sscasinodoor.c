@@ -30,7 +30,7 @@ void ObjectSSCasinodoor(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if ((unsigned char)DAT_05b9d744 != 1)
+	if ((unsigned char)ssActNumber != 1)
 	{
 		njPrintC(0xa0008, "ACT CASINO ONLY !");
 		return;

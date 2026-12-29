@@ -1,11 +1,11 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x00814220
 void dispTPObject(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

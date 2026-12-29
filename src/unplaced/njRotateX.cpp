@@ -14,7 +14,7 @@ void njRotateX(NJS_MATRIX *m, Angle ang)
 	local_10 = njCos(ang);
 	if (m == NULL)
 	{
-		m = (NJS_MATRIX *)DAT_0629c518;
+		m = (NJS_MATRIX *)_nj_current_matrix_ptr_;
 	}
 	fVar3 = (*m)[4];
 	fVar4 = (*m)[5];

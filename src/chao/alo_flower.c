@@ -1,6 +1,6 @@
 #include "decls.h"
 extern "C" int rand(void);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct cnkobj object_breedingflower00_breedingflower00[1];
 extern struct cnkobj object_breedingflower01_breedingflower01[1];
 extern struct NJS_TEXLIST texlist_al_object;
@@ -46,7 +46,7 @@ void ALO_NestFlowerDisplayer(struct task *tp)
 
 	var1 = tp->twp;
 	fVar2 = var1->scl.x * 0.800000011920929;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

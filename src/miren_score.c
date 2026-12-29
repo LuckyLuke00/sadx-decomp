@@ -35,7 +35,7 @@ void MirenScoreDisplayScoreTitle()
 		DAT_05edcc3c.tlist = &texlist_con_regular;
 		DAT_05edcc3c.tanim = &DAT_00997a48;
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

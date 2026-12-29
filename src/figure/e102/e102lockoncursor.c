@@ -1,8 +1,8 @@
 #include "decls.h"
 extern struct NJS_SPRITE DAT_026792ec;
-extern int DAT_05b9d838;
+extern int loop_count;
 void DispMultiDigitDisplay(struct task *tp);
-void FUN_005e5770(struct task *param_1);
+void E102KillCursor(struct task *tp);
 
 // STUB: SADX 0x005e5440
 void E102LockOnCursor_dest(struct task *tp)
@@ -14,7 +14,7 @@ void DispMultiDigit(struct task *tp)
 {
 	struct taskwk *local_8 = tp->twp;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -35,19 +35,19 @@ void DispMultiDigitDisplay(struct task *tp)
 	int local_cg;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
 	njPushMatrix(0);
 	njTranslateV(0, (struct NJS_POINT3 *)(local_8g->timer.ptr));
-	if (DAT_05b42a7c->ang.y != 0)
+	if (camera_twp->ang.y != 0)
 	{
-		njRotateY(0, (unsigned short)((short)DAT_05b42a7c->ang.y));
+		njRotateY(0, (unsigned short)((short)camera_twp->ang.y));
 	}
-	if (DAT_05b42a7c->ang.x + 0x8000 != 0)
+	if (camera_twp->ang.x + 0x8000 != 0)
 	{
-		njRotateX(0, (unsigned short)((DAT_05b42a7c->ang.x + 0x8000)));
+		njRotateX(0, (unsigned short)((camera_twp->ang.x + 0x8000)));
 	}
 	if (slEventBossName != -1)
 	{
@@ -95,7 +95,7 @@ struct task *GetE102LockCsTaskPointer(struct task *beam_tp)
 }
 
 // STUB: SADX 0x005e5770
-void FUN_005e5770(struct task *param_1)
+void E102KillCursor(struct task *tp)
 {
 }
 
@@ -142,5 +142,5 @@ void E102KillCursorOnly(struct task *tp)
 	{
 		*(short *)((char *)*(void **)((char *)*(void **)((char *)local_8 + 0x40) + 0x20) + 4) |= 0x100;
 	}
-	FUN_005e5770(tp);
+	E102KillCursor(tp);
 }

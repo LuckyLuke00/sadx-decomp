@@ -15,5 +15,5 @@ void dark_cons(struct task *tp)
 // FUNCTION: SADX 0x007da690
 void dark_on()
 {
-	DAT_060cca74 = CreateElementalTask(0, 1, dark_cons);
+	task_dark = CreateElementalTask(0, 1, dark_cons);
 }

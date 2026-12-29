@@ -1,11 +1,22 @@
 #include "decls.h"
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
-void ALO_RingWinAdd(long num);
+void FUN_00711100(long param_1);
 void ALO_RingWinSetPos(float px, float py, unsigned long flag);
-extern float DAT_060c60c0;
-extern float DAT_060c60c4;
-extern long DAT_060c60cc;
-extern struct task *DAT_060c60ec;
+
+struct SWork
+{
+	float field_0x0;
+	float field_0x4;
+	float field_0x8;
+	long field_0xc;
+	int field_0x10[7];
+};
+
+// GLOBAL: SADX 0x060c60c0
+static struct SWork gWork;
+
+// GLOBAL: SADX 0x060c60ec
+static struct task *gTask;
 
 // STUB: SADX 0x00710a10
 long DigitsToInt(const signed char *dig)
@@ -16,17 +27,17 @@ long DigitsToInt(const signed char *dig)
 // FUNCTION: SADX 0x007110e0
 void ALO_RingWinDelete()
 {
-	if (DAT_060c60ec)
+	if (gTask)
 	{
-		FreeTask(DAT_060c60ec);
-		DAT_060c60ec = 0;
+		FreeTask(gTask);
+		gTask = 0;
 	}
 }
 
 // FUNCTION: SADX 0x00711140
-void FUN_00711140(long param_1)
+void ALO_RingWinAdd(long num)
 {
-	ALO_RingWinAdd(DAT_060c60cc + param_1);
+	FUN_00711100(gWork.field_0xc + num);
 }
 
 // FUNCTION: SADX 0x00711160
@@ -48,14 +59,14 @@ void ALO_RingWinSetPos(float px, float py, unsigned long flag)
 	{
 		py = py - 40.0;
 	}
-	DAT_060c60c0 = px;
-	DAT_060c60c4 = py;
+	gWork.field_0x0 = px;
+	gWork.field_0x4 = py;
 }
 
 // FUNCTION: SADX 0x007111c0
 void ALO_RingWinCreate(float px, float py, unsigned long flag)
 {
-	memset(&DAT_060c60c0, 0, 0x2c);
-	DAT_060c60ec = CreateElementalTask(0, 3, FTaskExec);
+	memset(&gWork, 0, sizeof(gWork));
+	gTask = CreateElementalTask(0, 3, FTaskExec);
 	ALO_RingWinSetPos(px, py, flag);
 }

@@ -5,16 +5,16 @@ extern struct NJS_ACTION action_c4_s_skusa[];
 void Tmit_MaterialInit();
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void late_ActionClipMS(NJS_ACTION *action, float frame, int flgs, float clipScl);
-extern int DAT_05b9d838;
-extern int DAT_05b3df4c;
-extern float DAT_05b3df40;
+extern int loop_count;
+extern int late_suimen_draw_flag;
+extern float late_z_ofs___;
 
 // FUNCTION: SADX 0x006f14f0
 void Dsp_Leaf(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
 	struct anywk *var2 = pTask->awp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		Tmit_MaterialInit();
 		___njSetTexture(&texlist_chaos4_object);
@@ -32,11 +32,11 @@ void Dsp_Leaf(struct task *pTask)
 		{
 			njRotateY(NULL, (unsigned short)(short)var1->ang.y);
 		}
-		if (DAT_05b3df4c != 0)
+		if (late_suimen_draw_flag != 0)
 		{
 			if (var2->work.sw[7] > 0)
 			{
-				DAT_05b3df40 = -17952.0f;
+				late_z_ofs___ = -17952.0f;
 			}
 		}
 		late_DrawObjectClipMS((struct obj *)&object_c4_nc_s_asiba_nc_s_asiba, 1, 1.0f);
@@ -55,7 +55,7 @@ void Dsp_small_leaf(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		Tmit_MaterialInit();
 		___njSetTexture(&texlist_chaos4_object);

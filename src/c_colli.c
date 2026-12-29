@@ -8,9 +8,9 @@ float FUN_004d6f00(struct taskwk *param_1, struct CCL_INFO *param_2, struct task
 extern signed char DAT_025d9b68[10];
 extern signed char DAT_025d9b74[10];
 struct CCL_INFO;
-struct CCL_INFO *FUN_004da260(struct CCL_INFO *param_1, int param_2, int param_3, int param_4);
+struct taskwk *CCL_GetNearestKindDir(struct taskwk *twp, long dir_ang, long range_ang, short kind);
 float FUN_004d5370(struct taskwk *param_1, struct CCL_INFO *param_2, struct taskwk *param_3, struct CCL_INFO *param_4);
-void FUN_004d8050(struct taskwk *param_1, struct CCL_INFO *param_2, struct taskwk *param_3, struct CCL_INFO *param_4);
+void CCL_SelectColliFunctionPONormal(struct taskwk *twp1, struct CCL_INFO *info1, struct taskwk *twp2, struct CCL_INFO *info2);
 void FUN_004d1730(struct taskwk *param_1, struct CCL_INFO *param_2, struct NJS_POINT3 *param_3);
 void ConvertPositionGlobalToLocal(struct NJS_POINT3 *center1, struct NJS_POINT3 *center2, long angy, struct NJS_POINT3 *v);
 void ConvertPositionLocalToGlobal(struct NJS_POINT3 *center1, struct NJS_POINT3 *center2, long angy, struct NJS_POINT3 *v);
@@ -18,48 +18,46 @@ int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2);
 int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2);
 extern "C" void *memcpy(void *param_1, const void *param_2, unsigned int param_3);
 int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2);
-int FUN_004d97c0(struct taskwk *param_1, int param_2);
+int FUN_004d97c0(struct taskwk *param_1, void *param_2);
 void FUN_004d9850(int param_1);
+static __inline float FUN_004d0ad0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2);
 void FUN_004d0b30(struct taskwk *param_1, struct taskwk *param_2, float param_3);
 int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2);
 extern float _nj_unit_matrix_[16];
-void FUN_004da910(int param_1);
-extern int DAT_05b9e4c0;
-void FUN_004d9b30(int param_1);
+void FreeColliWork(struct taskwk *twp);
+extern long GrvDir;
+int FUN_004d9b30(int param_1);
 int FUN_004d9a50(int param_1);
 extern struct taskwk *DAT_05b9ecd8[16];
 extern struct taskwk *DAT_05ba2490[16];
 int FUN_004da3f0(char *param_1);
 extern int DAT_025d9b40[10];
-extern int DAT_05ba0bb0[256];
-extern int DAT_05b9e0b8;
-extern short DAT_05b9e0bc;
-extern short DAT_05b9f324;
-extern short DAT_05b9f2d8;
-extern short DAT_05ba2ea0;
-extern int DAT_05ba0bf0;
-extern int DAT_05ba2698;
-extern int DAT_05b9f528;
-extern int DAT_05b9e4d0;
+extern struct taskwk *DAT_05ba0bb0[16];
+extern long IsChaoGarden;
+extern unsigned short ael_num0;
+extern unsigned short arl_num0;
+extern unsigned short ael_num1;
+extern unsigned short arl_num1;
+extern struct colaround around_enemy_list_p0[];
+extern struct colaround around_ring_list_p0[];
+extern struct colaround around_enemy_list_p1[];
+extern struct colaround around_ring_list_p1[];
 extern unsigned short DAT_05ba248c;
 extern unsigned short DAT_05b9e4c4;
-extern unsigned short DAT_05ba2690;
-extern unsigned short DAT_05b9e4cc;
-extern unsigned short DAT_05ba2eac;
-extern unsigned short DAT_05ba2ea8;
+extern unsigned short enemy_entry_num;
+extern unsigned short enemy_entry_num_pre;
+extern unsigned short enemy2_entry_num;
+extern unsigned short enemy2_entry_num_pre;
 extern unsigned short DAT_05b9f320;
-extern unsigned short DAT_05ba2ea4;
+extern unsigned short object2_entry_num;
 extern unsigned short DAT_05ba2488;
-extern unsigned short DAT_05b9e4c8;
+extern unsigned short item2_entry_num;
 extern unsigned short DAT_05b9f2dc;
-extern unsigned short DAT_05ba2694;
+extern unsigned short chao_entry_num;
 void FUN_004d05a0();
 void FUN_004d0520();
-void FUN_004da540(int param_1);
-extern int DAT_05ba2478;
-extern int DAT_05ba247c;
-extern int DAT_05ba2480;
-extern int DAT_05ba2484;
+void FUN_004da540(long param_1);
+extern struct CCL_SEARCH Search;
 
 // FUNCTION: SADX 0x004cfb80
 long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char id)
@@ -73,7 +71,7 @@ long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char
 	}
 	if (tp->twp->cwp != 0)
 	{
-		FUN_004da910((int)tp->twp);
+		FreeColliWork(tp->twp);
 	}
 	local_8g = (struct colliwk *)CAlloc(1, 0xa8);
 	if (local_8g == 0)
@@ -83,7 +81,7 @@ long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char
 	local_cg = (struct CCL_INFO *)CAlloc(nbInfo, 0x30);
 	if (local_cg == 0)
 	{
-		FUN_004da8f0((int)tp);
+		FUN_004da8f0(tp);
 		return 0;
 	}
 	memcpy(local_cg, info, nbInfo * 0x30);
@@ -215,10 +213,10 @@ void FUN_004d0460(struct taskwk *param_1, struct CCL_INFO *param_2, struct NJS_P
 // FUNCTION: SADX 0x004d04d0
 void CCL_ClearSearch()
 {
-	DAT_05ba2478 = 0;
-	DAT_05ba247c = 0;
-	DAT_05ba2480 = 0xffffffff;
-	DAT_05ba2484 = 0xffffffff;
+	Search.pTaskwk = 0;
+	Search.FuncAddr = 0;
+	Search.CurrNum = 0xffffffff;
+	Search.Kind = 0xffffffff;
 }
 
 // FUNCTION: SADX 0x004d0500
@@ -235,29 +233,29 @@ void FUN_004d0520()
 {
 	DAT_05ba248c = 0;
 	DAT_05b9e4c4 = 0;
-	DAT_05b9e4cc = DAT_05ba2690;
-	DAT_05ba2ea8 = DAT_05ba2eac;
-	DAT_05ba2690 = 0;
-	DAT_05ba2eac = 0;
+	enemy_entry_num_pre = enemy_entry_num;
+	enemy2_entry_num_pre = enemy2_entry_num;
+	enemy_entry_num = 0;
+	enemy2_entry_num = 0;
 	DAT_05b9f320 = 0;
-	DAT_05ba2ea4 = 0;
+	object2_entry_num = 0;
 	DAT_05ba2488 = 0;
-	DAT_05b9e4c8 = 0;
+	item2_entry_num = 0;
 	DAT_05b9f2dc = 0;
-	DAT_05ba2694 = 0;
+	chao_entry_num = 0;
 }
 
 // FUNCTION: SADX 0x004d05a0
 void FUN_004d05a0()
 {
-	DAT_05b9e0bc = 0;
-	DAT_05b9f324 = 0;
-	DAT_05b9f2d8 = 0;
-	DAT_05ba2ea0 = 0;
-	DAT_05ba0bf0 = 0;
-	DAT_05ba2698 = 0;
-	DAT_05b9f528 = 0;
-	DAT_05b9e4d0 = 0;
+	ael_num0 = 0;
+	arl_num0 = 0;
+	ael_num1 = 0;
+	arl_num1 = 0;
+	around_enemy_list_p0[0].twp = 0;
+	around_ring_list_p0[0].twp = 0;
+	around_enemy_list_p1[0].twp = 0;
+	around_ring_list_p1[0].twp = 0;
 }
 
 // FUNCTION: SADX 0x004d05f0
@@ -265,11 +263,11 @@ void CCL_Analyze()
 {
 	int local_8;
 
-	if (DAT_05b9e0b8)
+	if (IsChaoGarden)
 	{
 		for (local_8 = 0; local_8 < DAT_05ba248c; local_8++)
 		{
-			CCL_ClearInfo((struct taskwk *)DAT_05ba0bb0[local_8]);
+			CCL_ClearInfo(DAT_05ba0bb0[local_8]);
 		}
 	}
 	CCL_ClearSearch();
@@ -295,7 +293,6 @@ void CCL_CalcColli(struct taskwk *twp1, struct taskwk *twp2)
 {
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004d0a20
 int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2)
 {
@@ -332,7 +329,7 @@ int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2)
 
 // DIFF: code: the floating-point subtractions evaluate their operands in the opposite order.
 // FUNCTION: SADX 0x004d0ad0
-float FUN_004d0ad0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2)
+static __inline float FUN_004d0ad0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2)
 {
 	float local_10;
 	float local_cj;
@@ -579,7 +576,7 @@ int FUN_004d2660(void *param_1, void *param_2, void *param_3, void *param_4, flo
 }
 
 // STUB: SADX 0x004d28b0
-void FUN_004d28b0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2, struct NJS_POINT3 *param_3, int param_4, struct NJS_POINT3 *param_5, struct NJS_POINT3 *param_6)
+void ColliPushOutFromRectangle(struct colliwk *cwp1, struct NJS_POINT3 *center1, struct CCL_INFO *info1, struct colliwk *cwp2, struct NJS_POINT3 *center2, struct CCL_INFO *info2)
 {
 }
 
@@ -610,76 +607,76 @@ void ConvertPositionLocalToGlobal(struct NJS_POINT3 *center1, struct NJS_POINT3 
 }
 
 // FUNCTION: SADX 0x004d3180
-void FUN_004d3180(void *param_1, void *param_2, float *param_3)
+void CCL_CalcColliVectorC(struct taskwk *twp, struct CCL_INFO *info, struct NJS_POINT3 *v)
 {
-	struct NJS_POINT3 local_14;
+	struct NJS_POINT3 tmpv;
 
-	local_14.x = 0.0f;
-	local_14.y = 1.0f;
-	local_14.z = 0.0f;
+	tmpv.x = 0.0f;
+	tmpv.y = 1.0f;
+	tmpv.z = 0.0f;
 	njPushMatrix(&_nj_unit_matrix_);
-	njTranslateEx((NJS_VECTOR *)((char *)param_1 + 0x20));
-	if ((*(int *)((char *)param_2 + 4) & 0x200) != 0)
+	njTranslateEx((NJS_VECTOR *)&twp->pos);
+	if ((info->attr & 0x200) != 0)
 	{
-		if (((*(int *)((char *)param_2 + 4) & 0x20) == 0) && ((*(int *)((char *)param_2 + 4) & 0x8000) == 0))
+		if (((info->attr & 0x20) == 0) && ((info->attr & 0x8000) == 0))
 		{
-			if (*(int *)((char *)param_1 + 0x18) != 0)
+			if (twp->ang.y != 0)
 			{
-				njRotateY(0, (Uint16)*(short *)((char *)param_1 + 0x18));
+				njRotateY(0, (Uint16)twp->ang.y);
 			}
-			if (*(int *)((char *)param_1 + 0x1c) != 0)
+			if (twp->ang.z != 0)
 			{
-				njRotateZ(0, (int)*(unsigned short *)((char *)param_1 + 0x1c));
+				njRotateZ(0, (Uint16)twp->ang.z);
 			}
-			if (*(int *)((char *)param_1 + 0x14) != 0)
+			if (twp->ang.x != 0)
 			{
-				njRotateX(0, (Uint16)*(short *)((char *)param_1 + 0x14));
+				njRotateX(0, (Uint16)twp->ang.x);
 			}
 		}
-		if (*(int *)((char *)param_2 + 0x28) != 0)
+		if (info->angy != 0)
 		{
-			njRotateY(0, (Uint16)*(short *)((char *)param_2 + 0x28));
+			njRotateY(0, (Uint16)info->angy);
 		}
-		if (*(int *)((char *)param_2 + 0x2c) != 0)
+		if (info->angz != 0)
 		{
-			njRotateZ(0, (int)*(unsigned short *)((char *)param_2 + 0x2c));
+			njRotateZ(0, (Uint16)info->angz);
 		}
-		if (*(int *)((char *)param_2 + 0x24) != 0)
+		if (info->angx != 0)
 		{
-			njRotateX(0, (Uint16)*(short *)((char *)param_2 + 0x24));
+			njRotateX(0, (Uint16)info->angx);
 		}
 	}
 	else
 	{
-		if (((*(int *)((char *)param_2 + 4) & 0x20) == 0) && ((*(int *)((char *)param_2 + 4) & 0x8000) == 0))
+		if (((info->attr & 0x20) == 0) && ((info->attr & 0x8000) == 0))
 		{
-			if (*(int *)((char *)param_1 + 0x1c) != 0)
+			if (twp->ang.z != 0)
 			{
-				njRotateZ(0, (int)*(unsigned short *)((char *)param_1 + 0x1c));
+				njRotateZ(0, (Uint16)twp->ang.z);
 			}
-			if (*(int *)((char *)param_1 + 0x14) != 0)
+			if (twp->ang.x != 0)
 			{
-				njRotateX(0, (Uint16)*(short *)((char *)param_1 + 0x14));
+				njRotateX(0, (Uint16)twp->ang.x);
 			}
-			if (*(int *)((char *)param_1 + 0x18) != 0)
+			if (twp->ang.y != 0)
 			{
-				njRotateY(0, (Uint16)*(short *)((char *)param_1 + 0x18));
+				njRotateY(0, (Uint16)twp->ang.y);
 			}
 		}
-		if (*(int *)((char *)param_2 + 0x2c) != 0)
+		if (info->angz != 0)
 		{
-			njRotateZ(0, (int)*(unsigned short *)((char *)param_2 + 0x2c));
+			njRotateZ(0, (Uint16)info->angz);
 		}
-		if (*(int *)((char *)param_2 + 0x24) != 0)
+		if (info->angx != 0)
 		{
-			njRotateX(0, (Uint16)*(short *)((char *)param_2 + 0x24));
+			njRotateX(0, (Uint16)info->angx);
 		}
-		if (*(int *)((char *)param_2 + 0x28) != 0)
+		if (info->angy != 0)
 		{
-			njRotateY(0, (Uint16)*(short *)((char *)param_2 + 0x28));
+			njRotateY(0, (Uint16)info->angy);
 		}
 	}
-	njCalcVector(0, &local_14, (struct NJS_POINT3 *)param_3);
+	njCalcVector(0, &tmpv, (struct NJS_POINT3 *)v);
 	njPopMatrixEx();
 }
 
@@ -731,59 +728,59 @@ void FUN_004d7f60(struct taskwk *param_1, struct CCL_INFO *param_2, struct taskw
 }
 
 // FUNCTION: SADX 0x004d8050
-void FUN_004d8050(struct taskwk *param_1, struct CCL_INFO *param_2, struct taskwk *param_3, struct CCL_INFO *param_4)
+void CCL_SelectColliFunctionPONormal(struct taskwk *twp1, struct CCL_INFO *info1, struct taskwk *twp2, struct CCL_INFO *info2)
 {
-	switch (param_2->form)
+	switch (info1->form)
 	{
 	case 0:
-		switch (param_4->form)
+		switch (info2->form)
 		{
 		case 0:
-			FUN_004d5370(param_1, param_2, param_3, param_4);
+			FUN_004d5370(twp1, info1, twp2, info2);
 			break;
 		case 1:
-			FUN_004d55a0(param_1, param_2, param_3, param_4);
+			FUN_004d55a0(twp1, info1, twp2, info2);
 			break;
 		case 3:
-			FUN_004d60d0(param_1, param_2, param_3, param_4);
+			FUN_004d60d0(twp1, info1, twp2, info2);
 			break;
 		case 6:
-			FUN_004d6810(param_1, param_2, param_3, param_4);
+			FUN_004d6810(twp1, info1, twp2, info2);
 			break;
 		}
 		break;
 	case 1:
-		switch (param_4->form)
+		switch (info2->form)
 		{
 		case 0:
-			FUN_004d55a0(param_3, param_4, param_1, param_2);
+			FUN_004d55a0(twp2, info2, twp1, info1);
 			break;
 		case 1:
-			FUN_004d6f00(param_1, param_2, param_3, param_4);
+			FUN_004d6f00(twp1, info1, twp2, info2);
 			break;
 		}
 		break;
 	case 3:
-		switch (param_4->form)
+		switch (info2->form)
 		{
 		case 0:
-			FUN_004d60d0(param_3, param_4, param_1, param_2);
+			FUN_004d60d0(twp2, info2, twp1, info1);
 			break;
 		}
 		break;
 	case 2:
-		switch (param_4->form)
+		switch (info2->form)
 		{
 		case 0:
-			FUN_004d5a50(param_3, param_4, param_1, param_2);
+			FUN_004d5a50(twp2, info2, twp1, info1);
 			break;
 		}
 		break;
 	case 6:
-		switch (param_4->form)
+		switch (info2->form)
 		{
 		case 0:
-			FUN_004d6810(param_3, param_4, param_1, param_2);
+			FUN_004d6810(twp2, info2, twp1, info1);
 			break;
 		}
 		break;
@@ -796,12 +793,13 @@ void CCL_CalcColliPW(struct taskwk *twp1, struct taskwk *twp2)
 }
 
 // STUB: SADX 0x004d8330
-void FUN_004d8330(struct taskwk *param_1, struct taskwk *param_2, struct CCL_INFO *param_3, struct CCL_INFO *param_4)
+float CCL_ColliPlayer2PlaneWall(struct taskwk *twp1, struct CCL_INFO *info1, struct taskwk *twp2, struct CCL_INFO *info2)
 {
+	return (float)0;
 }
 
 // STUB: SADX 0x004d86d0
-void FUN_004d86d0(struct taskwk *param_1, struct CCL_INFO *param_2, struct taskwk *param_3, struct CCL_INFO *param_4)
+void CCL_ColliPlayer2CircleWall(struct taskwk *twp1, struct CCL_INFO *info1, struct taskwk *twp2, struct CCL_INFO *info2)
 {
 }
 
@@ -831,7 +829,7 @@ void CCL_OCheckColli()
 	local_ci = &DAT_05b9ecd8[DAT_05b9f320];
 	for (local_14 = &DAT_05b9ecd8[0]; local_14 < local_ci; local_14++)
 	{
-		local_8g = &DAT_05ba2490[DAT_05ba2ea4];
+		local_8g = &DAT_05ba2490[object2_entry_num];
 		for (local_10 = &DAT_05ba2490[0]; local_10 < local_8g; local_10++)
 		{
 			CCL_CalcColli(*local_14, *local_10);
@@ -847,11 +845,11 @@ void CCL_O2CheckColli()
 	struct taskwk **local_10m;
 	struct taskwk **local_14;
 
-	local_cj = &DAT_05ba2490[DAT_05ba2ea4 - 1];
+	local_cj = &DAT_05ba2490[object2_entry_num - 1];
 	local_14 = DAT_05ba2490;
 	for (; local_14 < local_cj; local_14++)
 	{
-		local_8g = &DAT_05ba2490[DAT_05ba2ea4];
+		local_8g = &DAT_05ba2490[object2_entry_num];
 		local_10m = local_14 + 1;
 		for (; local_10m < local_8g; local_10m++)
 		{
@@ -928,33 +926,33 @@ struct c_colli_hit_info *CCL_IsHitPlayerEx(struct taskwk *twp)
 }
 
 // FUNCTION: SADX 0x004d97c0
-int FUN_004d97c0(struct taskwk *param_1, int param_2)
+int FUN_004d97c0(struct taskwk *param_1, void *param_2)
 {
-	if (DAT_05ba2478 != (int)param_1)
+	if (Search.pTaskwk != param_1)
 	{
-		DAT_05ba2478 = (int)param_1;
-		DAT_05ba247c = 0;
-		DAT_05ba2484 = 0xffffffff;
-		DAT_05ba2480 = 0xffffffff;
+		Search.pTaskwk = param_1;
+		Search.FuncAddr = 0;
+		Search.Kind = 0xffffffff;
+		Search.CurrNum = 0xffffffff;
 	}
-	if (DAT_05ba247c != param_2)
+	if (Search.FuncAddr != param_2)
 	{
-		DAT_05ba247c = param_2;
-		DAT_05ba2484 = 0xffffffff;
-		DAT_05ba2480 = 0xffffffff;
+		Search.FuncAddr = param_2;
+		Search.Kind = 0xffffffff;
+		Search.CurrNum = 0xffffffff;
 	}
-	DAT_05ba2480++;
-	if (DAT_05ba2480 > 0x10)
+	Search.CurrNum++;
+	if (Search.CurrNum > 0x10)
 	{
-		DAT_05ba2480 = 0x10;
+		Search.CurrNum = 0x10;
 	}
-	return DAT_05ba2480;
+	return Search.CurrNum;
 }
 
 // FUNCTION: SADX 0x004d9850
 void FUN_004d9850(int param_1)
 {
-	DAT_05ba2480 = param_1;
+	Search.CurrNum = param_1;
 }
 
 // FUNCTION: SADX 0x004d9860
@@ -1023,15 +1021,26 @@ int FUN_004d9a50(int param_1)
 	return (int)0;
 }
 
-// STUB: SADX 0x004d9b00
+// FUNCTION: SADX 0x004d9b00
 int FUN_004d9b00(int param_1)
 {
-	return (int)0;
+	int local_8;
+
+	local_8 = FUN_004d9b30(param_1);
+	if (local_8 != 0)
+	{
+		return *(int *)(local_8 + 4);
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // STUB: SADX 0x004d9b30
-void FUN_004d9b30(int param_1)
+int FUN_004d9b30(int param_1)
 {
+	return (int)0;
 }
 
 // FUNCTION: SADX 0x004d9be0
@@ -1078,30 +1087,30 @@ struct c_colli_hit_info *CCL_IsHitKindEx(struct taskwk *twp, unsigned char kind)
 // FUNCTION: SADX 0x004d9d50
 int FUN_004d9d50(struct taskwk *param_1, void *param_2, int param_3)
 {
-	if (DAT_05ba2478 != (int)param_1)
+	if (Search.pTaskwk != param_1)
 	{
-		DAT_05ba2478 = (int)param_1;
-		DAT_05ba247c = 0;
-		DAT_05ba2484 = -1;
-		DAT_05ba2480 = -1;
+		Search.pTaskwk = param_1;
+		Search.FuncAddr = 0;
+		Search.Kind = -1;
+		Search.CurrNum = -1;
 	}
-	if (DAT_05ba247c != (int)param_2)
+	if (Search.FuncAddr != param_2)
 	{
-		DAT_05ba247c = (int)param_2;
-		DAT_05ba2484 = -1;
-		DAT_05ba2480 = -1;
+		Search.FuncAddr = param_2;
+		Search.Kind = -1;
+		Search.CurrNum = -1;
 	}
-	if (DAT_05ba2484 != param_3)
+	if (Search.Kind != param_3)
 	{
-		DAT_05ba2484 = -1;
-		DAT_05ba2480 = -1;
+		Search.Kind = -1;
+		Search.CurrNum = -1;
 	}
-	DAT_05ba2480 = DAT_05ba2480 + 1;
-	if (DAT_05ba2480 > 0x10)
+	Search.CurrNum = Search.CurrNum + 1;
+	if (Search.CurrNum > 0x10)
 	{
-		DAT_05ba2480 = 0x10;
+		Search.CurrNum = 0x10;
 	}
-	return DAT_05ba2480;
+	return Search.CurrNum;
 }
 
 // FUNCTION: SADX 0x004d9e00
@@ -1192,9 +1201,9 @@ struct c_colli_hit_info *CCL_IsHitWithNumEx(struct taskwk *twp, long info_num)
 }
 
 // STUB: SADX 0x004da260
-struct CCL_INFO *FUN_004da260(struct CCL_INFO *param_1, int param_2, int param_3, int param_4)
+struct taskwk *CCL_GetNearestKindDir(struct taskwk *twp, long dir_ang, long range_ang, short kind)
 {
-	return (struct CCL_INFO *)0;
+	return (struct taskwk *)0;
 }
 
 // FUNCTION: SADX 0x004da3f0
@@ -1283,15 +1292,15 @@ struct CCL_INFO *CCL_GetInfo(struct taskwk *twp, long info_num)
 }
 
 // FUNCTION: SADX 0x004da540
-void FUN_004da540(int param_1)
+void FUN_004da540(long param_1)
 {
-	DAT_05b9e4c0 = param_1;
+	GrvDir = param_1;
 }
 
 // FUNCTION: SADX 0x004da550
-int FUN_004da550()
+long FUN_004da550()
 {
-	return DAT_05b9e4c0;
+	return GrvDir;
 }
 
 // FUNCTION: SADX 0x004da560
@@ -1301,33 +1310,33 @@ long CCL_Entry(struct task *tp)
 }
 
 // FUNCTION: SADX 0x004da8f0
-void FUN_004da8f0(int param_1)
+void FUN_004da8f0(struct task *param_1)
 {
 	if (param_1 != 0)
 	{
-		FUN_004da910(*(int *)((char *)param_1 + 0x20));
+		FreeColliWork(param_1->twp);
 	}
 }
 
 // FUNCTION: SADX 0x004da910
-void FUN_004da910(int param_1)
+void FreeColliWork(struct taskwk *twp)
 {
-	int local_8;
+	struct colliwk *local_8;
 
-	if (param_1 == 0)
+	if (twp == 0)
 	{
 		return;
 	}
-	local_8 = *(int *)((char *)param_1 + 0x38);
+	local_8 = twp->cwp;
 	if (local_8 != 0)
 	{
-		if (((*(unsigned short *)((char *)local_8 + 4) & 0x8000) != 0) && (*(int *)((char *)local_8 + 0xc) != 0))
+		if ((local_8->flag & 0x8000) != 0 && local_8->info != 0)
 		{
-			Free(*(void **)((char *)local_8 + 0xc));
-			*(int *)((char *)local_8 + 0xc) = 0;
+			Free(local_8->info);
+			local_8->info = 0;
 		}
-		Free((void *)local_8);
-		*(int *)((char *)param_1 + 0x38) = 0;
+		Free(local_8);
+		twp->cwp = 0;
 	}
 }
 

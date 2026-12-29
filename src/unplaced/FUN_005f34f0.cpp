@@ -4,44 +4,44 @@
 #include <string.h>
 
 // FUNCTION: SADX 0x005f37e0
-void FUN_005f37e0(struct TitleMenuWk *param_1)
+void FUN_005f37e0(struct TitleMenuWk *wkp)
 {
-	signed char local_18[5];
+	signed char cs[5];
 	signed char local_5i = 0;
 	signed char local_cj[3];
-	local_18[local_5i] = -1;
-	switch (param_1->SubMode)
+	cs[local_5i] = -1;
+	switch (wkp->SubMode)
 	{
 	case 0:
-		param_1->SubMode = (TitleMenuSbMdEnum)1;
+		wkp->SubMode = (TitleMenuSbMdEnum)1;
 	case 1:
 		if (Magic::Base::App::Get("NextMode"))
 		{
-		if (FUN_00405f00()->FUN_00424b40()->FUN_00431c60((SOCController::ControllerButton)FUN_00405f00()->FUN_00424a70()) ||
-			 FUN_00405f00()->FUN_00424b40()->FUN_00431c60((SOCController::ControllerButton)0))
+		if (FUN_00405f00()->GetActiveController()->IsPress(FUN_00405f00()->GetEnterButtonAssign()) ||
+			 FUN_00405f00()->GetActiveController()->IsPress(SOCController::BTN_START))
 		{
-			if (Magic::Base::App::Get("NextMode") == -1)
+			if ((int)Magic::Base::App::Get("NextMode") == -1)
 				exit(1);
-			if (Magic::Base::App::Get("NextMode") == 1)
+			if ((int)Magic::Base::App::Get("NextMode") == 1)
 				CharSelAdvaModeProcedure((AdvaModeEnum)8);
 			else
-				CmnAdvaModeProcedure((AdvaModeEnum)Magic::Base::App::Get("NextMode"));
-			param_1->SubMode = (TitleMenuSbMdEnum)6;
+				CmnAdvaModeProcedure((AdvaModeEnum)(int)Magic::Base::App::Get("NextMode"));
+			wkp->SubMode = (TitleMenuSbMdEnum)6;
 		}
 		}
-		if (Magic::Base::App::Get("PreMode") && FUN_00405f00()->FUN_00424b40()->FUN_00431c60((SOCController::ControllerButton)FUN_00405f00()->FUN_00424a80()))
+		if (Magic::Base::App::Get("PreMode") && FUN_00405f00()->GetActiveController()->IsPress(FUN_00405f00()->FUN_00424a80()))
 		{
-			CmnAdvaModeProcedure((AdvaModeEnum)Magic::Base::App::Get("PreMode"));
-			param_1->SubMode = (TitleMenuSbMdEnum)6;
+			CmnAdvaModeProcedure((AdvaModeEnum)(int)Magic::Base::App::Get("PreMode"));
+			wkp->SubMode = (TitleMenuSbMdEnum)6;
 		}
 		if (GetStatAdvaBGM() == 5)
 		{
 			if (GetDialogNoKeyTime() >= 480)
 			{
-				DAT_05ccca18.lastPlayer = 0;
+				SaveData[0].lastPlayer = 0;
 				AvaExtractFile();
-				DAT_05cd0f30 = DAT_05ccca18;
-				param_1->SubMode = (TitleMenuSbMdEnum)3;
+				SAVDAT = SaveData[0];
+				wkp->SubMode = (TitleMenuSbMdEnum)3;
 			}
 		}
 		else
@@ -57,26 +57,26 @@ void FUN_005f37e0(struct TitleMenuWk *param_1)
 			case 0:
 				CharSelAdvaModeProcedure((AdvaModeEnum)3);
 				DAT_05cd14e1 = 0;
-				param_1->SubMode = (TitleMenuSbMdEnum)6;
+				wkp->SubMode = (TitleMenuSbMdEnum)6;
 				break;
 			case 1:
 				CharSelAdvaModeProcedure((AdvaModeEnum)9);
 				DAT_05cd14e1 = 1;
-				param_1->SubMode = (TitleMenuSbMdEnum)6;
+				wkp->SubMode = (TitleMenuSbMdEnum)6;
 				break;
 			case 2:
-				CmnAdvaModeProcedure(param_1->NextModeSub);
-				param_1->SubMode = (TitleMenuSbMdEnum)6;
+				CmnAdvaModeProcedure(wkp->NextModeSub);
+				wkp->SubMode = (TitleMenuSbMdEnum)6;
 				break;
 			default:
-				param_1->SubMode = (TitleMenuSbMdEnum)5;
+				wkp->SubMode = (TitleMenuSbMdEnum)5;
 				break;
 			}
 		}
 		else if (GetStatAdvaBGM() == 5)
 		{
 			if (GetDialogNoKeyTime() >= 480)
-				param_1->SubMode = (TitleMenuSbMdEnum)3;
+				wkp->SubMode = (TitleMenuSbMdEnum)3;
 		}
 		else
 			SetDialogNoKeyTime(0);
@@ -85,24 +85,24 @@ void FUN_005f37e0(struct TitleMenuWk *param_1)
 	case 3:
 		if (CloseDialog())
 		{
-			param_1->Cnt = 0;
-			param_1->SubMode = (TitleMenuSbMdEnum)4;
+			wkp->Cnt = 0;
+			wkp->SubMode = (TitleMenuSbMdEnum)4;
 		}
 		break;
 	case 4:
-		if (param_1->Cnt++ >= 20)
+		if (wkp->Cnt++ >= 20)
 		{
-			*(int *)((char *)DAT_05cda18c->awp + 0x10) = 107;
+			*(int *)((char *)SeqTp->awp + 0x10) = 107;
 			CmnAdvaModeProcedure((AdvaModeEnum)0);
-			param_1->SubMode = (TitleMenuSbMdEnum)6;
+			wkp->SubMode = (TitleMenuSbMdEnum)6;
 		}
 		break;
 	case 5:
 		if (AvaGetPutiEnable())
-			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)param_1->SelMenu, local_18);
+			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, cs);
 		else
-			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)param_1->SelMenu, local_18);
-		param_1->SubMode = (TitleMenuSbMdEnum)1;
+			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, cs);
+		wkp->SubMode = (TitleMenuSbMdEnum)1;
 		break;
 	}
 }

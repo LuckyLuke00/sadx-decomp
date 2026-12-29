@@ -2,11 +2,10 @@
 static void initWaveTask(struct task *p_task);
 static void execWaveTask(struct task *p_task);
 static void dispWaveTask(struct task *p_task);
-extern struct task *DAT_060cc7d0[1];
+extern struct task *p_WaveCtrlTask[10];
 void FUN_007d21b0(...);
 void FUN_007d6940(struct task *param_1);
 void execWaveCtrlTask(struct task *p_task);
-extern struct task *DAT_060cc7d0[];
 void FreeTask(struct task *tp);
 
 // FUNCTION: SADX 0x007d7660
@@ -26,10 +25,10 @@ static void dispWaveTask(struct task *p_task)
 // FUNCTION: SADX 0x007d76e0
 void stopWaveCtrl(int id)
 {
-	if (DAT_060cc7d0[id] != NULL)
+	if (p_WaveCtrlTask[id] != NULL)
 	{
-		FreeTask(DAT_060cc7d0[id]);
-		DAT_060cc7d0[id] = NULL;
+		FreeTask(p_WaveCtrlTask[id]);
+		p_WaveCtrlTask[id] = NULL;
 	}
 }
 
@@ -106,9 +105,9 @@ void createWaveCtrl(float pos_x, float pos_y, float pos_z, float play_spd, float
 	struct anywk *var3;
 
 	var1 = CreateElementalTask(2, 5, initWaveCtrlTask);
-	DAT_060cc7d0[id] = var1;
+	p_WaveCtrlTask[id] = var1;
 	var3 = (struct anywk *)MAlloc(0x10);
-	var2 = DAT_060cc7d0[id]->twp;
+	var2 = p_WaveCtrlTask[id]->twp;
 	var2->pos.x = pos_x;
 	var2->value.ptr = var3;
 	var2->pos.y = pos_y;

@@ -1,6 +1,6 @@
 #include "decls.h"
 void AL_SetCurrMatrixSub(struct al_object *pObject);
-extern short DAT_05b32d88;
+extern short tree_counter;
 
 #pragma optimize("", off)
 // STUB: SADX 0x004638a0
@@ -55,7 +55,7 @@ void AL_BuyoBuyoControl(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	DAT_05b32d88 = 0;
+	tree_counter = 0;
 	AL_InitCalcMotionMatrix(tp);
 	njPushMatrixEx();
 	njUnitMatrix(0);

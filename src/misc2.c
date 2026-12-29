@@ -24,7 +24,7 @@ void DrawCustomObject(struct obj *top_object, struct CUSTOM_OBJ *custom)
 		}
 		if (!custom[local_8].obj)
 		{
-			if (!DAT_05b9d838)
+			if (!loop_count)
 			{
 				njTranslateV(0, (struct NJS_POINT3 *)top_object->pos);
 				if (top_object->ang[2])

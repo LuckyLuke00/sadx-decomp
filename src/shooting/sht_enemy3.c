@@ -1,6 +1,6 @@
 #include "decls.h"
-void FUN_007ecd30(struct task *param_1);
-void FUN_007ecd30(struct task *param_1);
+void ZakoTama(struct task *tp);
+void ZakoTama(struct task *tp);
 
 // FUNCTION: SADX 0x007ed6d0
 void sht_Zako3Gun(struct task *tp)
@@ -31,7 +31,7 @@ void sht_Zako3Gun(struct task *tp)
 			{
 				if (var1->timer.w[0] == 0)
 				{
-					CreateChildTask(2, FUN_007ecd30, tp);
+					CreateChildTask(2, ZakoTama, tp);
 					var1->timer.w[0] = 0x1e;
 				}
 				else

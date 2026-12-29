@@ -1,18 +1,18 @@
 #include "decls.h"
 #include <stdlib.h>
-void FUN_005d7240(struct task *param_1);
-void FUN_005d7240(struct task *param_1);
+void EffectSpray(struct task *tp);
+void EffectSpray(struct task *tp);
 extern struct NJS_SPRITE sprite_tsuchi_kake;
 extern struct NJS_SPRITE sprite_rader;
 extern struct NJS_TEXLIST texlist_knu_eff;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern unsigned long DAT_05edcbb4;
 extern unsigned long DAT_05edcbb0;
 void FreeTask(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
 void KnuEffectChargeScl(struct task *tp);
 void dispKnuEffectChargeScl(struct task *tp);
-extern unsigned long DAT_05edc4d0;
+extern struct htsystemstr htss;
 
 // STUB: SADX 0x005d6db0
 void EffectKnuPunch(struct task *tp)
@@ -25,7 +25,7 @@ void dispEffectKnuPunch(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		if ((unsigned int)local_8->counter.f >= 6)
 		{
@@ -57,7 +57,7 @@ void dispEffectKnuHadoken(struct task *tp)
 	float local_8g;
 
 	local_cg = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		local_8g = local_cg->counter.f * 0.8f;
 		SetMaterial(local_8g, 1.0f, 1.0f, 1.0f);
@@ -75,12 +75,12 @@ void dispEffectKnuHadoken(struct task *tp)
 }
 
 // STUB: SADX 0x005d7140
-void FUN_005d7140(struct NJS_POINT3 *param_1, int param_2)
+void SetEffectSpray(struct NJS_POINT3 *pos, struct NJS_POINT3 *vec)
 {
 }
 
 // STUB: SADX 0x005d7240
-void FUN_005d7240(struct task *param_1)
+void EffectSpray(struct task *tp)
 {
 }
 
@@ -92,7 +92,7 @@ void dispEffectSpray(struct task *tp)
 	float local_cj;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		local_10 = 0x1e - local_8g->wtimer;
 		local_cj = (float)local_10 / 30.0f;
@@ -124,7 +124,7 @@ void dispKnuEffectClod(struct task *tp)
 	float local_10;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);
@@ -142,13 +142,13 @@ void dispKnuEffectClod(struct task *tp)
 		local_cj = (1.0f - local_14) * local_8g->counter.f * local_8g->timer.f;
 		local_10 = (1.0f + local_14) * local_8g->counter.f;
 		njTranslateV(0, &local_8g->pos);
-		if (DAT_05b42a7c->ang.y != 0)
+		if (camera_twp->ang.y != 0)
 		{
-			njRotateY(0, (unsigned short)DAT_05b42a7c->ang.y);
+			njRotateY(0, (unsigned short)camera_twp->ang.y);
 		}
-		if (DAT_05b42a7c->ang.x + 0x8000 != 0)
+		if (camera_twp->ang.x + 0x8000 != 0)
 		{
-			njRotateX(0, (unsigned short)(DAT_05b42a7c->ang.x + 0x8000));
+			njRotateX(0, (unsigned short)(camera_twp->ang.x + 0x8000));
 		}
 		FUN_0067d2d0(0, local_cj, local_10, local_cj);
 		___njDrawSprite3D(&sprite_tsuchi, 0, 0x20);
@@ -161,7 +161,7 @@ void KnuEffectDisplayRadar(struct NJS_POINT3 *pos, long patnmb, float scale, flo
 {
 	float local_8;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -198,7 +198,7 @@ void dispKnuEffectTsuchiKakeraMove(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);
@@ -246,7 +246,7 @@ void dispKnuEffectChargeUpStay(struct task *tp)
 // FUNCTION: SADX 0x005d8040
 void KnuEffectDrawTsubu(struct NJS_POINT3 *pos, float alp)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -300,7 +300,7 @@ void KnuEffectComboFire(struct task *tp)
 	{
 		local_8g = (30.0f - local_cg->value.f) * 0.15f;
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -325,7 +325,7 @@ void KnuEffectComboFire(struct task *tp)
 	}
 	FUN_0067d2d0(NULL, 1.0f, 2.0f, 2.0f);
 	___njSetTexture(&texlist_knu_eff);
-	late_DrawObject(*(struct obj **)((char *)DAT_06274af0 + 0xb8), 4);
+	late_DrawObject(___KNUCKLES_OBJECTS[46], 4);
 	njPopMatrix(1);
 	ResetMaterial();
 	FreeTask(tp);
@@ -337,11 +337,11 @@ void KnuEffectPutChargeComp(struct NJS_POINT3 *pos, float rate)
 	float local_8g;
 	float local_cg;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	((struct obj **)((char *)DAT_06274af0 + 0xbc))[0]->model->mats->attr_texId = 1;
+	((struct obj **)((char *)___KNUCKLES_OBJECTS + 0xbc))[0]->model->mats->attr_texId = 1;
 	local_8g = rate * -0.6f;
 	SetMaterial(local_8g, 1.0f, 1.0f, 1.0f);
 	njPushMatrix(NULL);
@@ -353,7 +353,7 @@ void KnuEffectPutChargeComp(struct NJS_POINT3 *pos, float rate)
 		njRotateY(NULL, (unsigned short)(long)(rate * 262144.0f));
 	}
 	___njSetTexture(&texlist_knu_eff);
-	late_DrawObject(*(struct obj **)((char *)DAT_06274af0 + 0xbc), 4);
+	late_DrawObject(___KNUCKLES_OBJECTS[47], 4);
 	njPopMatrix(1);
 	ResetMaterial();
 }
@@ -398,7 +398,7 @@ void KnuEffectPutCharge1()
 // FUNCTION: SADX 0x005d87d0
 void KnuEffectHormTubeReset()
 {
-	DAT_05edc4d0 = 0;
+	htss.entnmb = 0;
 }
 
 // FUNCTION: SADX 0x005d87e0

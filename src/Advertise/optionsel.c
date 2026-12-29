@@ -2,20 +2,20 @@
 void FUN_006032f0(struct task *param_1);
 void FUN_00603340(struct anywk *param_1);
 void option_sel_sub_exec(struct _OptionSelWk *wkp);
-extern int DAT_0099b0a8;
+extern const struct OptCsrPrmT OptCsrPrmsN[7];
 extern struct NJS_TEXLIST texlist_ava_option;
 extern float ScreenRaitoX;
 extern float ScreenRaitoY;
 void ghSetPvrTexMaterial(unsigned long color);
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void ghDrawPvrTextureS(int index, float x, float y, float z, float sx, float sy);
-void FUN_00603150(struct task *param_1);
+void option_sel_exec(struct task *tp);
 extern struct task *DAT_05edd9b8;
 void DrawOptionSelBg(struct _OptionSelWk *wkp);
 struct _OptionSelWk;
 void option_sel_disp(struct task *tp);
 void FUN_006030c0(struct task *param_1);
-extern struct task *DAT_05cda18c;
+extern struct task *SeqTp;
 
 // STUB: SADX 0x00602730
 signed char LangToDlgNum(signed char csr)
@@ -127,14 +127,14 @@ struct task *SetAdvaOptionSelTask(struct ModeSelPrmType *prmp)
 	void *local_cg;
 	struct task *local_8g;
 
-	local_8g = CreateElementalTask(0, 3, FUN_00603150);
+	local_8g = CreateElementalTask(0, 3, option_sel_exec);
 	DAT_05edd9b8 = local_8g;
 	if (DAT_05edd9b8 != 0)
 	{
 		local_cg = CAlloc(1, 0x54);
 		local_8g->awp = (struct anywk *)local_cg;
 		FUN_00603060(local_8g, prmp);
-		local_8g->exec = FUN_00603150;
+		local_8g->exec = option_sel_exec;
 		local_8g->disp = option_sel_disp;
 	}
 	return local_8g;
@@ -172,23 +172,23 @@ void FUN_006030c0(struct task *param_1)
 	*(char *)((char *)param_1 + 0x2d) = 0;
 	*(char *)((char *)param_1 + 0x43) = 0;
 	*(char *)((char *)param_1 + 0x42) = 0;
-	*(int *)((char *)param_1 + 0x48) = (int)&DAT_0099b0a8;
+	*(int *)((char *)param_1 + 0x48) = (int)OptCsrPrmsN;
 	*(int *)((char *)param_1 + 0x4c) = 6;
 }
 
 // FUNCTION: SADX 0x00603150
-void FUN_00603150(struct task *param_1)
+void option_sel_exec(struct task *tp)
 {
 	struct anywk *local_8;
 
-	local_8 = param_1->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 7 && *(int *)local_8 == 0)
+	local_8 = tp->awp;
+	if (SeqTp->awp->work.sl[1] == 7 && *(int *)local_8 == 0)
 	{
 		FUN_006032f0((struct task *)local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 7 && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 7 && *(int *)local_8 == 2)
 	{
 		FUN_005b5aa0(local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
@@ -210,7 +210,7 @@ void FUN_00603150(struct task *param_1)
 		break;
 	case 2:
 		*(int *)((char *)local_8 + 0x14) = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 7;
+		SeqTp->awp->work.sl[3] = 7;
 		option_sel_sub_exec((struct _OptionSelWk *)local_8);
 		break;
 	case 3:
@@ -219,7 +219,7 @@ void FUN_00603150(struct task *param_1)
 		if (*(float *)((char *)local_8 + 0x10) >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)7);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -233,7 +233,7 @@ void FUN_006032f0(struct task *param_1)
 	SetAdvaModeBGM((enum AvaBgmEnum)2);
 	SetAdvaSerifu((enum AvaSerifuModeEnum)5);
 	FUN_006030c0(param_1);
-	if (DAT_05cda18c->awp->work.ul[2] == 6)
+	if (SeqTp->awp->work.ul[2] == 6)
 	{
 		param_1->ocp = NULL;
 	}

@@ -1,17 +1,33 @@
 #include "decls.h"
-extern int DAT_05edd6e0;
+extern struct OBJECT_LEVELUPITEM_DATA *levelupitem_data;
 extern const long seq_item_flag[18];
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-void FUN_004f5550(int param_1);
+extern short ssStageNumber;
+extern short ssActNumber;
+void SeqSetFlag(long no);
 extern struct obj DAT_05a91394;
 extern struct obj DAT_05a914a0;
-extern int DAT_05b9d838;
+extern int loop_count;
 void FUN_005e7120(void);
 void putTubu(long no);
 
+enum LEVUP_STAGE_NO
+{
+	SS,
+	MR,
+	EC,
+	ANY,
+};
+
 // GLOBAL: SADX 0x00997d78
-short appearStage[4];
+// appearStage
+static const struct
+{
+	short player;
+	enum LEVUP_STAGE_NO stage;
+} appearStage[18] = {
+	{0, SS}, {0, SS}, {0, MR}, {2, SS}, {2, MR}, {3, MR}, {3, MR}, {5, EC}, {5, MR},
+	{6, EC}, {6, EC}, {7, MR}, {7, MR}, {7, ANY}, {7, ANY}, {7, ANY}, {7, ANY}, {7, ANY},
+};
 
 // FUNCTION: SADX 0x005e5f80
 void levelupitemDisplay(struct task *tp)
@@ -23,16 +39,16 @@ void levelupitemDisplay(struct task *tp)
 	{
 		return;
 	}
-	DAT_05edd6e0 = *(int *)(tp->awp);
+	levelupitem_data = (struct OBJECT_LEVELUPITEM_DATA *)tp->awp->work.ptr[0];
 	switch (local_8->mode)
 	{
 	case 1:
 		displayEffectNormal(tp);
-		FUN_005e6990(tp);
+		displayItem(tp);
 		break;
 	case 2:
 		displayEffectGet(tp);
-		FUN_005e6990(tp);
+		displayItem(tp);
 		break;
 	}
 }
@@ -46,7 +62,7 @@ void *FUN_005e6010(void)
 // FUNCTION: SADX 0x005e6370
 bool FUN_005e6370(short param_1, short param_2)
 {
-	return *(short *)((char *)appearStage + param_1 * 8) == param_2;
+	return appearStage[param_1].player == param_2;
 }
 
 // FUNCTION: SADX 0x005e6390
@@ -54,7 +70,7 @@ int FUN_005e6390(short param_1, int param_2)
 {
 	if (param_1 < 0xd)
 	{
-		return (*(int *)((char *)appearStage + param_1 * 8 + 4) == param_2);
+		return appearStage[param_1].stage == param_2;
 	}
 	else
 	{
@@ -73,7 +89,7 @@ void displayEffectNormal(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -103,7 +119,7 @@ void displayEffectGet(struct task *tp)
 }
 
 // STUB: SADX 0x005e6990
-void FUN_005e6990(struct task *param_1)
+void displayItem(struct task *tp)
 {
 }
 
@@ -127,33 +143,33 @@ void FUN_005e6fb0(int param_1)
 {
 	if (param_1 <= 0xc)
 	{
-		FUN_004f5550(seq_item_flag[param_1]);
+		SeqSetFlag(seq_item_flag[param_1]);
 	}
 	else
 	{
-		if (((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x2000)
+		if (((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x2000)
 		{
-			FUN_004f5550(0x1de);
+			SeqSetFlag(0x1de);
 		}
 		else
 		{
-			if (((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x800)
+			if (((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x800)
 			{
-				FUN_004f5550(0x1df);
+				SeqSetFlag(0x1df);
 			}
 			else
 			{
-				if ((((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x1a00) ||
-					(((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x1b00) ||
-					(((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x1c00))
+				if ((((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x1a00) ||
+					(((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x1b00) ||
+					(((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x1c00))
 				{
-					FUN_004f5550(0x1e0);
+					SeqSetFlag(0x1e0);
 				}
 				else
 				{
-					if (((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x2100)
+					if (((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x2100)
 					{
-						FUN_004f5550(0x1e1);
+						SeqSetFlag(0x1e1);
 					}
 				}
 			}
@@ -188,14 +204,14 @@ void tikalManager(struct task *tp)
 {
 	struct task *local_8;
 
-	*(int *)((char *)DAT_05edd6e0 + 0x40) = *(int *)((char *)DAT_05edd6e0 + 0x40) + 1;
-	switch (*(int *)((char *)DAT_05edd6e0 + 0x3c))
+	levelupitem_data->tikal.counter = levelupitem_data->tikal.counter + 1;
+	switch (levelupitem_data->tikal.mode)
 	{
 	case 0:
-		if (*(int *)((char *)DAT_05edd6e0 + 0x40) > 0x5a)
+		if (levelupitem_data->tikal.counter > 0x5a)
 		{
-			*(int *)((char *)DAT_05edd6e0 + 0x3c) = 1;
-			if (*(int *)((char *)DAT_05edd6e0 + 4) >= 0xd)
+			levelupitem_data->tikal.mode = 1;
+			if (levelupitem_data->item >= 0xd)
 			{
 				local_8 = CreateElementalTask(2, 6, messagechecker);
 				*(char *)local_8->twp = 0;
@@ -204,10 +220,10 @@ void tikalManager(struct task *tp)
 		}
 		break;
 	case 1:
-		if (*(int *)((char *)DAT_05edd6e0 + 0x40) > 0xb4)
+		if (levelupitem_data->tikal.counter > 0xb4)
 		{
 			*(char *)tp->twp = 5;
-			*(int *)DAT_05edd6e0 = *(int *)DAT_05edd6e0 & ~0x2;
+			levelupitem_data->flag = levelupitem_data->flag & ~0x2;
 		}
 		break;
 	}

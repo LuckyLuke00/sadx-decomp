@@ -1,6 +1,6 @@
 #include "decls.h"
-extern unsigned short DAT_05cd296c;
-extern int DAT_05cd297c;
+extern unsigned short Big_Fish_Flag;
+extern long Big_Fishing_Timer;
 
 // STUB: SADX 0x009058b0
 void FUN_009058b0(struct task *param_1)
@@ -10,10 +10,10 @@ void FUN_009058b0(struct task *param_1)
 // FUNCTION: SADX 0x00906150
 void FUN_00906150(void)
 {
-	DAT_05cd297c += 1;
-	if (DAT_05cd296c & 0x20)
+	Big_Fishing_Timer += 1;
+	if (Big_Fish_Flag & 0x20)
 	{
-		DAT_05cd297c += 1;
+		Big_Fishing_Timer += 1;
 	}
 }
 

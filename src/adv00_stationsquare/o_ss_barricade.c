@@ -1,6 +1,5 @@
 #include "decls.h"
-extern unsigned char DAT_05bafb80;
-extern unsigned char DAT_05bafbc0;
+extern unsigned char seqVars[512];
 
 // FUNCTION: SADX 0x00688fd0
 long SeqCheck()
@@ -10,9 +9,9 @@ long SeqCheck()
 	case 0:
 		if (EV_CheckCansel() != 0)
 			return 1;
-		return DAT_05bafb80;
+		return seqVars[128];
 	case 2:
-		return DAT_05bafbc0;
+		return seqVars[192];
 	case 3:
 	case 5:
 	case 6:

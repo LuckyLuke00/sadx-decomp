@@ -1,14 +1,14 @@
 #include "decls.h"
-extern int DAT_0095c0a0[256];
+extern const unsigned long kCrc32Tbl[256];
 
 // FUNCTION: SADX 0x00446e70
-unsigned long FUN_00446e70(unsigned char *param_1, long param_2, unsigned long param_3, unsigned long param_4)
+unsigned long AL_Crc32(const unsigned char *data, int len, unsigned long initial, unsigned long final)
 {
-	while (param_2 != 0)
+	while (len != 0)
 	{
-		param_3 = (param_3 >> 8) ^ DAT_0095c0a0[(param_3 & 0xff) ^ *param_1];
-		param_1++;
-		param_2--;
+		initial = (initial >> 8) ^ kCrc32Tbl[(initial & 0xff) ^ *data];
+		data++;
+		len--;
 	}
-	return param_3 ^ param_4;
+	return initial ^ final;
 }

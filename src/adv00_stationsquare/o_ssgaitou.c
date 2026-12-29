@@ -4,7 +4,7 @@
 static struct NJS_SPRITE sprite_lamp;
 
 static void Disp(struct task *tp);
-extern int DAT_05b9d838;
+extern int loop_count;
 
 #pragma optimize("", off)
 // STUB: SADX 0x0068b0b0
@@ -18,7 +18,7 @@ void LampDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

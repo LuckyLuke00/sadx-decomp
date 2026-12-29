@@ -1,8 +1,8 @@
 #include "decls.h"
 extern struct CCL_INFO c_info_button[1];
 extern struct NJS_TEXLIST texlist_ec_tarai;
-extern int DAT_05b9d838;
-extern struct obj *DAT_060eea98;
+extern int loop_count;
+extern struct obj **___ADV01C_OBJECTS;
 extern float TARAI_Y;
 void TaraiDisp(struct task *tp);
 void TaraiExec(struct task *tp);
@@ -21,7 +21,7 @@ void TaraiDisp(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = tp->mwp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_ec_tarai);
 		njPushMatrix(NULL);
@@ -43,7 +43,7 @@ void TaraiDisp(struct task *tp)
 			njRotateZ(NULL, (unsigned short)var2->ang_spd.z);
 		}
 		SetMaterial(var1->value.f, 0.0f, 0.0f, 0.0f);
-		late_DrawObjectClipMesh(*(struct obj **)((char *)DAT_060eea98 + 0x18), 1, 1.0f);
+		late_DrawObjectClipMesh(*(struct obj **)((char *)___ADV01C_OBJECTS + 0x18), 1, 1.0f);
 		ResetMaterial();
 		njPopMatrix(1);
 	}
@@ -57,7 +57,7 @@ void TateTaraiDisp(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = tp->mwp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_ec_tarai);
 		njPushMatrix(NULL);
@@ -73,7 +73,7 @@ void TateTaraiDisp(struct task *tp)
 			njRotateZ(NULL, (unsigned short)var2->ang_aim.z);
 		}
 		SetMaterial(var1->value.f, 0.0f, 0.0f, 0.0f);
-		late_DrawObject(*(struct obj **)((char *)DAT_060eea98 + 0x18), 1);
+		late_DrawObject(*(struct obj **)((char *)___ADV01C_OBJECTS + 0x18), 1);
 		ResetMaterial();
 		njPopMatrix(1);
 	}
@@ -83,7 +83,7 @@ void TateTaraiDisp(struct task *tp)
 void HugeTaraiDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_ec_tarai);
 		njPushMatrix(NULL);
@@ -98,7 +98,7 @@ void HugeTaraiDisp(struct task *tp)
 		}
 		FUN_0067d2d0((float *)0, var1->scl.x, var1->scl.y, var1->scl.z);
 		SetMaterial(var1->value.f, 0.0f, 0.0f, 0.0f);
-		late_DrawObject((struct obj *)(DAT_060eea98->ang[1]), 1);
+		late_DrawObject(___ADV01C_OBJECTS[6], 1);
 		ResetMaterial();
 		njPopMatrix(1);
 	}
@@ -109,7 +109,7 @@ void BadeffDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -117,7 +117,7 @@ void BadeffDisp(struct task *tp)
 	SetMaterial(var1->counter.f, 0.0f, 0.0f, 0.0f);
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	late_DrawObject(*(struct obj **)((char *)DAT_060eea98 + 0x28), 4);
+	late_DrawObject(*(struct obj **)((char *)___ADV01C_OBJECTS + 0x28), 4);
 	njPopMatrix(1);
 	ResetMaterial();
 }

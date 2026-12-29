@@ -6,11 +6,11 @@ void ObjectCartStopper(struct task *task_p)
 }
 
 // FUNCTION: SADX 0x008dd760
-void FUN_008dd760(int param_1)
+void MirenObjRotateMobileLandObject(const struct Angle3 *ang_p)
 {
-	FUN_00573040(param_1);
-	FUN_00571b20(param_1);
-	FUN_008c2030(param_1);
+	FUN_00573040(ang_p);
+	FUN_00571b20(ang_p);
+	FUN_008c2030(ang_p);
 }
 
 // FUNCTION: SADX 0x008dd790

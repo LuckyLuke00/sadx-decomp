@@ -1,12 +1,23 @@
 #include "decls.h"
 extern int DAT_00a5a974;
 void FUN_00907d40();
-extern int DAT_060ee5a0;
+
+class TGameGearTask
+{
+protected:
+	static struct NJS_TEXLIST GGTexList;
+
+public:
+	static struct NJS_TEXLIST *FUN_009094c0();
+};
+
+// GLOBAL: SADX 0x060ee5a0
+struct NJS_TEXLIST TGameGearTask::GGTexList;
 
 // FUNCTION: SADX 0x009094c0
-int * FUN_009094c0()
+struct NJS_TEXLIST *TGameGearTask::FUN_009094c0()
 {
-	return &DAT_060ee5a0;
+	return &GGTexList;
 }
 
 // FUNCTION: SADX 0x009096d0

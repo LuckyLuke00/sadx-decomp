@@ -1,5 +1,5 @@
 #include "decls.h"
-void FUN_004f5550(int param_1);
+void SeqSetFlag(long no);
 
 // FUNCTION: SADX 0x006aa010
 void initE102MR04()
@@ -24,7 +24,7 @@ void mainE102MR04(int seqno)
 		}
 		break;
 	case 1:
-		FUN_004f5550(0x199);
+		SeqSetFlag(0x199);
 		SeqClrFlag(0x56);
 		SeqNext();
 		return;

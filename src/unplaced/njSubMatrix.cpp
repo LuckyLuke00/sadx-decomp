@@ -1,12 +1,12 @@
 #include "decls.h"
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 
 // FUNCTION: SADX 0x0067daf0
 void njSubMatrix(float *md, float *ms)
 {
 	if (md == NULL)
 	{
-		md = (float *)DAT_0629c518;
+		md = (float *)_nj_current_matrix_ptr_;
 	}
 	md[0] -= ms[0];
 	md[1] -= ms[1];

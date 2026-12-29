@@ -1,43 +1,41 @@
 #include "decls.h"
 struct NJS_POINT3;
-extern struct obj DAT_05cd29bc[4];
+extern struct obj *lure_kind[5];
 void FUN_005e7800(int param_1);
 struct taskwk;
 extern "C" int rand(void);
 void dispDistanceNum(float dist);
 void FUN_0058d680(int param_1);
-void dispDistanceLure(float *rod_pos_p, float *line_pos_p);
+void dispDistanceLure(struct NJS_POINT3 *rod_pos_p, struct NJS_POINT3 *line_pos_p);
 extern struct NJS_TEXANIM dust_anim[1];
-extern int DAT_05cd2978;
-extern int DAT_05cd2970;
-extern float DAT_05cd2984;
-extern float DAT_05cd2988;
-extern float DAT_05cd298c;
+extern struct task *Big_Fish_Ptr;
+extern long Big_Sakana_Weight_Limit;
+extern struct NJS_POINT3 big_item_pos;
 extern struct NJS_TEXLIST texlist_fishing;
 void dispDistanceNum(float dist);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern float DAT_05cd29a8;
-extern float DAT_05cd29ac;
-extern float DAT_05cd29b0;
-extern int DAT_05cd29b4;
-extern int DAT_05edd6e4;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern float reel_length_d;
+extern float reel_tension;
+extern float reel_tension_aim;
+extern long reel_angle;
+extern long Ruar_Level;
 void AddSakanaWeight(float weight, long kind);
 void BigChkHighScore();
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
-extern int DAT_05cd2990;
-extern short DAT_05cd299c;
-extern int DAT_05cd2994;
-extern float DAT_05cd29a4;
-extern float DAT_05cd2974;
-extern float DAT_05cd29a0;
+extern long Big_Sakana_Weight;
+extern short Big_Sakana_Weight_High;
+extern long Big_Sakana_Kind_High;
+extern float reel_length;
+extern float reel_tension_add;
+extern float water_level;
 extern long action_button;
 extern long jump_button;
-extern struct PDS_PERIPHERAL DAT_05b932e8[8];
-extern unsigned short DAT_05cd296c;
+extern struct PDS_PERIPHERAL perG[8];
+extern unsigned short Big_Fish_Flag;
 void FUN_0058d6a0();
-extern void *DAT_05cd2980;
-void FUN_00592520(struct task *);
+extern struct task *Big_Lure_Ptr;
+void dispHitTexturePause(struct task *);
 
 // FUNCTION: SADX 0x0058b9e0
 void *SetFishingCursorTask(struct task *tp)
@@ -68,7 +66,7 @@ void FUN_0058c100(int param_1, int param_2)
 }
 
 // STUB: SADX 0x0058c220
-int FUN_0058c220(int param_1, int param_2, float param_3, int param_4, float param_5)
+long chkCursorLimit(struct task *tp, struct Big_ypos *big_y_p, float pos_x, float pos_y, float pos_z)
 {
 	return (int)0;
 }
@@ -89,11 +87,11 @@ void *SetFishingLureTask(struct task *tp)
 		local_8g->twp->pos = tp->twp->pos;
 		local_8g->twp->ang = tp->twp->ang;
 		local_8g->awp->work.ptr[3] = local_10;
-		if (DAT_05cd2980 != 0)
+		if (Big_Lure_Ptr != 0)
 		{
-			DAT_05cd296c = 0;
+			Big_Fish_Flag = 0;
 		}
-		DAT_05cd29b4 = 0;
+		reel_angle = 0;
 	}
 	return local_8g;
 }
@@ -119,8 +117,8 @@ long getLureKind()
 	{
 		local_8++;
 	}
-	DAT_05edd6e4 = local_8;
-	return DAT_05edd6e4;
+	Ruar_Level = local_8;
+	return Ruar_Level;
 }
 
 // FUNCTION: SADX 0x0058c510
@@ -130,11 +128,11 @@ long chkLureDistance(struct NJS_POINT3 *rod_pos_p, struct NJS_POINT3 *lure_pos_p
 	vec.x = rod_pos_p->x - lure_pos_p->x;
 	vec.z = rod_pos_p->z - lure_pos_p->z;
 	vec.y = 0.0f;
-	if ((((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x803))
+	if ((((ssStageNumber << 8) | ssActNumber) == 0x803))
 	{
 		if (njScalor(&vec) < 20.0)
 		{
-			if (DAT_05cd29a0 - 10.0 < lure_pos_p->y)
+			if (water_level - 10.0 < lure_pos_p->y)
 				return 1;
 		}
 	}
@@ -160,8 +158,8 @@ void dispFishingLureSwitch(struct task *tp)
 	struct taskwk *local_24;
 
 	local_28 = tp->twp;
-	local_24 = DAT_05baf368[0];
-	if (DAT_05cd2980 == 0)
+	local_24 = playertwp[0];
+	if (Big_Lure_Ptr == 0)
 	{
 		return;
 	}
@@ -174,7 +172,7 @@ void dispFishingLureSwitch(struct task *tp)
 	CalcRodPos(tp, &local_20g);
 	___njSetTexture(&texlist_fishing);
 	FUN_005914c0();
-	if ((DAT_05cd296c & 0x800) == 0)
+	if ((Big_Fish_Flag & 0x800) == 0)
 	{
 		njPushMatrix(0);
 		FUN_0067d830(0, local_28->pos.x, local_28->pos.y, local_28->pos.z);
@@ -195,10 +193,10 @@ void dispFishingLureSwitch(struct task *tp)
 			FUN_0067d830(0, 0.6f, -0.3f, 0.0f);
 		}
 		FUN_0067d2d0(0, 0.3f, 0.3f, 0.3f);
-		___dsDrawObject(((struct obj **)DAT_05cd29bc)[getLureKind()]);
+		___dsDrawObject(lure_kind[getLureKind()]);
 		njPopMatrix(1);
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -209,25 +207,25 @@ void dispFishingLureSwitch(struct task *tp)
 	if (tp->twp->mode >= 3)
 	{
 		FUN_0058d680((int)tp);
-		dispDistanceLure((float *)&local_24->pos, (float *)&local_14m);
+		dispDistanceLure(&local_24->pos, &local_14m);
 	}
 }
 
 // FUNCTION: SADX 0x0058d490
-void dispDistanceLure(float *rod_pos_p, float *line_pos_p)
+void dispDistanceLure(struct NJS_POINT3 *rod_pos_p, struct NJS_POINT3 *line_pos_p)
 {
 	float local_8;
-	local_8 = njSqrt((rod_pos_p[0] - line_pos_p[0]) * (rod_pos_p[0] - line_pos_p[0]) + (rod_pos_p[1] - line_pos_p[1]) * (rod_pos_p[1] - line_pos_p[1]) + (rod_pos_p[2] - line_pos_p[2]) * (rod_pos_p[2] - line_pos_p[2]));
-	DAT_05cd29a4 = local_8;
-	if (DAT_05cd29a4 > DAT_05cd29a8)
+	local_8 = njSqrt((rod_pos_p->x - line_pos_p->x) * (rod_pos_p->x - line_pos_p->x) + (rod_pos_p->y - line_pos_p->y) * (rod_pos_p->y - line_pos_p->y) + (rod_pos_p->z - line_pos_p->z) * (rod_pos_p->z - line_pos_p->z));
+	reel_length = local_8;
+	if (reel_length > reel_length_d)
 	{
-		DAT_05cd29a8 = DAT_05cd29a4;
+		reel_length_d = reel_length;
 	}
-	if (DAT_05cd29a4 + 5.0f <= DAT_05cd29a8)
+	if (reel_length + 5.0f <= reel_length_d)
 	{
-		DAT_05cd29a8 = DAT_05cd29a4 + 5.0f;
+		reel_length_d = reel_length + 5.0f;
 	}
-	dispDistanceNum(DAT_05cd29a8);
+	dispDistanceNum(reel_length_d);
 }
 
 // FUNCTION: SADX 0x0058d570
@@ -271,19 +269,19 @@ void FUN_0058d6a0()
 	___njColorBlendingMode(0, 8);
 	___njColorBlendingMode(1, 6);
 	FUN_007d21b0(1);
-	if (DAT_05cd2980 == 0)
+	if (Big_Lure_Ptr == 0)
 	{
 		return;
 	}
 	local_28.tlist = &texlist_fishing;
 	local_28.tanim = reel_anim;
-	if (*(char *)(*(void **)((char *)DAT_05cd2980 + 0x20)) < 4 || *(char *)(*(void **)((char *)DAT_05cd2980 + 0x20)) > 6)
+	if (*(char *)(Big_Lure_Ptr->twp) < 4 || *(char *)(Big_Lure_Ptr->twp) > 6)
 	{
 		local_28.ang = 0;
 	}
 	else
 	{
-		local_28.ang = DAT_05cd29b4;
+		local_28.ang = reel_angle;
 	}
 	local_28.sx = 1.0f * ScreenRaitoX;
 	local_28.sy = 1.0f * ScreenRaitoY;
@@ -306,12 +304,12 @@ void dispFishingLure(struct task *tp)
 	struct taskwk *local_24;
 
 	local_28 = tp->twp;
-	local_24 = DAT_05baf368[0];
+	local_24 = playertwp[0];
 	if (GetPlayerTaskPointer(0)->exec != BigTheCat)
 	{
 		return;
 	}
-	if (DAT_05b3e05c == 10)
+	if (ulGlobalMode == 10)
 	{
 		if (GetMiClearStatus() != 0)
 		{
@@ -323,7 +321,7 @@ void dispFishingLure(struct task *tp)
 	CalcRodPos(tp, &local_20g);
 	___njSetTexture(&texlist_fishing);
 	FUN_005914c0();
-	if ((DAT_05cd296c & 0x800) == 0)
+	if ((Big_Fish_Flag & 0x800) == 0)
 	{
 		njPushMatrix(0);
 		FUN_0067d830(0, local_28->pos.x, local_28->pos.y, local_28->pos.z);
@@ -344,7 +342,7 @@ void dispFishingLure(struct task *tp)
 			FUN_0067d830(0, 0.6f, -0.3f, 0.0f);
 		}
 		FUN_0067d2d0(0, 0.3f, 0.3f, 0.3f);
-		___dsDrawObject((struct obj *)*(int *)((char *)DAT_05cd29bc + getLureKind() * 4));
+		___dsDrawObject(lure_kind[getLureKind()]);
 		njPopMatrix(1);
 	}
 	if (local_28->mode >= 3)
@@ -354,7 +352,7 @@ void dispFishingLure(struct task *tp)
 	if (tp->twp->mode >= 3)
 	{
 		FUN_0058d680((int)tp);
-		dispDistanceLure((float *)&local_24->pos, (float *)&local_14m);
+		dispDistanceLure(&local_24->pos, &local_14m);
 	}
 }
 
@@ -413,9 +411,9 @@ void setLureSpd_D(struct task *tp)
 	{
 		local_8g->spd.z = 0.0f;
 	}
-	if (DAT_05cd296c & 1)
+	if (Big_Fish_Flag & 1)
 	{
-		if (DAT_05cd296c & 0x10)
+		if (Big_Fish_Flag & 0x10)
 		{
 			local_8g->spd.y = 0.1f;
 		}
@@ -436,7 +434,7 @@ void setLureSpd_D(struct task *tp)
 	else
 	{
 		local_8g->spd.y -= 0.005f;
-		if ((DAT_05b9d724 << 8 | DAT_05b9d744) == 0x803)
+		if ((ssStageNumber << 8 | ssActNumber) == 0x803)
 		{
 			if (local_8g->spd.y < -0.1f)
 			{
@@ -448,7 +446,7 @@ void setLureSpd_D(struct task *tp)
 			local_8g->spd.y = -0.05f;
 		}
 	}
-	if (DAT_05cd296c & 0x10)
+	if (Big_Fish_Flag & 0x10)
 	{
 		local_8g->spd.y = 0.0f;
 	}
@@ -458,16 +456,16 @@ void setLureSpd_D(struct task *tp)
 // FUNCTION: SADX 0x0058f980
 int FUN_0058f980(int param_1)
 {
-	if (DAT_05cd2980 == 0)
+	if (Big_Lure_Ptr == 0)
 		return 0;
-	if ((DAT_05cd296c & 8) != 0)
+	if ((Big_Fish_Flag & 8) != 0)
 		return 1;
-	if ((DAT_05cd296c & 0x20) != 0)
+	if ((Big_Fish_Flag & 0x20) != 0)
 		return 0;
-	if ((DAT_05cd296c & 1) != 0)
+	if ((Big_Fish_Flag & 1) != 0)
 	{
-		if (((DAT_05b932e8[0].off & action_button) == action_button) &&
-			((DAT_05b932e8[0].off & jump_button) == jump_button))
+		if (((perG[0].off & action_button) == action_button) &&
+			((perG[0].off & jump_button) == jump_button))
 			return 1;
 	}
 	return 0;
@@ -495,12 +493,12 @@ void setLureSetup(struct task *tp)
 	local_8g->mode = 1;
 	local_cg->work.sw[2] = 0;
 	local_cg->work.sw[3] = 0;
-	DAT_05cd29ac = 0.0f;
-	DAT_05cd29b0 = 0.0f;
-	DAT_05cd29b4 = 0;
-	DAT_05cd29a8 = 0.0f;
-	DAT_05cd29a4 = DAT_05cd29a8;
-	if ((DAT_05cd296c & 1) != 0)
+	reel_tension = 0.0f;
+	reel_tension_aim = 0.0f;
+	reel_angle = 0;
+	reel_length_d = 0.0f;
+	reel_length = reel_length_d;
+	if ((Big_Fish_Flag & 1) != 0)
 	{
 		BGM_Replay();
 	}
@@ -527,19 +525,19 @@ long FUN_0058ff60(long param_1, long param_2)
 // FUNCTION: SADX 0x0058ffa0
 int FUN_0058ffa0(void)
 {
-	if (DAT_05cd2978 == 0)
+	if (Big_Fish_Ptr == 0)
 	{
 		return 0;
 	}
-	if ((((short)DAT_05b9d724 << 8 | (short)DAT_05b9d744) & 0xff00) == 0xc00)
+	if ((((short)ssStageNumber << 8 | (short)ssActNumber) & 0xff00) == 0xc00)
 	{
-		if (*(float *)(*(int *)((char *)DAT_05cd2978 + 0x20) + 0x20) == 750.0f)
+		if (Big_Fish_Ptr->twp->pos.x == 750.0f)
 		{
-			if (*(float *)(*(int *)((char *)DAT_05cd2978 + 0x20) + 0x24) == 75.5f)
+			if (Big_Fish_Ptr->twp->pos.y == 75.5f)
 			{
-				if (*(float *)(*(int *)((char *)DAT_05cd2978 + 0x20) + 0x28) == -650.0f)
+				if (Big_Fish_Ptr->twp->pos.z == -650.0f)
 				{
-					DAT_05cd296c = DAT_05cd296c | 0x80;
+					Big_Fish_Flag = Big_Fish_Flag | 0x80;
 					return 1;
 				}
 			}
@@ -593,14 +591,14 @@ void CalcHookPos(struct NJS_POINT3 *ret)
 	float mtrx[16];
 	struct taskwk *local_50;
 
-	if (DAT_05cd2980 == 0)
+	if (Big_Lure_Ptr == 0)
 	{
 		ret->z = 0.0f;
 		ret->y = 0.0f;
 		ret->x = 0.0f;
 		return;
 	}
-	local_50 = *(struct taskwk **)((char *)DAT_05cd2980 + 0x20);
+	local_50 = Big_Lure_Ptr->twp;
 	pos.x = 0.6f;
 	pos.y = -0.45000002f;
 	pos.z = 0.0f;
@@ -631,14 +629,14 @@ void CalcLinePos(struct NJS_POINT3 *ret)
 	float mtrx[16];
 	struct taskwk *local_50;
 
-	if (DAT_05cd2980 == 0)
+	if (Big_Lure_Ptr == 0)
 	{
 		ret->z = 0.0f;
 		ret->y = 0.0f;
 		ret->x = 0.0f;
 		return;
 	}
-	local_50 = *(struct taskwk **)((char *)DAT_05cd2980 + 0x20);
+	local_50 = Big_Lure_Ptr->twp;
 	pos.x = -0.6f;
 	pos.y = 0.3f;
 	pos.z = 0.0f;
@@ -689,7 +687,7 @@ void setCatchCameraPos(struct task *tp)
 	struct NJS_POINT3 local_14m;
 	struct taskwk *local_24;
 
-	local_24 = DAT_05baf368[0];
+	local_24 = playertwp[0];
 	njPushMatrix(&_nj_unit_matrix_);
 	if (local_24->ang.z != 0)
 	{
@@ -708,9 +706,9 @@ void setCatchCameraPos(struct task *tp)
 	local_20g.z = 0.0f;
 	njCalcVector(0, &local_20g, &local_14m);
 	njPopMatrix(1);
-	DAT_05b42914 = local_14m.x + local_24->pos.x;
-	DAT_05b42918 = local_14m.y + local_24->pos.y;
-	DAT_05b4291c = local_14m.z + local_24->pos.z;
+	CamAnyParam.camAnyParamTgt.x = local_14m.x + local_24->pos.x;
+	CamAnyParam.camAnyParamTgt.y = local_14m.y + local_24->pos.y;
+	CamAnyParam.camAnyParamTgt.z = local_14m.z + local_24->pos.z;
 }
 
 // STUB: SADX 0x00591a00
@@ -737,7 +735,7 @@ void FUN_00591d30(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2)
 // FUNCTION: SADX 0x00591dd0
 float GetWaterLevel()
 {
-	return DAT_05cd29a0;
+	return water_level;
 }
 
 // FUNCTION: SADX 0x00591de0
@@ -760,7 +758,7 @@ void BigDisplayStatus(struct task *tp)
 void SetBigDispHit()
 {
 	CreateElementalTask(2, 6, BigDisplayHit);
-	DAT_05cd2974 = 0.0f;
+	reel_tension_add = 0.0f;
 	Jingle_Play(0x2d);
 }
 
@@ -770,41 +768,41 @@ void BigDisplayHit(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00592520
-void FUN_00592520(struct task *param_1)
+void dispHitTexturePause(struct task *tp)
 {
-	float local_30g;
-	float local_2c;
-	struct NJS_SPRITE local_28g;
+	float local_30i;
+	float local_2cg;
+	struct NJS_SPRITE sprite;
 
 	___njColorBlendingMode(0, 8);
 	___njColorBlendingMode(1, 6);
 	FUN_007d21b0(1);
-	local_28g.tlist = &texlist_fishing;
-	local_28g.tanim = (struct NJS_TEXANIM *)&reel_anim;
-	local_28g.sx = 1.0f * ScreenRaitoX;
-	local_28g.sy = 1.0f * ScreenRaitoY;
-	local_28g.p.x = 320.0f * ScreenRaitoX + param_1->twp->pos.x + 8.0f;
-	local_28g.p.y = 200.0f * ScreenRaitoY + 8.0f;
-	local_2c = -1.82f;
-	if (local_2c >= -3.0f && local_2c < 12048.0f)
+	sprite.tlist = &texlist_fishing;
+	sprite.tanim = (struct NJS_TEXANIM *)&reel_anim;
+	sprite.sx = 1.0f * ScreenRaitoX;
+	sprite.sy = 1.0f * ScreenRaitoY;
+	sprite.p.x = 320.0f * ScreenRaitoX + tp->twp->pos.x + 8.0f;
+	sprite.p.y = 200.0f * ScreenRaitoY + 8.0f;
+	local_2cg = -1.82f;
+	if (local_2cg >= -3.0f && local_2cg < 12048.0f)
 	{
-		local_2c = local_2c + 22048.0f;
+		local_2cg = local_2cg + 22048.0f;
 	}
-	late_DrawSprite2D(&local_28g, 7, local_2c, 0x20, 4);
-	local_28g.p.x = 320.0f * ScreenRaitoX - param_1->twp->pos.x;
-	local_28g.p.y = 200.0f * ScreenRaitoY;
-	local_30g = -1.82f;
-	if (local_30g >= -3.0f && local_30g < 12048.0f)
+	late_DrawSprite2D(&sprite, 7, local_2cg, 0x20, 4);
+	sprite.p.x = 320.0f * ScreenRaitoX - tp->twp->pos.x;
+	sprite.p.y = 200.0f * ScreenRaitoY;
+	local_30i = -1.82f;
+	if (local_30i >= -3.0f && local_30i < 12048.0f)
 	{
-		local_30g = local_30g + 22048.0f;
+		local_30i = local_30i + 22048.0f;
 	}
-	late_DrawSprite2D(&local_28g, 6, local_30g, 0x20, 4);
+	late_DrawSprite2D(&sprite, 6, local_30i, 0x20, 4);
 }
 
 // FUNCTION: SADX 0x00592680
 void FUN_00592680(struct task *param_1)
 {
-	FUN_00592520(param_1);
+	dispHitTexturePause(param_1);
 }
 
 // FUNCTION: SADX 0x005926a0
@@ -872,13 +870,13 @@ long BigCheckTargetEnemy(struct taskwk *twp)
 // FUNCTION: SADX 0x00592a30
 void BigStageInit()
 {
-	DAT_05cd2990 = 0;
-	DAT_05cd299c = 0;
-	DAT_05cd2994 = 0;
-	DAT_05cd2970 = (int)FUN_00593af0();
-	DAT_05cd298c = 0.0f;
-	DAT_05cd2988 = DAT_05cd298c;
-	DAT_05cd2984 = DAT_05cd2988;
+	Big_Sakana_Weight = 0;
+	Big_Sakana_Weight_High = 0;
+	Big_Sakana_Kind_High = 0;
+	Big_Sakana_Weight_Limit = (int)FUN_00593af0();
+	big_item_pos.z = 0.0f;
+	big_item_pos.y = big_item_pos.z;
+	big_item_pos.x = big_item_pos.y;
 }
 
 // STUB: SADX 0x00592a80
@@ -913,9 +911,9 @@ void big1up()
 }
 
 // FUNCTION: SADX 0x00592bc0
-float FUN_00592bc0()
+float GetReelLength()
 {
-	return DAT_05cd29a4;
+	return reel_length;
 }
 
 // FUNCTION: SADX 0x00593370
@@ -923,16 +921,16 @@ void AddSakanaWeight(float weight, long kind)
 {
 	int local_8;
 
-	DAT_05cd2990 = (long)((float)DAT_05cd2990 + weight);
-	if (DAT_05cd2990 > 0x18696)
+	Big_Sakana_Weight = (long)((float)Big_Sakana_Weight + weight);
+	if (Big_Sakana_Weight > 0x18696)
 	{
-		DAT_05cd2990 = 0x18696;
+		Big_Sakana_Weight = 0x18696;
 	}
-	local_8 = (int)DAT_05cd299c;
+	local_8 = (int)Big_Sakana_Weight_High;
 	if ((float)local_8 < weight)
 	{
-		DAT_05cd299c = (short)weight;
-		DAT_05cd2994 = (int)kind;
+		Big_Sakana_Weight_High = (short)weight;
+		Big_Sakana_Kind_High = (int)kind;
 	}
 }
 

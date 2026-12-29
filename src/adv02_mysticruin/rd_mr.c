@@ -1,9 +1,9 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_POINT3 DAT_026f0878;
 extern union NJS_COLOR DAT_026f0888;
 static void SetTableBg();
-extern struct task *DAT_060b8840[9];
+extern void *RaiseTaskP[8];
 void FUN_006a8690(struct task *param_1);
 extern struct NJS_TEXLIST texlist_mapMR;
 void FUN_004b6460(struct NJS_TEXLIST *param_1, char *param_2);
@@ -22,10 +22,10 @@ void FUN_006a80e0(void)
 
 	for (var1 = 0; var1 < 8; var1++)
 	{
-		if (DAT_060b8840[var1] != 0)
+		if (RaiseTaskP[var1] != 0)
 		{
-			DestroyTask(DAT_060b8840[var1]);
-			DAT_060b8840[var1] = 0;
+			DestroyTask((struct task *)RaiseTaskP[var1]);
+			RaiseTaskP[var1] = 0;
 		}
 	}
 }
@@ -37,10 +37,10 @@ void RdExit(struct task *tp)
 
 	for (var1 = 0; var1 < 8; var1++)
 	{
-		if (DAT_060b8840[var1] != 0)
+		if (RaiseTaskP[var1] != 0)
 		{
-			DestroyTask(DAT_060b8840[var1]);
-			DAT_060b8840[var1] = 0;
+			DestroyTask((struct task *)RaiseTaskP[var1]);
+			RaiseTaskP[var1] = 0;
 		}
 	}
 	___njFogDisable();
@@ -88,7 +88,7 @@ void FUN_006a8440()
 {
 	struct NJS_POINT3COL local_14;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		ResetMaterial();
 		___njColorBlendingMode(0, 8);

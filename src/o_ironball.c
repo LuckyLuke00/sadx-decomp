@@ -5,7 +5,7 @@ extern "C" double fabs(double param_1);
 static struct CCL_INFO object_c_info[2];
 
 extern struct obj DAT_05a7ecc0;
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008bc9f0
 void ObjectIronBallCheckFlag(struct taskwk *twp)
@@ -51,7 +51,7 @@ void ObjectIronBallDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	SaveConstantAttr();
 	OffConstantAttr(0, 0x80000);

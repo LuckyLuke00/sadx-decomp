@@ -1,30 +1,31 @@
 #include "decls.h"
+#include "sg_sd.h"
 #include <windows.h>
 #include <string.h>
 extern int slEventBossName;
-void FUN_006411b0(int param_1, int param_2);
-extern int DAT_05b3e930;
-extern int DAT_05b3e39c;
+extern int fx_depth_old;
+extern int fx_depth;
 extern unsigned char DAT_05b3ea08;
-extern int DAT_05b3e988[20];
-extern struct taskwk *DAT_05b42a7c;
+extern int vol_save[];
+extern struct taskwk *camera_twp;
 int FUN_004aee80(int param_1, int param_2);
-extern int DAT_05b3e924;
+extern int nextvoice_pt;
 extern int DAT_025adbd0;
 int FUN_004ae8c0(struct MDHANDLE *, char *);
-extern int DAT_05b3e398;
+extern void *sndmemory;
 extern int DAT_05b3e464;
-extern int DAT_05b3ea00;
-extern int DAT_05b3ea04;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern int snd_pause;
+extern int snd_pause_dolby;
+extern short ssStageNumber;
+extern short ssActNumber;
 void FUN_004afe30(void);
 
-extern struct _SEcallbuf DAT_05b3e468[20];
-extern int DAT_05b3e938[20];
-extern int DAT_05a92330;
-extern struct MDHANDLE *DAT_05b3e3a0[51];
-extern char DAT_06276b20[260];
+extern struct _SEcallbuf sebuf[20];
+extern struct taskwk *gpDolbyTask[20];
+extern int SeVoice_Switch;
+extern struct MDHANDLE *bankhandle[16];
+extern unsigned char gu8overlap_se[20][2];
+extern char SonicCDDrive[260];
 bool FUN_004ab0b0();
 void FUN_004ade40();
 bool FUN_004ab120(int param_1, int param_2);
@@ -35,20 +36,308 @@ void FUN_004ade40()
 {
 	int local_8;
 
-	DAT_05b3ea00 = 0;
-	DAT_05b3ea04 = 0;
+	snd_pause = 0;
+	snd_pause_dolby = 0;
 	FUN_004ab0b0();
-	DAT_05b3e924 = 0;
+	nextvoice_pt = 0;
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		DAT_05b3e468[local_8].timer = 0;
+		sebuf[local_8].timer = 0;
 	}
 	InitOverlapSE(1);
 }
 
-// STUB: SADX 0x004adea0
+// FUNCTION: SADX 0x004adea0
 void dsLoadStageSound()
 {
+	short local_8g;
+	unsigned int local_cg;
+
+	snd_pause = 0;
+	snd_pause_dolby = 0;
+	local_8g = (short)(((ssStageNumber << 8) | (short)ssActNumber) >> 8);
+	switch ((unsigned short)local_8g)
+	{
+	case 0:
+		SetBankDir(0x24);
+		break;
+	case 1:
+		SetBankDir(0);
+		break;
+	case 2:
+		SetBankDir(0x38);
+		break;
+	case 3:
+		SetBankDir(0x37);
+		break;
+	case 4:
+		SetBankDir(0x26);
+		break;
+	case 5:
+		SetBankDir(0x21);
+		break;
+	case 6:
+		SetBankDir(0x34);
+		break;
+	case 7:
+		SetBankDir(0x29);
+		break;
+	case 8:
+		SetBankDir(0x28);
+		break;
+	case 9:
+		SetBankDir(0x18);
+		local_cg = GetPlayerNumber();
+		switch (local_cg)
+		{
+		case 0:
+			SetBankDir(1);
+			if (gu8flgPlayingMetalSonic)
+			{
+				SetBankDir(0x3e);
+			}
+			else
+			{
+				if (!Speech)
+				{
+					SetBankDir(0x3b);
+				}
+				else
+				{
+					SetBankDir(0x3c);
+				}
+			}
+			break;
+		case 2:
+			if (gu8flgPlayingMetalSonic)
+			{
+				SetBankDir(0x3e);
+			}
+			else
+			{
+				SetBankDir(1);
+			}
+			if (!Speech)
+			{
+				SetBankDir(0x3b);
+			}
+			else
+			{
+				SetBankDir(0x3c);
+			}
+			break;
+		case 3:
+			SetBankDir(0x31);
+			if (!Speech)
+			{
+				SetBankDir(0x45);
+				SetBankDir(0x39);
+			}
+			else
+			{
+				SetBankDir(0x46);
+				SetBankDir(0x3a);
+			}
+			break;
+		case 5:
+			break;
+		case 6:
+			break;
+		case 7:
+			break;
+		default:
+			SetBankDir(0x1a);
+			if (gu8flgPlayingMetalSonic)
+			{
+				SetBankDir(0x3e);
+			}
+			else
+			{
+				if (!Speech)
+				{
+					SetBankDir(0x3b);
+				}
+				else
+				{
+					SetBankDir(0x3c);
+				}
+			}
+			break;
+		}
+		goto local_20;
+	case 0xa:
+		SetBankDir(0x25);
+		break;
+	case 0xc:
+		SetBankDir(0x27);
+		break;
+	case 0xf:
+		SetBankDir(0x1b);
+		break;
+	case 0x10:
+		SetBankDir(0x1c);
+		break;
+	case 0x11:
+		SetBankDir(0x1d);
+		break;
+	case 0x12:
+		SetBankDir(0x1e);
+		break;
+	case 0x13:
+		SetBankDir(0x20);
+		break;
+	case 0x14:
+		SetBankDir(0x2a);
+		break;
+	case 0x15:
+		SetBankDir(0x2b);
+		break;
+	case 0x16:
+		SetBankDir(0x2c);
+		break;
+	case 0x18:
+		SetBankDir(0x22);
+		break;
+	case 0x19:
+		SetBankDir(0x23);
+		break;
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+		SetBankDir(0x36);
+		break;
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+	case 0x20:
+		SetBankDir(0x24);
+		break;
+	case 0x21:
+	case 0x22:
+		SetBankDir(0x2d);
+		break;
+	case 0x27:
+	case 0x28:
+	case 0x29:
+	case 0x2a:
+		SetBankDir(0x3d);
+		dsLoadCharacterVoice();
+		goto local_20;
+		break;
+	case 0x23:
+		SetBankDir(0x17);
+		break;
+	case 0x24:
+	case 0x25:
+		SetBankDir(0x33);
+		break;
+	case 0x26:
+		SetBankDir(0x32);
+		break;
+	default:
+		SetBankDir(0x21);
+		break;
+	}
+	local_cg = GetPlayerNumber();
+	switch (local_cg)
+	{
+	case 0:
+		if (gu8flgPlayingMetalSonic)
+		{
+			SetBankDir(0x3e);
+		}
+		else
+		{
+			SetBankDir(1);
+		}
+		if (!Speech)
+		{
+			SetBankDir(0x47);
+			break;
+		}
+		else
+		{
+			SetBankDir(0x48);
+			break;
+		}
+	case 2:
+		SetBankDir(1);
+		if (!Speech)
+		{
+			SetBankDir(0x47);
+		}
+		else
+		{
+			SetBankDir(0x48);
+		}
+		break;
+	case 3:
+		SetBankDir(0x31);
+		if (!Speech)
+		{
+			SetBankDir(0x45);
+		}
+		else
+		{
+			SetBankDir(0x46);
+		}
+		break;
+	case 5:
+		SetBankDir(0x2e);
+		if (!Speech)
+		{
+			SetBankDir(0x3f);
+		}
+		else
+		{
+			SetBankDir(0x40);
+		}
+		break;
+	case 6:
+		SetBankDir(0x30);
+		if (0 == Speech)
+		{
+			SetBankDir(0x43);
+		}
+		else
+		{
+			SetBankDir(0x44);
+		}
+		break;
+	case 7:
+		SetBankDir(0x2f);
+		if (!Speech)
+		{
+			SetBankDir(0x41);
+		}
+		else
+		{
+			SetBankDir(0x42);
+		}
+		break;
+	default:
+		if (gu8flgPlayingMetalSonic)
+		{
+			SetBankDir(0x3e);
+		}
+		else
+		{
+			SetBankDir(1);
+		}
+		if (!Speech)
+		{
+			SetBankDir(0x47);
+			break;
+		}
+		else
+		{
+			SetBankDir(0x48);
+		}
+		break;
+	}
+local_20:
+	FUN_004afe30();
+	dsStop_all();
 }
 
 // FUNCTION: SADX 0x004ae460
@@ -58,14 +347,14 @@ void StopBankSound(int bank)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].tone != -1 && DAT_05b3e468[local_8].banknum == bank)
+		if (sebuf[local_8].tone != -1 && sebuf[local_8].banknum == bank)
 		{
 			StopPCM(local_8);
-			DAT_05b3e468[local_8].timer = 0;
-			DAT_05b3e468[local_8].id = 0;
-			DAT_05b3e468[local_8].mode = 0;
-			DAT_05b3e468[local_8].tone = -1;
-			DAT_05b3e938[local_8] = 0;
+			sebuf[local_8].timer = 0;
+			sebuf[local_8].id = 0;
+			sebuf[local_8].mode = 0;
+			sebuf[local_8].tone = -1;
+			gpDolbyTask[local_8] = 0;
 		}
 	}
 }
@@ -81,38 +370,38 @@ int SetBankDir(int num)
 	{
 		return 0;
 	}
-	if (IsSoundSystem() && DAT_05a92330)
+	if (IsSoundSystem() && SeVoice_Switch)
 	{
 		for (local_8g = 0; local_8g < allsedata[num].datasize; local_8g++)
 		{
-			if (DAT_05b3e3a0[((struct bankdata *)allsedata[num].data)[local_8g].banknum])
+			if (bankhandle[((struct bankdata *)allsedata[num].data)[local_8g].banknum])
 			{
 				wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", "SYSTEM\\", allsedata[num].data[local_8g].bankfilename);
-				if (!_stricmp(local_114, *(char **)((char *)DAT_05b3e3a0[allsedata[num].data[local_8g].banknum] + 0x10)))
+				if (!_stricmp(local_114, *(char **)((char *)bankhandle[allsedata[num].data[local_8g].banknum] + 0x10)))
 				{
 					continue;
 				}
-				wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", DAT_06276b20, allsedata[num].data[local_8g].bankfilename);
-				if (!_stricmp(local_114, *(char **)((char *)DAT_05b3e3a0[allsedata[num].data[local_8g].banknum] + 0x10)))
+				wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", SonicCDDrive, allsedata[num].data[local_8g].bankfilename);
+				if (!_stricmp(local_114, *(char **)((char *)bankhandle[allsedata[num].data[local_8g].banknum] + 0x10)))
 				{
 					continue;
 				}
 			}
-			if (DAT_05b3e3a0[allsedata[num].data[local_8g].banknum])
+			if (bankhandle[allsedata[num].data[local_8g].banknum])
 			{
 				StopBankSound(allsedata[num].data[local_8g].banknum);
-				MDHeaderClose(DAT_05b3e3a0[allsedata[num].data[local_8g].banknum]);
-				DAT_05b3e3a0[allsedata[num].data[local_8g].banknum] = 0;
+				MDHeaderClose(bankhandle[allsedata[num].data[local_8g].banknum]);
+				bankhandle[allsedata[num].data[local_8g].banknum] = 0;
 			}
 			if (*allsedata[num].data[local_8g].bankfilename)
 			{
-				wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", DAT_06276b20, allsedata[num].data[local_8g].bankfilename);
+				wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", SonicCDDrive, allsedata[num].data[local_8g].bankfilename);
 				local_118g = MDHeaderOpen(local_114, 1);
-				DAT_05b3e3a0[allsedata[num].data[local_8g].banknum] = local_118g;
+				bankhandle[allsedata[num].data[local_8g].banknum] = local_118g;
 				if (!local_118g)
 				{
 					wsprintfA(local_114, "%sSoundData\\SE\\%s.dat", "SYSTEM\\", allsedata[num].data[local_8g].bankfilename);
-					DAT_05b3e3a0[allsedata[num].data[local_8g].banknum] = MDHeaderOpen(local_114, 1);
+					bankhandle[allsedata[num].data[local_8g].banknum] = MDHeaderOpen(local_114, 1);
 				}
 			}
 		}
@@ -124,7 +413,7 @@ int SetBankDir(int num)
 void IsndPlay(long bank_num, long list_num, long priority, long handleno)
 {
 	makesndfilename((int)bank_num, (int)list_num);
-	PlayPCM((int)handleno, (void *)DAT_05b3e398, DAT_05b3e464, 2, 0);
+	PlayPCM((int)handleno, (void *)sndmemory, DAT_05b3e464, 2, 0);
 }
 
 // FUNCTION: SADX 0x004ae7f0
@@ -134,13 +423,13 @@ void makesndfilename(int bk, int li)
 	int local_8g;
 
 	wsprintfA(local_114, "B%02d_00_%02d.wav", bk, li);
-	if (DAT_05b3e3a0[bk])
+	if (bankhandle[bk])
 	{
-		local_8g = FUN_004ae8c0(DAT_05b3e3a0[bk], local_114);
-		DAT_05b3e398 = *(int *)((char *)DAT_05b3e3a0[bk] + 0x20 + local_8g * 0xc);
-		if (DAT_05b3e398)
+		local_8g = FUN_004ae8c0(bankhandle[bk], local_114);
+		sndmemory = *(void **)((char *)bankhandle[bk] + 0x20 + local_8g * 0xc);
+		if (sndmemory)
 		{
-			DAT_05b3e464 = *(int *)((char *)DAT_05b3e3a0[bk] + 0x24 + local_8g * 0xc);
+			DAT_05b3e464 = *(int *)((char *)bankhandle[bk] + 0x24 + local_8g * 0xc);
 		}
 		else
 		{
@@ -149,7 +438,7 @@ void makesndfilename(int bk, int li)
 	}
 	else
 	{
-		DAT_05b3e398 = 0;
+		sndmemory = 0;
 		DAT_05b3e464 = 0;
 	}
 }
@@ -182,7 +471,7 @@ void IsndStop(long handleno)
 // FUNCTION: SADX 0x004ae940
 void IsndVolume(int vol, int handleno)
 {
-	if (vol <= -100 && (DAT_05b3e468[handleno].mode & 0x4000) != 0)
+	if (vol <= -100 && (sebuf[handleno].mode & 0x4000) != 0)
 	{
 		Set3DPositionPCM(handleno, 0.0f, 5000.0f, 0.0f);
 	}
@@ -205,22 +494,22 @@ int dsPlay_oneshot(int tone, int id, int pri, int volofs)
 	{
 		return -1;
 	}
-	DAT_05b3e468[local_8].timer = 0x78;
-	DAT_05b3e468[local_8].pri = -1;
-	DAT_05b3e468[local_8].id = id;
-	DAT_05b3e468[local_8].mode = 0x11;
-	DAT_05b3e468[local_8].tone = tone;
-	DAT_05b3e468[local_8].angle = 0;
-	DAT_05b3e468[local_8].vol = volofs;
-	DAT_05b3e468[local_8].volmax = 0;
-	DAT_05b3e468[local_8].pitch = 0;
-	DAT_05b3e468[local_8].pos.x = 0.0f;
-	DAT_05b3e468[local_8].pos.y = 0.0f;
-	DAT_05b3e468[local_8].pos.z = 0.0f;
+	sebuf[local_8].timer = 0x78;
+	sebuf[local_8].pri = -1;
+	sebuf[local_8].id = id;
+	sebuf[local_8].mode = 0x11;
+	sebuf[local_8].tone = tone;
+	sebuf[local_8].angle = 0;
+	sebuf[local_8].vol = volofs;
+	sebuf[local_8].volmax = 0;
+	sebuf[local_8].pitch = 0;
+	sebuf[local_8].pos.x = 0.0f;
+	sebuf[local_8].pos.y = 0.0f;
+	sebuf[local_8].pos.z = 0.0f;
 	if (tone == 7)
 	{
-		DAT_05b3e468[local_8].mode = 0x801;
-		DAT_05b3e468[local_8].angle = DAT_025adbd0;
+		sebuf[local_8].mode = 0x801;
+		sebuf[local_8].angle = DAT_025adbd0;
 		DAT_025adbd0 = -DAT_025adbd0;
 	}
 	return 1;
@@ -235,14 +524,14 @@ int dsCheckHandle(int pri, int tone)
 
 	local_10 = -1;
 	local_ci = 0x13;
-	local_8g = DAT_05b3e924;
+	local_8g = nextvoice_pt;
 	while (local_10 < 0 && local_ci > 0)
 	{
-		if (DAT_05b3e468[local_8g].timer == 0)
+		if (sebuf[local_8g].timer == 0)
 		{
 			local_10 = local_8g;
 		}
-		if (DAT_05b3e468[local_8g].pri <= pri)
+		if (sebuf[local_8g].pri <= pri)
 		{
 			local_10 = local_8g;
 		}
@@ -255,10 +544,10 @@ int dsCheckHandle(int pri, int tone)
 	}
 	if (local_10 != -1)
 	{
-		DAT_05b3e924 = local_10 + 1;
-		if (DAT_05b3e924 >= 0x14)
+		nextvoice_pt = local_10 + 1;
+		if (nextvoice_pt >= 0x14)
 		{
-			DAT_05b3e924 = 0;
+			nextvoice_pt = 0;
 		}
 	}
 	return local_10;
@@ -277,11 +566,11 @@ int dsPlay_oneshot_v(int tone, int id, int pri, int volofs, float x, float y, fl
 
 	local_cj = 0;
 	local_10m = 0xc8;
-	if (local_10m >= 0 && DAT_05b42a7c)
+	if (local_10m >= 0 && camera_twp)
 	{
-		local_20o = x - DAT_05b42a7c->pos.x;
-		local_14 = y - DAT_05b42a7c->pos.y;
-		local_18 = z - DAT_05b42a7c->pos.z;
+		local_20o = x - camera_twp->pos.x;
+		local_14 = y - camera_twp->pos.y;
+		local_18 = z - camera_twp->pos.z;
 		local_1ci = (float)local_10m;
 		local_1ci = local_1ci * local_1ci;
 		if (local_1ci * local_1ci < (float)(local_18 * local_18 + (local_14 * local_14 + local_20o * local_20o)))
@@ -293,7 +582,7 @@ int dsPlay_oneshot_v(int tone, int id, int pri, int volofs, float x, float y, fl
 	local_8g = FUN_004aee80(tone, id);
 	if (local_8g >= 0)
 	{
-		local_cj = DAT_05b3e468[local_8g].mode & 1;
+		local_cj = sebuf[local_8g].mode & 1;
 	}
 	else
 	{
@@ -304,18 +593,18 @@ int dsPlay_oneshot_v(int tone, int id, int pri, int volofs, float x, float y, fl
 		}
 		local_cj = local_cj | 1;
 	}
-	DAT_05b3e468[local_8g].timer = 0x78;
-	DAT_05b3e468[local_8g].pri = -1;
-	DAT_05b3e468[local_8g].id = id;
-	DAT_05b3e468[local_8g].mode = local_cj | 0x10 | 0x100;
-	DAT_05b3e468[local_8g].tone = tone;
-	DAT_05b3e468[local_8g].angle = 0;
-	DAT_05b3e468[local_8g].vol = volofs;
-	DAT_05b3e468[local_8g].volmax = volofs;
-	DAT_05b3e468[local_8g].pitch = 0;
-	DAT_05b3e468[local_8g].pos.x = x;
-	DAT_05b3e468[local_8g].pos.y = y;
-	DAT_05b3e468[local_8g].pos.z = z;
+	sebuf[local_8g].timer = 0x78;
+	sebuf[local_8g].pri = -1;
+	sebuf[local_8g].id = id;
+	sebuf[local_8g].mode = local_cj | 0x10 | 0x100;
+	sebuf[local_8g].tone = tone;
+	sebuf[local_8g].angle = 0;
+	sebuf[local_8g].vol = volofs;
+	sebuf[local_8g].volmax = volofs;
+	sebuf[local_8g].pitch = 0;
+	sebuf[local_8g].pos.x = x;
+	sebuf[local_8g].pos.y = y;
+	sebuf[local_8g].pos.z = z;
 	return local_8g;
 }
 
@@ -329,18 +618,18 @@ int dsPlay_iloop(int tone, int id, int pri, int volofs)
 	{
 		return -1;
 	}
-	DAT_05b3e468[local_8].timer = -1;
-	DAT_05b3e468[local_8].pri = pri;
-	DAT_05b3e468[local_8].id = id;
-	DAT_05b3e468[local_8].mode = 0x11;
-	DAT_05b3e468[local_8].tone = tone;
-	DAT_05b3e468[local_8].angle = 0;
-	DAT_05b3e468[local_8].vol = volofs;
-	DAT_05b3e468[local_8].volmax = 0;
-	DAT_05b3e468[local_8].pitch = 0;
-	DAT_05b3e468[local_8].pos.x = 0.0f;
-	DAT_05b3e468[local_8].pos.y = 0.0f;
-	DAT_05b3e468[local_8].pos.z = 0.0f;
+	sebuf[local_8].timer = -1;
+	sebuf[local_8].pri = pri;
+	sebuf[local_8].id = id;
+	sebuf[local_8].mode = 0x11;
+	sebuf[local_8].tone = tone;
+	sebuf[local_8].angle = 0;
+	sebuf[local_8].vol = volofs;
+	sebuf[local_8].volmax = 0;
+	sebuf[local_8].pitch = 0;
+	sebuf[local_8].pos.x = 0.0f;
+	sebuf[local_8].pos.y = 0.0f;
+	sebuf[local_8].pos.z = 0.0f;
 	return 1;
 }
 
@@ -353,7 +642,7 @@ int FUN_004aee80(int param_1, int param_2)
 	local_8g = -1;
 	for (local_cg = 0; local_cg < 0x13; local_cg++)
 	{
-		if (DAT_05b3e468[local_cg].id == param_2 && DAT_05b3e468[local_cg].tone == param_1)
+		if (sebuf[local_cg].id == param_2 && sebuf[local_cg].tone == param_1)
 		{
 			local_8g = local_cg;
 		}
@@ -386,10 +675,10 @@ int dsStop_num(int tone)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].tone == tone)
+		if (sebuf[local_8].tone == tone)
 		{
-			DAT_05b3e468[local_8].timer = 0;
-			DAT_05b3e468[local_8].mode |= 0x10;
+			sebuf[local_8].timer = 0;
+			sebuf[local_8].mode |= 0x10;
 		}
 	}
 	return 0;
@@ -402,10 +691,10 @@ int dsStop_id(int id)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].id == id)
+		if (sebuf[local_8].id == id)
 		{
-			DAT_05b3e468[local_8].timer = 0;
-			DAT_05b3e468[local_8].mode |= 0x10;
+			sebuf[local_8].timer = 0;
+			sebuf[local_8].mode |= 0x10;
 		}
 	}
 	return 0;
@@ -418,11 +707,11 @@ int dsVolume_id(int id, int vol)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].id == id)
+		if (sebuf[local_8].id == id)
 		{
-			DAT_05b3e468[local_8].vol = vol;
-			DAT_05b3e468[local_8].mode &= 0xfffffeff;
-			DAT_05b3e468[local_8].mode |= 0x200;
+			sebuf[local_8].vol = vol;
+			sebuf[local_8].mode &= 0xfffffeff;
+			sebuf[local_8].mode |= 0x200;
 		}
 	}
 	return 0;
@@ -435,11 +724,11 @@ int dsPan_id(int id, int pan)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].id == id)
+		if (sebuf[local_8].id == id)
 		{
-			DAT_05b3e468[local_8].angle = pan;
-			DAT_05b3e468[local_8].mode &= 0xfffffbff;
-			DAT_05b3e468[local_8].mode |= 0x800;
+			sebuf[local_8].angle = pan;
+			sebuf[local_8].mode &= 0xfffffbff;
+			sebuf[local_8].mode |= 0x800;
 		}
 	}
 	return 0;
@@ -452,10 +741,10 @@ int dsPitch_id(int id, int pitch)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].id == id)
+		if (sebuf[local_8].id == id)
 		{
-			DAT_05b3e468[local_8].pitch = pitch;
-			DAT_05b3e468[local_8].mode = DAT_05b3e468[local_8].mode | 0x2000;
+			sebuf[local_8].pitch = pitch;
+			sebuf[local_8].mode = sebuf[local_8].mode | 0x2000;
 		}
 	}
 	return 0;
@@ -466,8 +755,8 @@ int dsPause_all()
 {
 	int local_8;
 
-	DAT_05b3ea00 = -1;
-	DAT_05b3ea04 = -1;
+	snd_pause = -1;
+	snd_pause_dolby = -1;
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
 		IsndVolume(-127, local_8);
@@ -482,11 +771,11 @@ int dsRelease_all()
 {
 	int local_8;
 
-	DAT_05b3ea00 = 0;
-	DAT_05b3ea04 = 0;
+	snd_pause = 0;
+	snd_pause_dolby = 0;
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		IsndVolume(DAT_05b3e988[local_8], local_8);
+		IsndVolume(vol_save[local_8], local_8);
 	}
 	FUN_005b5aa0();
 	wmaresume();
@@ -498,11 +787,11 @@ int dsPauseSndOnly()
 {
 	int local_8;
 
-	DAT_05b3ea00 = -1;
-	DAT_05b3ea04 = -1;
+	snd_pause = -1;
+	snd_pause_dolby = -1;
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e468[local_8].tone != 3 && DAT_05b3e468[local_8].tone != 1 && DAT_05b3e468[local_8].tone != 2)
+		if (sebuf[local_8].tone != 3 && sebuf[local_8].tone != 1 && sebuf[local_8].tone != 2)
 		{
 			IsndVolume(-127, local_8);
 		}
@@ -517,10 +806,10 @@ int dsStop_all()
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		DAT_05b3e468[local_8].timer = 0;
-		DAT_05b3e468[local_8].mode = DAT_05b3e468[local_8].mode | 0x10;
+		sebuf[local_8].timer = 0;
+		sebuf[local_8].mode = sebuf[local_8].mode | 0x10;
 		IsndStop(local_8);
-		DAT_05b3e938[local_8] = 0;
+		gpDolbyTask[local_8] = 0;
 	}
 	return 0;
 }
@@ -535,7 +824,7 @@ int FUN_004af730(int param_1, int param_2)
 	{
 		return 0;
 	}
-	if (DAT_05b3e468[local_8].mode & 1)
+	if (sebuf[local_8].mode & 1)
 	{
 		return 1;
 	}
@@ -550,28 +839,28 @@ void InitOverlapSE(unsigned char ini)
 {
 	if (DAT_05b3ea08++ > 3)
 	{
-		memset(DAT_05b3e3a0 + 0x25, 0, 0x28);
+		memset(gu8overlap_se, 0, sizeof(gu8overlap_se));
 		DAT_05b3ea08 = 0;
 	}
 	if (ini == 1)
 	{
-		memset(DAT_05b3e3a0 + 0x25, 0, 0x28);
+		memset(gu8overlap_se, 0, sizeof(gu8overlap_se));
 	}
 }
 
 // FUNCTION: SADX 0x004af7e0
-void FUN_004af7e0()
+void dsSoundServer()
 {
-	struct _SEcallbuf *local_10l = DAT_05b3e468;
+	struct _SEcallbuf *local_10l = sebuf;
 	int local_18x;
-	int *local_14u = DAT_05b3e988;
+	int *local_14u = vol_save;
 	int local_ci = 0;
 	int local_8g;
 	int *local_20k;
 	int local_1cg;
 	int local_24;
 
-	if (DAT_05b3ea00 == 0)
+	if (snd_pause == 0)
 	{
 		InitOverlapSE(0);
 		for (local_8g = 0; local_8g < 20; local_8g++)
@@ -626,12 +915,12 @@ void FUN_004af7e0()
 					{
 						if (local_10l->mode & 0x4000)
 						{
-							Load3DPCM(local_8g, (void *)DAT_05b3e398, DAT_05b3e464, 2);
+							Load3DPCM(local_8g, (void *)sndmemory, DAT_05b3e464, 2);
 							Set3DMinMaxPCM(local_8g, 10.0f, 500.0f);
 						}
 						else
 						{
-							LoadPCM(local_8g, (void *)DAT_05b3e398, DAT_05b3e464, 2);
+							LoadPCM(local_8g, (void *)sndmemory, DAT_05b3e464, 2);
 						}
 						if (!(local_10l->mode & 0x4000))
 						{
@@ -713,13 +1002,13 @@ void FUN_004af7e0()
 					local_10l->id = 0;
 					local_10l->mode = 0;
 					local_10l->tone = -1;
-					DAT_05b3e938[local_8g] = 0;
+					gpDolbyTask[local_8g] = 0;
 				}
 			}
 			local_10l++;
 			local_14u++;
 		}
-		if (DAT_05b3ea04 == 0)
+		if (snd_pause_dolby == 0)
 		{
 			dsDolbySound();
 		}
@@ -741,15 +1030,15 @@ long IsPlayOk(int tone)
 // FUNCTION: SADX 0x004afe30
 void FUN_004afe30(void)
 {
-	FUN_006411b0(0, 0);
-	DAT_05b3e930 = 0xfffffffa;
-	DAT_05b3e39c = DAT_05b3e930;
+	sdSndSetFxPrg(0, 0);
+	fx_depth_old = 0xfffffffa;
+	fx_depth = fx_depth_old;
 }
 
 // FUNCTION: SADX 0x004afe60
 void dsSetFxAny(int depth)
 {
-	DAT_05b3e39c = depth;
+	fx_depth = depth;
 }
 
 // STUB: SADX 0x004afe70
@@ -764,7 +1053,7 @@ int dsEVboss(int tone)
 	{
 		return 0;
 	}
-	if (DAT_05baf368[1] != 0)
+	if (playertwp[1] != 0)
 	{
 		switch (slEventBossName)
 		{
@@ -813,7 +1102,7 @@ void dsReloadEVBossSound()
 {
 	int local_8;
 
-	local_8 = ((short)DAT_05b9d724 << 8 | (short)DAT_05b9d744) >> 8;
+	local_8 = ((short)ssStageNumber << 8 | (short)ssActNumber) >> 8;
 	switch (local_8)
 	{
 		case 0x1d:
@@ -829,9 +1118,11 @@ void dsReloadEVBossSound()
 	}
 }
 
-// STUB: SADX 0x004b0150
+// FUNCTION: SADX 0x004b0150
 void TempEraseSound()
 {
+	dsStop_all();
+	sdSysHostCmdBufFlush(SDE_HOST_CMD_FLUSH_MODE_FORCE_ALL);
 }
 
 // FUNCTION: SADX 0x004b0170
@@ -841,9 +1132,9 @@ void EraseDolbyCtrl(struct taskwk *twp)
 
 	for (local_8 = 0; local_8 < 20; local_8++)
 	{
-		if (DAT_05b3e938[local_8] == (int)twp)
+		if (gpDolbyTask[local_8] == twp)
 		{
-			DAT_05b3e938[local_8] = 0;
+			gpDolbyTask[local_8] = 0;
 			IsndStop(local_8);
 		}
 	}
@@ -864,7 +1155,7 @@ void dsPlay_oneshot_Dolby(int tone, int id, int pri, int volofs, int time, struc
 	{
 		return;
 	}
-	local_cg = &DAT_05b3e468[local_8g];
+	local_cg = &sebuf[local_8g];
 	local_cg->timer = time;
 	local_cg->pri = -1;
 	local_cg->id = id;
@@ -885,7 +1176,7 @@ void dsPlay_oneshot_Dolby(int tone, int id, int pri, int volofs, int time, struc
 	local_cg->pos.x = pTaskwk->pos.x;
 	local_cg->pos.y = pTaskwk->pos.y;
 	local_cg->pos.z = pTaskwk->pos.z;
-	DAT_05b3e938[local_8g] = (int)pTaskwk;
+	gpDolbyTask[local_8g] = pTaskwk;
 }
 
 // STUB: SADX 0x004b02c0

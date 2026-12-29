@@ -41,7 +41,7 @@ void ObjectSkyMeka(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);
@@ -83,7 +83,7 @@ void ObjectSkyTutu(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);

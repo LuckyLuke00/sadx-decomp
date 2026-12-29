@@ -1,10 +1,10 @@
 #include "decls.h"
 void ADC_Displayer(struct task *tp);
 static void ADC_DrumCanExe(struct task *tp);
-extern int DAT_05b9d838;
-extern struct NJS_MODEL **DAT_060eeab4;
+extern int loop_count;
+extern struct NJS_MODEL **___AMY_MODELS;
 extern struct CCL_INFO colliinfo_dcan[1];
-extern unsigned long DAT_05edc458;
+extern struct task *dcantp;
 
 // FUNCTION: SADX 0x005d5270
 long ADC_PutDrumCan(struct NJS_POINT3 *pos)
@@ -33,12 +33,12 @@ void ADC_DrumCanIni(struct task *tp)
 // FUNCTION: SADX 0x005d52f0
 void ADC_Displayer(struct task *tp)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_amy);
 		njPushMatrix(0);
 		njTranslateV(0, (struct NJS_POINT3 *)((char *)tp->twp + 0x20));
-		___dsDrawModel(*DAT_060eeab4);
+		___dsDrawModel(*___AMY_MODELS);
 		njPopMatrix(1);
 	}
 }
@@ -57,11 +57,11 @@ long ADC_SetDrumCan()
 // FUNCTION: SADX 0x005d55d0
 struct task *ADC_DrumCanTouchCheck()
 {
-	return (struct task *)DAT_05edc458;
+	return dcantp;
 }
 
 // FUNCTION: SADX 0x005d55e0
 void ADC_ResetDrumCanTouchCheck()
 {
-	DAT_05edc458 = 0;
+	dcantp = 0;
 }

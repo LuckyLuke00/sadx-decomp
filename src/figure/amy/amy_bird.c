@@ -1,7 +1,7 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern struct taskwk *playertwp[8];
+extern short ssStageNumber;
+extern short ssActNumber;
 void AmyBirdInit(struct task *tp);
 
 // FUNCTION: SADX 0x005d5780
@@ -16,11 +16,11 @@ struct task *AmyBirdStart()
 	{
 		return 0;
 	}
-	if (DAT_05b3e05c != 4 && DAT_05b3e05c != 5 && DAT_05b3e05c != 9)
+	if (ulGlobalMode != 4 && ulGlobalMode != 5 && ulGlobalMode != 9)
 	{
 		return 0;
 	}
-	local_c = (unsigned short)((DAT_05b9d724 << 8) | DAT_05b9d744);
+	local_c = (unsigned short)((ssStageNumber << 8) | ssActNumber);
 	if (local_c < 0xf00)
 	{
 		for (local_4 = DAT_009979a8; *local_4 != local_c; local_4++)
@@ -57,7 +57,7 @@ void AmyBirdInit(struct task *tp)
 	struct taskwk *local_8g;
 
 	local_cg = tp->twp;
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	if (local_8g == 0)
 	{
 		FreeTask(tp);
@@ -66,7 +66,7 @@ void AmyBirdInit(struct task *tp)
 	local_cg->pos.y = local_cg->pos.y + 12.0f;
 	local_cg->ang.y = 0x8000 - local_8g->ang.y;
 	tp->disp = AmyBirdDisplay;
-	if ((((DAT_05b9d724 << 8) | (short)DAT_05b9d744) & 0xff00) == 0x300)
+	if ((((ssStageNumber << 8) | (short)ssActNumber) & 0xff00) == 0x300)
 	{
 		createMirrorTask(tp);
 	}

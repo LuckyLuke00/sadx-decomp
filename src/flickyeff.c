@@ -42,7 +42,7 @@ void dispWa_new(struct task *tp)
 	struct NJS_ARGB argb;
 	float local_2c;
 	local_30g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

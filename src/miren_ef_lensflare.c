@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 void DrawLensFlare(struct NJS_POINT3 *);
 struct task;
 struct LensFlareParam;
@@ -28,7 +28,7 @@ void initLensFlare(struct task *task_p, const struct LensFlareParam *param_p)
 // FUNCTION: SADX 0x005708d0
 void dispLensFlare(struct task *task_p)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		DrawLensFlare((struct NJS_POINT3 *)((int)((int *)task_p->twp) + 0x20));
 	}

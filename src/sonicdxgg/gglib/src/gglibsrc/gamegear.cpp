@@ -1,6 +1,37 @@
 #include "decls.h"
 void __fastcall FUN_0090cc20(int param_1);
 
+class GGEmu
+{
+	int allocMemFlag;
+	void *cp_disp;
+	unsigned char *bbBuf1st;
+	int resetDownCount;
+
+public:
+	virtual ~GGEmu();
+};
+
+class GameGear : public GGEmu
+{
+	int frameCount;
+	int allocMemFlag;
+	int initFlag;
+	int romLoadFlag;
+	int pauseZ80;
+	int soundInitFlag;
+	int countryCode;
+	int masterSlave;
+	void *mmm;
+	void *cmmm;
+	void *soundMemPtr;
+	void *snd;
+	void *comport;
+
+public:
+	void *GetComPortPtr();
+};
+
 // FUNCTION: SADX 0x0090b3b0
 void __fastcall FUN_0090b3b0(void *param_1)
 {
@@ -36,7 +67,7 @@ void __fastcall FUN_0090b560(void *param_1, void *param_2, int param_3)
 }
 
 // FUNCTION: SADX 0x0090b5b0
-int __fastcall FUN_0090b5b0(void *param_1)
+void *GameGear::GetComPortPtr()
 {
-	return *(int *)((char *)param_1 + 0x44);
+	return comport;
 }

@@ -6,7 +6,7 @@ extern struct NJS_ARGB DAT_02b7ee4c;
 extern struct NJS_ARGB DAT_02b7ee5c;
 extern struct NJS_TEXANIM anim_Chaos7SDamage[1];
 extern struct NJS_SPRITE sprite_Chaos7SDamage;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern "C" int rand(void);
 
 // FUNCTION: SADX 0x007014b0
@@ -14,7 +14,7 @@ static void Display(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -58,7 +58,7 @@ void DisplayS(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

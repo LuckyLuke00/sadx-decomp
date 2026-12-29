@@ -1,6 +1,6 @@
 #include "decls.h"
 extern struct obj object_sky_obj_maruasi_a_obj_maruasi_a[1];
-extern int DAT_05cbef64;
+extern int MaskBlock;
 
 // FUNCTION: SADX 0x00847180
 void ObjectSkydeck_c_cyl1_End(struct task *tp)
@@ -21,7 +21,7 @@ void ObjectSkydeck_c_cyl1_End(struct task *tp)
 // FUNCTION: SADX 0x00847310
 void ObjectSkydeck_c_cyl1_Exec(struct task *tp)
 {
-	if (SDCheckRangeOut(tp) == 0 && (DAT_05cbef64 & 1) != 0)
+	if (SDCheckRangeOut(tp) == 0 && (MaskBlock & 1) != 0)
 	{
 		ObjectSkydeck_c_cyl1_Draw(tp);
 		LoopTaskC(tp);

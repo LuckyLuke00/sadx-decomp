@@ -20,7 +20,7 @@ void ss_bgmcontrol(struct task *tp)
 		{
 			RoundBGM_Play(var1->mode);
 		}
-		if ((char)DAT_05b9d744 == 5)
+		if ((char)ssActNumber == 5)
 		{
 			Serif_Play(0x627);
 		}

@@ -7,13 +7,8 @@ static void Exec(struct task *tp);
 extern struct NJS_TEXLIST texlist_ec_ikada;
 static void Disp(struct task *tp);
 static long SeqCheck();
-extern unsigned char DAT_05bafba3;
-extern unsigned char DAT_05bafbde;
-extern unsigned char DAT_05bafc1d;
-extern unsigned char DAT_05bafc55;
-extern unsigned char DAT_05bafc99;
-extern unsigned char DAT_05bafcd4;
-extern struct obj **DAT_060eea88;
+extern unsigned char seqVars[512];
+extern struct obj **___ADV01_OBJECTS;
 
 // FUNCTION: SADX 0x00694840
 static long SeqCheck()
@@ -22,17 +17,17 @@ static long SeqCheck()
 	switch (var1)
 	{
 		case 0:
-			return DAT_05bafba3;
+			return seqVars[163];
 		case 2:
-			return DAT_05bafbde;
+			return seqVars[222];
 		case 3:
-			return DAT_05bafc1d;
+			return seqVars[285];
 		case 5:
-			return DAT_05bafc55;
+			return seqVars[341];
 		case 6:
-			return DAT_05bafc99;
+			return seqVars[409];
 		case 7:
-			return DAT_05bafcd4;
+			return seqVars[468];
 		default:
 			return 0;
 	}
@@ -43,7 +38,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -54,7 +49,7 @@ static void Disp(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eea88 + 0x7c), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV01_OBJECTS + 0x7c), 1.0f);
 	njPopMatrix(1);
 }
 

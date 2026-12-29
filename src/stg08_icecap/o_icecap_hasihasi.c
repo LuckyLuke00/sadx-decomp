@@ -9,7 +9,7 @@ void Object_IcecapHasihasiDraw(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

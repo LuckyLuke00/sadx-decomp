@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b3ebbc;
+extern long Language;
 extern const unsigned char TxChPvrIdx[7];
 extern struct NJS_TEXLIST texlist_ava_metal;
 extern struct NJS_TEXLIST texlist_tx_chnam;
@@ -35,7 +35,7 @@ void DrawTxCharName(enum AvaCharEnum chnum, unsigned long col, float x, float y,
 	{
 		___njSetTexture(&texlist_ava_metal);
 		ghSetPvrTexMaterial(col);
-		if (DAT_05b3ebbc == 0)
+		if (Language == 0)
 		{
 			ghDrawPvrTextureS(0x4000003, x * ScreenRaitoX, y * ScreenRaitoY, z, magx * ScreenRaitoX, magy * ScreenRaitoY);
 		}

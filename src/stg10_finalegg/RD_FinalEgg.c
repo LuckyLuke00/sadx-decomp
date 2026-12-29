@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_060dc4dc;
+extern int KeikokuFlag;
 
 // FUNCTION: SADX 0x0088e030
 void AnnouncementTask(struct task *tp)
@@ -42,14 +42,14 @@ void AnnouncementTask2(struct task *tp)
 	switch (var1->mode)
 	{
 	case 0:
-		if (DAT_060dc4dc != 0)
+		if (KeikokuFlag != 0)
 		{
 			var1->mode = 4;
 			return;
 		}
 		var1->wtimer = 0x78;
 		var1->mode = 1;
-		DAT_060dc4dc = 1;
+		KeikokuFlag = 1;
 		return;
 	case 1:
 		var1->wtimer--;
@@ -99,7 +99,7 @@ void ACT3_init(struct task *tp)
 	RoundBGM_Play(0x2a);
 	ClearAllSwitches();
 	TexMakeInit();
-	DAT_05cbef64 = 0xffffffff;
+	MaskBlock = 0xffffffff;
 	if (GetPlayerNumber() == 6)
 	{
 		CreateElementalTask(2, 3, AnnouncementTask);

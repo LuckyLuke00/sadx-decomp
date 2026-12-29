@@ -1,14 +1,14 @@
 #include "decls.h"
 #include <stdlib.h>
 extern "C" double atan2(double v, double u);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 long CheckCollisionP(struct NJS_POINT3 *vp, float d);
 struct sParabola;
-extern struct obj object_Arrow_Y;
-extern struct obj object_Arrow_Z;
-extern int DAT_05b9d838;
-extern struct obj object_sphere01;
+extern struct obj object_Arrow_Y[];
+extern struct obj object_Arrow_Z[];
+extern int loop_count;
+extern struct obj object_sphere01[];
 
 // STUB: SADX 0x0056e3d0
 unsigned long ChkCollisionSpeed(struct taskwk *twp, struct anywk *awp)
@@ -22,7 +22,7 @@ void DispVectorXYV(struct NJS_POINT3 *bp, struct NJS_POINT3 *vec)
 	long ang[3];
 	float local_18;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	local_18 = njSqrt(vec->x * vec->x + vec->y * vec->y + vec->z * vec->z);
 	GetAngleXYV(vec, &ang[0], &ang[1]);
@@ -33,7 +33,7 @@ void DispVectorXYV(struct NJS_POINT3 *bp, struct NJS_POINT3 *vec)
 	if (ang[1] != 0)
 		njRotateY(0, (unsigned short)ang[1]);
 	FUN_0067d2d0(0, 1.0f, 1.0f, local_18);
-	___dsDrawObject(&object_Arrow_Z);
+	___dsDrawObject(object_Arrow_Z);
 	njPopMatrix(1);
 }
 
@@ -50,7 +50,7 @@ void DispVectorZXV(struct NJS_POINT3 *bp, struct NJS_POINT3 *vec)
 	long ang[3];
 	float local_18;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	local_18 = njSqrt(vec->x * vec->x + vec->y * vec->y + vec->z * vec->z);
 	GetAngleZXV(vec, &ang[0], &ang[2]);
@@ -61,20 +61,20 @@ void DispVectorZXV(struct NJS_POINT3 *bp, struct NJS_POINT3 *vec)
 	if (ang[0] != 0)
 		njRotateX(0, (Uint16)ang[0]);
 	FUN_0067d2d0(0, 1.0f, local_18, 1.0f);
-	___dsDrawObject(&object_Arrow_Y);
+	___dsDrawObject(object_Arrow_Y);
 	njPopMatrix(1);
 }
 
 // FUNCTION: SADX 0x0056e7a0
 void DispSphere(struct NJS_POINT3 *bp, float scale)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	scale = scale * 0.1f;
 	njPushMatrix(0);
 	njTranslateV(0, bp);
 	FUN_0067d2d0(0, scale, scale, scale);
-	___dsDrawObject(&object_sphere01);
+	___dsDrawObject(object_sphere01);
 	njPopMatrix(1);
 }
 
@@ -228,7 +228,7 @@ long ChkParabolaEnd(struct sParabola *para)
 long ChkStageAction()
 {
 	unsigned short local_8;
-	local_8 = (unsigned short)((((short)DAT_05b9d724 << 8) | (short)DAT_05b9d744) >> 8 & 0xff);
+	local_8 = (unsigned short)((((short)ssStageNumber << 8) | (short)ssActNumber) >> 8 & 0xff);
 	if ((int)local_8 >= 0 && local_8 < 0x0f)
 		return 1;
 	return 0;

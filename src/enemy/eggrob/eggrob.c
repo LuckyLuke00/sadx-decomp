@@ -3,7 +3,7 @@ long Eggrob_MakeXYZHitBuf(struct xyyzzxsdwstr *ans, struct NJS_POINT3 *pos, floa
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void Eggrob_RPunchShadow(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 extern struct NJS_SPRITE sprite_er_hatena;
 void ___njColorBlendingMode(int tgt, int mode);
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
@@ -12,46 +12,41 @@ void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 void ___njColorBlendingMode(int tgt, int mode);
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void ___njDrawSprite3D(struct NJS_SPRITE *sp, int n, unsigned long atr);
-extern int DAT_05b9d838;
+extern int loop_count;
 void DisplayerEggrob_HatenaDisplay(struct task *tp);
 extern struct PL_ACTION eggrob_action[];
 void FUN_00610af0();
 void FUN_006155e0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2);
-extern short DAT_05edecee;
-extern short DAT_05edece8;
+extern struct mtnjvwk er_mwk;
 extern float DAT_05edeec8;
-extern int DAT_05eded70;
-extern int DAT_05eded74;
-extern int DAT_05eded04;
-extern int DAT_05eded08;
-extern int DAT_05edeed8;
-extern char DAT_05eded6c;
+extern long erevrp_flg;
+extern long visi_flg;
+extern long eyesball_flg;
+extern float DAT_05eded6c;
 extern struct NJS_TEXLIST texlist_eggrob;
-extern int DAT_05eded7c;
+extern long lockon_flg;
 extern struct obj object_eggrob_a_er_ra4[1];
 extern struct obj object_eggrob_a_er_ra5[1];
 extern struct obj object_eggrob_a_er_ra6[1];
 extern struct obj object_eggrob_a_er_ra7[1];
 extern struct obj object_eggrob_a_j_er_head[1];
 extern struct obj object_eggrob_a_chn9_1[1];
-extern short DAT_05edecec;
-extern float DAT_05eded78;
-extern float DAT_05edecfc;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern float DAT_05edecd4;
+extern float tmpfn;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern float damage_rate;
 void FUN_00610a30(struct task *param_1);
 extern float DAT_05eded84;
 extern float DAT_05eded88;
 extern float DAT_05eded8c;
-extern int DAT_05eded80;
-extern struct NJS_POINT3 DAT_05edeecc;
+extern struct erinflstr erinfl;
+extern struct NJS_POINT3 erevrp_tgt;
 extern struct NJS_POINT3 DAT_05edecac;
 
 // FUNCTION: SADX 0x00610640
 void Eggrob_Infl_BlindToAmy()
 {
-	DAT_05eded80 = 1;
+	erinfl.blindflag = 1;
 }
 
 // STUB: SADX 0x00610650
@@ -71,12 +66,12 @@ void Eggrob_Init(struct task *tp)
 	CCL_Init(tp, (struct CCL_INFO *)&eggrob_ci_info, 2, 3);
 	tp->dest = Eggrob_Destruct;
 	tp->disp = Eggrob_Display;
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) == 0x302)
+	if (((ssStageNumber << 8) | ssActNumber) == 0x302)
 	{
 		createMirrorTask(tp);
 	}
 	tp->exec = Eggrob;
-	DAT_05edecd4 = 0.0f;
+	damage_rate = 0.0f;
 	FUN_00610a30(tp);
 	Eggrob_BeamInit();
 }
@@ -86,20 +81,20 @@ void FUN_00610a30(struct task *param_1)
 {
 	struct taskwk *local_8;
 	local_8 = param_1->twp;
-	if (DAT_05baf368[0] == 0)
+	if (playertwp[0] == 0)
 		return;
-	DAT_05edece8 = 0;
-	DAT_05eded08 = (int)eggrob_action;
-	DAT_05edecee = 0x14;
-	DAT_05edecec = DAT_05edecee;
-	DAT_05eded04 = (int)&DAT_05eded6c;
+	er_mwk.mtnmode = 0;
+	er_mwk.plactptr = eggrob_action;
+	er_mwk.action = 0x14;
+	er_mwk.reqaction = er_mwk.action;
+	er_mwk.workp = &DAT_05eded6c;
 	local_8->btimer = 0;
 	local_8->ang.x = 0;
 	local_8->ang.z = 0;
 	object_eggrob_a_chn9_1[0].ang[1] = 0;
 	object_eggrob_a_j_er_head[0].ang[2] = 0x8000;
-	DAT_05edeed8 = 0;
-	DAT_05eded74 = 0;
+	eyesball_flg = 0;
+	visi_flg = 0;
 	*(unsigned long *)((char *)local_8->cwp->info + 0x34) |= 0x10;
 	DAT_05edeec8 = 0.0f;
 	FUN_00610af0();
@@ -108,7 +103,7 @@ void FUN_00610a30(struct task *param_1)
 // FUNCTION: SADX 0x00610af0
 void FUN_00610af0()
 {
-	DAT_05eded80 = 0;
+	erinfl.blindflag = 0;
 	DAT_05eded84 = 0.0f;
 	DAT_05eded88 = 0.0f;
 	DAT_05eded8c = 0.0f;
@@ -126,7 +121,7 @@ void Eggrob_ResetStatus(struct taskwk *twp)
 	twp->btimer = 0;
 	twp->value.f = 1.0f;
 	*(unsigned long *)((char *)twp->cwp->info + 0x34) |= 0x10;
-	DAT_05eded7c = 0;
+	lockon_flg = 0;
 	object_eggrob_a_chn9_1[0].ang[1] = 0;
 	object_eggrob_a_j_er_head[0].ang[2] = 0x8000;
 	object_eggrob_a_er_ra4[0].evalflags &= 0xfffffff7;
@@ -138,9 +133,9 @@ void Eggrob_ResetStatus(struct taskwk *twp)
 // FUNCTION: SADX 0x00612b50
 void FUN_00612b50(short param_1, float param_2)
 {
-	DAT_05edecec = param_1;
-	DAT_05eded78 = param_2;
-	DAT_05edecfc = param_2;
+	er_mwk.reqaction = param_1;
+	tmpfn = param_2;
+	er_mwk.start_frame = param_2;
 }
 
 // STUB: SADX 0x00612b80
@@ -150,7 +145,7 @@ int FUN_00612b80(float param_1)
 }
 
 // STUB: SADX 0x00612c20
-void FUN_00612c20(struct task *param_1)
+void Eggrob_CheckColli(struct task *tp)
 {
 }
 
@@ -210,36 +205,36 @@ void FUN_006155e0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2)
 }
 
 // FUNCTION: SADX 0x00615a00
-void FUN_00615a00(struct NJS_POINT3 *param_1, float param_2)
+void Eggrob_RPunchCollision(struct NJS_POINT3 *chkpos, float rad)
 {
-	struct xyyzzxsdwstr local_dc;
-	if (Eggrob_MakeXYZHitBuf(&local_dc, param_1, param_2) == 0)
+	struct xyyzzxsdwstr clbuf;
+	if (Eggrob_MakeXYZHitBuf(&clbuf, chkpos, rad) == 0)
 	{
 		return;
 	}
-	if (local_dc.hit[0].findflag == 1 && param_1->x - local_dc.hit[0].onpos < param_2)
+	if (clbuf.hit[0].findflag == 1 && chkpos->x - clbuf.hit[0].onpos < rad)
 	{
-		param_1->x = local_dc.hit[0].onpos + param_2;
+		chkpos->x = clbuf.hit[0].onpos + rad;
 	}
-	if (local_dc.hit[1].findflag == 1 && local_dc.hit[1].onpos - param_1->x < param_2)
+	if (clbuf.hit[1].findflag == 1 && clbuf.hit[1].onpos - chkpos->x < rad)
 	{
-		param_1->x = local_dc.hit[1].onpos - param_2;
+		chkpos->x = clbuf.hit[1].onpos - rad;
 	}
-	if (local_dc.hit[4].findflag == 1 && param_1->z - local_dc.hit[4].onpos < param_2)
+	if (clbuf.hit[4].findflag == 1 && chkpos->z - clbuf.hit[4].onpos < rad)
 	{
-		param_1->z = local_dc.hit[4].onpos + param_2;
+		chkpos->z = clbuf.hit[4].onpos + rad;
 	}
-	if (local_dc.hit[5].findflag == 1 && local_dc.hit[5].onpos - param_1->z < param_2)
+	if (clbuf.hit[5].findflag == 1 && clbuf.hit[5].onpos - chkpos->z < rad)
 	{
-		param_1->z = local_dc.hit[5].onpos - param_2;
+		chkpos->z = clbuf.hit[5].onpos - rad;
 	}
-	if (local_dc.hit[2].findflag == 1 && param_1->y - local_dc.hit[2].onpos < param_2)
+	if (clbuf.hit[2].findflag == 1 && chkpos->y - clbuf.hit[2].onpos < rad)
 	{
-		param_1->y = local_dc.hit[2].onpos + param_2;
+		chkpos->y = clbuf.hit[2].onpos + rad;
 	}
-	if (local_dc.hit[3].findflag == 1 && local_dc.hit[3].onpos - param_1->y < param_2)
+	if (clbuf.hit[3].findflag == 1 && clbuf.hit[3].onpos - chkpos->y < rad)
 	{
-		param_1->y = local_dc.hit[3].onpos - param_2;
+		chkpos->y = clbuf.hit[3].onpos - rad;
 	}
 }
 
@@ -254,7 +249,7 @@ void DisplayerEggrob_FindDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -278,7 +273,7 @@ void DisplayerEggrob_HatenaDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -307,7 +302,7 @@ void DisplayerEggrob_ShindohaWave(struct task *tp)
 }
 
 // STUB: SADX 0x00616650
-int FUN_00616650(int *param_1)
+long EggrobForEvent0_RP_Set(struct NJS_POINT3 *tgt)
 {
 	return (int)0;
 }
@@ -324,22 +319,22 @@ void EggrobForEvent0(struct task *tp)
 	local_8->scl.z = 0.0f;
 	local_8->scl.y = 0.0f;
 	local_8->scl.x = 0.0f;
-	DAT_05edecd4 = 0.0f;
-	DAT_05edece8 = 0;
-	DAT_05eded08 = (int)eggrob_action;
-	DAT_05edecee = 0x14;
-	DAT_05edecec = DAT_05edecee;
-	DAT_05eded04 = (int)&DAT_05eded6c;
+	damage_rate = 0.0f;
+	er_mwk.mtnmode = 0;
+	er_mwk.plactptr = eggrob_action;
+	er_mwk.action = 0x14;
+	er_mwk.reqaction = er_mwk.action;
+	er_mwk.workp = &DAT_05eded6c;
 	object_eggrob_a_chn9_1[0].ang[1] = 0;
 	object_eggrob_a_j_er_head[0].ang[2] = 0x8000;
-	DAT_05edeed8 = 0;
-	DAT_05eded74 = 0;
+	eyesball_flg = 0;
+	visi_flg = 0;
 	*(unsigned long *)((char *)local_8->cwp->info + 0x34) |= 0x10;
 	DAT_05edeec8 = 0.0f;
 	local_8->timer.l = 0xb4;
 	local_8->mode = 5;
 	Eggrob_BeamInit();
-	DAT_05eded70 = 0;
+	erevrp_flg = 0;
 	tp->dest = EggrobForEvent0_Destruct;
 	tp->exec = EggrobForEvent0_Exe;
 }
@@ -357,21 +352,21 @@ void EggrobForEvent0_Destruct(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00616f90
-void FUN_00616f90(struct task *param_1)
+void EggrobForEvent0_RP_0(struct task *tp)
 {
 	struct taskwk *local_8;
-	local_8 = param_1->twp;
-	DAT_05eded7c = 1;
-	DAT_05edecac = DAT_05edeecc;
+	local_8 = tp->twp;
+	lockon_flg = 1;
+	DAT_05edecac = erevrp_tgt;
 	CreateElementalTask(2, 6, Eggrob_LockOnCursor);
 	local_8->timer.l = 0xb4;
-	DAT_05edecec = 9;
+	er_mwk.reqaction = 9;
 	local_8->mode = 0x12;
-	PSetMotion((struct mtnjvwk *)&DAT_05edece8);
+	PSetMotion(&er_mwk);
 	local_8->value.f = 1.0f;
-	Eggrob_Display(param_1);
+	Eggrob_Display(tp);
 	Shadow(local_8, 1.8f);
-	param_1->exec = EggrobForEvent0_RP_1;
+	tp->exec = EggrobForEvent0_RP_1;
 }
 
 // STUB: SADX 0x00617040

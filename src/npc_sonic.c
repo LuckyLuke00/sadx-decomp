@@ -1,10 +1,5 @@
 #include "decls.h"
-extern float DAT_05edbdbc;
-extern float DAT_05edbdc0;
-extern float DAT_05edbdb0;
-extern float DAT_05edbdb4;
-extern int DAT_05edbdc8;
-extern int DAT_05edbdcc;
+extern struct NJS_SPRITE Spr_MRaceDisp;
 int FUN_005ab4a0();
 void FUN_005ab800(unsigned long param_1);
 void InitSonic2PControl(struct task *tp);
@@ -18,9 +13,9 @@ extern const int MRVT_Sonic[16];
 extern const int MRVT_Moble[16];
 void Serif_Play(int no);
 extern struct NJS_TEXLIST texlist_MRace_Eggmoble;
-extern struct SAVE_DATA DAT_05ccca18;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern struct SAVE_DATA SaveData[3];
+extern short ssStageNumber;
+extern short ssActNumber;
 void FUN_005a9290(struct taskwk *param_1);
 void FUN_005a92d0(struct taskwk *param_1);
 extern void FUN_005a9320(struct sMRacePath *param_1, struct NJS_POINT3 *param_2);
@@ -30,23 +25,21 @@ void SetInputP(unsigned char pno, signed char mode);
 void SetPositionP(unsigned char pno, float x, float y, float z);
 void CharColliOn(struct taskwk *twp);
 long ChkParabolaEnd(struct sParabola *para);
-extern char DAT_05edbd80[0x24];
-extern int DAT_05edbdd0;
-extern float DAT_05edbd08;
+extern struct sParabola SonicPaboBuff;
+extern long MRaceLevel;
+extern float MobleMaxSpeed;
 extern float DAT_05edbd78;
-extern unsigned long DAT_05b3ea20;
+extern long slJudge;
 void FUN_005a9100(int param_1, unsigned short param_2, struct sMobleCtrl *param_3);
-extern int DAT_05edbd7c;
-extern int DAT_05edbd0c;
+extern struct sMRacePath *PathTbl_Miles;
+extern struct sMRacePath *PathTbl_Sonic;
 extern const struct sMRacePath *PPT_MRaceEachStage[10];
-extern float DAT_05edbd00;
+extern float AnalogRatio_High;
 void FUN_005a9290(struct taskwk *param_1);
 void FUN_005a92d0(struct taskwk *param_1);
-extern int DAT_05edbdac;
-extern int DAT_05edbd04;
-extern float DAT_05b3ec0c;
-extern float DAT_05b3ec10;
-extern float DAT_05b3ec14;
+extern long MRaceResult;
+extern long MRaceStageNumber;
+extern struct NJS_POINT3 VecTemp0;
 
 // STUB: SADX 0x005a8390
 void Set_NPC_Sonic(unsigned short pl_kind, short pl_num, short stg_num)
@@ -64,18 +57,18 @@ void Sonic2PControl(struct task *tp)
 }
 
 // FUNCTION: SADX 0x005a88c0
-void FUN_005a88c0(struct sMobleCtrl *param_1, struct taskwk *param_2, struct taskwk *param_3)
+void Windy_Init(struct taskwk *twp, struct taskwk *stwp, struct taskwk *mtwp)
 {
-	*(char *)param_1 = 1;
-	param_2->ang = param_3->ang;
-	DAT_05b3ec0c = 0.0;
-	DAT_05b3ec10 = 1.0;
-	DAT_05b3ec14 = 10.0;
-	PConvertVector_P2G(param_3, (struct NJS_POINT3 *)&DAT_05b3ec0c);
-	FUN_005a8990((float *)&param_3->pos, &DAT_05b3ec0c, (float *)&param_2->pos);
-	*(short *)((char *)param_1 + 0xc) = GetNearestPath(&param_3->pos, (struct sMRacePath *)DAT_05edbd7c, *(short *)((char *)param_1 + 8));
-	*(short *)((char *)param_1 + 0xe) = GetNearestPath(&param_2->pos, (struct sMRacePath *)DAT_05edbd0c, *(short *)((char *)param_1 + 0xa));
-	FUN_005a9060(*(short *)((char *)param_1 + 0xc));
+	twp->mode = 1;
+	stwp->ang = mtwp->ang;
+	VecTemp0.x = 0.0;
+	VecTemp0.y = 1.0;
+	VecTemp0.z = 10.0;
+	PConvertVector_P2G(mtwp, &VecTemp0);
+	FUN_005a8990(&mtwp->pos.x, &VecTemp0.x, &stwp->pos.x);
+	twp->timer.w[0] = GetNearestPath(&mtwp->pos, PathTbl_Miles, twp->counter.w[0]);
+	twp->timer.w[1] = GetNearestPath(&stwp->pos, PathTbl_Sonic, twp->counter.w[1]);
+	FUN_005a9060(twp->timer.w[0]);
 }
 
 // FUNCTION: SADX 0x005a8990
@@ -135,19 +128,19 @@ void Highway_Init(struct task *tp, struct sMobleCtrl *moble_ctrl)
 	local_cg = *(int *)((char *)tp + 0x20);
 	local_8g = *(int *)((char *)GetPlayerTaskPointer(0) + 0x20);
 	*(char *)local_cg = 1;
-	if (DAT_05edbdd0 == 1)
+	if (MRaceLevel == 1)
 	{
-		DAT_05edbd08 = 3.5;
+		MobleMaxSpeed = 3.5;
 		DAT_05edbd78 = 2.2;
-		DAT_05b3ea20 = 1;
+		slJudge = 1;
 	}
 	else
 	{
-		DAT_05edbd08 = 2.0;
+		MobleMaxSpeed = 2.0;
 		DAT_05edbd78 = 0.08;
 	}
-	*(short *)((char *)local_cg + 0xc) = GetNearestPath((struct NJS_POINT3 *)(local_8g + 0x20), (struct sMRacePath *)DAT_05edbd7c, *(short *)((char *)local_cg + 8));
-	*(short *)((char *)local_cg + 0xe) = GetNearestPath((struct NJS_POINT3 *)(local_8g + 0x20), (struct sMRacePath *)DAT_05edbd0c, *(short *)((char *)local_cg + 0xa));
+	*(short *)((char *)local_cg + 0xc) = GetNearestPath((struct NJS_POINT3 *)(local_8g + 0x20), PathTbl_Miles, *(short *)((char *)local_cg + 8));
+	*(short *)((char *)local_cg + 0xe) = GetNearestPath((struct NJS_POINT3 *)(local_8g + 0x20), PathTbl_Sonic, *(short *)((char *)local_cg + 0xa));
 	FUN_005a9100(local_cg, *(unsigned short *)((char *)local_cg + 0xe), moble_ctrl);
 	CCL_Init(tp, CLI_MobleDamageCsn, 1, 4);
 }
@@ -171,10 +164,10 @@ void FUN_005a9100(int param_1, unsigned short param_2, struct sMobleCtrl *param_
 void FUN_005a9290(struct taskwk *param_1)
 {
 	int local_8;
-	local_8 = (DAT_05edbd04 << 1) * 4 + (int)PPT_MRaceEachStage;
-	DAT_05edbd7c = *(int *)local_8;
+	local_8 = (MRaceStageNumber << 1) * 4 + (int)PPT_MRaceEachStage;
+	PathTbl_Miles = *(struct sMRacePath **)local_8;
 	local_8 += 4;
-	DAT_05edbd0c = *(int *)local_8;
+	PathTbl_Sonic = *(struct sMRacePath **)local_8;
 	local_8 += 4;
 }
 
@@ -182,7 +175,7 @@ void FUN_005a9290(struct taskwk *param_1)
 void FUN_005a92d0(struct taskwk *param_1)
 {
 	int local_8;
-	local_8 = (DAT_05edbd04 << 1) * 4 + (int)MPT_MRaceEachStage;
+	local_8 = (MRaceStageNumber << 1) * 4 + (int)MPT_MRaceEachStage;
 	param_1->counter.w[0] = (short)((*(int *)(*(int *)local_8) - 1));
 	local_8 += 4;
 	param_1->counter.w[1] = (short)((*(int *)(*(int *)local_8) - 1));
@@ -192,7 +185,7 @@ void FUN_005a92d0(struct taskwk *param_1)
 // FUNCTION: SADX 0x005a9320
 void FUN_005a9320(struct sMRacePath *param_1, struct NJS_POINT3 *param_2)
 {
-	GetNearestPath((struct NJS_POINT3 *)((char *)param_2 + 0x20), (struct sMRacePath *)DAT_05edbd7c, *(short *)((char *)param_1 + 8));
+	GetNearestPath((struct NJS_POINT3 *)((char *)param_2 + 0x20), PathTbl_Miles, *(short *)((char *)param_1 + 8));
 }
 
 // STUB: SADX 0x005a9350
@@ -209,16 +202,16 @@ void InitJumpSonicToPoint(struct taskwk *stwp, struct NJS_POINT3 *pos, long time
 // FUNCTION: SADX 0x005aa520
 long ChkEndSonicFakeJump(struct taskwk *stwp)
 {
-	char *local_cg;
+	struct sParabola *local_cg;
 	int local_8g;
-	local_cg = DAT_05edbd80;
-	SetPositionP(1, stwp->pos.x + *(float *)(local_cg + 0x20), stwp->pos.y + *(float *)(local_cg + 0x24), stwp->pos.z + *(float *)(local_cg + 0x28));
-	*(float *)(local_cg + 0x24) = *(float *)(local_cg + 0x24) - *(float *)(local_cg + 0x18);
-	if (*(float *)(local_cg + 0x24) < 0.0)
+	local_cg = &SonicPaboBuff;
+	SetPositionP(1, stwp->pos.x + local_cg->speed.x, stwp->pos.y + local_cg->speed.y, stwp->pos.z + local_cg->speed.z);
+	local_cg->speed.y = local_cg->speed.y - local_cg->gravity;
+	if (local_cg->speed.y < 0.0)
 	{
 		CharColliOn(stwp);
 	}
-	local_8g = ChkParabolaEnd((struct sParabola *)local_cg);
+	local_8g = ChkParabolaEnd(local_cg);
 	if (local_8g == 0)
 	{
 		return 0;
@@ -226,7 +219,7 @@ long ChkEndSonicFakeJump(struct taskwk *stwp)
 	SetInputP(1, 0x18);
 	if (local_8g == 2)
 	{
-		SetPositionP(1, *(float *)(local_cg + 0xc), *(float *)(local_cg + 0x10), *(float *)(local_cg + 0x14));
+		SetPositionP(1, local_cg->pos_end.x, local_cg->pos_end.y, local_cg->pos_end.z);
 	}
 	return 1;
 }
@@ -295,7 +288,7 @@ float FUN_005aa8d0(int param_1)
 		}
 		else
 		{
-			return DAT_05edbd00;
+			return AnalogRatio_High;
 		}
 	}
 }
@@ -365,7 +358,7 @@ void MRaceSetVoice(struct anywk *awp, long type)
 		return;
 	}
 	awp->work.sl[3] = 0xb4;
-	if ((((DAT_05b9d724 << 8) | DAT_05b9d744) >> 8 & 0xff) != 4)
+	if ((((ssStageNumber << 8) | ssActNumber) >> 8 & 0xff) != 4)
 	{
 		local_8g = (int)MRVT_Sonic;
 	}
@@ -390,10 +383,10 @@ int FUN_005ab4a0()
 	int local_8g;
 
 	local_8g = 0;
-	local_cg = ((DAT_05b9d724 << 8) | DAT_05b9d744) >> 8 & 0xff;
-	if (CheckEmblemofStageClear(&DAT_05ccca18, 2, local_cg, 2) != 0)
+	local_cg = ((ssStageNumber << 8) | ssActNumber) >> 8 & 0xff;
+	if (CheckEmblemofStageClear(SaveData, 2, local_cg, 2) != 0)
 	{
-		if (CheckEmblemofStageClear(&DAT_05ccca18, 2, local_cg, 1) != 0)
+		if (CheckEmblemofStageClear(SaveData, 2, local_cg, 1) != 0)
 		{
 			local_8g = 1;
 		}
@@ -429,25 +422,25 @@ void DispMilesMeter2P(struct task *tp)
 // FUNCTION: SADX 0x005ab800
 void FUN_005ab800(unsigned long param_1)
 {
-	DAT_05edbd04 = param_1;
+	MRaceStageNumber = param_1;
 }
 
 // FUNCTION: SADX 0x005ab810
 void SetMilesWin()
 {
-	DAT_05edbdac = 1;
+	MRaceResult = 1;
 }
 
 // FUNCTION: SADX 0x005ab820
 void SetMilesLose()
 {
-	DAT_05edbdac = 2;
+	MRaceResult = 2;
 }
 
 // FUNCTION: SADX 0x005ab830
 long GetMRaceResult()
 {
-	return DAT_05edbdac;
+	return MRaceResult;
 }
 
 // STUB: SADX 0x005ab840
@@ -466,19 +459,19 @@ void DrawResult(struct task *tp)
 	float local_1c;
 	local_10s = tp->twp;
 	local_8g = local_10s->value.f;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
 	___njSetTexture(texlist_MRaceDisp);
 	___njColorBlendingMode(0, 8);
 	___njColorBlendingMode(1, 6);
-	DAT_05edbdc8 = (int)texlist_MRaceDisp;
-	DAT_05edbdcc = (int)TAT_m_2P_Disp;
-	DAT_05edbdbc = local_8g * ScreenRaitoX;
-	DAT_05edbdc0 = local_8g * ScreenRaitoY;
-	DAT_05edbdb0 = ScreenRaitoX * 320.0;
-	DAT_05edbdb4 = ScreenRaitoY * 240.0;
+	Spr_MRaceDisp.tlist = texlist_MRaceDisp;
+	Spr_MRaceDisp.tanim = TAT_m_2P_Disp;
+	Spr_MRaceDisp.sx = local_8g * ScreenRaitoX;
+	Spr_MRaceDisp.sy = local_8g * ScreenRaitoY;
+	Spr_MRaceDisp.p.x = ScreenRaitoX * 320.0;
+	Spr_MRaceDisp.p.y = ScreenRaitoY * 240.0;
 	local_14h = (int)local_10s->timer.f;
 	for (local_cj = 0; local_cj < 4; local_cj++)
 	{
@@ -488,7 +481,7 @@ void DrawResult(struct task *tp)
 		{
 			local_1c = local_1c + 22048.0f;
 		}
-		late_DrawSprite2D((struct NJS_SPRITE *)&DAT_05edbdb0, local_18, local_1c, 0x20, 4);
+		late_DrawSprite2D((struct NJS_SPRITE *)&Spr_MRaceDisp.p.x, local_18, local_1c, 0x20, 4);
 		local_14h = local_14h + 1;
 	}
 }

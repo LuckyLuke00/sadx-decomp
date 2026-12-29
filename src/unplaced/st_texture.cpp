@@ -1,7 +1,7 @@
 #include "decls.h"
 struct NJS_TEXMEMLIST;
-extern int DAT_05ab6820[0x180];
-extern int DAT_05ab6ec0;
+extern int _st_texture_palette_[384];
+extern int _st_texture_loadpalette_;
 void _stRectangleHalf(void *param_1, void *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5);
 extern "C" void *memcpy(void *param_1, const void *param_2, unsigned int param_3);
 
@@ -51,13 +51,13 @@ void stSetPaletteBank(long param_1)
 {
 	int var1;
 	int *var2;
-	var2 = &DAT_05ab6820[0];
+	var2 = &_st_texture_palette_[0];
 	var1 = 0;
 	do
 	{
 		if (*var2 == param_1)
 		{
-			DAT_05ab6ec0 = var2[2];
+			_st_texture_loadpalette_ = var2[2];
 			return;
 		}
 		var1++;

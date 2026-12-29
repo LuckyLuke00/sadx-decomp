@@ -4,13 +4,13 @@
 static struct CCL_INFO hasi_colli_info[1];
 
 extern struct bridge_model_info icecap_bridge_01;
-extern short DAT_05ccde90;
+extern short ssEditorStatus;
 
 // FUNCTION: SADX 0x00865a00
 void ObjectIcecapTuribasiExecutor(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05ccde90 != 0)
+	if (ssEditorStatus != 0)
 	{
 		BridgeEditMode(var1);
 		return;

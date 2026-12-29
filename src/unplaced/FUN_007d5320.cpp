@@ -2,7 +2,7 @@
 extern struct task *DAT_060cc4a8;
 
 // STUB: SADX 0x007d5320
-void FUN_007d5320()
+void Last1AHigh_Create()
 {
 }
 

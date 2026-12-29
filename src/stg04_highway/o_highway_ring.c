@@ -3,7 +3,7 @@
 // GLOBAL: SADX 0x03e71478
 static struct CCL_INFO ring_colli_info[1];
 
-extern struct NJS_MODEL DAT_05a7b20c;
+extern struct NJS_MODEL model_obj_ring_ring[];
 
 // FUNCTION: SADX 0x0081d2d0
 void RingDrawAct2(struct task *tp)
@@ -19,7 +19,7 @@ void RingDrawAct2(struct task *tp)
 	{
 		njRotateX(0, (unsigned short)var1->ang.x);
 	}
-	___dsDrawModel(&DAT_05a7b20c);
+	___dsDrawModel(model_obj_ring_ring);
 	njPopMatrix(1);
 	LoadConstantAttr();
 }

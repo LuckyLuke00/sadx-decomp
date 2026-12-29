@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 static void Disp(struct task *tp);
 
 // FUNCTION: SADX 0x0068bbb0
@@ -9,7 +9,7 @@ static void Disp(struct task *tp)
 
 	if (CheckRangeOut(tp) == 0)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			SetObjectTexture();
 			njPushMatrix(0);

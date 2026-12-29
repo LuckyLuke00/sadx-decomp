@@ -3,18 +3,18 @@ struct motionwk;
 extern struct obj object_al_barria_barria[1];
 extern struct NJS_TEXLIST texlist_al_barria;
 void FUN_0061a600(struct task *param_1, struct taskwk *param_2, unsigned short param_3);
-void FUN_00618530(struct FUN_00618530_0 *param_1, struct FUN_00618530_0 *param_2, int param_3);
-void Flicky_transformBaloon(struct Flicky *__this, struct taskwk *twp);
+void Flicky_checkGet(struct Flicky *__this, struct taskwk *twp, struct task *tp);
+void FUN_00618630(struct Flicky *param_1, struct taskwk *param_2);
 void FUN_0061a280(struct Flicky *param_1, struct taskwk *param_2, int param_3);
 void FUN_0061a3c0(struct Flicky *param_1, struct taskwk *param_2, int param_3);
 void FUN_0061a500(struct taskwk *param_1, int param_2, int param_3);
 void FUN_0061a600(struct task *param_1, struct taskwk *param_2, unsigned short param_3);
 void FUN_006184e0(int param_1, char *param_2);
 void FUN_0061a500(struct taskwk *param_1, int param_2, int param_3);
-void FUN_0061a820(struct Flicky *param_1, struct taskwk *param_2);
+void Flicky_transformBaloon(struct Flicky *__this, struct taskwk *twp);
 void FUN_0061ea50(struct NJS_POINT3 *param_1, unsigned short param_2);
-void FUN_0061a180(int param_1, struct taskwk *param_2, struct task *param_3);
-void FUN_0061a590(int param_1, struct taskwk *param_2);
+void Flicky_exe_chao(struct Flicky *__this, struct taskwk *twp, struct task *tp);
+void Flicky_dsp(struct Flicky *__this, struct taskwk *twp);
 void FUN_004ff320(int param_1);
 struct FUN_00618530_0;
 
@@ -133,30 +133,30 @@ void Flicky_New(struct task *tp, int id)
 }
 
 // STUB: SADX 0x00617e60
-void FUN_00617e60(struct task *param_1)
+void Flicky_executor(struct task *tp)
 {
 }
 
 // FUNCTION: SADX 0x00617f00
-void Flicky_executor(struct task *tp)
+void Flicky_executor_chao(struct task *tp)
 {
 	struct taskwk *local_cg;
-	int local_8g;
+	struct Flicky *local_8g;
 
 	local_cg = tp->twp;
-	local_8g = local_cg->value.l;
-	FUN_0061a180(local_8g, local_cg, tp);
-	FUN_0061a590(local_8g, local_cg);
+	local_8g = (struct Flicky *)local_cg->value.ptr;
+	Flicky_exe_chao(local_8g, local_cg, tp);
+	Flicky_dsp(local_8g, local_cg);
 }
 
 // FUNCTION: SADX 0x00617f40
 void Flicky_displayer(struct task *tp)
 {
 	struct taskwk *local_cg;
-	int local_8g;
+	struct Flicky *local_8g;
 	local_cg = tp->twp;
-	local_8g = local_cg->value.l;
-	FUN_0061a590(local_8g, local_cg);
+	local_8g = (struct Flicky *)local_cg->value.ptr;
+	Flicky_dsp(local_8g, local_cg);
 }
 
 // FUNCTION: SADX 0x00617f70
@@ -212,35 +212,35 @@ void FUN_006184e0(int param_1, char *param_2)
 }
 
 // FUNCTION: SADX 0x00618530
-void FUN_00618530(struct FUN_00618530_0 *param_1, struct FUN_00618530_0 *param_2, int param_3)
+void Flicky_checkGet(struct Flicky *__this, struct taskwk *twp, struct task *tp)
 {
-	if (*(short *)((char *)param_2 + 0xc) > 0x1e)
+	if (twp->timer.w[0] > 0x1e)
 	{
-		if ((*(unsigned short *)((char *)*(int *)((char *)param_2 + 0x38) + 4) & 1) != 0)
+		if ((twp->cwp->flag & 1) != 0)
 		{
-			if (*(unsigned short *)((char *)*(int *)((char *)*(int *)((char *)param_2 + 0x38) + 0xa4)) == 0)
+			if (twp->cwp->hit_cwp->id == 0)
 			{
 				dsPlay_oneshot(0x1c, 0, 0, 0);
-				if ((*(unsigned short *)((char *)param_2 + 6) & 0x40) != 0)
+				if ((twp->wtimer & 0x40) != 0)
 				{
-					FUN_0061ea50((struct NJS_POINT3 *)((char *)param_2 + 0x20), *(unsigned short *)((char *)*(int *)((char *)param_1 + 0x68)));
+					FUN_0061ea50(&twp->pos, __this->flickydata->color);
 				}
-				FlickyEff_Particle_New((struct NJS_POINT3 *)((char *)param_2 + 0x20), *(unsigned short *)((char *)*(int *)((char *)param_1 + 0x68)), *(unsigned short *)((char *)param_2 + 6) & 8);
-				if (*(unsigned char *)param_1 < 0xf)
+				FlickyEff_Particle_New(&twp->pos, __this->flickydata->color, twp->wtimer & 8);
+				if (__this->id < 0xf)
 				{
-					FUN_004ff320(*(unsigned char *)param_1);
+					FUN_004ff320(__this->id);
 				}
-				*(unsigned short *)((char *)param_2 + 6) = *(unsigned short *)((char *)param_2 + 6) | 0x8000;
+				twp->wtimer = twp->wtimer | 0x8000;
 			}
 			else
 			{
-				if ((*(unsigned short *)((char *)*(int *)((char *)param_2 + 0x38) + 4) & 4) != 0)
+				if ((twp->cwp->flag & 4) != 0)
 				{
-					BaloonScale_force((struct NJS_POINT3 *)((char *)param_1 + 0x20), 1);
+					BaloonScale_force(&__this->bscl, 1);
 				}
 				else
 				{
-					BaloonScale_force((struct NJS_POINT3 *)((char *)param_1 + 0x20), 6);
+					BaloonScale_force(&__this->bscl, 6);
 				}
 			}
 		}
@@ -248,24 +248,24 @@ void FUN_00618530(struct FUN_00618530_0 *param_1, struct FUN_00618530_0 *param_2
 }
 
 // FUNCTION: SADX 0x00618630
-void Flicky_transformBaloon(struct Flicky *__this, struct taskwk *twp)
+void FUN_00618630(struct Flicky *param_1, struct taskwk *param_2)
 {
-	if ((twp->wtimer & 0x4000) == 0)
+	if ((param_2->wtimer & 0x4000) == 0)
 	{
-		if (twp->timer.w[0] == 0xb4)
+		if (param_2->timer.w[0] == 0xb4)
 		{
-			twp->wtimer &= 0xffffffbf;
-			twp->wtimer |= 0x80;
-			FUN_0061ea50((struct NJS_POINT3 *)((char *)twp + 0x20), __this->flickydata->color);
+			param_2->wtimer &= 0xffffffbf;
+			param_2->wtimer |= 0x80;
+			FUN_0061ea50((struct NJS_POINT3 *)((char *)param_2 + 0x20), param_1->flickydata->color);
 		}
-		if (twp->timer.w[0] == 0xb5)
+		if (param_2->timer.w[0] == 0xb5)
 		{
-			twp->wtimer &= 0xffffff7f;
+			param_2->wtimer &= 0xffffff7f;
 		}
 	}
-	if ((twp->wtimer & 0x40) != 0)
+	if ((param_2->wtimer & 0x40) != 0)
 	{
-		FUN_0061a820(__this, twp);
+		Flicky_transformBaloon(param_1, param_2);
 	}
 }
 
@@ -291,7 +291,7 @@ void Flicky_moveStep(struct Flicky *__this, struct taskwk *twp)
 }
 
 // STUB: SADX 0x0061a180
-void FUN_0061a180(int param_1, struct taskwk *param_2, struct task *param_3)
+void Flicky_exe_chao(struct Flicky *__this, struct taskwk *twp, struct task *tp)
 {
 }
 
@@ -369,7 +369,7 @@ void FUN_0061a500(struct taskwk *param_1, int param_2, int param_3)
 }
 
 // STUB: SADX 0x0061a590
-void FUN_0061a590(int param_1, struct taskwk *param_2)
+void Flicky_dsp(struct Flicky *__this, struct taskwk *twp)
 {
 }
 
@@ -379,9 +379,9 @@ void FUN_0061a600(struct task *param_1, struct taskwk *param_2, unsigned short p
 }
 
 // FUNCTION: SADX 0x0061a6d0
-void Flicky_dsp(struct Flicky *param_1, struct taskwk *param_2, long param_3)
+void FUN_0061a6d0(struct Flicky *param_1, struct taskwk *param_2, long param_3)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

@@ -1,6 +1,6 @@
 #include "decls.h"
 void FUN_005dbda0(int param_1);
-extern char DAT_05edd13e;
+extern signed char bossmtn_flag;
 
 // FUNCTION: SADX 0x005db6d0
 struct bosswk *BInitialize(struct taskwk *twp, unsigned int size)
@@ -14,7 +14,7 @@ struct bosswk *BInitialize(struct taskwk *twp, unsigned int size)
 		local_8->jvmode = 0;
 	}
 	twp->flag |= 1;
-	DAT_05edd13e = 0;
+	bossmtn_flag = 0;
 	return local_8;
 }
 

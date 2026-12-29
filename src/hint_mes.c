@@ -5,7 +5,7 @@ extern void disp_message_get(struct MSGC *msgc_p, char *message_p);
 extern void disp_message_after(struct MSGC *msgc_p);
 void FUN_0056dc40(struct MSGC *param_1);
 void FUN_0056db40(struct MSGC *param_1, long param_2, long param_3);
-extern int DAT_05b9d838;
+extern int loop_count;
 void FUN_0056dc40(struct MSGC *param_1);
 void FUN_0056db40(struct MSGC *param_1, long param_2, long param_3);
 void *field_message_init(struct HintMessageMemory *data_p, const short *code_p, const void *message_p, enum mesdata_type mes_data_type);
@@ -13,20 +13,20 @@ void disp_message_get(struct MSGC *msgc_p, char *message_p);
 void disp_message_after(struct MSGC *msgc_p);
 void FUN_0056dc40(struct MSGC *param_1);
 void FUN_0056db40(struct MSGC *param_1, long param_2, long param_3);
-extern int DAT_05ccde24;
-extern int DAT_05ccde30;
-extern int DAT_05ccde84;
+extern signed char *mes_status_out_p_now;
+extern struct MSGC DAT_05ccde30;
+extern long window_open;
 void FUN_0056dc40(struct MSGC *param_1);
 void FUN_0056db40(struct MSGC *param_1, long param_2, long param_3);
-extern unsigned char DAT_05bafb00[];
+extern unsigned char seqVars[512];
 void FUN_0056d4a0(long param_1);
-extern const struct HintMessageTable *DAT_05ccde7c;
-extern const struct NpcMessageTable *DAT_05ccde80;
-extern int DAT_05ccde78;
-extern int DAT_05ccde20;
-extern int DAT_05ccde88;
-extern signed char *DAT_05ccde2c;
-extern long DAT_05ccde28;
+extern const struct HintMessageTable *hint_message_tbl;
+extern const struct NpcMessageTable *npc_message_tbl;
+extern long message_status;
+extern long hint_adx_status;
+extern long hint_message_break;
+extern signed char *mes_status_out_p;
+extern long message_time;
 
 // FUNCTION: SADX 0x0056d170
 void HintMainMessages(const char * *message)
@@ -37,7 +37,7 @@ void HintMainMessages(const char * *message)
 // FUNCTION: SADX 0x0056d190
 void HintMainMessagesTime(const char * *message, long time)
 {
-	DAT_05ccde28 = time;
+	message_time = time;
 	field_msg_create_man((void (*)(void *))disp_main_messageTime, (void *)message, 0);
 	return;
 }
@@ -45,25 +45,25 @@ void HintMainMessagesTime(const char * *message, long time)
 // FUNCTION: SADX 0x0056d1b0
 void HintRegistStatusPointer(signed char *status_p)
 {
-	DAT_05ccde2c = status_p;
+	mes_status_out_p = status_p;
 }
 
 // FUNCTION: SADX 0x0056d1c0
 void NpcMessageDataInit(const struct NpcMessageTable *table)
 {
-	DAT_05ccde80 = table;
-	DAT_05ccde78 = 0;
-	DAT_05ccde20 = 0;
-	DAT_05ccde88 = 0;
+	npc_message_tbl = table;
+	message_status = 0;
+	hint_adx_status = 0;
+	hint_message_break = 0;
 }
 
 // FUNCTION: SADX 0x0056d1f0
 void HintMessageDataInit(const struct HintMessageTable *table)
 {
-	DAT_05ccde7c = table;
-	DAT_05ccde78 = 0;
-	DAT_05ccde20 = 0;
-	DAT_05ccde88 = 0;
+	hint_message_tbl = table;
+	message_status = 0;
+	hint_adx_status = 0;
+	hint_message_break = 0;
 }
 
 // STUB: SADX 0x0056d220
@@ -107,15 +107,15 @@ void NpcMessageStart(const struct NpcMessageMemory *data_p)
 long HintMessageCheck()
 {
 	int iVar1;
-	iVar1 = FUN_004f6400();
+	iVar1 = Serif_Status();
 	if (iVar1 == 5)
 	{
 		Serif_Stop();
-		return DAT_05ccde78;
+		return message_status;
 	}
 	if (iVar1 == 0)
 	{
-		return DAT_05ccde78;
+		return message_status;
 	}
 	return 1;
 }
@@ -123,7 +123,7 @@ long HintMessageCheck()
 // FUNCTION: SADX 0x0056d480
 void HintMessageStop()
 {
-	DAT_05ccde88 = 1;
+	hint_message_break = 1;
 	Serif_Stop();
 }
 
@@ -134,11 +134,11 @@ void FUN_0056d4a0(long param_1)
 	{
 		if ((param_1 & 0x4000) != 0)
 		{
-			DAT_05bafb00[param_1 & 0xffffbfff] = 1;
+			seqVars[param_1 & 0xffffbfff] = 1;
 		}
 		else
 		{
-			DAT_05bafb00[param_1] = 0;
+			seqVars[param_1] = 0;
 		}
 	}
 }
@@ -192,14 +192,14 @@ int FUN_0056d770(short *param_1)
 		local_8 = *param_1;
 		if (local_8 & 0x4000)
 		{
-			if (DAT_05bafb00[local_8 & 0xffffbfff])
+			if (seqVars[local_8 & 0xffffbfff])
 			{
 				return 1;
 			}
 		}
 		else
 		{
-			if (!DAT_05bafb00[local_8])
+			if (!seqVars[local_8])
 			{
 				return 1;
 			}
@@ -266,14 +266,14 @@ void field_msg_back_fade(struct MSGC *msgc_p, long time, long rate)
 // FUNCTION: SADX 0x0056dc00
 void FUN_0056dc00()
 {
-	DAT_05ccde78 = 1;
+	message_status = 1;
 	PauseDisable();
 }
 
 // FUNCTION: SADX 0x0056dc20
 void disp_message_after(struct MSGC *msgc_p)
 {
-	if (DAT_05ccde84 != 0)
+	if (window_open != 0)
 	{
 		FUN_0056dc40(msgc_p);
 	}
@@ -312,21 +312,21 @@ void field_msg_wait_message_loop(struct task *task_p)
 	struct thread *local_cg;
 
 	local_8g = task_p->awp;
-	if ((local_8g->work.ul[3] != 0) && (DAT_05b9d838 == 0))
+	if ((local_8g->work.ul[3] != 0) && (loop_count == 0))
 	{
-		DAT_05ccde88 = 0;
+		hint_message_break = 0;
 		local_cg = TH_Create(local_8g->work.ptr[1], local_8g->work.ptr[2], 0);
 		TH_SetDest(local_cg, field_msg_thread_end);
 		DestroyTask(task_p);
 	}
-	if (DAT_05ccde78 == 0)
+	if (message_status == 0)
 	{
 		if (local_8g->work.ptr[0] != 0)
 		{
-			DAT_05ccde24 = (int)local_8g->work.ptr[0];
+			mes_status_out_p_now = (signed char *)local_8g->work.ptr[0];
 		}
-		DAT_05ccde20 = (int)local_8g->work.ptr[4];
-		DAT_05ccde78 = 1;
+		hint_adx_status = (int)local_8g->work.ptr[4];
+		message_status = 1;
 		local_8g->work.ul[3] = 1;
 	}
 }
@@ -334,15 +334,15 @@ void field_msg_wait_message_loop(struct task *task_p)
 // FUNCTION: SADX 0x0056e360
 void field_msg_thread_end()
 {
-	if (DAT_05ccde84 != 0)
+	if (window_open != 0)
 	{
-		FUN_004c3310((int *)&DAT_05ccde30);
-		DAT_05ccde84 = 0;
+		NH_MSG_Close(&DAT_05ccde30);
+		window_open = 0;
 	}
-	DAT_05ccde78 = 0;
-	if (DAT_05ccde24 != 0)
+	message_status = 0;
+	if (mes_status_out_p_now != 0)
 	{
-		*(char *)DAT_05ccde24 = 0;
-		DAT_05ccde24 = 0;
+		*(char *)mes_status_out_p_now = 0;
+		mes_status_out_p_now = 0;
 	}
 }

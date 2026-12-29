@@ -1,4 +1,5 @@
 #include "decls.h"
+// GLOBAL: SADX 0x0270c7d8
 static struct CCL_INFO cinfo_tree[1];
 
 // FUNCTION: SADX 0x006c1190
@@ -6,7 +7,7 @@ void DisplayPalm(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -19,11 +20,11 @@ void DisplayPalm(struct task *tp)
 	}
 	if (var1->flag & 0x200)
 	{
-		late_ActionClipEx((struct NJS_ACTION *)(*(struct obj **)((char *)DAT_060eea54 + 0x28)), var1->value.f, 1, 1.0f);
+		late_ActionClipEx((struct NJS_ACTION *)(*(struct obj **)((char *)___ADV03_ACTIONS + 0x28)), var1->value.f, 1, 1.0f);
 	}
 	else
 	{
-		late_DrawObjectClipEx(*(struct obj **)((char *)DAT_060eeaa4 + 0x24), 1, 1.0f);
+		late_DrawObjectClipEx(*(struct obj **)((char *)___ADV03_OBJECTS + 0x24), 1, 1.0f);
 	}
 	njPopMatrix(1);
 }
@@ -39,7 +40,7 @@ void ObjectPastPalm(struct task *tp)
 		case 0:
 			tp->disp = DisplayPalm;
 			CCL_Init(tp, cinfo_tree, 1, 4);
-			if ((unsigned char)DAT_05b9d744 == 2)
+			if ((unsigned char)ssActNumber == 2)
 			{
 				var1->flag |= 0x200;
 				var1->mode = 2;

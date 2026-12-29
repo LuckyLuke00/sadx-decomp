@@ -10,7 +10,7 @@ void CreateAnimal(short e_num, float xpos, float ypos, float zpos)
 	float local_14k;
 	int local_18go;
 	float local_1co;
-	local_ci = (unsigned short)(((DAT_05b9d724 << 8 | DAT_05b9d744) >> 8) & 0xff);
+	local_ci = (unsigned short)(((ssStageNumber << 8 | ssActNumber) >> 8) & 0xff);
 	local_10hk = rand();
 	local_14k = (float)(local_10hk / 32768.0);
 	if (local_14k < 0.10000000149011612)
@@ -30,6 +30,6 @@ void CreateAnimal(short e_num, float xpos, float ypos, float zpos)
 void CreateRareAnimal(float xpos, float ypos, float zpos)
 {
 	unsigned short local_8;
-	local_8 = (unsigned short)(((DAT_05b9d724 << 8 | DAT_05b9d744) >> 8) & 0xff);
+	local_8 = (unsigned short)(((ssStageNumber << 8 | ssActNumber) >> 8) & 0xff);
 	Flicky_Create(xpos, ypos, zpos, animal[(int)MinimalList[local_8][4]]);
 }

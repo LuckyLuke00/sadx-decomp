@@ -6,14 +6,14 @@ static struct CCL_INFO object_c_info[2];
 
 static void Disp(struct task *tp);
 extern struct obj object_seaobj_parasol03_parasol03[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x007f9270
 static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

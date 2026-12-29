@@ -2,46 +2,48 @@
 void FUN_007e5960(struct task *param_1);
 static void destObject(struct task *task_p);
 static void execObject(struct task *task_p);
-static void initObject(struct task *task_p, void *param_p);
+static void initObject(struct task *task_p, const struct ActionParam *param_p);
 extern void *DAT_00a09ec8;
 extern void *DAT_00a09ebc;
 extern void *DAT_00a09eb0;
 extern void *DAT_00a09ea4;
-extern struct TaskInfo DAT_00a09e8c;
 extern struct ActionParam DAT_00a09ed4;
+
+// GLOBAL: SADX 0x00a09e8c
+static struct TaskInfo ObjectTaskInfo = {28, 6, (void (__cdecl *)(struct task *, void *))initObject, execObject, FUN_007e5960, destObject};
 
 // FUNCTION: SADX 0x007e5820
 void ObjectCartSignboard1(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_00a09e8c, &DAT_00a09ea4);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_00a09ea4);
 }
 
 // FUNCTION: SADX 0x007e5840
 void ObjectCartSignboard2(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_00a09e8c, &DAT_00a09eb0);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_00a09eb0);
 }
 
 // FUNCTION: SADX 0x007e5860
 void ObjectCartSignboard3(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_00a09e8c, &DAT_00a09ebc);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_00a09ebc);
 }
 
 // FUNCTION: SADX 0x007e5880
 void ObjectCartSignboard4(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_00a09e8c, &DAT_00a09ec8);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_00a09ec8);
 }
 
 // FUNCTION: SADX 0x007e58a0
 void ObjectCartSignboard5(struct task *task_p)
 {
-	MirenInitTask(task_p, &DAT_00a09e8c, &DAT_00a09ed4);
+	MirenInitTask(task_p, &ObjectTaskInfo, &DAT_00a09ed4);
 }
 
 // STUB: SADX 0x007e58c0
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const struct ActionParam *param_p)
 {
 }
 
@@ -55,6 +57,3 @@ static void destObject(struct task *task_p)
 static void execObject(struct task *task_p)
 {
 }
-
-// GLOBAL: SADX 0x00a09e8c
-struct TaskInfo DAT_00a09e8c = {28, 6, initObject, execObject, FUN_007e5960, destObject};

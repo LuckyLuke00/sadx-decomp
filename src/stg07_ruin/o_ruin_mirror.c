@@ -6,13 +6,13 @@ extern float max_dist;
 static struct CCL_INFO object_c_info[1];
 
 extern const char DAT_00a21cf8[];
-extern struct taskwk *DAT_05b42a7c;
-extern unsigned char DAT_060d12b8;
+extern struct taskwk *camera_twp;
+extern unsigned char ruin_m_flag;
 extern struct obj object_mirror_mirrorbox_1_mirrorbox_1[1];
 extern struct NJS_MODEL model_mirror_hikari_hikari_hikari[1];
-extern int DAT_05b9d838;
+extern int loop_count;
 void HitMirror(struct task *tp);
-extern unsigned char DAT_060d12bb;
+extern unsigned char other_flag;
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 
 // STUB: SADX 0x0084f940
@@ -24,7 +24,7 @@ void HitMirror(struct task *tp)
 void DrawMirror(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);
@@ -42,15 +42,15 @@ void DrawMirror(struct task *tp)
 		}
 		SetObjectTexture();
 		___dsDrawObject((struct obj *)&object_mirror_mirrorbox_1_mirrorbox_1);
-		if (DAT_060d12b8 == 1)
+		if (ruin_m_flag == 1)
 		{
-			if (-DAT_05b42a7c->ang.z != 0)
+			if (-camera_twp->ang.z != 0)
 			{
-				njRotateZ(NULL, (unsigned short)(-(short)(short)DAT_05b42a7c->ang.z));
+				njRotateZ(NULL, (unsigned short)(-(short)(short)camera_twp->ang.z));
 			}
-			if (-DAT_05b42a7c->ang.x != 0)
+			if (-camera_twp->ang.x != 0)
 			{
-				njRotateX(NULL, (unsigned short)(-(short)(short)DAT_05b42a7c->ang.x));
+				njRotateX(NULL, (unsigned short)(-(short)(short)camera_twp->ang.x));
 			}
 		}
 		late_DrawModelClip((struct NJS_MODEL *)&model_mirror_hikari_hikari_hikari, 0, 1.0f);
@@ -63,7 +63,7 @@ void DrawMrSnake(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -93,9 +93,9 @@ void ChangeFogDensity(float dist, float density_speed, struct task *tp)
 	{
 		now_dist = max_dist;
 	}
-	*(int *)((char *)&DAT_05b3e040 + 8) = 0xff000000;
-	DAT_05b3e040.a = 8.0f;
-	DAT_05b3e040.r = 210.0 - now_dist;
+	gFog.Col = 0xff000000;
+	gFog.f32StartZ = 8.0f;
+	gFog.f32EndZ = 210.0 - now_dist;
 	___njFogEnable();
 }
 
@@ -109,12 +109,12 @@ void DrawFogHasira(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	SetObjectTexture();
-	if (var1->scl.y == (float)DAT_060d12bb)
+	if (var1->scl.y == (float)other_flag)
 	{
 		___njFogDisable();
 	}

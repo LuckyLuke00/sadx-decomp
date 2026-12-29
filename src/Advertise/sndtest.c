@@ -1,6 +1,6 @@
 #include "decls.h"
-extern int DAT_05b3ea18;
-extern int DAT_05b3ebbc;
+extern long Speech;
+extern long Language;
 void FUN_006049a0(int param_1);
 struct task *FUN_00604760(struct task *param_1, struct ModeSelPrmType *param_2);
 
@@ -42,13 +42,13 @@ void snd_test_exec(struct task *tp)
 	struct SndTestWk *local_8;
 
 	local_8 = (struct SndTestWk *)tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 4 && *(int *)local_8 == 0)
+	if (SeqTp->awp->work.sl[1] == 4 && *(int *)local_8 == 0)
 	{
 		FUN_006049a0((int)local_8);
 		local_8->T = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 4 && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 4 && *(int *)local_8 == 2)
 	{
 		FUN_005b5aa0((int)local_8);
 		local_8->T = 0.0f;
@@ -69,7 +69,7 @@ void snd_test_exec(struct task *tp)
 		break;
 	case 2:
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 4;
+		SeqTp->awp->work.sl[3] = 4;
 		snd_test_sub_exec(local_8);
 		break;
 	case 3:
@@ -79,7 +79,7 @@ void snd_test_exec(struct task *tp)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)4);
 			ghReleaseFontTexture((struct GH_FONT_INFO *)&Ascii16x16FontInfo);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -113,7 +113,7 @@ void sndeff_csr_up(struct SndTestWk *wkp)
 			wkp->RowMlt++;
 			wkp->RowBnk = 0;
 			wkp->RowSe = 0;
-			if (DAT_05b3ea18 == 0)
+			if (Speech == 0)
 			{
 				SetBankDir(EBankNumTbl[wkp->RowMlt]);
 			}
@@ -156,7 +156,7 @@ void sndeff_csr_down(struct SndTestWk *wkp)
 			wkp->RowMlt--;
 			wkp->RowBnk = 0;
 			wkp->RowSe = 0;
-			if (DAT_05b3ebbc == 0)
+			if (Language == 0)
 			{
 				SetBankDir(EBankNumTbl[wkp->RowMlt]);
 			}

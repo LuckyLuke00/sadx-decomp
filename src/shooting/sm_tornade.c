@@ -18,7 +18,7 @@ long TornadeCheckInput(struct taskwk *twp, struct motionwk2 *mwp, struct playerw
 // FUNCTION: SADX 0x007ea3d0
 int CheckLockMode()
 {
-	if ((DAT_05b932e8[0].on & (jump_button | action_button)) != 0)
+	if ((perG[0].on & (jump_button | action_button)) != 0)
 	{
 		if (DAT_060ce3fc++ > 0x1e)
 		{

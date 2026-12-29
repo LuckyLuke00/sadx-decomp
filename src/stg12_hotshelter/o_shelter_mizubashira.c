@@ -2,7 +2,7 @@
 extern struct obj object_mizubasira_pasya_ue_pasya_ue[1];
 extern struct NJS_TEXLIST texlist_shelter_column;
 extern struct obj object_mizubasira_pasya_sita_pasya_sita[];
-extern int DAT_05b9d838;
+extern int loop_count;
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 
 // FUNCTION: SADX 0x008b3430
@@ -10,7 +10,7 @@ void Pasya0Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -29,7 +29,7 @@ void Pasya1Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

@@ -2,8 +2,8 @@
 void FUN_00422560(int param_1);
 void njSetZUpdateMode(long param_1);
 void ResetMaterial();
-extern unsigned char DAT_05cda0a4;
-extern int DAT_05cd14d4;
+extern char gc_draw_mode;
+extern int pause_flg;
 void FUN_004a27c0();
 extern void gc_ClearScreen();
 
@@ -15,9 +15,9 @@ void InitSystemTV()
 }
 
 // FUNCTION: SADX 0x00598ba0
-void FUN_00598ba0()
+void gc_draw_end()
 {
-	DAT_05cda0a4 = 0;
+	gc_draw_mode = 0;
 	FUN_00422560(3);
 	njSetZUpdateMode(1);
 	ResetMaterial();
@@ -31,7 +31,7 @@ void Draw_Reset()
 // FUNCTION: SADX 0x00598d20
 void gc_ClearScreen()
 {
-	if ((char)DAT_05cda0a4 == 0)
+	if (gc_draw_mode == 0)
 	{
 		return;
 	}
@@ -41,5 +41,5 @@ void gc_ClearScreen()
 	___njColorBlendingMode(1, 6);
 	ResetMaterial();
 	ds_DrawBoxFill2D(0.0f, 0.0f, ScreenRaitoX * 640.0f, ScreenRaitoY * 480.0f, -1.0f, 0xff000000);
-	DAT_05cd14d4 = 0;
+	pause_flg = 0;
 }

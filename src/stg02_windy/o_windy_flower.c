@@ -1,7 +1,7 @@
 #include "decls.h"
-extern int DAT_05b9d838;
-extern struct taskwk *DAT_05b42a7c;
-extern struct obj object_wvobj_watage_watage;
+extern int loop_count;
+extern struct taskwk *camera_twp;
+extern struct obj object_wvobj_watage_watage[];
 extern struct obj object_wvobj_flower_b_flower_b[];
 extern struct obj object_wvobj_flower_a_flower_a[1];
 
@@ -11,18 +11,18 @@ void ObjectWatageDisplay(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct taskwk *var2 = tp->ptp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	SetObjectTexture();
 	njPushMatrix(0);
 	FUN_0067d830(0, var2->scl.x + var1->pos.x, var2->scl.y + var1->pos.y, var2->scl.z + var1->pos.z);
-	if (DAT_05b42a7c->ang.y)
+	if (camera_twp->ang.y)
 	{
-		njRotateY(0, (Uint16)DAT_05b42a7c->ang.y);
+		njRotateY(0, (Uint16)camera_twp->ang.y);
 	}
-	late_DrawObjectClip(&object_wvobj_watage_watage, 1, 1.0f);
+	late_DrawObjectClip(object_wvobj_watage_watage, 1, 1.0f);
 	njPopMatrix(1);
 }
 

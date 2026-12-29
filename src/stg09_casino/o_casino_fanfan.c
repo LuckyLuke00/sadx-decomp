@@ -1,33 +1,33 @@
 #include "decls.h"
 static void Exec(struct task *tp);
 static void Disp(struct task *tp);
-extern void *DAT_060dc41c;
-extern int DAT_060dc420;
-extern long DAT_060dc408[5];
+extern void *pkuzubuffer;
+extern int kuzuref;
+extern long fanstat[5];
 
 // FUNCTION: SADX 0x00874d80
 long ObjCasino_GetFanStatus(signed char ID)
 {
 	if (ID < 5)
 	{
-		return DAT_060dc408[ID];
+		return fanstat[ID];
 	}
 	return 0;
 }
 
 // FUNCTION: SADX 0x008752f0
-void EndKuzu(struct task *twp)
+static void End(struct task *tp)
 {
-	struct taskwk *var1 = twp->twp;
+	struct taskwk *var1 = tp->twp;
 
 	if (var1->counter.l != 0)
 	{
-		if (DAT_060dc41c != 0)
+		if (pkuzubuffer != 0)
 		{
-			if (--DAT_060dc420 == 0)
+			if (--kuzuref == 0)
 			{
-				Free(DAT_060dc41c);
-				DAT_060dc41c = 0;
+				Free(pkuzubuffer);
+				pkuzubuffer = 0;
 			}
 		}
 		var1->counter.l = 0;
@@ -59,6 +59,6 @@ void ObjectCasinoFanfan(struct task *tp)
 		var1->counter.l = 0;
 		tp->exec = Exec;
 		tp->disp = Disp;
-		tp->dest = (void (__cdecl *)(struct task *))EndKuzu;
+		tp->dest = End;
 	}
 }

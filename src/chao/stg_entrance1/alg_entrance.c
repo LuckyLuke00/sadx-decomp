@@ -1,5 +1,5 @@
 #include "decls.h"
-extern char objLandTableChaoEntrance[36];
+extern struct _OBJ_LANDTABLE objLandTableChaoEntrance;
 extern struct NJS_TEXLIST texlist_al_ent_common_tex;
 void FUN_004b6520(int param_1);
 void BGM_Stop();
@@ -27,7 +27,7 @@ void _alg_entrance_prolog()
 {
 	___OutputDebugString("ChaoStgEntrance _prolog begin.\n");
 	CreateElementalTask(2, 5, AL_EntranceMaster);
-	LandChangeLandTable((struct _OBJ_LANDTABLE *)&objLandTableChaoEntrance);
+	LandChangeLandTable(&objLandTableChaoEntrance);
 	___OutputDebugString("ChaoStgEntrance _prolog end.\n");
 }
 

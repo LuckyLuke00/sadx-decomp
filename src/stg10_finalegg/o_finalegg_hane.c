@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_hane_prhdp_prhdp[];
 
 // FUNCTION: SADX 0x00893000
@@ -7,7 +7,7 @@ void hane_draw(struct task *task_p)
 {
 	struct taskwk *var1 = task_p->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

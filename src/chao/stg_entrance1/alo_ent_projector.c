@@ -8,7 +8,7 @@ static void FDisp(struct task *tp)
 	struct anywk *var1;
 	float var2;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -41,9 +41,10 @@ static void FExec(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00472270
-void FUN_00472270()
+struct task *ALO_EntProjectorCreate()
 {
 	struct task *var1 = CreateElementalTask(8, 2, FExec);
 	var1->dest = (void (__cdecl *)(struct task *))FUN_007d21b0;
 	var1->disp = FDisp;
+	return var1;
 }

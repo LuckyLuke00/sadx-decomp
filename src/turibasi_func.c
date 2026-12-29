@@ -11,12 +11,12 @@ unsigned char FUN_008dcc50(struct taskwk *param_1, struct NJS_POINT3 *param_2);
 void FUN_008dcb90(struct taskwk *param_1, struct NJS_POINT3 *param_2);
 unsigned char FUN_008dcc50(struct taskwk *param_1, struct NJS_POINT3 *param_2);
 void BridgeDraw(struct taskwk *twp);
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008db4c0
 void BridgeEditMode(struct taskwk *twp)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	njPushMatrix(0);
 	njTranslateV(0, &twp->pos);

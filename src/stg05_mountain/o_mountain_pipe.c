@@ -1,6 +1,7 @@
 #include "decls.h"
 extern struct obj object_pipe_set_pipe_l_pipe_l[];
 extern struct obj object_pipe_set_pipebox_pipebox[];
+// GLOBAL: SADX 0x03feb658
 static struct CCL_INFO object_c_info[4];
 extern struct obj object_pipe_set_pipe_i_pipe_i[];
 

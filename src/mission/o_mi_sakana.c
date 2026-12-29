@@ -5,7 +5,7 @@ static struct NJS_POINT3 sakana_offset_tbl;
 
 extern struct NJS_TEXLIST texlist_mi_meka_sakana;
 int dsCheckView(float x, float y, float z, float radius);
-extern int DAT_05cd2968;
+extern unsigned long Sakana_Num;
 
 // STUB: SADX 0x0049b3e0
 void FUN_0049b3e0(struct NJS_MODEL *param_1)
@@ -62,7 +62,7 @@ void sakana_exit(struct task *tp)
 		{
 			var1->twp->value.l = 0;
 		}
-		DAT_05cd2968--;
+		Sakana_Num--;
 	}
 }
 
@@ -85,7 +85,7 @@ void sakanaInitialize(struct task *tp)
 }
 
 // STUB: SADX 0x0049c0a0
-struct task *setSakana(struct task *tp)
+void *setSakana(struct task *tp)
 {
 	return (struct task *)0;
 }

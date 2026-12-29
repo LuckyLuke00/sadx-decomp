@@ -5,27 +5,29 @@ extern int BGM_VOLUME;
 extern float DAT_025acd74;
 extern float DAT_025acd7c;
 extern int DAT_025acd80;
-extern int DAT_05a92330;
-extern int DAT_05a92334;
-extern int DAT_05b3dfc4;
-extern class SOCAudio *DAT_05b3dfc8;
-extern class SOCAudio *DAT_05b3dfcc;
-extern int DAT_05b3dfd0;
-extern class SOCAudio *DAT_05b3dfd4;
-extern class SOCAudio *DAT_05b3dfd8;
-extern class SOCAudio *DAT_05b3dfdc;
-extern int DAT_05b3dfe0;
-extern int DAT_05b3dfe4;
-extern int DAT_05b3dfe8;
-extern int DAT_05b3dfec;
-extern int DAT_05b3dff0;
-extern int DAT_05b3dff4;
-extern unsigned char DAT_05cd27e8;
+extern int SeVoice_Switch;
+extern int Bgm_Switch;
+extern int vvv;
+extern class SOCAudio *realBGMHandle;
+extern class SOCAudio *testaudio2;
+extern int stat;
+extern class SOCAudio *testaudio;
+extern class SOCAudio *testaudio3;
+extern class SOCAudio *StaffRollBGM;
+extern int playflag;
+extern int realplayflag;
+extern int realstat;
+extern int pausecount;
+extern int BGM_MUTE;
+extern bool g_bUsePreMode;
+
+// GLOBAL: SADX 0x05b3dfe8
+static int loopflag;
 
 // FUNCTION: SADX 0x004ab380
 void voicevolchange(int vol)
 {
-	DAT_05b3dfc4 = VOICE_VOLUME;
+	vvv = VOICE_VOLUME;
 	if (VOICE_VOLUME > vol)
 	{
 		VOICE_VOLUME = VOICE_VOLUME - vol;
@@ -35,92 +37,92 @@ void voicevolchange(int vol)
 // FUNCTION: SADX 0x004ab3b0
 void voicevolresume()
 {
-	VOICE_VOLUME = DAT_05b3dfc4;
+	VOICE_VOLUME = vvv;
 }
 
 // FUNCTION: SADX 0x004ab3c0
 void wmainit()
 {
-	if (IsSoundSystem() && DAT_05a92334)
+	if (IsSoundSystem() && Bgm_Switch)
 	{
-		DAT_05b3dfd4 = new SOCAudio();
-		DAT_05b3dfdc = new SOCAudio();
+		testaudio = new SOCAudio();
+		StaffRollBGM = new SOCAudio();
 	}
 	else
 	{
-		DAT_05b3dfd4 = 0;
-		DAT_05b3dfdc = 0;
+		testaudio = 0;
+		StaffRollBGM = 0;
 	}
-	DAT_05b3dfe0 = 0;
-	DAT_05b3dfe8 = 0;
-	DAT_05b3dfd0 = 0;
-	DAT_05b3dff0 = 0;
-	if (IsSoundSystem() && DAT_05a92330)
+	playflag = 0;
+	loopflag = 0;
+	stat = 0;
+	pausecount = 0;
+	if (IsSoundSystem() && SeVoice_Switch)
 	{
-		DAT_05b3dfcc = new SOCAudio();
+		testaudio2 = new SOCAudio();
 	}
 	else
 	{
-		DAT_05b3dfcc = 0;
+		testaudio2 = 0;
 	}
 }
 
 // FUNCTION: SADX 0x004ab540
 void wmaend()
 {
-	if (DAT_05b3dfd4)
+	if (testaudio)
 	{
 		wmastop(0);
-		delete DAT_05b3dfd4;
-		DAT_05b3dfd4 = 0;
+		delete testaudio;
+		testaudio = 0;
 	}
-	if (DAT_05b3dfdc)
+	if (StaffRollBGM)
 	{
-		delete DAT_05b3dfdc;
-		DAT_05b3dfdc = 0;
+		delete StaffRollBGM;
+		StaffRollBGM = 0;
 	}
-	if (DAT_05b3dfcc)
+	if (testaudio2)
 	{
 		wmastop(1);
-		delete DAT_05b3dfcc;
-		DAT_05b3dfcc = 0;
+		delete testaudio2;
+		testaudio2 = 0;
 	}
 }
 
 // FUNCTION: SADX 0x004ab9d0
 int wmaplayloop()
 {
-	if (DAT_05b3dfe0 && DAT_05b3dfd4)
+	if (playflag && testaudio)
 	{
-		float local_8 = FUN_0092c9e0((float)((DAT_05b3dff4 ? -1000000 : BGM_VOLUME) / 100.0)) * DAT_025acd74;
-		if (DAT_05b3dfd4->GetStat() == 2 || DAT_05b3dfd4->GetStat() == 5)
+		float local_8 = FUN_0092c9e0((float)((BGM_MUTE ? -1000000 : BGM_VOLUME) / 100.0)) * DAT_025acd74;
+		if (testaudio->GetStat() == 2 || testaudio->GetStat() == 5)
 		{
-			if (DAT_05b3dfe8)
+			if (loopflag)
 			{
-				DAT_05b3dfd4->Stop();
-				DAT_05b3dfd4->Play(local_8, 0);
+				testaudio->Stop();
+				testaudio->Play(local_8, 0);
 			}
 			else
 			{
-				DAT_05b3dfe0 = 0;
-				DAT_05b3dfd0 = 5;
-				DAT_05b3dfd4->Stop();
-				DAT_05b3dfd4->SOCAudio::~SOCAudio();
+				playflag = 0;
+				stat = 5;
+				testaudio->Stop();
+				testaudio->SOCAudio::~SOCAudio();
 			}
 		}
 		else if (DAT_025acd80 != BGM_VOLUME)
 		{
-			DAT_05b3dfd4->SetVolume(local_8);
+			testaudio->SetVolume(local_8);
 			DAT_025acd80 = BGM_VOLUME;
 		}
 	}
-	return DAT_05b3dfe0;
+	return playflag;
 }
 
 // FUNCTION: SADX 0x004abae0
 int wmaplaystat()
 {
-	return DAT_05b3dfd0;
+	return stat;
 }
 
 // FUNCTION: SADX 0x004abaf0
@@ -129,89 +131,89 @@ void wmastop(int ch)
 	switch (ch)
 	{
 	case 0:
-		if (DAT_05b3dfe0)
+		if (playflag)
 		{
-			DAT_05b3dfd4->Stop();
-			DAT_05b3dfd4->SOCAudio::~SOCAudio();
-			DAT_05b3dfe0 = 0;
-			DAT_05b3dfd0 = 0;
+			testaudio->Stop();
+			testaudio->SOCAudio::~SOCAudio();
+			playflag = 0;
+			stat = 0;
 		}
-		if (DAT_05cd27e8 && DAT_05b3dfc8 != DAT_05b3dfd4)
+		if (g_bUsePreMode && realBGMHandle != testaudio)
 		{
-			SOCAudio *local_8 = DAT_05b3dfd4;
-			DAT_05b3dfd4 = DAT_05b3dfd8;
-			DAT_05b3dfd8 = local_8;
+			SOCAudio *local_8 = testaudio;
+			testaudio = testaudio3;
+			testaudio3 = local_8;
 		}
 		break;
 	case 1:
-		if (DAT_05b3dfcc)
+		if (testaudio2)
 		{
-			DAT_05b3dfcc->Stop();
-			DAT_05b3dfcc->SOCAudio::~SOCAudio();
+			testaudio2->Stop();
+			testaudio2->SOCAudio::~SOCAudio();
 		}
 		break;
 	}
-	DAT_05b3dff0 = 0;
+	pausecount = 0;
 }
 
 // FUNCTION: SADX 0x004abbb0
 void wmapause()
 {
-	if (DAT_05b3dfe0)
+	if (playflag)
 	{
-		DAT_05b3dff0++;
-		DAT_05b3dfd4->Pause();
+		pausecount++;
+		testaudio->Pause();
 	}
-	if (DAT_05b3dfcc)
+	if (testaudio2)
 	{
-		DAT_05b3dfcc->Stop();
-		DAT_05b3dfcc->SOCAudio::~SOCAudio();
+		testaudio2->Stop();
+		testaudio2->SOCAudio::~SOCAudio();
 	}
 }
 
 // FUNCTION: SADX 0x004abc00
 void wmaresume()
 {
-	if (DAT_05b3dfe0)
+	if (playflag)
 	{
-		DAT_05b3dff0--;
-		if (DAT_05b3dff0 <= 0)
+		pausecount--;
+		if (pausecount <= 0)
 		{
-			DAT_05b3dfd4->Resume();
-			DAT_05b3dff0 = 0;
+			testaudio->Resume();
+			pausecount = 0;
 		}
 	}
 }
 
 // FUNCTION: SADX 0x004abc40
-int wmaplay2(const char *param_1)
+int wmaplay2(char *param_1)
 {
 	std::string local_30(param_1);
 	int local_34g = local_30.length();
 	((char *)local_30.c_str())[local_34g - 3] = 'a';
 	((char *)local_30.c_str())[local_34g - 2] = 'd';
 	((char *)local_30.c_str())[local_34g - 1] = 'x';
-	if (DAT_05b3dfcc)
+	if (testaudio2)
 	{
-		DAT_05b3dfcc->Stop();
-		DAT_05b3dfcc->SOCAudio::~SOCAudio();
-		if (!DAT_05b3dfcc->Open(local_30))
+		testaudio2->Stop();
+		testaudio2->SOCAudio::~SOCAudio();
+		if (!testaudio2->Open(local_30))
 		{
 			return 0;
 		}
 		float local_38 = FUN_0092c9e0((float)(VOICE_VOLUME / 100)) * DAT_025acd7c;
-		DAT_05b3dfcc->Play(local_38, 0);
+		testaudio2->Play(local_38, 0);
 		return 1;
 	}
 	return 0;
 }
 
 // FUNCTION: SADX 0x004abe00
-int FUN_004abe00()
+int wmastat2()
 {
-	if (DAT_05b3dfcc)
+	if (testaudio2)
 	{
-		if (DAT_05b3dfcc->GetStat() == 5 || DAT_05b3dfcc->GetStat() == 2)
+		if (testaudio2->GetStat() == 5 || testaudio2->GetStat() == 2)
 		{
 			return 5;
 		}
@@ -226,6 +228,6 @@ int FUN_004abe00()
 // FUNCTION: SADX 0x004abe50
 void setPreflagstat()
 {
-	DAT_05b3dfe0 = DAT_05b3dfe4;
-	DAT_05b3dfd0 = DAT_05b3dfec;
+	playflag = realplayflag;
+	stat = realstat;
 }

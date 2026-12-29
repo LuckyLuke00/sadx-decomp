@@ -1,9 +1,9 @@
 #include "decls.h"
 extern struct NJS_ACTION action_l_sibuki[1];
 static void execSplashTask(struct task *p_task);
-extern struct obj DAT_060cc600;
+extern struct obj objPillar;
 static void dispPillarTask(struct task *p_task);
-extern struct task *DAT_060cc634;
+extern struct task *p_SplashTask;
 static void initWaveTask(struct task *p_task);
 static void execWaveTask(struct task *p_task);
 static void dispWaveTask(struct task *p_task);
@@ -11,7 +11,7 @@ void FUN_007d6940(struct task *param_1);
 void FUN_007d21b0(...);
 extern struct NJS_TEXLIST texlist_l_sibuki;
 extern struct NJS_ACTION action_l_circle[1];
-extern struct task *DAT_060cc69c;
+extern struct task *p_WaterPillarTask;
 
 // FUNCTION: SADX 0x007d6760
 void dispSplashTask(struct task *p_task)
@@ -42,7 +42,7 @@ static void dispPillarTask(struct task *p_task)
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
 	FUN_0067d2d0(0, var1->scl.x * var2->x, var1->scl.y * var2->y, var1->scl.x * var2->z);
-	late_DrawObjectClipMesh(&DAT_060cc600, 0, FUN_00500c70(var1->scl.x * var2->x, var1->scl.y * var2->y, var1->scl.x * var2->z));
+	late_DrawObjectClipMesh(&objPillar, 0, FUN_00500c70(var1->scl.x * var2->x, var1->scl.y * var2->y, var1->scl.x * var2->z));
 	njPopMatrix(1);
 	SetMaterial(0, 0, 0, 0);
 }
@@ -72,10 +72,10 @@ static void dispWaveTask(struct task *p_task)
 // FUNCTION: SADX 0x007d69d0
 void WaterPillarOff()
 {
-	if (DAT_060cc69c)
+	if (p_WaterPillarTask)
 	{
-		FreeTask(DAT_060cc69c);
-		DAT_060cc69c = 0;
+		FreeTask(p_WaterPillarTask);
+		p_WaterPillarTask = 0;
 	}
 }
 
@@ -100,7 +100,7 @@ static void execSplashTask(struct task *p_task)
 		break;
 	case 2:
 		FreeTask(p_task);
-		DAT_060cc634 = 0;
+		p_SplashTask = 0;
 		break;
 	}
 	dispSplashTask(p_task);
@@ -162,8 +162,8 @@ void FUN_007d6cd0(float param_1, float param_2, float param_3, float param_4, fl
 	struct task *var1;
 	struct taskwk *var2;
 
-	DAT_060cc634 = CreateElementalTask(2, 5, initSplashTask);
-	var1 = DAT_060cc634;
+	p_SplashTask = CreateElementalTask(2, 5, initSplashTask);
+	var1 = p_SplashTask;
 	var2 = var1->twp;
 	var2->pos.x = param_1;
 	var2->mode = 0;
@@ -203,21 +203,21 @@ void initWaterPillarTask(struct task *p_task)
 }
 
 // FUNCTION: SADX 0x007d7040
-void FUN_007d7040(float param_1, float param_2, float param_3, float param_4, float param_5)
+void WaterPillarOn(float pos_x, float pos_y, float pos_z, float play_spd, float scale)
 {
 	struct task *var1;
 	struct taskwk *var2;
 
-	DAT_060cc69c = CreateElementalTask(2, 5, initWaterPillarTask);
-	var1 = DAT_060cc69c;
+	p_WaterPillarTask = CreateElementalTask(2, 5, initWaterPillarTask);
+	var1 = p_WaterPillarTask;
 	var2 = var1->twp;
-	var2->pos.x = param_1;
+	var2->pos.x = pos_x;
 	var2->mode = 0;
-	var2->pos.y = param_2;
+	var2->pos.y = pos_y;
 	var2->counter.l = 0;
-	var2->pos.z = param_3;
-	var2->scl.x = param_5;
-	var2->scl.y = param_5;
-	var2->scl.z = param_5;
-	var2->timer.f = param_4;
+	var2->pos.z = pos_z;
+	var2->scl.x = scale;
+	var2->scl.y = scale;
+	var2->scl.z = scale;
+	var2->timer.f = play_spd;
 }

@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_ssobj_shop2boxfuta_shop2boxfuta[];
 static void Disp(struct task *tp);
 
@@ -8,7 +8,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (CheckRangeOut(tp) == 0 && DAT_05b9d838 == 0)
+	if (CheckRangeOut(tp) == 0 && loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);

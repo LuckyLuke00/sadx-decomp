@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct obj *DAT_060eea9c;
+extern struct obj **___ADV02_OBJECTS;
 
 // FUNCTION: SADX 0x006b3550
 void BedDisplayer(struct task *tp)
@@ -13,6 +13,6 @@ void BedDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eea9c + 0x188), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV02_OBJECTS + 0x188), 1.0f);
 	njPopMatrix(1);
 }

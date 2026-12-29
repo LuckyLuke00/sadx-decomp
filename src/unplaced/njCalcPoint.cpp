@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 
 // FUNCTION: SADX 0x00430bb0
 void njCalcPoint(NJS_MATRIX *m, NJS_POINT3 *ps, NJS_POINT3 *pd)
@@ -15,7 +15,7 @@ void njCalcPoint(NJS_MATRIX *m, NJS_POINT3 *ps, NJS_POINT3 *pd)
 	var2 = *m;
 	if (var2 == 0)
 	{
-		var2 = (float *)DAT_0629c518;
+		var2 = (float *)_nj_current_matrix_ptr_;
 	}
 	pd->x = var1 * var2[4] + local_8 * var2[0] + local_c * var2[8] + var2[12];
 	pd->y = var2[5] * var1 + var2[1] * local_8 + var2[9] * local_c + var2[13];

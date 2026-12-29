@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 void late_DrawObjectClipEx(struct obj *, int, float);
 
 // STUB: SADX 0x006a2520
@@ -12,7 +12,7 @@ void MonorailCarDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

@@ -1,11 +1,11 @@
 #include "decls.h"
 static void dispObject(struct task *task_p);
 static void execObject(struct task *task_p);
-static void initObject(struct task *task_p, void *param_p);
-extern int DAT_05b9d838;
+static void initObject(struct task *task_p, const struct ActionParam *param_p);
+extern int loop_count;
 
 // STUB: SADX 0x00717660
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const struct ActionParam *param_p)
 {
 }
 
@@ -17,7 +17,7 @@ static void dispObject(struct task *task_p)
 	float var1;
 	long var2;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -51,4 +51,4 @@ static void execObject(struct task *task_p)
 }
 
 // GLOBAL: SADX 0x009c8afc
-static struct TaskInfo ObjectTaskInfo = {12, 2, initObject, execObject, dispObject, 0};
+static struct TaskInfo ObjectTaskInfo = {12, 2, (void (__cdecl *)(struct task *, void *))initObject, execObject, dispObject, 0};

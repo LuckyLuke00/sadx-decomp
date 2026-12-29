@@ -14,10 +14,10 @@ void mainAmySS02(int seqno)
 			}
 			break;
 		case 1:
-			FUN_004f5550(0x146);
-			FUN_004f5550(0x147);
-			FUN_004f5550(0x14d);
-			FUN_004f5550(0x153);
+			SeqSetFlag(0x146);
+			SeqSetFlag(0x147);
+			SeqSetFlag(0x14d);
+			SeqSetFlag(0x153);
 			SeqSave();
 			SeqNext();
 			return;

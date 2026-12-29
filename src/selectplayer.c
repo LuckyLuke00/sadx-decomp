@@ -1,6 +1,8 @@
 #include "decls.h"
-extern short DAT_05cda184;
-extern short DAT_05cda180;
+extern short PlayableCharacterNumber;
+
+// GLOBAL: SADX 0x05cda180
+static short mode;
 
 // FUNCTION: SADX 0x0059bfd0
 short SelectPlayer()
@@ -12,7 +14,7 @@ short SelectPlayer()
 		GenocideTask();
 		return -2;
 	}
-	return DAT_05cda180;
+	return mode;
 }
 
 // FUNCTION: SADX 0x0059c000
@@ -22,8 +24,8 @@ void SelectPlayerInit()
 	InitTask();
 	CreateElementalTask(2, 1, SelectPlayerManager);
 	PadReadOff();
-	DAT_05cda180 = 0;
-	DAT_05cda184 = 6;
+	mode = 0;
+	PlayableCharacterNumber = 6;
 }
 
 // STUB: SADX 0x0059c4e0

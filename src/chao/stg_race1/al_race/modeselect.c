@@ -1,34 +1,36 @@
 #include <stdlib.h>
 #include "decls.h"
 
-extern struct task *DAT_05b35c28;
-extern int DAT_05b9d838;
-extern short DAT_05b9d744;
+extern int loop_count;
+extern short ssActNumber;
 
-extern struct obj object_medal_pal_pal;
-extern struct obj object_medal_ame_ame;
-extern struct obj object_medal_saf_saf;
-extern struct obj object_medal_rub_rub;
-extern struct obj object_medal_eme_eme;
+extern struct obj object_medal_pal_pal[];
+extern struct obj object_medal_ame_ame[];
+extern struct obj object_medal_saf_saf[];
+extern struct obj object_medal_rub_rub[];
+extern struct obj object_medal_eme_eme[];
 
 // GLOBAL: SADX 0x05b35c24
-static struct task **DAT_05b35c24;
+static struct task **dialog;
 
 // GLOBAL: SADX 0x009614c8
-static const struct AlrDiamdlData mdata[5] = { { &object_medal_pal_pal }, { &object_medal_ame_ame }, { &object_medal_saf_saf }, { &object_medal_rub_rub }, { &object_medal_eme_eme } };
+static const struct AlrDiamdlData mdata[5] = { { object_medal_pal_pal }, { object_medal_ame_ame }, { object_medal_saf_saf }, { object_medal_rub_rub }, { object_medal_eme_eme } };
+
+// GLOBAL: SADX 0x05b35c28
+static struct task *panel;
 
 // FUNCTION: SADX 0x00488c80
 void AllClearEntryDialog()
 {
-	if (DAT_05b35c24)
+	if (dialog)
 	{
 		for (int var1 = 0; var1 < 12; var1++)
 		{
-			struct task *var2 = DAT_05b35c24[var1];
+			struct task *var2 = dialog[var1];
 			if (var2)
 			{
 				DestroyTask(var2);
-				DAT_05b35c24[var1] = 0;
+				dialog[var1] = 0;
 			}
 		}
 	}
@@ -37,9 +39,9 @@ void AllClearEntryDialog()
 // FUNCTION: SADX 0x00488cc0
 int SetCommandToDialog(int num, int command)
 {
-	if (DAT_05b35c24 && DAT_05b35c24[num])
+	if (dialog && dialog[num])
 	{
-		DAT_05b35c24[num]->twp->smode = command;
+		dialog[num]->twp->smode = command;
 		return 1;
 	}
 	return 0;
@@ -118,7 +120,7 @@ static void dialog_dsp(struct taskwk *twp)
 	NJS_SPRITE sprite;
 	float local_28 = -2.0f;
 
-	if (!DAT_05b9d838)
+	if (!loop_count)
 	{
 		if (twp->smode == 4 || twp->smode == 5)
 		{
@@ -170,10 +172,10 @@ static void dialog_dsp(struct taskwk *twp)
 // FUNCTION: SADX 0x00488f90
 void ClearPanel()
 {
-	if (DAT_05b35c28)
+	if (panel)
 	{
-		DestroyTask(DAT_05b35c28);
-		DAT_05b35c28 = 0;
+		DestroyTask(panel);
+		panel = 0;
 	}
 }
 
@@ -183,12 +185,12 @@ static void Jewel_new(struct task *tp)
 	struct NJS_POINT3 pos;
 	float local_18;
 
-	if (!(char)DAT_05b9d744)
+	if (!(char)ssActNumber)
 	{
 		DestroyTask(tp);
 		return;
 	}
-	if (!DAT_05b9d838)
+	if (!loop_count)
 	{
 		struct taskwk *var1 = tp->twp;
 		var1->ang.z += 0x222;
@@ -227,12 +229,12 @@ static void Jewel_new(struct task *tp)
 // FUNCTION: SADX 0x00489180
 void WinDestructor()
 {
-	if (DAT_05b35c24)
+	if (dialog)
 	{
 		AllClearEntryDialog();
-		Free(DAT_05b35c24);
+		Free(dialog);
 	}
-	DAT_05b35c24 = 0;
+	dialog = 0;
 }
 
 // FUNCTION: SADX 0x004891b0
@@ -357,9 +359,9 @@ static struct task *dialog_create(int id, float pos_x, float pos_y, struct task 
 // FUNCTION: SADX 0x00489360
 static void FUN_00489360(unsigned char param_1, float param_2, float param_3)
 {
-	if (DAT_05b35c24)
+	if (dialog)
 	{
-		dialog_create(param_1, param_2, param_3, DAT_05b35c24);
+		dialog_create(param_1, param_2, param_3, dialog);
 	}
 }
 

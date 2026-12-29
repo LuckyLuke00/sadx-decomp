@@ -1,6 +1,6 @@
 #include "decls.h"
 void AL_MaruKageDraw(struct NJS_POINT3 *pPos, struct Angle3 *pAng, float scl, float scl_ratio, float alpha);
-extern struct obj DAT_05a862dc;
+extern struct obj object_shadow[];
 
 // STUB: SADX 0x0045a740
 void AL_EntryShadowTex(struct NJS_POINT3 *pos, float scl)
@@ -29,7 +29,7 @@ void AL_MaruKageDraw(struct NJS_POINT3 *pPos, struct Angle3 *pAng, float scl, fl
 		njRotateY(0, (unsigned short)pAng->y);
 	}
 	FUN_0067d2d0(0, scl, 1.0f, scl * scl_ratio);
-	___dsDrawObject(&DAT_05a862dc);
+	___dsDrawObject(object_shadow);
 	njPopMatrixEx();
 	ResetMaterial();
 }

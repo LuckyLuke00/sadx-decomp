@@ -1,17 +1,16 @@
 #include "decls.h"
 extern struct NJS_POINT3 DAT_060e0178;
-extern short DAT_05b9d744;
+extern short ssActNumber;
 extern long data_ele[6];
-extern struct NJS_POINT3 *CartCamDemoLine;
-extern struct NJS_POINT3 *DAT_05b4292c;
-extern struct NJS_POINT3 *DAT_05b42930;
-extern int DAT_05ccdbe0;
-void CartRacePrepareRace();
+extern struct NJS_POINT3 (*CartCamDemoLine)[20][2];
+extern struct CAM_ANYPARAM CamAnyParam;
+extern long Cart_demo_flag;
+long CartRacePrepareRace();
 
 // FUNCTION: SADX 0x007e4f80
 void cartCameraDemoCheckrer(struct task *tp)
 {
-	if (DAT_05ccdbe0 == 0)
+	if (Cart_demo_flag == 0)
 	{
 		FreeTask(tp);
 		CartRacePrepareRace();
@@ -21,12 +20,12 @@ void cartCameraDemoCheckrer(struct task *tp)
 // FUNCTION: SADX 0x007e4fa0
 void SetCartCameraDemo()
 {
-	short var1 = DAT_05b9d744;
+	short var1 = ssActNumber;
 	int var2 = var1 & 0xff;
 	CreateElementalTask(2, 3, cartCameraDemoCheckrer);
 	CameraSetEventCamera(0x31, 0);
-	long var3 = OpenCartSplineData((void *)((char *)CartCamDemoLine + var2 * 0x1e0), data_ele[var2]);
-	DAT_05ccdbe0 = 1;
-	DAT_05b4292c = &DAT_060e0178;
-	DAT_05b42930 = (struct NJS_POINT3 *)(var3 - 0x3c);
+	long var3 = OpenCartSplineData(CartCamDemoLine[var2], data_ele[var2]);
+	Cart_demo_flag = 1;
+	CamAnyParam.camAnyTmpSint32[0] = (long)&DAT_060e0178;
+	CamAnyParam.camAnyTmpSint32[1] = var3 - 0x3c;
 }

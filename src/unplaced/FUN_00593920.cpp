@@ -42,10 +42,10 @@ float FUN_00593af0(void)
 {
 	int local_cg;
 	struct SAVE_DATA *local_8g;
-	local_8g = &DAT_05ccca18;
+	local_8g = SaveData;
 	local_cg = FUN_00593920();
-	DAT_05cd2970 = local_8g->biggestWeight[local_cg].weight;
-	return (float)DAT_05cd2970;
+	Big_Sakana_Weight_Limit = local_8g->biggestWeight[local_cg].weight;
+	return (float)Big_Sakana_Weight_Limit;
 }
 
 // STUB: SADX 0x00593b30

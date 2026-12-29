@@ -4,7 +4,7 @@
 static struct NJS_POINT3 posRoundCenter;
 
 static void execTgt(struct task *pTask);
-extern struct obj object_e105_105_a_105_a;
+extern struct obj object_e105_105_a_105_a[];
 
 // FUNCTION: SADX 0x008ac5c0
 void destTgt(struct task *pTask)
@@ -58,7 +58,7 @@ void dispFlyingHead(struct task *pTask)
 		njRotateY(0, (unsigned short)(-0x4000 - var1->ang.y));
 	}
 	FUN_0067d830(0, posRoundCenter.x, -45.0f, posRoundCenter.x);
-	ds_DrawObjectClip(&object_e105_105_a_105_a, 1.0f);
+	ds_DrawObjectClip(object_e105_105_a_105_a, 1.0f);
 	njPopMatrix(1);
 }
 

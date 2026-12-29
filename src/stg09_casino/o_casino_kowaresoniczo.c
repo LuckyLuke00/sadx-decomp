@@ -2,7 +2,7 @@
 static void DispH(struct task *tp);
 static void ExecC(struct task *tp);
 void FUN_008895d0(struct task *param_1);
-extern void *DAT_060dc258;
+extern struct taskwk *kowaresoniczotwp;
 
 // FUNCTION: SADX 0x0086bb40
 void ObjectCasinoCrashSoniczoEnd(struct task *tp)
@@ -11,9 +11,9 @@ void ObjectCasinoCrashSoniczoEnd(struct task *tp)
 	FUN_008895d0(tp);
 	Free(*(void **)((char *)var1->value.ptr + 4));
 	Free(var1->value.ptr);
-	if (DAT_060dc258 == var1)
+	if (kowaresoniczotwp == var1)
 	{
-		DAT_060dc258 = 0;
+		kowaresoniczotwp = 0;
 	}
 }
 
@@ -49,7 +49,7 @@ static void ExecC(struct task *tp)
 			ObjCasino_DrawSphere(&var1->pos, var1->scl.x);
 			return;
 		}
-		if (DAT_060dc258 != 0 && *(char *)DAT_060dc258 == 2)
+		if (kowaresoniczotwp != 0 && kowaresoniczotwp->mode == 2)
 		{
 			EntryColliList(var1);
 		}

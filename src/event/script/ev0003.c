@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060cbf58;
+extern struct task *task_tornado;
 
 // FUNCTION: SADX 0x007cd3f0
 void tornado_disp(struct task *tp)
@@ -50,15 +50,15 @@ void tornado_cons(struct task *tp)
 // FUNCTION: SADX 0x007cd7b0
 void FUN_007cd7b0()
 {
-	DAT_060cbf58 = CreateElementalTask(2, 5, tornado_cons);
+	task_tornado = CreateElementalTask(2, 5, tornado_cons);
 }
 
 // FUNCTION: SADX 0x007cd7d0
 void FUN_007cd7d0()
 {
-	if (DAT_060cbf58)
+	if (task_tornado)
 	{
-		FreeTask(DAT_060cbf58);
-		DAT_060cbf58 = 0;
+		FreeTask(task_tornado);
+		task_tornado = 0;
 	}
 }

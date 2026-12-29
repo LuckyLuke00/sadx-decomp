@@ -1,8 +1,8 @@
 #include "decls.h"
 static void Normal(struct task *tp);
-extern float DAT_05b3df40;
-extern struct taskwk *DAT_05b42a7c;
-extern int DAT_05b9d838;
+extern float late_z_ofs___;
+extern struct taskwk *camera_twp;
+extern int loop_count;
 static void Disp(struct task *tp);
 
 // FUNCTION: SADX 0x0087f7b0
@@ -10,18 +10,18 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture2(0x22);
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);
-		if (DAT_05b42a7c->ang.y != 0)
+		if (camera_twp->ang.y != 0)
 		{
-			njRotateY(0, (unsigned short)DAT_05b42a7c->ang.y);
+			njRotateY(0, (unsigned short)camera_twp->ang.y);
 		}
-		DAT_05b3df40 = 250.0f;
+		late_z_ofs___ = 250.0f;
 		late_ActionClipEx((struct NJS_ACTION *)&action_alegg_body_o, var1->counter.f, 4, 1.0f);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 	}
 }

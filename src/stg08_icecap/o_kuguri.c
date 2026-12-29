@@ -6,10 +6,10 @@ static struct CCL_INFO object_c_info[1];
 static void Normal(struct task *tp);
 static void Normal2(struct task *tp);
 static void Disp2(struct task *tp);
-extern unsigned char DAT_045d9f50;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern unsigned char DAT_045d9f51;
+extern unsigned char KuguriCount;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern unsigned char KuguriTimer;
 
 // STUB: SADX 0x0085dc90
 static void Normal(struct task *tp)
@@ -28,7 +28,7 @@ void ObjectKuguri(struct task *tp)
 		tp->exec = Normal;
 		return;
 	}
-	if (DAT_05b3e05c == 9 && DAT_05cd14e1 == 1)
+	if (ulGlobalMode == 9 && DAT_05cd14e1 == 1)
 	{
 		var1->flag &= 0xfdff;
 		CCL_Init(tp, &object_c_info[0], 1, 4);
@@ -54,14 +54,14 @@ void late_Disp2(struct task *tp)
 // FUNCTION: SADX 0x0085df80
 static void Normal2(struct task *tp)
 {
-	if ((DAT_05b9d724 << 8 | DAT_05b9d744) != 0x802)
+	if ((ssStageNumber << 8 | ssActNumber) != 0x802)
 	{
 		FreeTask(tp);
 		return;
 	}
-	if (DAT_045d9f51 != 0)
+	if (KuguriTimer != 0)
 	{
-		DAT_045d9f51--;
+		KuguriTimer--;
 	}
 	late_SetFunc((void (__cdecl *)(void *))Disp2, tp, 22047.99f, 1);
 }
@@ -69,8 +69,8 @@ static void Normal2(struct task *tp)
 // FUNCTION: SADX 0x0085dfd0
 void ObjectKuguriControl(struct task *tp)
 {
-	DAT_045d9f50 = 1;
-	DAT_045d9f51 = 0;
+	KuguriCount = 1;
+	KuguriTimer = 0;
 	tp->exec = Normal2;
 	tp->disp = late_Disp2;
 }

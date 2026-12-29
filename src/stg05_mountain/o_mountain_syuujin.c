@@ -1,7 +1,7 @@
 #include "decls.h"
 static void Object_Mountain_Syuujin_Move_G(struct task *tp);
 extern struct NJS_TEXLIST texlist_obj_mountain;
-extern struct NJS_ACTION action_shu_jin02m_null1;
+extern struct NJS_ACTION action_shu_jin02m_null1[];
 int FUN_004c39c0(...);
 void Object_Mountain_Syuujin_Display(struct task *tp);
 void Object_Mountain_Syuujin_Move_B(struct task *tp);
@@ -10,7 +10,7 @@ void Object_Mountain_Syuujin_Move_B(struct task *tp);
 void Object_Mountain_Syuujin_Display(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_obj_mountain);
 		njPushMatrix(NULL);
@@ -101,7 +101,7 @@ void Object_Mountain_Syuujin_B(struct task *tp)
 		var1->scl.z = 1.0f;
 	}
 	var1->value.ptr = &texlist_obj_mountain;
-	var1->counter.ptr = &action_shu_jin02m_null1;
+	var1->counter.ptr = action_shu_jin02m_null1;
 	if (FUN_004c39c0(tp))
 	{
 		tp->exec = Object_Mountain_Syuujin_Display;
@@ -128,7 +128,7 @@ void Object_Mountain_Syuujin_R(struct task *tp)
 		var1->scl.z = 1.0f;
 	}
 	var1->value.l = (int)&texlist_obj_mountain;
-	var1->counter.l = (int)&action_shu_jin02m_null1;
+	var1->counter.l = (int)&action_shu_jin02m_null1[0];
 	if (FUN_004c39c0(tp))
 	{
 		tp->exec = Object_Mountain_Syuujin_Display;
@@ -155,7 +155,7 @@ void Object_Mountain_Syuujin_G(struct task *tp)
 		var1->scl.z = 1.0f;
 	}
 	var1->value.l = (int)&texlist_obj_mountain;
-	var1->counter.l = (int)&action_shu_jin02m_null1;
+	var1->counter.l = (int)&action_shu_jin02m_null1[0];
 	if (FUN_004c39c0(tp))
 	{
 		tp->exec = Object_Mountain_Syuujin_Display;

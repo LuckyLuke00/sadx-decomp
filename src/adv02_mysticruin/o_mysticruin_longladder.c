@@ -25,7 +25,7 @@ void LadderDisplayer(struct task *tp)
 	}
 	for (var2 = 3; var2 != 0; var2--)
 	{
-		___dsDrawModel(*(struct NJS_MODEL **)((char *)*(void **)((char *)DAT_060eea9c + 0x14c) + 4));
+		___dsDrawModel(*(struct NJS_MODEL **)((char *)*(void **)((char *)___ADV02_OBJECTS + 0x14c) + 4));
 		FUN_0067d830(0, 0.0f, 99.0f, 0.0f);
 	}
 	njPopMatrix(1);

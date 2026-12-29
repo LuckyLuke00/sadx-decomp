@@ -5,7 +5,7 @@ static struct CCL_INFO object_c_info[1];
 
 static void Normal(struct task *tp);
 static void Disp(struct task *tp);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_MODEL model_card_doa_a_doa_a[];
 
 // FUNCTION: SADX 0x0087f660
@@ -13,7 +13,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		var1 = tp->twp;
 		SetObjectTexture2(0x22);
@@ -36,7 +36,7 @@ static void Normal(struct task *tp)
 // FUNCTION: SADX 0x0087f770
 void ObjectBanjuDoor(struct task *tp)
 {
-	DAT_060dbcb0 &= 0xffffbfff;
+	PinballFlag &= 0xffffbfff;
 	CCL_Init(tp, (struct CCL_INFO *)&object_c_info, 1, 4);
 	tp->exec = Normal;
 	tp->disp = Disp;

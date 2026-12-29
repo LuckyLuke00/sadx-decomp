@@ -10,7 +10,7 @@ void SandOutVibrate(const struct NJS_POINT3 *pos_p, float range)
 	{
 		return;
 	}
-	var1 = DAT_05b42a7c;
+	var1 = camera_twp;
 	if (var1 == NULL)
 	{
 		return;

@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct obj *DAT_060eeaa4;
+extern struct obj **___ADV03_OBJECTS;
 
 // FUNCTION: SADX 0x006c0760
 void KnucklesDoorDisplayer(struct task *tp)
@@ -13,7 +13,7 @@ void KnucklesDoorDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eeaa4 + 0x38), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV03_OBJECTS + 0x38), 1.0f);
 	njPopMatrix(1);
 }
 

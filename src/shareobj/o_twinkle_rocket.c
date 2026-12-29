@@ -8,9 +8,9 @@ void ObjectTPRocket(struct task *tp)
 	local_8g = tp->twp;
 	local_cg = tp->awp;
 	CheckRangeOutWithR(tp, 1020100.0f);
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) != 0x300)
+	if (((ssStageNumber << 8) | ssActNumber) != 0x300)
 	{
-		if ((((DAT_05b9d724 << 8) | DAT_05b9d744) & 0xff00) != 0x2300)
+		if ((((ssStageNumber << 8) | ssActNumber) & 0xff00) != 0x2300)
 			return;
 	}
 	switch (local_8g->mode)

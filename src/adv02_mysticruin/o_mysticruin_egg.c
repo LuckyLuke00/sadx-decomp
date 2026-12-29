@@ -6,7 +6,7 @@ static void DesertATask(struct task *tp);
 // GLOBAL: SADX 0x0270a848
 static struct CCL_INFO ColliInfo[2];
 
-extern struct task *DAT_060b90fc;
+extern struct task *MREggTp;
 
 // FUNCTION: SADX 0x006b0790
 static void DispATask(struct task *tp)
@@ -32,9 +32,9 @@ static void DispATask(struct task *tp)
 // FUNCTION: SADX 0x006b0800
 static void DesertATask(struct task *tp)
 {
-	if (DAT_060b90fc == tp)
+	if (MREggTp == tp)
 	{
-		DAT_060b90fc = 0;
+		MREggTp = 0;
 	}
 }
 
@@ -61,13 +61,13 @@ void ObjectMysticRuinEgg(struct task *tp)
 		FreeTask(tp);
 		return;
 	}
-	if (DAT_060b90fc != 0)
+	if (MREggTp != 0)
 	{
 		FreeTask(tp);
 		return;
 	}
-	DAT_060b90fc = tp;
-	var1->wtimer = ((short)(DAT_05b9d724 << 8) | DAT_05b9d744);
+	MREggTp = tp;
+	var1->wtimer = ((short)(ssStageNumber << 8) | ssActNumber);
 	var1->mode = GetHoldingItemIDP(0) == 0xa ? 3 : 0;
 	CCL_Init(tp, ColliInfo, 2, 4);
 	SET_COLLI_RANGE(var1->cwp, 50.0f);

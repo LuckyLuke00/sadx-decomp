@@ -15,6 +15,6 @@ int E102LaserStatus(struct task *tp)
 void SetE102DashPanelAccel(int pno)
 {
 	char *local_8;
-	local_8 = (char *)DAT_05baf368[pno];
+	local_8 = (char *)playertwp[pno];
 	*local_8 = 0x2d;
 }

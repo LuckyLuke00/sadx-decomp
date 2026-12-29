@@ -1,12 +1,14 @@
 #include "decls.h"
 void ObjectBeachWaveBG2(struct task *tp);
 void Exec2(struct task *tp);
-extern struct task *DAT_060ce9f4;
+
+// GLOBAL: SADX 0x060ce9f4
+static struct task *WaveTask;
 
 // FUNCTION: SADX 0x007f62d0
 void DestructBeachWaveBG()
 {
-	FreeTask(DAT_060ce9f4);
+	FreeTask(WaveTask);
 }
 
 // STUB: SADX 0x007f63b0
@@ -37,7 +39,7 @@ void CreateBeachWaveBG(long act)
 	if (act == 2)
 	{
 		var1 = CreateElementalTask(6, 6, ObjectBeachWaveBG2);
-		DAT_060ce9f4 = var1;
+		WaveTask = var1;
 		var2 = var1->twp;
 		var2->mode = 2;
 	}
@@ -45,7 +47,7 @@ void CreateBeachWaveBG(long act)
 	{
 		var1 = CreateElementalTask(2, 6, ObjectBeachWaveBG3);
 		var2 = var1->twp;
-		DAT_060ce9f4 = var1;
+		WaveTask = var1;
 		var2->mode = 3;
 	}
 }

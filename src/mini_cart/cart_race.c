@@ -1,29 +1,30 @@
 #include "decls.h"
 extern struct TaskInfo DAT_00a09c28;
-extern struct task *DAT_060cd274;
+extern struct task *RaceManageTask_p;
 
 // FUNCTION: SADX 0x007e5000
 void CartRaceDestroyManageTask()
 {
-	if (DAT_060cd274)
+	if (RaceManageTask_p)
 	{
-		DestroyTask(DAT_060cd274);
-		DAT_060cd274 = 0;
+		DestroyTask(RaceManageTask_p);
+		RaceManageTask_p = 0;
 	}
 }
 
 // STUB: SADX 0x007e5020
-void CartRacePrepareRace()
+long CartRacePrepareRace()
 {
+	return (long)0;
 }
 
 // FUNCTION: SADX 0x007e5050
 signed char CartRaceGetMode()
 {
 	signed char var1 = 0;
-	if (DAT_060cd274 != 0)
+	if (RaceManageTask_p != 0)
 	{
-		var1 = ((struct taskwk *)DAT_060cd274->mwp)->mode;
+		var1 = ((struct taskwk *)RaceManageTask_p->mwp)->mode;
 	}
 	return var1;
 }
@@ -32,9 +33,9 @@ signed char CartRaceGetMode()
 signed char CartRaceGetDialState()
 {
 	signed char var1 = 0;
-	if (DAT_060cd274 != 0)
+	if (RaceManageTask_p != 0)
 	{
-		var1 = DAT_060cd274->mwp->work.b[3];
+		var1 = RaceManageTask_p->mwp->work.b[3];
 	}
 	return var1;
 }
@@ -51,7 +52,7 @@ long CartRaceInitTime()
 void initRace(struct task *task_p, const void *param_p)
 {
 	CartInitLetter();
-	DAT_060cd274 = task_p;
+	RaceManageTask_p = task_p;
 	CartRaceInitTime();
 }
 

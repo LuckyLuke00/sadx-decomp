@@ -12,6 +12,10 @@ target_link_options(game PRIVATE /DYNAMICBASE:NO)
 # sit in .rdata (docs/STYLE.md).
 set_source_files_properties(${GAME_SOURCES} PROPERTIES LANGUAGE CXX)
 
+# The game's link folded every function of sg_sd.cpp into one that only returns 0, so the file has no address that picks
+# its flags. That code has no frame, so /Od is out: it takes the flags of sg_maloc.c, another file of the same library.
+set_source_files_properties(src/unplaced/sg_sd.cpp PROPERTIES COMPILE_OPTIONS "/O2;/Oy-;/GS")
+
 # The shared declarations that every source file includes as "decls.h".
 target_include_directories(game PRIVATE "${CMAKE_SOURCE_DIR}/src/include")
 

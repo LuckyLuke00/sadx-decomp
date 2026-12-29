@@ -1,46 +1,46 @@
 #include "decls.h"
-extern unsigned char DAT_060c2144;
-extern unsigned char DAT_060c2145;
+extern unsigned char tube_num;
+extern unsigned char hamon_num;
 
 // FUNCTION: SADX 0x006f0320
 void TubeCounterInit()
 {
-	DAT_060c2145 = 0;
-	DAT_060c2144 = 0;
+	hamon_num = 0;
+	tube_num = 0;
 }
 
 // FUNCTION: SADX 0x006f0330
 void TubeCountUp()
 {
-	DAT_060c2144++;
+	tube_num++;
 }
 
 // FUNCTION: SADX 0x006f0340
 void TubeCountDown()
 {
-	DAT_060c2144--;
+	tube_num--;
 }
 
 // FUNCTION: SADX 0x006f0350
 int TubeCountGet()
 {
-	return DAT_060c2144;
+	return tube_num;
 }
 
 // FUNCTION: SADX 0x006f0360
 void HamonCountUp()
 {
-	DAT_060c2145++;
+	hamon_num++;
 }
 
 // FUNCTION: SADX 0x006f0370
 void HamonCountDown()
 {
-	DAT_060c2145--;
+	hamon_num--;
 }
 
 // FUNCTION: SADX 0x006f0380
 int HamonCountGet()
 {
-	return DAT_060c2145;
+	return hamon_num;
 }

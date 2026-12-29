@@ -1,12 +1,14 @@
 #include "decls.h"
-extern struct obj DAT_05a862dc;
+extern struct obj object_shadow[];
 static void initShadowTask(struct task *p_task);
 void *MAlloc(unsigned int size);
 static void execShadowTask(struct task *p_task);
 static void dispShadowTask(struct task *p_task);
 void FUN_007d6940(struct task *param_1);
-extern struct task *DAT_060cb8d4;
-extern struct task *DAT_060cb8d0;
+extern struct task *task_light;
+
+// GLOBAL: SADX 0x060cb8d4
+static struct task *p_ShadowTask;
 
 // STUB: SADX 0x00758c60
 void light_cons(struct task *tp)
@@ -16,25 +18,25 @@ void light_cons(struct task *tp)
 // FUNCTION: SADX 0x00758d00
 void FUN_00758d00()
 {
-	DAT_060cb8d0 = CreateElementalTask(0, 1, light_cons);
+	task_light = CreateElementalTask(0, 1, light_cons);
 }
 
 // FUNCTION: SADX 0x00758d20
 void FUN_00758d20()
 {
-	if (DAT_060cb8d0)
+	if (task_light)
 	{
-		DestroyTask(DAT_060cb8d0);
-		DAT_060cb8d0 = 0;
+		DestroyTask(task_light);
+		task_light = 0;
 	}
 }
 
 // FUNCTION: SADX 0x00758d40
 void FUN_00758d40()
 {
-	if (DAT_060cb8d4)
+	if (p_ShadowTask)
 	{
-		FreeTask(DAT_060cb8d4);
+		FreeTask(p_ShadowTask);
 	}
 }
 
@@ -45,7 +47,7 @@ static void dispShadowTask(struct task *p_task)
 	struct motionwk *var2;
 	float var3;
 
-	var1 = DAT_060cb8d4->twp;
+	var1 = p_ShadowTask->twp;
 	var2 = (struct motionwk *)var1->value.ptr;
 	SetRegularTexture();
 	njPushMatrix(NULL);
@@ -59,7 +61,7 @@ static void dispShadowTask(struct task *p_task)
 	{
 		var3 = ((float *)var2->work.b)[2];
 	}
-	ds_DrawObjectClip(&DAT_05a862dc, var3);
+	ds_DrawObjectClip(object_shadow, var3);
 	njPopMatrix(1);
 }
 
@@ -84,9 +86,9 @@ void FUN_00758ed0(float param_1, float param_2, float param_3, int param_4, int 
 	struct taskwk *var1;
 	struct motionwk *var2;
 
-	DAT_060cb8d4 = CreateElementalTask(2, 5, initShadowTask);
+	p_ShadowTask = CreateElementalTask(2, 5, initShadowTask);
 	FUN_0056aea0(1);
-	var1 = DAT_060cb8d4->twp;
+	var1 = p_ShadowTask->twp;
 	var1->pos.x = param_1;
 	var1->mode = 1;
 	var1->pos.y = param_2;

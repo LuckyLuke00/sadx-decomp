@@ -1,8 +1,8 @@
 #include "decls.h"
-extern int *DAT_05b3e0d8;
-extern short DAT_05ccde90;
+extern char *mesdatareserve;
+extern short ssEditorStatus;
 extern "C" int rand(void);
-extern unsigned char DAT_05bafce4;
+extern unsigned char seqVars[512];
 
 // STUB: SADX 0x006848e0
 long ssp_talk(struct task *task_p)
@@ -19,7 +19,7 @@ void ssp_exec_eveidle(struct task *task_p)
 void ObjectSSPeopleWait(struct task *task_p)
 {
 	struct taskwk *var1 = task_p->twp;
-	if (var1->scl.z < (float)*DAT_05b3e0d8)
+	if (var1->scl.z < (float)*(int *)mesdatareserve)
 	{
 		int var2 = rand();
 		float var3 = (float)var2 * 3.0517578125e-05;
@@ -33,7 +33,7 @@ void ObjectSSPeopleWait(struct task *task_p)
 			return;
 		}
 	}
-	if (DAT_05ccde90 != 0)
+	if (ssEditorStatus != 0)
 	{
 		ssp_debug_draw(task_p);
 	}
@@ -48,7 +48,7 @@ void ssp_walk_man_eveidle(struct task *task_p)
 		ssp_walk_man_1st(task_p);
 		task_p->exec = ssp_walk_man;
 	}
-	else if (DAT_05bafce4 != 0)
+	else if (seqVars[484] != 0)
 	{
 		LoopTaskC(task_p);
 	}

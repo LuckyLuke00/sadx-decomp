@@ -32,7 +32,7 @@ void ColliShelterSwitch(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct CCL_INFO *var2;
 
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
 		DrawBoxColli(var1);
 		DebPrintf(0x110010, "-> SWITCH ID");
@@ -64,7 +64,7 @@ void ColliShelterSwitch(struct task *tp)
 	case 1:
 		if (var1->cwp->flag & 1)
 		{
-			FUN_0058b860(var1->btimer, 1);
+			SetSwitchOnOff(var1->btimer, 1);
 			FreeTask(tp);
 			return;
 		}

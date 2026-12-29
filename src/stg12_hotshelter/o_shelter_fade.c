@@ -9,7 +9,7 @@ extern struct NJS_SPRITE sprite_fade;
 static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);

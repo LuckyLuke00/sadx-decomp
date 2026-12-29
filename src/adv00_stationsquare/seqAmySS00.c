@@ -1,6 +1,6 @@
 #include "decls.h"
-extern unsigned char DAT_05bafb4b;
-extern int DAT_05cda154;
+extern unsigned char seqVars[512];
+extern long movie_num;
 void SetChangeGameMode(short mode);
 void ChangeStageWithFadeOut(unsigned char stg, unsigned char act);
 void SeqNext();
@@ -21,7 +21,7 @@ void mainAmySS00(int seqno)
 		}
 		break;
 	case 1:
-		DAT_05cda154 = (DAT_05bafb4b != 0) - 1 & 4;
+		movie_num = (seqVars[75] != 0) - 1 & 4;
 		ChangeStageWithFadeOut(0x1a, 0);
 		SetChangeGameMode(1);
 		SeqEndSection();

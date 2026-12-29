@@ -1,6 +1,6 @@
 #include "decls.h"
 extern struct obj object_sssikake_blockbase_blockbase[];
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct CCL_INFO key_c_info[1];
 
 // FUNCTION: SADX 0x006869a0
@@ -8,7 +8,7 @@ void DispPut(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -29,7 +29,7 @@ void KeyDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

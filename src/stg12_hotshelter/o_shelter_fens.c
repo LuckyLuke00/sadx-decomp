@@ -11,7 +11,7 @@ static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);
@@ -20,9 +20,9 @@ static void DispATask(struct task *tp)
 		{
 			njRotateY(0, (unsigned short)var1->ang.y);
 		}
-		DAT_05b3df40 = -37952.0f;
+		late_z_ofs___ = -37952.0f;
 		late_DrawObjectClip((struct obj *)&object_fens_nc_fen_nc_fen, 1, 1.0f);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 	}
 }

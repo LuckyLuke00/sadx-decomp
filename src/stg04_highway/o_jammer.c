@@ -1,9 +1,9 @@
 #include "decls.h"
 
 // FUNCTION: SADX 0x00821d00
-void FUN_00821d00(struct task *param_1)
+void dispJammer(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 	___njSetTexture((struct NJS_TEXLIST *)(var1->value.ptr));
 	njPushMatrix(NULL);
 	njTranslateV(NULL, &var1->pos);

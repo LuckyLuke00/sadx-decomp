@@ -1,34 +1,33 @@
 #include "decls.h"
-void FUN_004da910(int param_1);
-extern int DAT_05b067d0;
-extern int DAT_05b067dc;
-extern int DAT_05b067e0;
+void FreeColliWork(struct taskwk *twp);
+extern long FruitCounterSwitch;
+extern long FruitCounter[2];
 
 // FUNCTION: SADX 0x004405d0
 void AL_ClearFruitNum()
 {
-	if (DAT_05b067d0 != 0)
+	if (FruitCounterSwitch != 0)
 	{
-		DAT_05b067d0 = 0;
-		DAT_05b067e0 = 0;
+		FruitCounterSwitch = 0;
+		FruitCounter[1] = 0;
 	}
 	else
 	{
-		DAT_05b067d0 = 1;
-		DAT_05b067dc = 0;
+		FruitCounterSwitch = 1;
+		FruitCounter[0] = 0;
 	}
 }
 
 // FUNCTION: SADX 0x00440600
 void FUN_00440600()
 {
-	if (DAT_05b067d0 != 0)
+	if (FruitCounterSwitch != 0)
 	{
-		DAT_05b067dc++;
+		FruitCounter[0]++;
 	}
 	else
 	{
-		DAT_05b067e0++;
+		FruitCounter[1]++;
 	}
 }
 
@@ -40,7 +39,7 @@ void ALO_GrowTreeDestructor(struct task *tp)
 	{
 		if (tp->twp->cwp != 0)
 		{
-			FUN_004da910((int)tp->twp);
+			FreeColliWork(tp->twp);
 		}
 		syFree(tp->twp);
 		tp->twp = 0;
