@@ -315,7 +315,7 @@ extern struct LATE_FAR_Z_T late_far_z_chaos;
 extern struct LATE_FAR_Z_T late_far_z_chaos0;
 extern struct LATE_FAR_Z_T late_far_z_chaos7;
 extern void (*motion_data_func_table[5])(struct obj *);
-extern int DAT_025acd6c;
+extern int BGM_VOLUME;
 extern int VOICE_VOLUME;
 extern float DAT_025acd74;
 extern float DAT_025acd78;

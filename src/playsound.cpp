@@ -71,9 +71,9 @@ bool Load3DPCM(int ch, void *wavememory, int wavesize, int loopflag)
 }
 
 // FUNCTION: SADX 0x004ab200
-void StopPCM(int param_1)
+void StopPCM(int ch)
 {
-	Magic::Base::Singleton<SOCAudioSystem>::s_Instance->FUN_00425b00(param_1);
+	Magic::Base::Singleton<SOCAudioSystem>::s_Instance->FUN_00425b00(ch);
 }
 
 // FUNCTION: SADX 0x004ab220

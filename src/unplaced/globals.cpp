@@ -936,7 +936,7 @@ struct LATE_FAR_Z_T late_far_z_chaos7;
 void (*motion_data_func_table[5])(struct obj *);
 
 // GLOBAL: SADX 0x025acd6c
-int DAT_025acd6c;
+int BGM_VOLUME;
 
 // GLOBAL: SADX 0x025acd70
 int VOICE_VOLUME;

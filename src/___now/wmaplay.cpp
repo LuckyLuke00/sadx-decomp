@@ -1,7 +1,7 @@
 #include "decls.h"
 #include "../advertise.h"
 
-extern int DAT_025acd6c;
+extern int BGM_VOLUME;
 extern float DAT_025acd74;
 extern float DAT_025acd7c;
 extern int DAT_025acd80;
@@ -92,7 +92,7 @@ int FUN_004ab9d0()
 {
 	if (DAT_05b3dfe0 && DAT_05b3dfd4)
 	{
-		float local_8 = FUN_0092c9e0((float)((DAT_05b3dff4 ? -1000000 : DAT_025acd6c) / 100.0)) * DAT_025acd74;
+		float local_8 = FUN_0092c9e0((float)((DAT_05b3dff4 ? -1000000 : BGM_VOLUME) / 100.0)) * DAT_025acd74;
 		if (DAT_05b3dfd4->FUN_00425aa0() == 2 || DAT_05b3dfd4->FUN_00425aa0() == 5)
 		{
 			if (DAT_05b3dfe8)
@@ -108,10 +108,10 @@ int FUN_004ab9d0()
 				DAT_05b3dfd4->SOCAudio::~SOCAudio();
 			}
 		}
-		else if (DAT_025acd80 != DAT_025acd6c)
+		else if (DAT_025acd80 != BGM_VOLUME)
 		{
 			DAT_05b3dfd4->FUN_00425a80(local_8);
-			DAT_025acd80 = DAT_025acd6c;
+			DAT_025acd80 = BGM_VOLUME;
 		}
 	}
 	return DAT_05b3dfe0;
@@ -124,9 +124,9 @@ int wmaplaystat()
 }
 
 // FUNCTION: SADX 0x004abaf0
-void wmastop(int param_1)
+void wmastop(int ch)
 {
-	switch (param_1)
+	switch (ch)
 	{
 	case 0:
 		if (DAT_05b3dfe0)
