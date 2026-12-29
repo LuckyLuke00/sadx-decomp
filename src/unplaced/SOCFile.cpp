@@ -8,7 +8,7 @@ bool SOCFile::Open(const std::string& param_1, int param_2)
 }
 
 // STUB: SADX 0x00433df0
-std::string FUN_00433df0(const std::string& param_1)
+std::string SOCFile::ToLower(const std::string& param_1)
 {
 	return param_1;
 }

@@ -4,7 +4,6 @@
 extern float DAT_025acd78;
 extern Magic::Base::Singleton<FUN_004261d0_0> DAT_05ad9670;
 float FUN_00425ce0(const float& param_1, const float& param_2, const float& param_3);
-std::string FUN_00433df0(const std::string& param_1);
 std::string FUN_0092cd20(const std::string& param_1);
 
 // FUNCTION: SADX 0x00425a40
@@ -376,5 +375,5 @@ bool SOCAudio::Open(const std::string& param_1)
 	{
 		return false;
 	}
-	return field_0x0->FUN_00924190(FUN_0092cd20(FUN_00433df0(param_1)), 0, 1);
+	return field_0x0->FUN_00924190(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, 1);
 }

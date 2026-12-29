@@ -4315,7 +4315,7 @@
   },
   {
    "address": "0x00433df0",
-   "name": "FUN_00433df0",
+   "name": "SOCFile::ToLower",
    "accuracy": 0.25806451612903225,
    "effective": false,
    "stub": true,
@@ -105952,5 +105952,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "78972a332808b38c012f12cab8d30386cc443bfe508596d8c1c0151f385a9033"
+ "inputs_sha256": "b8e084641a62fdedd28f5ec42bb96bb924d0ec6f296d976958b5d8d35a6e28b0"
 }

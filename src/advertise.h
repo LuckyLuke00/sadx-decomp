@@ -350,6 +350,7 @@ class SOCFile : public Magic::Base::File
 {
 public:
 	bool Open(const std::string& param_1, int param_2);
+	static std::string ToLower(const std::string& param_1);
 };
 
 class SOCAudio
