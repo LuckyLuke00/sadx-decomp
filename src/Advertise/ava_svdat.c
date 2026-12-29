@@ -2,6 +2,25 @@
 struct SAVE_DATA *GetSDp();
 extern unsigned char DAT_05cd14ed;
 extern struct SAVE_DATA DAT_05ccca18;
+extern int DAT_05b3ebbc;
+extern const unsigned char DAT_009921b4[7];
+
+struct FUN_0059db20_0
+{
+	const unsigned short *field_0x0;
+	unsigned char field_0x4;
+};
+struct FUN_005a45d0_0
+{
+	unsigned short *field_0x0;
+	unsigned short field_0x4;
+};
+
+// GLOBAL: SADX 0x00990df4
+struct FUN_0059db20_0 DAT_00990df4[7];
+
+// GLOBAL: SADX 0x02601108
+struct FUN_005a45d0_0 DAT_02601108[6];
 
 // FUNCTION: SADX 0x005a4170
 struct SAVE_DATA *GetSDp()
@@ -33,10 +52,22 @@ void AvaSetOnseiSettei(signed char bit)
 	}
 }
 
-// STUB: SADX 0x005a41f0
+// FUNCTION: SADX 0x005a41f0
 signed char AvaGetVoiceSettei()
 {
-	return (signed char)0;
+	struct SAVE_DATA *local_8g;
+	signed char local_9;
+	local_8g = GetSDp();
+	local_9 = (signed char)((local_8g->option >> 2) & 3);
+	switch (local_9)
+	{
+	case 0:
+		return DAT_05b3ebbc != 0 ? 1 : 0;
+	case 1:
+		return 0;
+	default:
+		return 1;
+	}
 }
 
 // FUNCTION: SADX 0x005a4240
@@ -56,10 +87,21 @@ void AvaSetVoiceSettei(signed char bit)
 	}
 }
 
-// STUB: SADX 0x005a42a0
+// FUNCTION: SADX 0x005a42a0
 signed char AvaGetTextSettei()
 {
-	return (signed char)0;
+	struct SAVE_DATA *local_8g;
+	signed char local_9;
+	local_8g = GetSDp();
+	local_9 = (signed char)((local_8g->option >> 4) & 7);
+	if (local_9 == 0 || local_9 > 6)
+	{
+		return (signed char)DAT_05b3ebbc;
+	}
+	else
+	{
+		return local_9 - 1;
+	}
 }
 
 // FUNCTION: SADX 0x005a42f0
@@ -74,22 +116,92 @@ void AvaSetTextSettei(signed char bit)
 	*(char *)((char *)local_8 + 0x251) |= bit;
 }
 
-// STUB: SADX 0x005a4350
+// FUNCTION: SADX 0x005a4350
 enum AvaSerifuChEnum AvaGetLastPlayerForSerifu()
 {
-	return (enum AvaSerifuChEnum)0;
+	struct SAVE_DATA *local_8g;
+	int local_cg;
+	local_8g = GetSDp();
+	switch (local_8g->lastPlayer)
+	{
+	case 0:
+		local_cg = 1;
+		break;
+	case 2:
+		local_cg = 2;
+		break;
+	case 3:
+		local_cg = 3;
+		break;
+	case 5:
+		local_cg = 4;
+		break;
+	case 7:
+		local_cg = 6;
+		break;
+	case 6:
+		local_cg = 5;
+		break;
+	case 8:
+		local_cg = 7;
+		break;
+	case 9:
+		local_cg = 8;
+		break;
+	default:
+		local_cg = 0;
+		break;
+	}
+	return (enum AvaSerifuChEnum)local_cg;
 }
 
-// STUB: SADX 0x005a4400
+// FUNCTION: SADX 0x005a4400
 enum AvaCharEnum AvaGetlastPlayer()
 {
-	return (enum AvaCharEnum)0;
+	struct SAVE_DATA *local_8g;
+	enum AvaCharEnum local_cg;
+	local_8g = GetSDp();
+	switch (local_8g->lastPlayer)
+	{
+	case 2:
+		local_cg = AVA_MILES;
+		break;
+	case 3:
+		local_cg = AVA_KNUCKLES;
+		break;
+	case 5:
+		local_cg = AVA_AMY;
+		break;
+	case 7:
+		local_cg = AVA_BIG;
+		break;
+	case 6:
+		local_cg = AVA_E_102;
+		break;
+	default:
+		local_cg = AVA_SONIC;
+		break;
+	}
+	return local_cg;
 }
 
-// STUB: SADX 0x005a4490
+// FUNCTION: SADX 0x005a4490
 unsigned char AvaGetStartChiten(enum AvaCharEnum chnum)
 {
-	return (unsigned char)0;
+	struct SAVE_DATA *local_8w;
+	struct SEQ_DATA *local_cn;
+	unsigned short local_10;
+	local_8w = GetSDp();
+	if (AvaGetEndingEnable(chnum) && chnum != AVA_SUPERSONIC)
+	{
+		local_10 = 26;
+	}
+	else
+	{
+		local_cn = &local_8w->seqTable[PlayerNoTbl[chnum]];
+		local_10 = (local_cn->stage & 0xff00) >> 8;
+	}
+	return (unsigned char)local_10;
 }
 
 // FUNCTION: SADX 0x005a4500
@@ -135,16 +247,44 @@ long AvaGetTrialBestScore(enum AvaCharEnum chnum, unsigned char stg)
 	return local_10;
 }
 
-// STUB: SADX 0x005a45d0
+// FUNCTION: SADX 0x005a45d0
 unsigned char serch_stg_from_stgactprm(unsigned char stg, enum AvaCharEnum chnum)
 {
-	return (unsigned char)0;
+	unsigned char local_5;
+	unsigned char local_6j;
+	if (chnum >= AVA_SUPERSONIC)
+	{
+		chnum = AVA_E_102;
+	}
+	local_5 = DAT_009921b4[chnum];
+	for (local_6j = 0; local_6j < DAT_02601108[local_5].field_0x4; local_6j++)
+	{
+		if ((unsigned char)(DAT_02601108[local_5].field_0x0[local_6j] >> 8) == stg)
+		{
+			break;
+		}
+	}
+	return local_6j;
 }
 
-// STUB: SADX 0x005a4640
+// FUNCTION: SADX 0x005a4640
 int FUN_005a4640(int param_1)
 {
-	return (int)0;
+	int local_8 = 0;
+	switch (param_1)
+	{
+	case 4:
+		local_8 += DAT_00990df4[5].field_0x4;
+	case 5:
+		local_8 += DAT_00990df4[3].field_0x4;
+	case 3:
+		local_8 += DAT_00990df4[2].field_0x4;
+	case 2:
+		local_8 += DAT_00990df4[1].field_0x4;
+	case 1:
+		local_8 += DAT_00990df4[0].field_0x4;
+	}
+	return local_8;
 }
 
 // FUNCTION: SADX 0x005a46d0
@@ -160,9 +300,22 @@ long AvaGetTrialWeight(unsigned char stg)
 	return local_10;
 }
 
-// STUB: SADX 0x005a4720
+// FUNCTION: SADX 0x005a4720
 void AvaGetTrialBestClearTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsigned char stg)
 {
+	struct SAVE_DATA *local_8g;
+	int local_cj;
+	local_8g = GetSDp();
+	if (DAT_05cd14ed == 6)
+	{
+		*ctp = DAT_05ccca18.M_bestTime[stg - 1];
+	}
+	else
+	{
+		local_cj = serch_stg_from_stgactprm(stg, chnum);
+		local_cj = FUN_005a4640(chnum) + local_cj;
+		*ctp = local_8g->bestTime[local_cj];
+	}
 }
 
 // FUNCTION: SADX 0x005a47b0
@@ -244,14 +397,38 @@ enum AvaMiniStgAtrEnum AvaIsMiniGameStgTime(enum AvaCharEnum chnum, unsigned cha
 	return (enum AvaMiniStgAtrEnum)local_8g;
 }
 
-// STUB: SADX 0x005a4900
+// FUNCTION: SADX 0x005a4900
 void AvaGetMiniGameCartTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsigned char stg, int rank)
 {
+	struct SAVE_DATA *local_8g;
+	unsigned char local_9;
+	local_8g = GetSDp();
+	if (DAT_05cd14ed == 6)
+	{
+		*ctp = DAT_05ccca18.M_miniCart.time[rank];
+	}
+	else
+	{
+		local_9 = DAT_009921b4[chnum];
+		*ctp = local_8g->miniCart[local_9].time[rank];
+	}
 }
 
-// STUB: SADX 0x005a4970
+// FUNCTION: SADX 0x005a4970
 void AvaGetMiniGameBossTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsigned char stg, int rank)
 {
+	struct SAVE_DATA *local_8g;
+	unsigned char local_9;
+	local_8g = GetSDp();
+	if (DAT_05cd14ed == 6)
+	{
+		*ctp = DAT_05ccca18.M_bossGame.time[rank];
+	}
+	else
+	{
+		local_9 = DAT_009921b4[chnum];
+		*ctp = local_8g->bossGame[local_9].time[rank];
+	}
 }
 
 // FUNCTION: SADX 0x005a49e0

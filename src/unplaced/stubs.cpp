@@ -1950,22 +1950,6 @@ void SetSerifuChar()
 {
 }
 
-// STUB: SADX 0x005a4c50
-void *FUN_005a4c50(int)
-{
-	return (void *)0;
-}
-
-// STUB: SADX 0x005a4e10
-void FUN_005a4e10(void *)
-{
-}
-
-// STUB: SADX 0x005a4fe0
-void FUN_005a4fe0(int, int, int, int)
-{
-}
-
 // STUB: SADX 0x005ab5b0
 void late_DispMilesMeter2P(struct task *tp)
 {
