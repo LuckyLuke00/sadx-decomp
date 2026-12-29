@@ -3148,7 +3148,7 @@
   {
    "address": "0x00426130",
    "name": "SOCAudioSystem::FUN_00426130",
-   "accuracy": 0.6666666666666666,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -105952,5 +105952,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "fa897c36bfb24b182a0e9d25adec446671d2f1463c826d596339bef0c6c7a958"
+ "inputs_sha256": "85a251aa02e4a597e35d521b28fd9e19c4ec523c8596d0e51016f460f7dfb92f"
 }

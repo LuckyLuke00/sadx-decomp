@@ -315,14 +315,13 @@ bool SOCAudioSystem::FUN_00426020(int param_1, void *param_2, int param_3, int p
 	return false;
 }
 
-// DIFF: code: the original reads the sound object once for the null test and again before the volume math; this code reads it once.
 // FUNCTION: SADX 0x00426130
 void SOCAudioSystem::FUN_00426130(int param_1, int param_2)
 {
 	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
 	{
-		FUN_0040b860_0* var1 = field_0x4[param_1];
-		var1->FUN_00924020(FUN_0092c9e0((float)((float)(FUN_00425ce0((float)((param_2 + 128) / 255.0 + 0.1f), 0.0f, 1.0f) * 1.3f) / 100.0)) * DAT_025acd78);
+		float var1 = (float)((float)(FUN_00425ce0((float)((param_2 + 128) / 255.0 + 0.1f), 0.0f, 1.0f) * 1.3f) / 100.0);
+		field_0x4[param_1]->FUN_00924020(FUN_0092c9e0(var1) * DAT_025acd78);
 	}
 }
 
