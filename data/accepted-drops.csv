@@ -70,3 +70,4 @@ address,from,to,reason
 0x0057d490,81.85%,81.48%,"SOCRender::FUN_00419cf0 is a plain member function, as its other caller proves, and FUN_00582ad0 is floorf of math.h; the function now has the same inline candidates as the original, and the frame differs more until its node count fits"
 0x004a8a80,94.74%,94.44%,"an unused 28-byte local still filled part of the frame; it is gone, as in the sibling functions, and the DIFF: frame note says so"
 0x0040b010,100.00%,33.33%,"it is the SDK's inline GUID operator==, which padconfig calls; our build keeps the copy of an unoptimized file, the game kept an optimized one"
+0x008769f0,100.00%,98.18%,"the address 0x0480b38c is texuvinfo minus 60 bytes, so the source indexes this file's texuvinfo with smode - 1; the code is the same, but the score cannot name an address before an array, and the old source matched through another variable at that place"

@@ -4358,9 +4358,6 @@ struct CCL_INFO object_c_info_cylinder2[1];
 // GLOBAL: SADX 0x0480a79c
 struct CCL_INFO object_c_info_capsule[1];
 
-// GLOBAL: SADX 0x0480b368
-struct CCL_INFO DAT_0480b368[2];
-
 // GLOBAL: SADX 0x0480b7d8
 struct TENSHOUSEINFO tensinfo[2];
 

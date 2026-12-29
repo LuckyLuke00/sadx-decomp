@@ -1457,7 +1457,6 @@ extern struct TEXUVINFO DAT_0480a118;
 extern struct CCL_INFO object_c_info_rectangle2[];
 extern struct CCL_INFO object_c_info_cylinder2[];
 extern struct CCL_INFO object_c_info_capsule[];
-extern struct CCL_INFO DAT_0480b368[];
 extern struct TENSHOUSEINFO tensinfo[];
 extern struct CCL_INFO coll_sl[1];
 extern struct CCL_INFO coll_0[];

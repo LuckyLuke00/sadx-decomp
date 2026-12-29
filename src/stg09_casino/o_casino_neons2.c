@@ -1,5 +1,4 @@
 #include "decls.h"
-extern struct CCL_INFO DAT_0480b368[];
 extern struct obj object_cas_obj_main1f_neon_main1f_neon[];
 static void End(struct task *tp);
 static void Exec(struct task *tp);
@@ -24,7 +23,7 @@ static void Disp(struct task *tp)
 	{
 		if (var1->smode != 0)
 		{
-			ObjCasino_SetTexUvInfo((struct TEXUVINFO *)((char *)&DAT_0480b368[0].angx + var1->smode * 0x3c), 3);
+			ObjCasino_SetTexUvInfo(&texuvinfo[(var1->smode - 1) * 3], 3);
 		}
 		SetObjectTexture2(0xc);
 		njPushMatrix(0);

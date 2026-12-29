@@ -65780,7 +65780,7 @@
   {
    "address": "0x008769f0",
    "name": "Disp(42)",
-   "accuracy": 1.0,
+   "accuracy": 0.9818181818181818,
    "effective": false,
    "stub": false,
    "library": false
@@ -103605,13 +103605,6 @@
    "library": false
   },
   {
-   "address": "0x0480b368",
-   "name": "DAT_0480b368",
-   "size": 96,
-   "match": false,
-   "library": false
-  },
-  {
    "address": "0x0480b3c8",
    "name": "texuvinfo",
    "size": 180,
@@ -105952,5 +105945,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "fb0b4f25a7ee367d79d5f25eda43d2c81aec02ef852e475b3cb863c10fb98677"
+ "inputs_sha256": "2aab350a5147f2939242bdf6a70a3bd050eacf5df5d85d5de2a0aadd1f69089f"
 }
