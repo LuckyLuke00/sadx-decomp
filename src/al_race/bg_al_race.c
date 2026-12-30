@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct obj DAT_022b1df4;
-extern struct NJS_TEXLIST DAT_05eda240;
+extern struct obj object_cr4_fr_haikei_fr_haikei[];
+extern struct NJS_TEXLIST texlist_bg_al_race02;
 static void initBg(struct task *task_p, const void *param_p);
 static void execBg(struct task *task_p);
 static void dispBg(struct task *task_p);
@@ -50,11 +50,11 @@ static void execBg(struct task *task_p)
 		}
 		if (local_10->texList_p == 0)
 		{
-			local_14t = &DAT_05eda240;
+			local_14t = &texlist_bg_al_race02;
 			local_10->texList_p = local_14t;
 			texLoadTexturePvmFile("BG_AL_RACE02", local_14t);
 		}
-		local_10->obj_p = &DAT_022b1df4;
+		local_10->obj_p = object_cr4_fr_haikei_fr_haikei;
 		local_10->mode = 1;
 	case 1:
 		if (local_9 != local_10->act)

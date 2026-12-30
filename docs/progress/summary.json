@@ -91958,7 +91958,7 @@
   },
   {
    "address": "0x00990df4",
-   "name": "DAT_00990df4",
+   "name": "StageNoTblPtrs",
    "size": 56,
    "match": false,
    "library": false
@@ -92021,8 +92021,8 @@
   },
   {
    "address": "0x009921b4",
-   "name": "DAT_009921b4",
-   "size": 7,
+   "name": "SvPlayerNoTbl",
+   "size": 6,
    "match": false,
    "library": false
   },
@@ -95836,7 +95836,7 @@
   },
   {
    "address": "0x022b1df4",
-   "name": "DAT_022b1df4",
+   "name": "object_cr4_fr_haikei_fr_haikei",
    "size": 52,
    "match": false,
    "library": false
@@ -97061,7 +97061,7 @@
   },
   {
    "address": "0x02601108",
-   "name": "DAT_02601108",
+   "name": "SDStageTable",
    "size": 48,
    "match": false,
    "library": false
@@ -107849,5 +107849,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "5f86a9aa92a8d996b7d998aefefde30da17a3295b14ab94ac721a4725a9e6adc"
+ "inputs_sha256": "302e68c45718c45272210f5a87da37ba3a88f13a7145de2e3cd45e70c05040e7"
 }

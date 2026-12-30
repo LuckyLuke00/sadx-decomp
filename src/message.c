@@ -272,7 +272,7 @@ void MSG_ReleaseTexture2()
 			}
 			__except (1)
 			{
-				MAYBE_ASSERT();
+				UNKNOWN_NO_CODE();
 			}
 		}
 	}

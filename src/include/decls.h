@@ -43,17 +43,14 @@ struct SystemTime_t
 }
 #include "types.h"
 
-// PLACEHOLDER: MAYBE_ASSERT: likely an assert, since the file includes the porting SDK's assert header; it makes no code but still counts toward the compiler's inline budget, and debug prints stay real calls.
-#define MAYBE_ASSERT() ((void)0)
-
-// PLACEHOLDER: UNKNOWN_NO_CODE: the original tests a condition here and then runs no code, so its body is unknown.
+// PLACEHOLDER: UNKNOWN_NO_CODE: the original has a statement or an empty body here that makes no code, so its text is unknown.
 #define UNKNOWN_NO_CODE()
 
 // PLACEHOLDER: UNKNOWN_CONDITION: the original tests a condition here that makes no code and takes one register, so its text is unknown and a constant stands in for it.
 #define UNKNOWN_CONDITION 0
 
-// PLACEHOLDER: UNKNOWN_MACRO: likely a macro, since the code is a do-while (0) block that fills an NJS_ARGB and passes it to ___njSetConstantMaterial.
-#define UNKNOWN_MACRO(param_1, param_2, param_3, param_4) \
+// PLACEHOLDER: UNKNOWN_CONSTANT_MATERIAL_MACRO: likely a macro, since the code is a do-while (0) block that fills an NJS_ARGB and passes it to ___njSetConstantMaterial.
+#define UNKNOWN_CONSTANT_MATERIAL_MACRO(param_1, param_2, param_3, param_4) \
 	do \
 	{ \
 		NJS_ARGB local_30; \
@@ -82,8 +79,8 @@ struct SystemTime_t
 		} \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_FLAG_MACRO: likely a macro, since the code tests a constant and keeps the unused value of both assignments, as a ?: does.
-#define UNKNOWN_FLAG_MACRO(param_1) ((param_1) ? (gFogEmu.u8Emulation |= 2) : (gFogEmu.u8Emulation &= 0xfd))
+// PLACEHOLDER: UNKNOWN_FOG_FLAG_MACRO: likely a macro, since the code tests a constant and keeps the unused value of both assignments, as a ?: does.
+#define UNKNOWN_FOG_FLAG_MACRO(param_1) ((param_1) ? (gFogEmu.u8Emulation |= 2) : (gFogEmu.u8Emulation &= 0xfd))
 
 // PLACEHOLDER: UNKNOWN_ONESHOT_MACRO: likely a macro, since the code is a do-while (0) block that plays a sound when the player number is 6.
 #define UNKNOWN_ONESHOT_MACRO(param_1) \
@@ -100,12 +97,6 @@ struct SystemTime_t
 
 // PLACEHOLDER: UNKNOWN_ROTATE_Y_MACRO: likely a macro, since the code tests the angle against 0 before it calls njRotateY, also when the angle is a constant.
 #define UNKNOWN_ROTATE_Y_MACRO(param_1, param_2) if ((param_2) != 0) njRotateY((param_1), (unsigned short)(param_2))
-
-// PLACEHOLDER: UNKNOWN_COPY_MACRO: likely a macro, since the code tests two constants to choose between copies that count in units of 4, 2 or 1 bytes, and keeps the unused result as a ?: does.
-#define UNKNOWN_COPY_MACRO(param_1, param_2, param_3, param_4) \
-	(sizeof(param_3) % 4 == 0 ? memcpy((param_1), (param_2), (param_4) * (sizeof(param_3) / 4) << 2) : \
-	sizeof(param_3) % 2 == 0 ? memcpy((param_1), (param_2), (param_4) * (sizeof(param_3) / 2) << 1) : \
-	memcpy((param_1), (param_2), (param_4) * sizeof(param_3)))
 
 // PLACEHOLDER: UNKNOWN_ABS_MACRO: likely a macro, since the code computes its argument again in both branches of a test against 0.
 #define UNKNOWN_ABS_MACRO(param_1) ((param_1) > 0 ? (param_1) : -(param_1))

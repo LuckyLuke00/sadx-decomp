@@ -290,7 +290,7 @@ void printPause(float ofsy)
 	local_18.z = 11.0f;
 	local_20.x = 1.0f;
 	local_20.y = 1.0f;
-	UNKNOWN_MACRO(1.0f, 1.0f, 1.0f, 1.0f);
+	UNKNOWN_CONSTANT_MATERIAL_MACRO(1.0f, 1.0f, 1.0f, 1.0f);
 	local_18.y += ofsy;
 	if (ulGlobalMode == 10)
 	{

@@ -2,19 +2,9 @@
 struct SAVE_DATA *GetSDp();
 extern unsigned char DAT_05cd14ed;
 extern struct SAVE_DATA SaveData[3];
-extern const unsigned char DAT_009921b4[7];
-
-struct FUN_005a45d0_0
-{
-	unsigned short *field_0x0;
-	unsigned short field_0x4;
-};
-
-// GLOBAL: SADX 0x00990df4
-struct AvaStgActPrmT DAT_00990df4[7];
-
-// GLOBAL: SADX 0x02601108
-struct FUN_005a45d0_0 DAT_02601108[6];
+extern struct AvaStgActPrmT StageNoTblPtrs[7];
+extern const unsigned char SvPlayerNoTbl[6];
+extern struct SD_STAGE_TABLE SDStageTable[6];
 
 // FUNCTION: SADX 0x005a4170
 struct SAVE_DATA *GetSDp()
@@ -250,10 +240,10 @@ unsigned char serch_stg_from_stgactprm(unsigned char stg, enum AvaCharEnum chnum
 	{
 		chnum = AVA_E_102;
 	}
-	local_5 = DAT_009921b4[chnum];
-	for (local_6j = 0; local_6j < DAT_02601108[local_5].field_0x4; local_6j++)
+	local_5 = SvPlayerNoTbl[chnum];
+	for (local_6j = 0; local_6j < SDStageTable[local_5].num; local_6j++)
 	{
-		if ((unsigned char)(DAT_02601108[local_5].field_0x0[local_6j] >> 8) == stg)
+		if ((unsigned char)(SDStageTable[local_5].sd_stage_tbl[local_6j] >> 8) == stg)
 		{
 			break;
 		}
@@ -268,15 +258,15 @@ int FUN_005a4640(int param_1)
 	switch (param_1)
 	{
 	case 4:
-		local_8 += DAT_00990df4[5].Num;
+		local_8 += StageNoTblPtrs[5].Num;
 	case 5:
-		local_8 += DAT_00990df4[3].Num;
+		local_8 += StageNoTblPtrs[3].Num;
 	case 3:
-		local_8 += DAT_00990df4[2].Num;
+		local_8 += StageNoTblPtrs[2].Num;
 	case 2:
-		local_8 += DAT_00990df4[1].Num;
+		local_8 += StageNoTblPtrs[1].Num;
 	case 1:
-		local_8 += DAT_00990df4[0].Num;
+		local_8 += StageNoTblPtrs[0].Num;
 	}
 	return local_8;
 }
@@ -403,7 +393,7 @@ void AvaGetMiniGameCartTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsi
 	}
 	else
 	{
-		local_9 = DAT_009921b4[chnum];
+		local_9 = SvPlayerNoTbl[chnum];
 		*ctp = local_8g->miniCart[local_9].time[rank];
 	}
 }
@@ -420,7 +410,7 @@ void AvaGetMiniGameBossTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsi
 	}
 	else
 	{
-		local_9 = DAT_009921b4[chnum];
+		local_9 = SvPlayerNoTbl[chnum];
 		*ctp = local_8g->bossGame[local_9].time[rank];
 	}
 }

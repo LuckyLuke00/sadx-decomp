@@ -225,8 +225,6 @@ struct FUN_0040edc0_2;
 struct FUN_00420960_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;
-struct FUN_005a45d0_0;
-struct FUN_005a5490_0;
 struct FUN_0091e260_0;
 struct FUN_0091f110_0;
 struct FUN_0091fda0_0;
@@ -372,6 +370,7 @@ struct PL_ACTION;
 struct PL_FACE;
 struct PL_JOIN_VERTEX;
 struct PL_LANDPOSI;
+struct PLAYER_CONTINUE_DATA;
 struct player_parameter;
 struct playerwk;
 struct POS_XZ;
@@ -393,6 +392,7 @@ struct SAVE_DATA;
 struct SAVE_DATA_CRC;
 struct SC_BOSS_TRIAL;
 struct SCache;
+struct SD_STAGE_TABLE;
 struct sDemoChk;
 struct sDemoData;
 struct SEQ_CLEAR_EQUIV;
@@ -4184,6 +4184,14 @@ static_assert(offsetof(SAlgKinderOrthoQuad, u0) == 0x8, "SAlgKinderOrthoQuad::u0
 static_assert(offsetof(SAlgKinderOrthoQuad, u1) == 0xa, "SAlgKinderOrthoQuad::u1");
 static_assert(offsetof(SAlgKinderOrthoQuad, v0) == 0xc, "SAlgKinderOrthoQuad::v0");
 static_assert(offsetof(SAlgKinderOrthoQuad, v1) == 0xe, "SAlgKinderOrthoQuad::v1");
+
+struct SD_STAGE_TABLE {
+    unsigned short *sd_stage_tbl;
+    unsigned short num;
+};
+static_assert(sizeof(SD_STAGE_TABLE) == 0x8, "sizeof SD_STAGE_TABLE");
+static_assert(offsetof(SD_STAGE_TABLE, sd_stage_tbl) == 0x0, "SD_STAGE_TABLE::sd_stage_tbl");
+static_assert(offsetof(SD_STAGE_TABLE, num) == 0x4, "SD_STAGE_TABLE::num");
 
 struct SEQ_CLEAR_EQUIV {
     short stageno;
@@ -8251,3 +8259,21 @@ static_assert(sizeof(erctrlstr) == 0x1c, "sizeof erctrlstr");
 static_assert(offsetof(erctrlstr, command) == 0x0, "erctrlstr::command");
 static_assert(offsetof(erctrlstr, pos0) == 0x4, "erctrlstr::pos0");
 static_assert(offsetof(erctrlstr, pos1) == 0x10, "erctrlstr::pos1");
+
+struct PLAYER_CONTINUE_DATA {
+    unsigned short stage_number;
+    unsigned char minutes;
+    unsigned char second;
+    unsigned char frame;
+    long continue_flag;
+    struct NJS_POINT3 pos;
+    struct Angle3 ang;
+};
+static_assert(sizeof(PLAYER_CONTINUE_DATA) == 0x24, "sizeof PLAYER_CONTINUE_DATA");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, stage_number) == 0x0, "PLAYER_CONTINUE_DATA::stage_number");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, minutes) == 0x2, "PLAYER_CONTINUE_DATA::minutes");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, second) == 0x3, "PLAYER_CONTINUE_DATA::second");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, frame) == 0x4, "PLAYER_CONTINUE_DATA::frame");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, continue_flag) == 0x8, "PLAYER_CONTINUE_DATA::continue_flag");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, pos) == 0xc, "PLAYER_CONTINUE_DATA::pos");
+static_assert(offsetof(PLAYER_CONTINUE_DATA, ang) == 0x18, "PLAYER_CONTINUE_DATA::ang");

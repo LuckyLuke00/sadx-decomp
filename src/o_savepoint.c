@@ -3,30 +3,20 @@ extern struct CUSTOM_OBJ *DAT_05a8de70;
 extern struct CUSTOM_OBJ *DAT_05a8e650;
 extern struct CUSTOM_OBJ ball_model[];
 extern void *DAT_05a8f6b4;
-struct FUN_005a5490_0
-{
-	unsigned short field_0x0;
-	unsigned char field_0x2;
-	unsigned char field_0x3;
-	unsigned char field_0x4;
-	int field_0x8;
-	struct NJS_POINT3 field_0xc;
-	struct Angle3 field_0x18;
-};
 extern void FUN_005d96c0(void *param_1, int param_2, int param_3);
 extern struct OBJECT_SAVEPOINT_DATA *savepoint_data;
 void InitContinueData();
 
 // GLOBAL: SADX 0x05eda24c
-struct FUN_005a5490_0 DAT_05eda24c;
+struct PLAYER_CONTINUE_DATA continue_data;
 
 // FUNCTION: SADX 0x005a5490
 void InitContinueData()
 {
 	unsigned char *local_8g;
 	int local_cg;
-	local_8g = (unsigned char *)&DAT_05eda24c;
-	for (local_cg = sizeof(DAT_05eda24c); local_cg != 0; local_cg--)
+	local_8g = (unsigned char *)&continue_data;
+	for (local_cg = sizeof(continue_data); local_cg != 0; local_cg--)
 	{
 		*local_8g++ = 0;
 	}
@@ -35,19 +25,19 @@ void InitContinueData()
 // FUNCTION: SADX 0x005a54d0
 long CheckContinueData()
 {
-	if ((ssStageNumber << 8 | ssActNumber) != DAT_05eda24c.field_0x0)
+	if ((ssStageNumber << 8 | ssActNumber) != continue_data.stage_number)
 	{
 		InitContinueData();
 	}
-	return DAT_05eda24c.field_0x8;
+	return continue_data.continue_flag;
 }
 
 // FUNCTION: SADX 0x005a5500
 void RestoreContinueData(struct NJS_POINT3 *pos, struct Angle3 *ang)
 {
-	*pos = DAT_05eda24c.field_0xc;
-	*ang = DAT_05eda24c.field_0x18;
-	SetTimeFrame(DAT_05eda24c.field_0x2, DAT_05eda24c.field_0x3, DAT_05eda24c.field_0x4);
+	*pos = continue_data.pos;
+	*ang = continue_data.ang;
+	SetTimeFrame(continue_data.minutes, continue_data.second, continue_data.frame);
 	AddNumRing(-GetNumRing());
 	GetInvincibleBodyForAMomentP(0);
 	if (ssStageNumber == 3 && ssActNumber == 2 && usPlayer == 5)
@@ -63,11 +53,11 @@ void RestoreContinueData(struct NJS_POINT3 *pos, struct Angle3 *ang)
 // FUNCTION: SADX 0x005a55e0
 void updateContinueData(struct NJS_POINT3 *pos, struct Angle3 *ang)
 {
-	GetTimeFrame(&DAT_05eda24c.field_0x2, &DAT_05eda24c.field_0x3, &DAT_05eda24c.field_0x4);
-	DAT_05eda24c.field_0xc = *pos;
-	DAT_05eda24c.field_0x18 = *ang;
-	DAT_05eda24c.field_0x8 = 1;
-	DAT_05eda24c.field_0x0 = ssStageNumber << 8 | ssActNumber;
+	GetTimeFrame(&continue_data.minutes, &continue_data.second, &continue_data.frame);
+	continue_data.pos = *pos;
+	continue_data.ang = *ang;
+	continue_data.continue_flag = 1;
+	continue_data.stage_number = ssStageNumber << 8 | ssActNumber;
 }
 
 // FUNCTION: SADX 0x005a58c0
@@ -163,7 +153,7 @@ void savepointPrintLaptime(struct task *tp, struct taskwk *twp)
 	case 11:
 		break;
 	default:
-		FUN_005d96c0(&custom, DAT_05eda24c.field_0x2, DAT_05eda24c.field_0x3);
+		FUN_005d96c0(&custom, continue_data.minutes, continue_data.second);
 		break;
 	}
 }

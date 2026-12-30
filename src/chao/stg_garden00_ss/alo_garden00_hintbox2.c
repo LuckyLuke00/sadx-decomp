@@ -48,8 +48,8 @@ static struct NJS_MODEL *FUN_00477c60()
 	var3 = (struct NJS_MATERIAL *)MAlloc(var1->nbMat * sizeof(struct NJS_MATERIAL));
 	if (var2 != NULL && var3 != NULL)
 	{
-		UNKNOWN_COPY_MACRO(var2, var1, struct NJS_MODEL, 1);
-		UNKNOWN_COPY_MACRO(var3, var1->mats, struct NJS_MATERIAL, var1->nbMat);
+		memcpy(var2, var1, sizeof(struct NJS_MODEL));
+		memcpy(var3, var1->mats, var1->nbMat * sizeof(struct NJS_MATERIAL));
 		var2->mats = var3;
 		var3[10].diffuse.color = 0xff;
 	}

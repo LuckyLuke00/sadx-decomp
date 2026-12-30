@@ -104,6 +104,9 @@ struct DialogPrmType DAT_0098fa78;
 // GLOBAL: SADX 0x0098fcf0
 struct u4s DAT_0098fcf0[1];
 
+// GLOBAL: SADX 0x00990df4
+struct AvaStgActPrmT StageNoTblPtrs[7];
+
 // GLOBAL: SADX 0x00990ebc
 const unsigned short PlayerNoTbl[7] = {};
 
@@ -129,7 +132,7 @@ const int AdvaSerifuTbl[9][9] = {};
 struct DialogPrmType DAT_009919e0[31];
 
 // GLOBAL: SADX 0x009921b4
-const unsigned char DAT_009921b4[7] = {};
+const unsigned char SvPlayerNoTbl[6] = {};
 
 // GLOBAL: SADX 0x009921c0
 struct u4s DAT_009921c0[1];
@@ -798,7 +801,7 @@ struct NJS_POINT3 unitVecCracker;
 struct NJS_POINT3 startPosCracker;
 
 // GLOBAL: SADX 0x022b1df4
-struct obj DAT_022b1df4;
+struct obj object_cr4_fr_haikei_fr_haikei[1];
 
 // GLOBAL: SADX 0x022deac0
 struct obj object_cr4_nc_crk_nc_crk[1];
@@ -1294,6 +1297,9 @@ struct obj object_al_barria_barria[1];
 
 // GLOBAL: SADX 0x0260109c
 unsigned char gu8Vibration;
+
+// GLOBAL: SADX 0x02601108
+struct SD_STAGE_TABLE SDStageTable[6];
 
 // GLOBAL: SADX 0x02601138
 long bWake;
@@ -7441,7 +7447,7 @@ struct thread baseThread;
 struct thread *g_ThreadQueue[16];
 
 // GLOBAL: SADX 0x05eda240
-struct NJS_TEXLIST DAT_05eda240;
+struct NJS_TEXLIST texlist_bg_al_race02;
 
 // GLOBAL: SADX 0x05eda248
 struct OBJECT_SAVEPOINT_DATA *savepoint_data;

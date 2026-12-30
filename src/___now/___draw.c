@@ -441,10 +441,10 @@ void ___dsDrawModel(NJS_MODEL *model)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawModel(model, 1);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;
@@ -468,10 +468,10 @@ void ___dsDrawObject(struct obj *obj)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawObject(obj, 1);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;
@@ -722,10 +722,10 @@ void ds_DrawModelClip(NJS_MODEL *mdl, float clipScl)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawModelClip(mdl, 1, clipScl);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;
@@ -755,10 +755,10 @@ void ds_DrawObjectClip(struct obj *obj, float clipScl)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawObjectClip(obj, 1, clipScl);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;
@@ -874,10 +874,10 @@ void dsDrawSprite2D(NJS_SPRITE *sp, int n, float pri, unsigned long atr)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawSprite2D(sp, n, pri, atr, 1);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;
@@ -893,10 +893,10 @@ void dsDrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr)
 {
 	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
 	{
-		UNKNOWN_FLAG_MACRO(0);
+		UNKNOWN_FOG_FLAG_MACRO(0);
 		late_z_ofs___ = -47952.0f;
 		late_DrawSprite3D(sp, n, atr, 1);
-		UNKNOWN_FLAG_MACRO(1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
 	}
 	if (loop_count != 0)
 		return;

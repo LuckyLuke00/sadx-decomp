@@ -28,8 +28,8 @@ extern struct AlrReal *AlrReal_Ptr;
 void FUN_00488c50(struct AlrMemory *param_1);
 void FUN_004897f0(struct AlrRoot *param_1, struct pathtag **param_2, int param_3, float param_4);
 
-// PLACEHOLDER: UNKNOWN_MODE_MACRO: likely a macro, since the code is a do-while (0) block that sets the race mode and clears its timer.
-#define UNKNOWN_MODE_MACRO(param_1, param_2) \
+// PLACEHOLDER: UNKNOWN_ALR_MODE_TIMER_MACRO: likely a macro, since the code is a do-while (0) block that sets the race mode and clears its timer.
+#define UNKNOWN_ALR_MODE_TIMER_MACRO(param_1, param_2) \
 	do \
 	{ \
 		(param_1)->mode = (param_2); \
@@ -43,22 +43,22 @@ void FUN_004897f0(struct AlrRoot *param_1, struct pathtag **param_2, int param_3
 		(param_1)->mode = (param_2); \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_RANK_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
-#define UNKNOWN_RANK_MACRO(param_1, param_2) \
+// PLACEHOLDER: UNKNOWN_ALR_RANK_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
+#define UNKNOWN_ALR_RANK_MACRO(param_1, param_2) \
 	do \
 	{ \
 		(param_1)->rank = (param_2); \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_FLAG_ON_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
-#define UNKNOWN_FLAG_ON_MACRO(param_1, param_2) \
+// PLACEHOLDER: UNKNOWN_ALR_FLAG_ON_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
+#define UNKNOWN_ALR_FLAG_ON_MACRO(param_1, param_2) \
 	do \
 	{ \
 		(param_1)->flag |= (param_2); \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_FLAG_OFF_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
-#define UNKNOWN_FLAG_OFF_MACRO(param_1, param_2) \
+// PLACEHOLDER: UNKNOWN_ALR_FLAG_OFF_MACRO: likely a macro, since the code is a do-while (0) block around this one assignment.
+#define UNKNOWN_ALR_FLAG_OFF_MACRO(param_1, param_2) \
 	do \
 	{ \
 		(param_1)->flag &= ~(param_2); \
@@ -242,10 +242,10 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 		{
 			UNKNOWN_ALR_MODE_MACRO(&___this->alr[local_8], 2);
 		}
-		UNKNOWN_MODE_MACRO(___this, 2);
+		UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 2);
 		break;
 	case 1:
-		UNKNOWN_MODE_MACRO(___this, 2);
+		UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 2);
 		break;
 	case 2:
 		if (___this->stimer % 0x30 == 0x2f)
@@ -266,7 +266,7 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 			dsPlay_oneshot(0x562, 0, 0, 0);
 			SetCommandToDialog(0, 9);
 			___this->flag |= 0x800;
-			UNKNOWN_MODE_MACRO(___this, 3);
+			UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 3);
 		}
 		break;
 	case 3:
@@ -305,7 +305,7 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 		___this->stage_exe(___this);
 		if (___this->stimer > 36000)
 		{
-			UNKNOWN_MODE_MACRO(___this, 4);
+			UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 4);
 		}
 		AlrReal_calcAverage(___this);
 		AlrReal_setRanking(___this);
@@ -317,7 +317,7 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 			}
 			if (ssEditorStatus == 0 && (per[0]->on & 0x200))
 			{
-				UNKNOWN_FLAG_ON_MACRO(&___this->alr[___this->look], 0x4000);
+				UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[___this->look], 0x4000);
 			}
 		}
 		break;
@@ -333,7 +333,7 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 		}
 		if (___this->stimer > 168.0)
 		{
-			UNKNOWN_MODE_MACRO(___this, 5);
+			UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 5);
 			for (local_8 = 0; local_8 < 8; local_8++)
 			{
 				Alr_DisconnectObj(&___this->alr[local_8]);
@@ -394,7 +394,7 @@ static void AlrReal_controlMode(struct AlrReal *___this)
 		{
 			if (___this->alr[___this->scnt].flag & 0x80)
 			{
-				UNKNOWN_FLAG_OFF_MACRO(&___this->alr[___this->scnt], 0x80);
+				UNKNOWN_ALR_FLAG_OFF_MACRO(&___this->alr[___this->scnt], 0x80);
 				entry = &___this->entry[___this->scnt];
 				awp = Alr_GetAwp(&___this->alr[___this->scnt]);
 				if (entry->garden == 3 && awp)
@@ -515,7 +515,7 @@ void AlrReal_changeAct_for_Entrance(struct AlrReal *___this)
 		UNKNOWN_ALR_MODE_MACRO(&___this->alr[current], 0xe);
 	}
 	AlrObjFreeManageTask();
-	UNKNOWN_MODE_MACRO(___this, 0);
+	UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 0);
 }
 
 // FUNCTION: SADX 0x00483240
@@ -571,7 +571,7 @@ static int AlrReal_createChaoALR(struct AlrReal *___this)
 		twp->value.ptr = Alr_SetId(&___this->alr[current], current);
 		if (max_racer_id >= 0)
 		{
-			UNKNOWN_FLAG_ON_MACRO(&___this->alr[max_racer_id], 0x100);
+			UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[max_racer_id], 0x100);
 		}
 	}
 	return 1;
@@ -596,7 +596,7 @@ static void AlrReal_setRanking(struct AlrReal *___this)
 		int local_c;
 
 		local_c = AlrRank_GetId(&___this->alrrank, local_8);
-		UNKNOWN_RANK_MACRO(&___this->alr[local_c], local_8);
+		UNKNOWN_ALR_RANK_MACRO(&___this->alr[local_c], local_8);
 	}
 }
 
@@ -651,7 +651,7 @@ static void AlrReal_checkGoal(struct AlrReal *___this)
 				{
 					if (AL_GetRaceNum() != 2)
 					{
-						UNKNOWN_MODE_MACRO(___this, 4);
+						UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 4);
 					}
 					if (alr->rank == 0)
 					{
@@ -741,7 +741,7 @@ static void AlrReal_checkGoal(struct AlrReal *___this)
 	}
 	if (local_10 == 8)
 	{
-		UNKNOWN_MODE_MACRO(___this, 4);
+		UNKNOWN_ALR_MODE_TIMER_MACRO(___this, 4);
 	}
 }
 
@@ -827,7 +827,7 @@ static void AlrReal_controlCamera(struct AlrReal *___this)
 	case 3:
 		if (___this->camera_timer < 45.0)
 		{
-			UNKNOWN_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
+			UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
 		}
 		break;
 	case 4:
@@ -879,7 +879,7 @@ static void AlrReal_controlCamera(struct AlrReal *___this)
 		}
 		if (___this->camera_timer < 108.0 && ___this->camera_timer > 30.0)
 		{
-			UNKNOWN_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
+			UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
 		}
 		break;
 	case 6:
@@ -892,13 +892,13 @@ static void AlrReal_controlCamera(struct AlrReal *___this)
 	case 8:
 		if (___this->camera_timer < 45.0)
 		{
-			UNKNOWN_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
+			UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[___this->look], 0x2000);
 		}
 		break;
 	case 10:
 		if (___this->camera_timer < 180.0)
 		{
-			UNKNOWN_FLAG_ON_MACRO(&___this->alr[___this->alrrank.rank[0]], 0x2000);
+			UNKNOWN_ALR_FLAG_ON_MACRO(&___this->alr[___this->alrrank.rank[0]], 0x2000);
 		}
 		___this->look = AlrRank_GetId(&___this->alrrank, 0);
 		break;
