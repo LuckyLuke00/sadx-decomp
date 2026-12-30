@@ -3,31 +3,71 @@ extern struct CUSTOM_OBJ *DAT_05a8de70;
 extern struct CUSTOM_OBJ *DAT_05a8e650;
 extern struct CUSTOM_OBJ ball_model[];
 extern void *DAT_05a8f6b4;
-extern unsigned char DAT_05eda24e;
-extern unsigned char DAT_05eda24f;
+struct FUN_005a5490_0
+{
+	unsigned short field_0x0;
+	unsigned char field_0x2;
+	unsigned char field_0x3;
+	unsigned char field_0x4;
+	int field_0x8;
+	struct NJS_POINT3 field_0xc;
+	struct Angle3 field_0x18;
+};
 extern void FUN_005d96c0(void *param_1, int param_2, int param_3);
 extern struct OBJECT_SAVEPOINT_DATA *savepoint_data;
 void InitContinueData();
 
-// STUB: SADX 0x005a5490
+// GLOBAL: SADX 0x05eda24c
+struct FUN_005a5490_0 DAT_05eda24c;
+
+// FUNCTION: SADX 0x005a5490
 void InitContinueData()
 {
+	unsigned char *local_8g;
+	int local_cg;
+	local_8g = (unsigned char *)&DAT_05eda24c;
+	for (local_cg = sizeof(DAT_05eda24c); local_cg != 0; local_cg--)
+	{
+		*local_8g++ = 0;
+	}
 }
 
-// STUB: SADX 0x005a54d0
+// FUNCTION: SADX 0x005a54d0
 long CheckContinueData()
 {
-	return (long)0;
+	if ((ssStageNumber << 8 | ssActNumber) != DAT_05eda24c.field_0x0)
+	{
+		InitContinueData();
+	}
+	return DAT_05eda24c.field_0x8;
 }
 
-// STUB: SADX 0x005a5500
+// FUNCTION: SADX 0x005a5500
 void RestoreContinueData(struct NJS_POINT3 *pos, struct Angle3 *ang)
 {
+	*pos = DAT_05eda24c.field_0xc;
+	*ang = DAT_05eda24c.field_0x18;
+	SetTimeFrame(DAT_05eda24c.field_0x2, DAT_05eda24c.field_0x3, DAT_05eda24c.field_0x4);
+	AddNumRing(-GetNumRing());
+	GetInvincibleBodyForAMomentP(0);
+	if (ssStageNumber == 3 && ssActNumber == 2 && usPlayer == 5)
+	{
+		pos->x = 751.0f;
+		pos->z = -568.0f;
+		ang->z = 0;
+		ang->x = 0;
+		ang->y = 0x88b8;
+	}
 }
 
-// STUB: SADX 0x005a55e0
+// FUNCTION: SADX 0x005a55e0
 void updateContinueData(struct NJS_POINT3 *pos, struct Angle3 *ang)
 {
+	GetTimeFrame(&DAT_05eda24c.field_0x2, &DAT_05eda24c.field_0x3, &DAT_05eda24c.field_0x4);
+	DAT_05eda24c.field_0xc = *pos;
+	DAT_05eda24c.field_0x18 = *ang;
+	DAT_05eda24c.field_0x8 = 1;
+	DAT_05eda24c.field_0x0 = ssStageNumber << 8 | ssActNumber;
 }
 
 // FUNCTION: SADX 0x005a58c0
@@ -123,7 +163,7 @@ void savepointPrintLaptime(struct task *tp, struct taskwk *twp)
 	case 11:
 		break;
 	default:
-		FUN_005d96c0(&custom, DAT_05eda24e, DAT_05eda24f);
+		FUN_005d96c0(&custom, DAT_05eda24c.field_0x2, DAT_05eda24c.field_0x3);
 		break;
 	}
 }

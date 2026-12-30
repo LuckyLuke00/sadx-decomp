@@ -33932,9 +33932,9 @@
   {
    "address": "0x005a41f0",
    "name": "AvaGetVoiceSettei",
-   "accuracy": 0.3125,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -33948,9 +33948,9 @@
   {
    "address": "0x005a42a0",
    "name": "AvaGetTextSettei",
-   "accuracy": 0.27586206896551724,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -33964,25 +33964,25 @@
   {
    "address": "0x005a4350",
    "name": "AvaGetLastPlayerForSerifu",
-   "accuracy": 0.16,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a4400",
    "name": "AvaGetlastPlayer",
-   "accuracy": 0.18604651162790697,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a4490",
    "name": "AvaGetStartChiten",
-   "accuracy": 0.2222222222222222,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34012,17 +34012,17 @@
   {
    "address": "0x005a45d0",
    "name": "serch_stg_from_stgactprm",
-   "accuracy": 0.20512820512820512,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a4640",
    "name": "FUN_005a4640",
-   "accuracy": 0.18604651162790697,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34036,9 +34036,9 @@
   {
    "address": "0x005a4720",
    "name": "AvaGetTrialBestClearTime",
-   "accuracy": 0.16666666666666666,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34060,17 +34060,17 @@
   {
    "address": "0x005a4900",
    "name": "AvaGetMiniGameCartTime",
-   "accuracy": 0.20512820512820512,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a4970",
    "name": "AvaGetMiniGameBossTime",
-   "accuracy": 0.20512820512820512,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34100,9 +34100,9 @@
   {
    "address": "0x005a4c50",
    "name": "FUN_005a4c50",
-   "accuracy": 0.42105263157894735,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34164,9 +34164,9 @@
   {
    "address": "0x005a4e10",
    "name": "FUN_005a4e10",
-   "accuracy": 0.10666666666666667,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34196,9 +34196,9 @@
   {
    "address": "0x005a4fa0",
    "name": "TH_Create",
-   "accuracy": 0.42105263157894735,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34212,9 +34212,9 @@
   {
    "address": "0x005a4fe0",
    "name": "FUN_005a4fe0",
-   "accuracy": 0.1951219512195122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34228,9 +34228,9 @@
   {
    "address": "0x005a50c0",
    "name": "TH_CreateChild",
-   "accuracy": 0.14545454545454545,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34276,25 +34276,25 @@
   {
    "address": "0x005a51f0",
    "name": "initBg(1)",
-   "accuracy": 0.21621621621621623,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a5260",
    "name": "execBg(1)",
-   "accuracy": 0.09523809523809523,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a5360",
    "name": "dispBg(1)",
-   "accuracy": 0.1038961038961039,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -34308,33 +34308,33 @@
   {
    "address": "0x005a5490",
    "name": "InitContinueData",
-   "accuracy": 0.3333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a54d0",
    "name": "CheckContinueData",
-   "accuracy": 0.4444444444444444,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a5500",
    "name": "RestoreContinueData",
-   "accuracy": 0.13333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005a55e0",
    "name": "updateContinueData",
-   "accuracy": 0.24242424242424243,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -91957,6 +91957,13 @@
    "library": false
   },
   {
+   "address": "0x00990df4",
+   "name": "DAT_00990df4",
+   "size": 56,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x00990ebc",
    "name": "PlayerNoTbl",
    "size": 14,
@@ -92009,6 +92016,13 @@
    "address": "0x009919e0",
    "name": "DAT_009919e0",
    "size": 1860,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x009921b4",
+   "name": "DAT_009921b4",
+   "size": 7,
    "match": false,
    "library": false
   },
@@ -95821,6 +95835,13 @@
    "library": false
   },
   {
+   "address": "0x022b1df4",
+   "name": "DAT_022b1df4",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x022deac0",
    "name": "object_cr4_nc_crk_nc_crk",
    "size": 52,
@@ -97035,6 +97056,13 @@
    "address": "0x0260109c",
    "name": "gu8Vibration",
    "size": 1,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02601108",
+   "name": "DAT_02601108",
+   "size": 48,
    "match": false,
    "library": false
   },
@@ -107821,5 +107849,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "c1dfbeb84dedd7196bdb5b7c77af111e29d02b81a95c1fa3aad10f9b86de18d0"
+ "inputs_sha256": "5f86a9aa92a8d996b7d998aefefde30da17a3295b14ab94ac721a4725a9e6adc"
 }

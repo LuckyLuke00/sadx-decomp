@@ -1,11 +1,11 @@
 #include "decls.h"
-void FUN_005a4e10(void *param_1);
+void FUN_005a4e10(struct thread *param_1);
 extern char threadAlloc[0x200000];
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 struct thread;
 void *FUN_005a4c50(int param_1);
 void TH_SetFunc(struct thread *tp, void (*func)(void *), void *pParam);
-void FUN_005a4fe0(int param_1, int param_2, int param_3, int param_4);
+struct thread *FUN_005a4fe0(struct thread *param_1, void *param_2, void *param_3, int param_4);
 void FUN_005a4d90(void);
 void TH_SetStack(struct thread *param_1, void (*param_2)(void *), void *param_3);
 void FUN_005a4db0(void *param_1);
@@ -26,6 +26,22 @@ void TH_Queue_Init()
 	}
 	g_ThreadQueueHead = 0xf;
 	g_ThreadQueueTail = 0xf;
+}
+
+// FUNCTION: SADX 0x005a4c50
+void *FUN_005a4c50(int param_1)
+{
+	param_1 = param_1;
+	g_ThreadQueueHead = g_ThreadQueueHead + 1;
+	if (g_ThreadQueueHead == 0x10)
+	{
+		g_ThreadQueueHead = 0;
+	}
+	if (UNKNOWN_CONDITION)
+	{
+		UNKNOWN_NO_CODE();
+	}
+	return g_ThreadQueue[g_ThreadQueueHead];
 }
 
 // FUNCTION: SADX 0x005a4c90
@@ -84,7 +100,7 @@ void FUN_005a4db0(void *param_1)
 {
 	void *local_8;
 	local_8 = cThread;
-	FUN_005a4e10(param_1);
+	FUN_005a4e10((struct thread *)param_1);
 	if (local_8 != cThread)
 	{
 		FUN_005a4c90((int)param_1);
@@ -99,6 +115,48 @@ void FUN_005a4db0(void *param_1)
 // STUB: SADX 0x005a4e00
 void FUN_005a4e00()
 {
+}
+
+// FUNCTION: SADX 0x005a4e10
+void FUN_005a4e10(struct thread *param_1)
+{
+	void (*local_8s)();
+	struct thread *local_cj;
+	struct thread *local_10;
+	struct thread *local_14v;
+	while (param_1->child != 0)
+	{
+		FUN_005a4e10(param_1->child);
+		FUN_005a4c90((int)param_1->child);
+	}
+	local_8s = param_1->dest;
+	if (local_8s != 0)
+	{
+		local_cj = cThread;
+		cThread = param_1;
+		param_1->dest = 0;
+		local_8s();
+		cThread = local_cj;
+	}
+	if (cThread == param_1)
+	{
+		NextThread();
+	}
+	if (param_1->parent != 0 && param_1->parent->child == param_1)
+	{
+		if (param_1->next == param_1)
+		{
+			param_1->parent->child = 0;
+		}
+		else
+		{
+			param_1->parent->child = param_1->next;
+		}
+	}
+	local_10 = param_1->prev;
+	local_14v = param_1->next;
+	local_14v->prev = local_10;
+	local_10->next = local_14v;
 }
 
 // FUNCTION: SADX 0x005a4ef0
@@ -134,16 +192,34 @@ void TH_SetStack(struct thread *tp, void (*func)(void *), void *pParam)
 {
 }
 
-// STUB: SADX 0x005a4fa0
+// FUNCTION: SADX 0x005a4fa0
 struct thread *TH_Create(void *func, void *pParam, unsigned int stack_size)
 {
-	return (struct thread *)0;
+	return FUN_005a4fe0(baseThread.prev, func, pParam, stack_size);
 }
 
 // FUNCTION: SADX 0x005a4fc0
-void FUN_005a4fc0(int param_1, int param_2, int param_3, int param_4)
+struct thread *FUN_005a4fc0(struct thread *param_1, void *param_2, void *param_3, int param_4)
 {
-	FUN_005a4fe0(*(int *)(param_1 + 4), param_2, param_3, param_4);
+	return FUN_005a4fe0(param_1->prev, param_2, param_3, param_4);
+}
+
+// FUNCTION: SADX 0x005a4fe0
+struct thread *FUN_005a4fe0(struct thread *param_1, void *param_2, void *param_3, int param_4)
+{
+	struct thread *local_8g;
+	struct thread *local_cg;
+	local_8g = (struct thread *)FUN_005a5040(param_2, param_3, param_4);
+	if (local_8g != 0)
+	{
+		local_8g->parent = param_1->parent;
+		local_cg = param_1->next;
+		param_1->next = local_8g;
+		local_8g->prev = param_1;
+		local_8g->next = local_cg;
+		local_cg->prev = local_8g;
+	}
+	return local_8g;
 }
 
 // FUNCTION: SADX 0x005a5040
@@ -168,10 +244,30 @@ void *FUN_005a5040(void *param_1, void *param_2, int param_3)
 	return local_8;
 }
 
-// STUB: SADX 0x005a50c0
+// FUNCTION: SADX 0x005a50c0
 struct thread *TH_CreateChild(struct thread *parent, void (*func)(void *), void *pParam, unsigned int stack_size)
 {
-	return (struct thread *)0;
+	struct thread *local_8;
+	if (parent == 0)
+	{
+		parent = cThread;
+	}
+	if (parent->child != 0)
+	{
+		return FUN_005a4fc0(parent->child, (void *)func, pParam, stack_size);
+	}
+	else
+	{
+		local_8 = (struct thread *)FUN_005a5040((void *)func, pParam, stack_size);
+		if (local_8 != 0)
+		{
+			parent->child = local_8;
+			local_8->parent = parent;
+			local_8->prev = local_8;
+			local_8->next = local_8;
+		}
+		return local_8;
+	}
 }
 
 // FUNCTION: SADX 0x005a5150

@@ -128,6 +128,9 @@ const int AdvaSerifuTbl[9][9] = {};
 // GLOBAL: SADX 0x009919e0
 struct DialogPrmType DAT_009919e0[31];
 
+// GLOBAL: SADX 0x009921b4
+const unsigned char DAT_009921b4[7] = {};
+
 // GLOBAL: SADX 0x009921c0
 struct u4s DAT_009921c0[1];
 
@@ -793,6 +796,9 @@ struct NJS_POINT3 unitVecCracker;
 
 // GLOBAL: SADX 0x022ae2ac
 struct NJS_POINT3 startPosCracker;
+
+// GLOBAL: SADX 0x022b1df4
+struct obj DAT_022b1df4;
 
 // GLOBAL: SADX 0x022deac0
 struct obj object_cr4_nc_crk_nc_crk[1];
@@ -7434,14 +7440,11 @@ struct thread baseThread;
 // GLOBAL: SADX 0x05eda200
 struct thread *g_ThreadQueue[16];
 
+// GLOBAL: SADX 0x05eda240
+struct NJS_TEXLIST DAT_05eda240;
+
 // GLOBAL: SADX 0x05eda248
 struct OBJECT_SAVEPOINT_DATA *savepoint_data;
-
-// GLOBAL: SADX 0x05eda24e
-unsigned char DAT_05eda24e;
-
-// GLOBAL: SADX 0x05eda24f
-unsigned char DAT_05eda24f;
 
 // GLOBAL: SADX 0x05eda290
 int DAT_05eda290[0x60];
