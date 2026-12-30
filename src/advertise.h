@@ -4,21 +4,9 @@
 #include <stdio.h>
 #include <guiddef.h>
 #include <string>
-#pragma push_macro("_HAS_TR1")
-#pragma push_macro("_HAS_TR1_IMPORTS")
-#pragma push_macro("_HAS_CPP0X")
-#undef _HAS_TR1
-#undef _HAS_TR1_IMPORTS
-#undef _HAS_CPP0X
-#define _HAS_TR1 0
-#define _HAS_TR1_IMPORTS 0
-#define _HAS_CPP0X 0
 #include <vector>
 #include <list>
 #include <map>
-#pragma pop_macro("_HAS_TR1")
-#pragma pop_macro("_HAS_TR1_IMPORTS")
-#pragma pop_macro("_HAS_CPP0X")
 
 extern const float DAT_0098fa14;
 extern const float DAT_0098fc50;
@@ -316,11 +304,23 @@ private:
 class IniFile
 {
 public:
+	enum INI_FILE_RETURN
+	{
+		OP_NO_DIGIT = -1,
+		OP_GET_SUCCESS = 0,
+		OP_GET_FALSE = 1,
+		OP_OPEN_FALSE = 2,
+		OP_UN_FOUND = 3,
+		OP_PARM_ERROR = 4,
+		OP_OK = 5,
+		OP_FALSE = 6
+	};
 	IniFile();
 	~IniFile();
 	int SetString(const std::string&, const std::string&, const std::string&);
 	int OpenFile(const std::string&);
 private:
+	int ChkParam(const std::string&, const std::string&);
 	File* Fini;
 	std::map<std::string, std::string> FileMap;
 	std::string Filename;
@@ -357,6 +357,18 @@ template<class T> Singleton<T> Singleton<T>::s_Instance;
 
 // PLACEHOLDER: UNKNOWN_SINGLETON_SUBJECT_MACRO: the bytes read the subject of this singleton instance; the source form of that access is unknown.
 #define UNKNOWN_SINGLETON_SUBJECT_MACRO(param_1) (param_1).GetSubject()
+
+class CriticalSectionImpl;
+class CriticalSection
+{
+public:
+	CriticalSection();
+	~CriticalSection();
+	void Acquire();
+	void Release();
+private:
+	CriticalSectionImpl* m_pImpl;
+};
 
 class TimerImpl;
 class Timer
@@ -405,6 +417,16 @@ protected:
 	std::string m_Path;
 };
 
+struct GRect_t
+{
+	GRect_t(float param_1, float param_2, float param_3, float param_4) : m_Left(param_1), m_Top(param_2), m_Right(param_3), m_Bottom(param_4) {}
+	float m_Left;
+	float m_Top;
+	float m_Right;
+	float m_Bottom;
+};
+
+class LockedSurface;
 // VTABLE: SADX 0x00a5ce08
 class Texture : public Resource
 {
@@ -417,9 +439,10 @@ public:
 	virtual bool IsLoaded() const;
 	bool IsLocked() const;
 	bool CopyFromTexture(Texture* param_1);
+	bool Create(int, int, int, int, int, int, int, int);
 	bool Load(void*, int, int, int, int, int);
 	void Unlock();
-	bool Lock(int, class LockedSurface*, struct GRect_t*, int);
+	bool Lock(int, LockedSurface*, GRect_t*, int);
 	void Unload();
 	int GetFormat() const;
 	int GetHeight() const;
@@ -429,6 +452,8 @@ protected:
 	void SetHeight(int param_1);
 	void SetDepth(int param_1);
 	void SetTexFlags(int param_1);
+	void SetFormat(int);
+	void SetMipmapLevelCount(int);
 private:
 	int m_TexType;
 	int m_TexSize;
@@ -451,6 +476,7 @@ public:
 	Texture* GetLockedTexture() const;
 	int GetPitch() const;
 	int GetTexelOffset(int param_1, int param_2) const;
+	void* GetTexelAddr(int param_1, int param_2) const;
 	void* m_pBaseAddr;
 	int m_Pitch;
 	Texture* m_pLockedTexture;
@@ -527,10 +553,102 @@ private:
 	int field_0x4;
 };
 
+// VTABLE: SADX 0x00a5b6a0
 class IModule
 {
 public:
-	virtual ~IModule();
+	virtual ~IModule() {}
+	virtual void* GetFuncAddress(const std::string&) = 0;
+};
+
+// VTABLE: SADX 0x00a5b7f8
+class Chrmodels : public IModule
+{
+public:
+	Chrmodels();
+	~Chrmodels();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6ac
+class Adv00Models : public IModule
+{
+public:
+	Adv00Models();
+	~Adv00Models();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6c4
+class Adv01models : public IModule
+{
+public:
+	Adv01models();
+	~Adv01models();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6b8
+class Adv01Cmodels : public IModule
+{
+public:
+	Adv01Cmodels();
+	~Adv01Cmodels();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6d0
+class Adv02Models : public IModule
+{
+public:
+	Adv02Models();
+	~Adv02Models();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6dc
+class Adv03Models : public IModule
+{
+public:
+	Adv03Models();
+	~Adv03Models();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b6e8
+class BossChaos0Models : public IModule
+{
+public:
+	BossChaos0Models();
+	~BossChaos0Models();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b760
+class ChaoStgGarden02MR_Daytime : public IModule
+{
+public:
+	ChaoStgGarden02MR_Daytime();
+	~ChaoStgGarden02MR_Daytime();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b7a8
+class ChaoStgGarden02MR_Evening : public IModule
+{
+public:
+	ChaoStgGarden02MR_Evening();
+	~ChaoStgGarden02MR_Evening();
+	virtual void* GetFuncAddress(const std::string&);
+};
+
+// VTABLE: SADX 0x00a5b7ec
+class ChaoStgGarden02MR_Night : public IModule
+{
+public:
+	ChaoStgGarden02MR_Night();
+	~ChaoStgGarden02MR_Night();
+	virtual void* GetFuncAddress(const std::string&);
 };
 
 class SOCSystem
@@ -538,7 +656,7 @@ class SOCSystem
 public:
 	SOCSystem();
 	bool FreeIModule(IModule*);
-	void* FUN_004035e0(const std::string&);
+	IModule* FUN_004035e0(const std::string&);
 	void* GetFuncAddress(IModule*, char*);
 };
 
@@ -581,6 +699,12 @@ private:
 
 // GLOBAL: SADX 0x00a5b648
 // std::basic_string<char,std::char_traits<char>,std::allocator<char> >::npos
+
+// FUNCTION: SADX 0x00403000
+inline class SOCSystem* FUN_00403000()
+{
+	return UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance);
+}
 
 // FUNCTION: SADX 0x00405f00
 inline class SOCInput* FUN_00405f00()
@@ -636,6 +760,17 @@ class Material
 public:
 	void CommitDeviceShader();
 };
+class ResourceProfiler
+{
+public:
+	virtual ~ResourceProfiler();
+	void AddResource(Resource *param_1, int param_2)
+	{
+		m_pResources[param_2].push_back(param_1);
+	}
+private:
+	std::list<Resource *> m_pResources[11];
+};
 class RenderDevice
 {
 public:
@@ -654,6 +789,81 @@ public:
 	virtual void FUN_0091e220() = 0;
 	virtual void FUN_0091e260() = 0;
 	virtual void DrawPrimitive(InputLayout *param_1, VertexBuffer *param_2, int param_3, int param_4, IndexBuffer *param_5, int param_6, int param_7) = 0;
+	virtual void FUN_0091e1c0() = 0;
+	virtual void FUN_0091e3d0() = 0;
+	virtual void FUN_0091e2b0() = 0;
+	virtual void FUN_0091e5c0() = 0;
+	virtual void FUN_009200d0() = 0;
+	virtual void FUN_009206c0() = 0;
+	virtual void FUN_00920240() = 0;
+	virtual void FUN_00920920() = 0;
+	virtual void FUN_0091faa0() = 0;
+	virtual void FUN_00920060() = 0;
+	virtual void FUN_0091fb30() = 0;
+	virtual void FUN_0091fda0() = 0;
+	virtual void FUN_0091fd60() = 0;
+	virtual void FUN_0091fb10() = 0;
+	virtual void FUN_0091fd10() = 0;
+	virtual void FUN_0091ffb0() = 0;
+	virtual void FUN_0091ff40() = 0;
+	virtual void FUN_0091feb0() = 0;
+	virtual void FUN_0091fb20() = 0;
+	virtual void FUN_0091fe50() = 0;
+	virtual void FUN_009212d0() = 0;
+	virtual void FUN_009212c0() = 0;
+	virtual void FUN_009212b0() = 0;
+	virtual void FUN_0091e800() = 0;
+	virtual void FUN_0091ec10() = 0;
+	virtual void FUN_0091e8c0() = 0;
+	virtual void FUN_0091e7f0() = 0;
+	virtual void FUN_0091ebc0() = 0;
+	virtual void FUN_0091e880() = 0;
+	virtual void FUN_0091eba0() = 0;
+	virtual void UnlockShader() = 0;
+	virtual void FUN_0091e850() = 0;
+	virtual void FUN_0091e810() = 0;
+	virtual void FUN_0091ee10() = 0;
+	virtual void FUN_0091ea10() = 0;
+	virtual void FUN_0091ea60() = 0;
+	virtual void FUN_0091eab0() = 0;
+	virtual void FUN_0091eb00() = 0;
+	virtual void FUN_0091eb50() = 0;
+	virtual void FUN_0091efe0() = 0;
+	virtual void FUN_0091f110() = 0;
+	virtual void FUN_0091f190() = 0;
+	virtual void FUN_0091f210() = 0;
+	virtual void FUN_0091f2d0() = 0;
+	virtual void FUN_0091f390() = 0;
+	virtual void FUN_0091e900() = 0;
+	virtual void FUN_009209b0() = 0;
+	virtual void FUN_00920a80() = 0;
+	virtual void FUN_00920a10() = 0;
+	virtual void FUN_00920660() = 0;
+	virtual void BuildMipmaps(Texture *param_1) = 0;
+	virtual void FUN_0091fb00() = 0;
+	virtual void FUN_0092a470() = 0;
+	virtual void FUN_0092a2c0() = 0;
+	virtual void FUN_0092a210() = 0;
+	virtual void FUN_0092a1e0() = 0;
+	virtual void FUN_0092a420() = 0;
+	virtual void FUN_0092a1c0() = 0;
+	virtual void FUN_0092a0e0() = 0;
+	virtual void FUN_0092a0b0() = 0;
+	virtual void FUN_0092a3d0() = 0;
+	virtual void FUN_0092a090() = 0;
+	virtual bool CreateTexture(Texture *param_1, int param_2, int *param_3, int *param_4, int *param_5, int *param_6, int *param_7, int *param_8, int *param_9) = 0;
+	virtual bool LoadTexture(Texture *param_1, int param_2, void *param_3, int param_4, int *param_5, int *param_6, int *param_7, int *param_8, int *param_9, int *param_10) = 0;
+	virtual void UnloadTexture(Texture *param_1) = 0;
+	virtual bool LockTexture(Texture *param_1, int param_2, void **param_3, int *param_4, GRect_t *param_5, int param_6) = 0;
+	virtual void UnlockTexture(Texture *param_1) = 0;
+	virtual int GetLockedTexelOffset(Texture *param_1, int param_2, int param_3, int param_4, int param_5) = 0;
+	ResourceProfiler *GetResourceProfiler()
+	{
+		return m_pResourceProfiler;
+	}
+protected:
+	int m_ShaderLockCounter;
+	ResourceProfiler *m_pResourceProfiler;
 };
 }
 }

@@ -5,7 +5,6 @@ static void fall(struct task *pTask);
 static void destTgt(struct task *pTask);
 static void execTgt(struct task *pTask);
 extern float boss_life_f;
-void FUN_0082ae70(float param_1);
 extern "C" double atan2(double v, double u);
 extern "C" double fabs(double param_1);
 extern "C" int rand(void);
@@ -20,10 +19,12 @@ static int FUN_00705400(struct task *param_1, float param_2);
 static void chkDamage(struct task *pTask);
 extern struct obj object_e101old_kihon0_e101old_e_head[];
 extern struct obj object_e101old_kihon0_e101old_e_head[1];
-extern struct TGT_WK *spTgtWk;
 long CalcMMMatrix(float (*inpmat)[16], struct NJS_ACTION *actptr, float motfrm, unsigned long srcnmb, float (*ansmat)[16]);
 void FUN_004a88c0(struct NJS_ACTION *param_1, float param_2);
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
+
+// GLOBAL: SADX 0x060c451c
+static struct TGT_WK *spTgtWk;
 
 // FUNCTION: SADX 0x00705270
 static void chkDamage(struct task *pTask)
@@ -427,18 +428,36 @@ static void jump(struct task *pTask)
 	}
 }
 
+// FOLD: the game's link folded this copy into the one of e_mountain_e104.c (0x0082ae70).
+static void FUN_0082ae70(struct NJS_POINT3 *param_1, long param_2, float param_3)
+{
+	struct NJS_POINT3 local_5c;
+	struct NJS_POINT3 local_50;
+	float local_44[16];
+	local_5c.x = -param_3;
+	local_5c.z = 0.0f;
+	local_5c.y = 0.0f;
+	njUnitMatrix(&local_44);
+	if (param_2)
+	{
+		njRotateY(&local_44, (Uint16)param_2);
+	}
+	njCalcPoint(&local_44, &local_5c, &local_50);
+	param_1->x += local_50.x;
+	param_1->z += local_50.z;
+}
+
 // FUNCTION: SADX 0x00705bc0
 static void hover(struct task *pTask)
 {
-	struct TGT_WK *var1 = (struct TGT_WK *)pTask->awp;
 	struct taskwk *var3 = pTask->twp;
-	struct NJS_POINT3 *var2 = &var1->spd;
-	double var4;
+	struct bosswk *var2 = (struct bosswk *)pTask->awp;
+	struct TGT_WK *var1 = (struct TGT_WK *)pTask->awp;
 	SetE101HoverSmoke(var3, var1->fGroundY - 14.0);
 	switch (var3->smode)
 	{
 	case 0:
-		var1->bwk.req_action = 4;
+		var2->req_action = 4;
 		var1->flag = (var1->flag & ~2) | 9;
 		var3->cwp->info->damage |= 0xc;
 		var3->smode = 1;
@@ -451,13 +470,15 @@ static void hover(struct task *pTask)
 		{
 			var3->ang.x += 0x222;
 		}
-		var4 = 0.0;
-		if (var2->y >= 0.0f)
+		if (var1->spd.y >= 0.0f)
 		{
-			var4 = var2->y * 0.95f;
+			var1->spd.y *= 0.95f;
 		}
-		var2->y = var4;
-		FUN_0082ae70(0.15f);
+		else
+		{
+			var1->spd.y = 0.0f;
+		}
+		FUN_0082ae70(&var1->spd, var3->ang.y, 0.15f);
 		if (var1->fTargetDist2 <= 400.0)
 		{
 			if (pTask->twp->mode != 4)
@@ -472,8 +493,8 @@ static void hover(struct task *pTask)
 	if (var3->smode == -1)
 	{
 		var1->flag &= ~9;
-		var2->x *= 0.6f;
-		var2->z *= 0.6f;
+		var1->spd.x *= 0.6f;
+		var1->spd.z *= 0.6f;
 		var3->cwp->info->damage = (var3->cwp->info->damage & ~4) | 8;
 	}
 }
@@ -789,25 +810,23 @@ static void destTgt(struct task *pTask)
 	BSetMotion(var1, var2);
 }
 
-// DIFF: code: this code stores and reloads the motion frame before the CalcMMMatrix call.
 // FUNCTION: SADX 0x00706460
 static void dispTgt(struct task *pTask)
 {
 	float local_88[2][16];
 	float local_108[2][16];
-	float local_148[16];
-	struct NJS_POINT3 local_154;
+	float matBody[16];
+	struct NJS_POINT3 v0;
 	struct taskwk *var1 = pTask->twp;
 	struct TGT_WK *var2 = (struct TGT_WK *)pTask->awp;
 	struct NJS_ACTION *var3;
 	float var4;
 	struct obj *var5;
 	var3 = (var2->bwk.mtnmode != 2) ? var2->bwk.plactptr[var2->bwk.action].actptr : var2->bwk.actwkptr;
-	const float local_158 = var2->bwk.nframe;
 	spTgtWk = var2;
-	CalcMMMatrix(&_nj_unit_matrix_, var3, local_158, 0x2d, &local_108[0]);
+	CalcMMMatrix(&_nj_unit_matrix_, var3, var2->bwk.nframe, 0x2d, &local_108[0]);
 	GetMMMatrix(0x24, &local_108[1]);
-	GetMMMatrix(0x1e, &local_148);
+	GetMMMatrix(0x1e, &matBody);
 	GetMMMatrix(0x1f, &local_88[1]);
 	GetMMMatrix(0x28, &local_88[0]);
 	Shadow(var1, 2.0f);
@@ -836,7 +855,7 @@ static void dispTgt(struct task *pTask)
 		FUN_004a88c0(var3, var2->bwk.nframe);
 		njSetMotionCallback(0);
 		njPushMatrix(0);
-		njMultiMatrix(0, &local_148);
+		njMultiMatrix(0, &matBody);
 		njRotateZ(0, 0x8000);
 		var4 = var2->fFanOfsY + 5.0;
 		FUN_0067d830(0, 5.0f, var4, 0.0f);
@@ -853,9 +872,9 @@ static void dispTgt(struct task *pTask)
 		njPopMatrix(1);
 	}
 	njPushMatrix(&_nj_unit_matrix_);
-	local_154.x = 0.0f;
-	local_154.y = 0.0f;
-	local_154.z = 0.0f;
+	v0.x = 0.0f;
+	v0.y = 0.0f;
+	v0.z = 0.0f;
 	njTranslateV(0, &var1->pos);
 	if (var1->ang.z)
 	{
@@ -871,29 +890,29 @@ static void dispTgt(struct task *pTask)
 	}
 	njPushMatrix(0);
 	njMultiMatrix(0, &local_108[0]);
-	local_154.x = 3.0f;
-	njCalcPoint(0, &local_154, &var2->posMuzzle[0]);
-	local_154.x = -1.0f;
-	njCalcVector(0, &local_154, &var2->vecMissile[0]);
+	v0.x = 3.0f;
+	njCalcPoint(0, &v0, &var2->posMuzzle[0]);
+	v0.x = -1.0f;
+	njCalcVector(0, &v0, &var2->vecMissile[0]);
 	njPopMatrix(1);
 	njPushMatrix(0);
 	njMultiMatrix(0, &local_108[1]);
-	local_154.x = 3.0f;
-	njCalcPoint(0, &local_154, &var2->posMuzzle[1]);
-	local_154.x = -1.0f;
-	njCalcVector(0, &local_154, &var2->vecMissile[1]);
+	v0.x = 3.0f;
+	njCalcPoint(0, &v0, &var2->posMuzzle[1]);
+	v0.x = -1.0f;
+	njCalcVector(0, &v0, &var2->vecMissile[1]);
 	njPopMatrix(1);
-	local_154.x = 0.0f;
+	v0.x = 0.0f;
 	njPushMatrix(0);
 	njMultiMatrix(0, &local_88[1]);
-	njCalcPoint(0, &local_154, &var2->posShoulder[1]);
+	njCalcPoint(0, &v0, &var2->posShoulder[1]);
 	njPopMatrix(1);
 	njPushMatrix(0);
 	njMultiMatrix(0, &local_88[0]);
-	njCalcPoint(0, &local_154, &var2->posShoulder[0]);
+	njCalcPoint(0, &v0, &var2->posShoulder[0]);
 	njPopMatrix(1);
-	njMultiMatrix(0, &local_148);
-	njCalcPoint(0, &local_154, &var2->posBody);
+	njMultiMatrix(0, &matBody);
+	njCalcPoint(0, &v0, &var2->posBody);
 	njPopMatrix(2);
 	ResetMaterial();
 	LoadControl3D();

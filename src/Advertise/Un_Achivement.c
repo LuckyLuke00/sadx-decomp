@@ -85,9 +85,10 @@ static void TitleMenuWakeProcedure(struct TitleMenuWk *wkp)
 // FUNCTION: SADX 0x005f1320
 void achivement_exec(struct TitleMenuWk *wkp)
 {
-	signed char local_5i = 0;
-	signed char local_14[5];
-	local_14[local_5i] = -1;
+	signed char local_5kt = 0;
+	signed char local_ci[3];
+	signed char cs[5];
+	cs[local_5kt] = -1;
 	switch (wkp->SubMode)
 	{
 	case 0:
@@ -117,10 +118,10 @@ void achivement_exec(struct TitleMenuWk *wkp)
 	break;
 	case 2:
 	{
-		signed char local_15 = GetDialogStat();
-		if (local_15 >= 0)
+		signed char local_19 = GetDialogStat();
+		if (local_19 >= 0)
 		{
-			switch (local_15)
+			switch (local_19)
 			{
 			case 0:
 				CharSelAdvaModeProcedure((AdvaModeEnum)3);
@@ -167,9 +168,9 @@ void achivement_exec(struct TitleMenuWk *wkp)
 		break;
 	case 5:
 		if (AvaGetPutiEnable())
-			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, local_14);
+			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, cs);
 		else
-			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, local_14);
+			AdvaOpenDialogCsrLet((DiaTypeEnum)3, (signed char)wkp->SelMenu, cs);
 		wkp->SubMode = (TitleMenuSbMdEnum)1;
 		break;
 	}

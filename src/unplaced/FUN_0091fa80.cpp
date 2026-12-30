@@ -102,7 +102,7 @@ void __fastcall FUN_0091ffb0(int param_1, int param_2)
 }
 
 // STUB: SADX 0x00920060
-void FUN_00920060(FUN_00920060_0 *param_1, int param_2, float *param_3)
+void FUN_00920060(struct FUN_00920060_0 *param_1, int param_2, float *param_3)
 {
 }
 

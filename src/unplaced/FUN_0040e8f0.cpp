@@ -11,6 +11,11 @@ void FUN_004160c0(char *param_1, int param_2, char *param_3, char *param_4);
 void __stdcall FUN_00415a10(int param_1);
 struct FUN_004157e0_0;
 
+struct FUN_0040ec70_0
+{
+	FUN_0040ec70_0();
+};
+
 // GLOBAL: SADX 0x0629948c
 struct FUN_0040edc0_2 DAT_0629948c;
 
@@ -26,6 +31,11 @@ void FUN_0040ea20(void)
 
 // STUB: SADX 0x0040eaf0
 void FUN_0040eaf0(void *param_1)
+{
+}
+
+// FUNCTION: SADX 0x0040ec70
+FUN_0040ec70_0::FUN_0040ec70_0()
 {
 }
 

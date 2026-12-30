@@ -19,14 +19,14 @@ extern struct NJS_TEXLIST **___BOSSCHAOS0_TEXLISTS;
 // FUNCTION: SADX 0x00402aa0
 void LoadBosschaos0models(void *param)
 {
-	IModule *var1 = bosschaos0 = (IModule *)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->FUN_004035e0(std::string("bosschaos0models"));
+	IModule *var1 = bosschaos0 = FUN_00403000()->FUN_004035e0(std::string("bosschaos0models"));
 	if (var1 != 0)
 	{
-		___LANDTABLEBOSSCHAOS0 = (struct _OBJ_LANDTABLE **)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->GetFuncAddress(bosschaos0, "___LANDTABLEBOSSCHAOS0");
-		___BOSSCHAOS0LAND_OBJECTS = (struct obj **)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->GetFuncAddress(bosschaos0, "___BOSSCHAOS0LAND_OBJECTS");
-		___BOSSCHAOS0_OBJECTS = (struct obj **)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_OBJECTS");
-		___BOSSCHAOS0_ACTIONS = (struct NJS_ACTION **)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_ACTIONS");
-		___BOSSCHAOS0_TEXLISTS = (struct NJS_TEXLIST **)UNKNOWN_SINGLETON_SUBJECT_MACRO(Magic::Base::Singleton<SOCSystem>::s_Instance)->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_TEXLISTS");
+		___LANDTABLEBOSSCHAOS0 = (struct _OBJ_LANDTABLE **)FUN_00403000()->GetFuncAddress(bosschaos0, "___LANDTABLEBOSSCHAOS0");
+		___BOSSCHAOS0LAND_OBJECTS = (struct obj **)FUN_00403000()->GetFuncAddress(bosschaos0, "___BOSSCHAOS0LAND_OBJECTS");
+		___BOSSCHAOS0_OBJECTS = (struct obj **)FUN_00403000()->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_OBJECTS");
+		___BOSSCHAOS0_ACTIONS = (struct NJS_ACTION **)FUN_00403000()->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_ACTIONS");
+		___BOSSCHAOS0_TEXLISTS = (struct NJS_TEXLIST **)FUN_00403000()->GetFuncAddress(bosschaos0, "___BOSSCHAOS0_TEXLISTS");
 	}
 }
 

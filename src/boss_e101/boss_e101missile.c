@@ -165,7 +165,7 @@ static void dest(struct task *pTask)
 }
 
 // PLACEHOLDER: UNKNOWN_SPEED_INLINE: likely an inline function, since the vectors and the matrix lie in its own part of the frame.
-static __inline void UNKNOWN_SPEED_INLINE(struct MISSILE_WK *param_1, struct taskwk *param_2)
+static __inline void UNKNOWN_SPEED_INLINE(struct NJS_POINT3 *param_1, struct taskwk *param_2)
 {
 	struct NJS_POINT3 local_60;
 	struct NJS_POINT3 local_54;
@@ -179,8 +179,8 @@ static __inline void UNKNOWN_SPEED_INLINE(struct MISSILE_WK *param_1, struct tas
 		njRotateY(&local_48, (Uint16)param_2->ang.y);
 	}
 	njCalcPoint(&local_48, &local_60, &local_54);
-	param_1->spd.x += local_54.x;
-	param_1->spd.z += local_54.z;
+	param_1->x += local_54.x;
+	param_1->z += local_54.z;
 }
 
 // FUNCTION: SADX 0x00706de0
@@ -188,6 +188,7 @@ static void _exec(struct task *pTask)
 {
 	struct MISSILE_WK *local_8 = (struct MISSILE_WK *)pTask->awp;
 	struct taskwk *local_c = pTask->twp;
+	struct NJS_POINT3 *var1 = &local_8->spd;
 	struct taskwk *local_10;
 	long local_14;
 	float local_64;
@@ -207,14 +208,13 @@ static void _exec(struct task *pTask)
 	}
 	local_10->ang.y += local_14;
 	updownHeight(pTask);
-	UNKNOWN_SPEED_INLINE(local_8, local_c);
-	FUN_00810290(&local_8->spd, 1.0f);
-	local_64 = local_8->spd.x * local_8->spd.x + local_8->spd.z * local_8->spd.z;
-	local_64 = njSqrt(local_64);
-	local_c->ang.x = (long)(atan2((double)local_64, (double)local_8->spd.y) * 65536.0 / 6.283184);
-	local_c->pos.x += local_8->spd.x;
-	local_c->pos.y += local_8->spd.y;
-	local_c->pos.z += local_8->spd.z;
+	UNKNOWN_SPEED_INLINE(var1, local_c);
+	FUN_00810290(var1, 1.0f);
+	local_64 = njSqrt(var1->x * var1->x + var1->z * var1->z);
+	local_c->ang.x = (long)(atan2((double)local_64, (double)var1->y) * 65536.0 / 6.283184);
+	local_c->pos.x += var1->x;
+	local_c->pos.y += var1->y;
+	local_c->pos.z += var1->z;
 	if (local_8->nLifeTime < 5)
 	{
 		local_8->flagBrink = 1;

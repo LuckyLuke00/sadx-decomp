@@ -226,7 +226,11 @@ struct FUN_00420960_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;
 struct FUN_0091e260_0;
+struct FUN_0091f110_0;
+struct FUN_0091fda0_0;
+struct FUN_00920060_0;
 struct FUN_00924ae0_0;
+struct FUN_0092a0e0_0;
 struct GameGear;
 struct GARDEN_ID;
 struct GBA_MANAGER_WORK;
@@ -325,6 +329,7 @@ struct NJS_POINT2;
 struct NJS_POINT2COL;
 struct NJS_POINT3;
 struct NJS_POINT3COL;
+struct NJS_QUAD_TEXTURE;
 struct NJS_RGB;
 struct NJS_SCREEN;
 struct NJS_SPRITE;
@@ -2030,6 +2035,16 @@ static_assert(offsetof(BUBBLE_DATA, spline_num) == 0x1, "BUBBLE_DATA::spline_num
 static_assert(offsetof(BUBBLE_DATA, list) == 0x4, "BUBBLE_DATA::list");
 static_assert(offsetof(BUBBLE_DATA, tbl) == 0x8, "BUBBLE_DATA::tbl");
 static_assert(offsetof(BUBBLE_DATA, scl) == 0xc, "BUBBLE_DATA::scl");
+
+struct BUBBLE_LIST {
+    short id;
+    signed char num;
+    struct NJS_POINT3 *pos;
+};
+static_assert(sizeof(BUBBLE_LIST) == 0x8, "sizeof BUBBLE_LIST");
+static_assert(offsetof(BUBBLE_LIST, id) == 0x0, "BUBBLE_LIST::id");
+static_assert(offsetof(BUBBLE_LIST, num) == 0x2, "BUBBLE_LIST::num");
+static_assert(offsetof(BUBBLE_LIST, pos) == 0x4, "BUBBLE_LIST::pos");
 
 struct Big_ydata {
     long attr;
@@ -8237,3 +8252,13 @@ enum EMenuStatus : int {
     MenuStatus_BACK = 3,
     MenuStatus_FORWARD = 4,
 };
+
+struct erctrlstr {
+    long command;
+    struct NJS_POINT3 pos0;
+    struct NJS_POINT3 pos1;
+};
+static_assert(sizeof(erctrlstr) == 0x1c, "sizeof erctrlstr");
+static_assert(offsetof(erctrlstr, command) == 0x0, "erctrlstr::command");
+static_assert(offsetof(erctrlstr, pos0) == 0x4, "erctrlstr::pos0");
+static_assert(offsetof(erctrlstr, pos1) == 0x10, "erctrlstr::pos1");

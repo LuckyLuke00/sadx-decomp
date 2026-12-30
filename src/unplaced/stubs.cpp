@@ -457,11 +457,6 @@ extern void FUN_00441fb0()
 {
 }
 
-// STUB: SADX 0x004425a0
-void AL_ReleaseModule(enum EChaoModuleEntry kind)
-{
-}
-
 // STUB: SADX 0x004427b0
 long AL_GetRandomAttrPos(enum eLANDMARK_ATTR attr, struct NJS_POINT3 *pPos)
 {
@@ -918,11 +913,6 @@ void AloG00FountainDisp(struct task *tp)
 {
 }
 
-// STUB: SADX 0x00479000
-void FUN_00479000()
-{
-}
-
 // STUB: SADX 0x004799f0
 void AloG00Hintmenu(struct task *)
 {
@@ -1264,11 +1254,6 @@ Sint32 njUserMain(void)
 
 // STUB: SADX 0x004b1940
 void AvaReleaseTexForEachMode(enum AdvaModeEnum mode)
-{
-}
-
-// STUB: SADX 0x004b1cb0
-void FUN_004b1cb0(int, int, int, int)
 {
 }
 
@@ -3954,23 +3939,8 @@ void SHELTER_CreateSmoke(struct particle_info *effect)
 {
 }
 
-// STUB: SADX 0x008af650
-void FUN_008af650(struct task *)
-{
-}
-
 // STUB: SADX 0x008b0080
 void ObjShelterRoboMonitor(struct task *tp)
-{
-}
-
-// STUB: SADX 0x008b0b60
-void AppearZERO(struct taskwk *)
-{
-}
-
-// STUB: SADX 0x008b1850
-void FUN_008b1850(struct taskwk *)
 {
 }
 

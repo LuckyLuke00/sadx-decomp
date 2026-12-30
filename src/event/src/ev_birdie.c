@@ -12,10 +12,9 @@ extern struct MJOIN_VERTEX pj1[1];
 static void ev_birdie_exec(struct task *tp, struct MJOIN_VERTEX *pj)
 {
 	struct eventwk *var1 = tp->twp->ewp;
-	struct EVENT_ACTION_LIST *var2 = (struct EVENT_ACTION_LIST *)(int *)var1->action.list;
-	if (var2 != NULL)
+	if (var1->action.list != NULL)
 	{
-		MJoinVertexes((struct obj *)var2->action.motion, (struct NJS_MOTION *)var2->action.object, var1->action.timer, pj);
+		MJoinVertexes(var1->action.list->action.object, var1->action.list->action.motion, var1->action.timer, pj);
 	}
 	___dsSetPalette(2);
 	SetMaterial(1.0f, 1.0f, 1.0f, 1.0f);

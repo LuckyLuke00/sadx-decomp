@@ -1,6 +1,6 @@
 #include "decls.h"
 #include "../advertise.h"
-extern int DAT_062992fc;
+extern class Magic::RenderCore::RenderDevice *DAT_062992fc;
 
 // STUB: SADX 0x00920ff0
 int FUN_00920ff0(int param_1)
@@ -99,7 +99,7 @@ Magic::RenderCore::Resource::~Resource()
 }
 
 // FUNCTION: SADX 0x00921290
-int FUN_00921290()
+class Magic::RenderCore::RenderDevice *FUN_00921290()
 {
 	return DAT_062992fc;
 }

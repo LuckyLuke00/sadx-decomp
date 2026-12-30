@@ -5397,6 +5397,15 @@ const struct SAlEntAnimArray *gpAlEntAnimArray_title = 0;
 // GLOBAL: SADX 0x05b3304c
 const unsigned long *gspMsgList = 0;
 
+// GLOBAL: SADX 0x05b3307c
+struct NJS_TEXLIST *texlist_garden02mr_all;
+
+// GLOBAL: SADX 0x05b33080
+struct _OBJ_LANDTABLE *objLandTableGarden02_All;
+
+// GLOBAL: SADX 0x05b33084
+struct obj * *stg_garden02_mr_objects;
+
 // GLOBAL: SADX 0x05b33088
 long gLoadingAnotherGarden;
 
@@ -5453,6 +5462,9 @@ int DAT_05b360c0;
 
 // GLOBAL: SADX 0x05b360c8
 int SummaryFlag;
+
+// GLOBAL: SADX 0x05b360d4
+bool g_bNotBuildMipMap;
 
 // GLOBAL: SADX 0x05b367f8
 unsigned char mi_tuto_nowpage;
@@ -8226,9 +8238,6 @@ float c7mouth_matrix[16];
 // GLOBAL: SADX 0x060c44d8
 int c7_message_flag[4];
 
-// GLOBAL: SADX 0x060c451c
-struct TGT_WK *spTgtWk;
-
 // GLOBAL: SADX 0x060c4538
 int nBossE101Missile;
 
@@ -9194,7 +9203,7 @@ struct _OBJ_LANDTABLE **___LANDTABLEBOSSCHAOS0;
 int DAT_06298d24;
 
 // GLOBAL: SADX 0x062992fc
-int DAT_062992fc;
+class Magic::RenderCore::RenderDevice *DAT_062992fc;
 
 // GLOBAL: SADX 0x06299468
 int DAT_06299468;

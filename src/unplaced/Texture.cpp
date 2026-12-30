@@ -20,10 +20,16 @@ void* Magic::RenderCore::LockedSurface::GetBaseAddr() const
 	return m_pBaseAddr;
 }
 
-// STUB: SADX 0x009225d0
+// FUNCTION: SADX 0x009225d0
 int Magic::RenderCore::LockedSurface::GetTexelOffset(int param_1, int param_2) const
 {
-	return (int)0;
+	return DAT_062992fc->GetLockedTexelOffset(m_pLockedTexture, param_1, param_2, m_Pitch, m_MipmapLevel);
+}
+
+// FUNCTION: SADX 0x00922600
+void* Magic::RenderCore::LockedSurface::GetTexelAddr(int param_1, int param_2) const
+{
+	return (char*)m_pBaseAddr + GetTexelOffset(param_1, param_2);
 }
 
 // FUNCTION: SADX 0x00922640
@@ -44,7 +50,7 @@ void Magic::RenderCore::Texture::Unlock()
 {
 	if (IsLoaded())
 	{
-		((void (__thiscall *)(void*, Texture*))(*(void***)DAT_062992fc)[0x144 / 4])((void*)DAT_062992fc, this);
+		DAT_062992fc->UnlockTexture(this);
 		m_IsLocked = false;
 	}
 }
@@ -58,8 +64,7 @@ bool Magic::RenderCore::Texture::Lock(int param_1, LockedSurface* param_2, GRect
 	}
 	void* local_8 = 0;
 	int local_c = 0;
-	m_IsLocked = ((bool (__thiscall *)(void*, Texture*, int, void**, int*, GRect_t*, int))
-		(*(void***)DAT_062992fc)[0x140 / 4])((void*)DAT_062992fc, this, param_1, &local_8, &local_c, param_3, param_4);
+	m_IsLocked = DAT_062992fc->LockTexture(this, param_1, &local_8, &local_c, param_3, param_4);
 	param_2->m_MipmapLevel = param_1;
 	param_2->m_pLockedTexture = this;
 	param_2->m_pBaseAddr = local_8;
@@ -79,9 +84,24 @@ bool Magic::RenderCore::Texture::CopyFromTexture(Texture* param_1)
 	return false;
 }
 
-// STUB: SADX 0x00922750
+// FUNCTION: SADX 0x00922750
 void Magic::RenderCore::Texture::Unload()
 {
+	if (IsLoaded() && !m_IsLocked)
+	{
+		DAT_062992fc->UnloadTexture(this);
+		m_TexType = 0;
+		m_TexSize = 0;
+		m_TexFlags = 0;
+		m_Width = 0;
+		m_Height = 0;
+		m_Depth = 0;
+		m_Format = 0;
+		m_Usage = 0;
+		m_MipmapLevelCount = 0;
+		m_IsLocked = false;
+		m_pUserData = 0;
+	}
 }
 
 // FUNCTION: SADX 0x009227a0
@@ -96,10 +116,24 @@ int Magic::RenderCore::Texture::GetSize()
 	return m_TexSize;
 }
 
+// FUNCTION: SADX 0x009227c0
+void Magic::RenderCore::Texture::SetMipmapLevelCount(int param_1)
+{
+	if (param_1 >= 0)
+		m_MipmapLevelCount = param_1;
+}
+
 // FUNCTION: SADX 0x009227d0
 int Magic::RenderCore::Texture::GetMipmapLevelCount() const
 {
 	return m_MipmapLevelCount;
+}
+
+// FUNCTION: SADX 0x009227e0
+void Magic::RenderCore::Texture::SetFormat(int param_1)
+{
+	if (param_1 > 0 && param_1 <= 32)
+		m_Format = param_1;
 }
 
 // FUNCTION: SADX 0x009227f0
@@ -108,9 +142,10 @@ int Magic::RenderCore::Texture::GetFormat() const
 	return m_Format;
 }
 
-// STUB: SADX 0x00922810
+// FUNCTION: SADX 0x00922810
 void Magic::RenderCore::Texture::SetTexFlags(int param_1)
 {
+	m_TexFlags = param_1;
 }
 
 // FUNCTION: SADX 0x00922820
@@ -119,14 +154,18 @@ int Magic::RenderCore::Texture::GetTexFlags() const
 	return m_TexFlags;
 }
 
-// STUB: SADX 0x00922830
+// FUNCTION: SADX 0x00922830
 void Magic::RenderCore::Texture::SetDepth(int param_1)
 {
+	if (param_1 > 0)
+		m_Depth = param_1;
 }
 
-// STUB: SADX 0x00922840
+// FUNCTION: SADX 0x00922840
 void Magic::RenderCore::Texture::SetHeight(int param_1)
 {
+	if (param_1 > 0)
+		m_Height = param_1;
 }
 
 // FUNCTION: SADX 0x00922850
@@ -135,9 +174,11 @@ int Magic::RenderCore::Texture::GetHeight() const
 	return m_Height;
 }
 
-// STUB: SADX 0x00922860
+// FUNCTION: SADX 0x00922860
 void Magic::RenderCore::Texture::SetWidth(int param_1)
 {
+	if (param_1 > 0)
+		m_Width = param_1;
 }
 
 // FUNCTION: SADX 0x00922870
@@ -146,7 +187,6 @@ int Magic::RenderCore::Texture::GetWidth() const
 	return m_Width;
 }
 
-// DIFF: code: the local placement and the conditional branches differ from the original.
 // FUNCTION: SADX 0x00922900
 bool Magic::RenderCore::Texture::Load(void* param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
@@ -172,67 +212,67 @@ bool Magic::RenderCore::Texture::Load(void* param_1, int param_2, int param_3, i
 		local_14 = param_4;
 		local_18 = param_5;
 		local_1c = param_6;
-		if (((bool (__thiscall *)(void*, Texture*, int, void*, int, int*, int*, int*, int*, int*, int*))
-			(*(void***)DAT_062992fc)[0x138 / 4])((void*)DAT_062992fc, this, param_2, param_1, param_3,
-			&local_8, &local_c, &local_10, &local_14, &local_18, &local_1c))
+		if (DAT_062992fc->LoadTexture(this, param_2, param_1, param_3, &local_8, &local_c, &local_10, &local_14, &local_18, &local_1c))
 		{
 			m_TexSize = param_3;
 			m_TexType = param_2;
-			if (local_8 > 0)
-				m_Width = local_8;
-			if (local_c > 0)
-				m_Height = local_c;
-			if (local_10 > 0)
-				m_Depth = local_10;
-			if (local_14 > 0)
-			{
-				if (local_14 <= 32)
-				{
-					m_Format = local_14;
-				}
-			}
-			if (local_18 >= 0)
-				m_MipmapLevelCount = local_18;
+			SetWidth(local_8);
+			SetHeight(local_c);
+			SetDepth(local_10);
+			SetFormat(local_14);
+			SetMipmapLevelCount(local_18);
 			m_ResPool = 1;
-			m_TexFlags = local_1c;
+			SetTexFlags(local_1c);
 		}
 		return IsLoaded();
 	}
 	return false;
 }
 
-#pragma optimize("", off)
-// STUB: SADX 0x00922bf0
+// FUNCTION: SADX 0x00922ac0
+bool Magic::RenderCore::Texture::Create(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8)
+{
+	if (IsLoaded())
+		return false;
+	if (param_1 < 0 || param_1 > 3)
+		return false;
+	if (param_2 <= 0 || (param_1 == 1 || param_1 == 3) && param_3 <= 0 || param_1 == 3 && param_4 <= 0)
+		return false;
+	if (param_7 < 0 || param_7 > 2)
+		return false;
+	int local_8 = param_2;
+	int local_c = param_3;
+	int local_10 = param_4;
+	int local_14 = param_5;
+	int local_18 = param_6;
+	int local_1c = param_7;
+	int local_20 = param_8;
+	if (DAT_062992fc->CreateTexture(this, param_1, &local_8, &local_c, &local_10, &local_14, &local_18, &local_1c, &local_20))
+	{
+		m_TexType = 1;
+		SetWidth(local_8);
+		SetHeight(local_c);
+		SetDepth(local_10);
+		SetFormat(local_14);
+		SetMipmapLevelCount(local_18);
+		if (local_1c >= 0 || local_1c < 3)
+			m_ResPool = local_1c;
+		SetTexFlags(local_20);
+	}
+	return IsLoaded();
+}
+
+// DIFF: code: the original has no exception state store before the call of ~Resource, since /GL sees there that ~Resource throws nothing, and that function is not decompiled.
+// FUNCTION: SADX 0x00922bf0
 Magic::RenderCore::Texture::~Texture()
 {
+	Unload();
 }
-#pragma optimize("", on)
 
-// DIFF: code: the member initialization and the list registration differ from the original.
 // FUNCTION: SADX 0x00922c80
-Magic::RenderCore::Texture::Texture()
+Magic::RenderCore::Texture::Texture() : m_TexSize(0), m_TexFlags(0), m_Width(0), m_Height(0), m_Depth(0), m_Format(0), m_Usage(0), m_MipmapLevelCount(0), m_IsLocked(false)
 {
-	m_TexSize = 0;
-	m_TexFlags = 0;
-	m_Width = 0;
-	m_Height = 0;
-	m_Depth = 0;
-	m_Format = 0;
-	m_Usage = 0;
-	m_MipmapLevelCount = 0;
-	m_IsLocked = false;
 	m_ResType = 0;
 	m_TexType = 1;
-	int* var1 = *(int**)(DAT_062992fc + 8);
-	int* var2 = (int*)var1[1];
-	void* var4 = (void*)var2[1];
-	Resource* local_14 = this;
-	int* var3 = (int*)FUN_0040c470(var2, var4, &local_14);
-	if (0x3ffffffeU - (unsigned int)var1[2] < 1)
-	{
-		std::_Xlength_error("list<T> too long");
-	}
-	var1[2]++;
-	var2[1] = (int)var3;
-	*(int*)var3[1] = (int)var3;
+	DAT_062992fc->GetResourceProfiler()->AddResource(this, 0);
 }

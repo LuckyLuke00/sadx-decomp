@@ -5,7 +5,7 @@ extern Magic::RenderCore::Texture *MenuBackTex;
 extern Magic::RenderCore::Texture *ExitTipsTex;
 extern Magic::RenderCore::Texture *MenuTipsTex;
 
-// DIFF: frame: the original frame has 44 more bytes; their source is unknown.
+// DIFF: frame: the original frame has 40 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004b0aa0
 void LoadGameDDS()
 {

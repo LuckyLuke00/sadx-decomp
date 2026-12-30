@@ -11,10 +11,18 @@ void __stdcall FUN_0092b080(void *param_1, int param_2)
 {
 }
 
-// STUB: SADX 0x0092b110
-int __fastcall FUN_0092b110(int *param_1, int *param_2)
+// FUNCTION: SADX 0x0092b110
+int Magic::Base::IniFile::ChkParam(const std::string& param_1, const std::string& param_2)
 {
-	return (int)0;
+	if (param_1.empty())
+	{
+		return OP_PARM_ERROR;
+	}
+	if (param_2.empty())
+	{
+		return OP_PARM_ERROR;
+	}
+	return OP_OK;
 }
 
 // FUNCTION: SADX 0x0092b130
@@ -23,26 +31,28 @@ Magic::Base::IniFile::IniFile()
 	blChanged = false;
 }
 
-// DIFF: code: the code of the STL string and map helpers does not match yet.
+// DIFF: code: operator+ and the map's operator[] take their arguments in other registers, since the first has another caller at 0x00929b20 that is not decompiled and the second kept the normal convention for a user that is not in the exe.
 // FUNCTION: SADX 0x0092b1b0
-int Magic::Base::IniFile::SetString(const std::string& param_1, const std::string& param_2, const std::string& param_3)
+int Magic::Base::IniFile::SetString(const std::string& section, const std::string& key, const std::string& Rntvalue)
 {
+	int var1;
+
 	if (!blOpenSuccess)
 	{
-		return 2;
+		var1 = OP_OPEN_FALSE;
 	}
-	if (param_1.empty())
+	else
 	{
-		return 4;
+		var1 = ChkParam(section, key);
 	}
-	if (param_2.empty())
+	if (var1 == OP_OK)
 	{
-		return 4;
+		std::string KeyStr = section + "&" + key;
+		FileMap[KeyStr] = Rntvalue;
+		blChanged = true;
+		return OP_OK;
 	}
-	std::string local_48 = param_1 + "&" + param_2;
-	FileMap[local_48] = param_3;
-	blChanged = true;
-	return 5;
+	return var1;
 }
 
 // STUB: SADX 0x0092b2b0
