@@ -77,6 +77,21 @@ struct _OBJ_ADJUSTPARAM *pObjAdjustParam;
 // GLOBAL: SADX 0x00987278
 int DAT_00987278[6];
 
+// GLOBAL: SADX 0x0098aca4
+struct BEST3_SCORE DAT_0098aca4;
+
+// GLOBAL: SADX 0x0098acb0
+struct BEST3_SCORE DAT_0098acb0;
+
+// GLOBAL: SADX 0x0098acbc
+struct BEST3_SCORE DAT_0098acbc;
+
+// GLOBAL: SADX 0x0098acc8
+const struct BEST3_TIME DAT_0098acc8[6] = {};
+
+// GLOBAL: SADX 0x0098ad00
+struct BEST3_TIME DAT_0098ad00;
+
 // GLOBAL: SADX 0x0098b338
 unsigned char DAT_0098b338;
 
@@ -1861,6 +1876,9 @@ signed char MinimalList[13][5];
 
 // GLOBAL: SADX 0x02675d70
 struct NJS_TEXANIM DAT_02675d70;
+
+// GLOBAL: SADX 0x02678598
+const struct HintMessageTable *DAT_02678598[43][6] = {};
 
 // GLOBAL: SADX 0x026789a0
 struct CCL_INFO itembox_colli_info0[1];
