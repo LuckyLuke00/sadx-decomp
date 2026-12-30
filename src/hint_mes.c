@@ -27,6 +27,20 @@ extern long hint_adx_status;
 extern long hint_message_break;
 extern signed char *mes_status_out_p;
 extern long message_time;
+int FUN_0056d680(int param_1, int *param_2, int *param_3, int param_4);
+int FUN_0056d700(short *param_1);
+int FUN_0056d770(short *param_1);
+int FUN_0056d7e0(short param_1);
+short *FUN_0056d800(short *param_1);
+int *FUN_0056d830(int *param_1, int param_2);
+void FUN_0056dc00();
+void disp_message_draw_wait_button(struct MSGC *msgc_p);
+void field_msg_back_fade(struct MSGC *msgc_p);
+void field_msg_wait_message_loop(struct task *task_p);
+extern const struct HintMessageTable *DAT_02678598[43][6];
+
+// PLACEHOLDER: UNKNOWN_MESSAGE_CONDITION: the original tests a value that is always 1 here, so its name is unknown.
+#define UNKNOWN_MESSAGE_CONDITION 1
 
 // FUNCTION: SADX 0x0056d170
 void HintMainMessages(const char * *message)
@@ -66,10 +80,55 @@ void HintMessageDataInit(const struct HintMessageTable *table)
 	hint_message_break = 0;
 }
 
-// STUB: SADX 0x0056d220
+// FUNCTION: SADX 0x0056d220
 long HintMessageInit(const long number, struct HintMessageMemory *data_p)
 {
-	return (long)0;
+	const struct HintMessageTable *local_8w;
+	const short *local_10;
+	const void *local_cn;
+	local_8w = DAT_02678598[((ssStageNumber << 8 | ssActNumber) & 0xff00) >> 8][Language] ? DAT_02678598[((ssStageNumber << 8 | ssActNumber) & 0xff00) >> 8][Language] : hint_message_tbl;
+	if (local_8w != 0)
+	{
+		local_10 = local_8w[number].code;
+		local_cn = local_8w[number].message;
+		data_p->adx_index = -1;
+		data_p->flag_index = -1;
+		data_p->message_p = 0;
+		local_cn = field_message_init(data_p, local_10, local_cn, (enum mesdata_type)0);
+		if (local_cn != 0)
+		{
+			data_p->message_p = local_cn != (const void *)-1 ? (const struct HintMessageString *)local_cn : 0;
+			return 1;
+		}
+	}
+	return 0;
+}
+
+// FUNCTION: SADX 0x0056d310
+int FUN_0056d310(int param_1, struct NpcMessageMemory *param_2)
+{
+	const short *local_18;
+	const void *local_8s;
+	struct HintMessageMemory local_14;
+	if (npc_message_tbl != 0)
+	{
+		local_18 = (npc_message_tbl)[param_1].code;
+		local_8s = (npc_message_tbl)[param_1].message;
+		local_14.adx_index = -1;
+		local_14.flag_index = -1;
+		local_14.message_p = 0;
+		*(void **)param_2 = field_message_init(&local_14, local_18, local_8s, (enum mesdata_type)1);
+		*(long *)((char *)param_2 + 4) = local_14.flag_index;
+		if (*(int *)param_2 != 0)
+		{
+			if (*(int *)param_2 == -1)
+			{
+				*(int *)param_2 = 0;
+			}
+			return 1;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: SADX 0x0056d3a0
@@ -143,16 +202,90 @@ void FUN_0056d4a0(long param_1)
 	}
 }
 
-// STUB: SADX 0x0056d4e0
+// FUNCTION: SADX 0x0056d4e0
 void *field_message_init(struct HintMessageMemory *data_p, const short *code_p, const void *message_p, enum mesdata_type mes_data_type)
 {
-	return (void *)0;
+	int local_8g;
+	int local_cg;
+	if (code_p != 0)
+	{
+		while (*code_p != -2 && *code_p != -1)
+		{
+			switch (*code_p)
+			{
+			case -4:
+				code_p++;
+				data_p->adx_index = *code_p;
+				break;
+			case -6:
+				code_p++;
+				local_8g = FUN_0056d700((short *)code_p);
+				if (FUN_0056d680(local_8g, (int *)&code_p, (int *)&message_p, mes_data_type) == 0)
+				{
+					return 0;
+				}
+				break;
+			case -7:
+				code_p++;
+				local_cg = FUN_0056d770((short *)code_p);
+				if (FUN_0056d680(local_cg, (int *)&code_p, (int *)&message_p, mes_data_type) == 0)
+				{
+					return 0;
+				}
+				break;
+			case -5:
+				code_p++;
+				if (FUN_0056d7e0(*code_p) == 0)
+				{
+					code_p++;
+					code_p = FUN_0056d800((short *)code_p);
+					if (code_p != 0)
+					{
+						message_p = FUN_0056d830((int *)message_p, mes_data_type);
+					}
+					else
+					{
+						return 0;
+					}
+				}
+				break;
+			case -3:
+				code_p++;
+				data_p->flag_index = *code_p;
+				break;
+			default:
+				return 0;
+			}
+			code_p++;
+		}
+	}
+	return message_p != 0 ? (void *)message_p : (void *)-1;
 }
 
-// STUB: SADX 0x0056d680
+// FUNCTION: SADX 0x0056d680
 int FUN_0056d680(int param_1, int *param_2, int *param_3, int param_4)
 {
-	return (int)0;
+	if (param_1 == 0)
+	{
+		*param_2 += 2;
+		*param_2 = (int)FUN_0056d800((short *)*param_2);
+		if (*param_2 != 0)
+		{
+			*param_3 = (int)FUN_0056d830((int *)*param_3, param_4);
+		}
+		else
+		{
+			return 0;
+		}
+	}
+	else
+	{
+		while (*(short *)(*param_2 += 2) >= 0)
+		{
+		}
+		*param_2 -= 2;
+	}
+	return 1;
 }
 
 // FUNCTION: SADX 0x0056d700
@@ -231,29 +364,101 @@ short * FUN_0056d800(short *param_1)
 	return 0;
 }
 
-// STUB: SADX 0x0056d830
+// FUNCTION: SADX 0x0056d830
 int * FUN_0056d830(int *param_1, int param_2)
 {
-	return (int *)0;
+	struct HintMessageString *local_8g;
+	int *local_cg;
+	if (param_1 != 0)
+	{
+		switch (param_2)
+		{
+		case 0:
+			local_8g = (struct HintMessageString *)param_1;
+			while ((++local_8g)->message != 0)
+			{
+			}
+			local_8g++;
+			return (int *)local_8g;
+		case 1:
+			local_cg = param_1;
+			while (*++local_cg != 0)
+			{
+			}
+			local_cg++;
+			return local_cg;
+		default:
+			return 0;
+		}
+	}
+	return 0;
 }
 
-// STUB: SADX 0x0056d8b0
+// FUNCTION: SADX 0x0056d8b0
 void disp_message_wait(const struct HintMessageString *message_p)
 {
+	const char *local_8;
+	FUN_0056dc00();
+	while ((local_8 = message_p->message) != 0 && hint_message_break == 0)
+	{
+		disp_message_get(&DAT_05ccde30, (char *)local_8);
+		if (message_p->wait != 0)
+		{
+			UNKNOWN_WAIT_MACRO(message_p->wait, &DAT_05ccde30);
+		}
+		else
+		{
+			disp_message_draw_wait_button(&DAT_05ccde30);
+		}
+		message_p++;
+	}
+	disp_message_after(&DAT_05ccde30);
 }
 
-// STUB: SADX 0x0056d970
+// FUNCTION: SADX 0x0056d970
 void disp_message_get(struct MSGC *msgc_p, char *message_p)
 {
+	if (window_open == 0)
+	{
+		NH_MSG_OpenMain(msgc_p);
+		if (hint_adx_status != 0)
+		{
+			msgc_p->kind = 1;
+		}
+		MSG_Puts(msgc_p, message_p);
+		MSG_LoadTexture(msgc_p);
+		if (UNKNOWN_MESSAGE_CONDITION)
+		{
+			field_msg_back_fade(msgc_p);
+			window_open = 1;
+		}
+	}
+	else
+	{
+		field_msg_front_fade(msgc_p, 7, -32);
+		MSG_Cls(msgc_p);
+		MSG_Puts(msgc_p, message_p);
+		MSG_LoadTexture(msgc_p);
+		if (UNKNOWN_MESSAGE_CONDITION)
+		{
+			field_msg_front_fade(msgc_p, 7, 32);
+		}
+	}
 }
 
-// STUB: SADX 0x0056da30
+// FUNCTION: SADX 0x0056da30
 void field_msg_front_fade(struct MSGC *msgc_p, long time, long rate)
 {
+	long local_8;
+	for (local_8 = time; local_8 != 0; local_8--)
+	{
+		msgc_p->fc.argb.a = msgc_p->fc.argb.a + rate < 0 ? 0 : (msgc_p->fc.argb.a + rate > 255 ? 255 : msgc_p->fc.argb.a + rate);
+		UNKNOWN_WAIT_MACRO(1, msgc_p);
+	}
 }
 
 // FUNCTION: SADX 0x0056daf0
-void field_msg_back_fade(struct MSGC *msgc_p, long time, long rate)
+void field_msg_back_fade(struct MSGC *msgc_p)
 {
 	msgc_p->bc.argb.a = 0;
 	msgc_p->fc.argb.a = 0;
@@ -280,29 +485,85 @@ void disp_message_after(struct MSGC *msgc_p)
 	PauseEnable();
 }
 
-// STUB: SADX 0x0056dc40
+// FUNCTION: SADX 0x0056dc40
 void FUN_0056dc40(struct MSGC *param_1)
 {
+	field_msg_front_fade(param_1, 10, -24);
+	param_1->fc.argb.a = 0;
+	FUN_0056db40(param_1, 10, -12);
+	param_1->bc.argb.a = 0;
+	UNKNOWN_WAIT_MACRO(2, param_1);
 }
 
-// STUB: SADX 0x0056dcc0
+// FUNCTION: SADX 0x0056dcc0
 void disp_message_draw_wait_button(struct MSGC *msgc_p)
 {
+	do
+	{
+		UNKNOWN_WAIT_MACRO(1, msgc_p);
+	} while ((per[0]->press & (hold_button | jump_button)) == 0 && hint_message_break == 0);
 }
 
-// STUB: SADX 0x0056e0d0
+// FUNCTION: SADX 0x0056e0d0
 void disp_main_message(char * *message)
 {
+	char **local_8g;
+	char *local_cg;
+	local_8g = message;
+	FUN_0056dc00();
+	while ((local_cg = *local_8g++) != 0 && hint_message_break == 0)
+	{
+		disp_message_get(&DAT_05ccde30, local_cg);
+		UNKNOWN_WAIT_MACRO(60, &DAT_05ccde30);
+	}
+	disp_message_after(&DAT_05ccde30);
 }
 
-// STUB: SADX 0x0056e170
+// FUNCTION: SADX 0x0056e170
 void disp_main_messageTime(char * *message)
 {
+	char **local_8g;
+	char *local_cg;
+	local_8g = message;
+	FUN_0056dc00();
+	while ((local_cg = *local_8g++) != 0 && hint_message_break == 0)
+	{
+		disp_message_get(&DAT_05ccde30, local_cg);
+		UNKNOWN_WAIT_MACRO(message_time, &DAT_05ccde30);
+	}
+	disp_message_after(&DAT_05ccde30);
 }
 
-// STUB: SADX 0x0056e210
+// FUNCTION: SADX 0x0056e210
 void field_msg_create_man(void (*thread_func)(void *), void *arg_p, long adx_use)
 {
+	struct task *local_8w;
+	struct anywk *local_cn;
+	signed char *local_10;
+	local_8w = CreateElementalTask(0, 6, field_msg_wait_message_loop);
+	HintMessageStop();
+	if (local_8w != 0)
+	{
+		local_cn = (struct anywk *)CAlloc(1, 20);
+		if (local_cn != 0)
+		{
+			local_10 = mes_status_out_p;
+			if (local_10 != 0)
+			{
+				local_cn->work.ptr[0] = local_10;
+				*local_10 = 1;
+				mes_status_out_p = 0;
+			}
+			local_cn->work.ptr[1] = (void *)thread_func;
+			local_cn->work.ptr[2] = arg_p;
+			local_cn->work.sl[4] = adx_use;
+			local_8w->awp = local_cn;
+		}
+		else
+		{
+			DestroyTask(local_8w);
+		}
+	}
 }
 
 // FUNCTION: SADX 0x0056e2b0

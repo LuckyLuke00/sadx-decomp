@@ -27114,6 +27114,38 @@
    "library": false
   },
   {
+   "address": "0x00553f00",
+   "name": "FUN_00553f00",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00553fa0",
+   "name": "FUN_00553fa0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00554000",
+   "name": "FUN_00554000",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00554060",
+   "name": "FUN_00554060",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x00554090",
    "name": "CreateSaveData",
    "accuracy": 0.0784313725490196,
@@ -27132,17 +27164,17 @@
   {
    "address": "0x00554370",
    "name": "FUN_00554370",
-   "accuracy": 0.5333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00554390",
    "name": "FUN_00554390",
-   "accuracy": 0.16,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -27186,6 +27218,14 @@
    "library": false
   },
   {
+   "address": "0x00554690",
+   "name": "FUN_00554690",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x00554770",
    "name": "FUN_00554770",
    "accuracy": 1.0,
@@ -27212,9 +27252,17 @@
   {
    "address": "0x005548b0",
    "name": "FUN_005548b0",
-   "accuracy": 0.21052631578947367,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00554920",
+   "name": "FUN_00554920",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -27300,33 +27348,33 @@
   {
    "address": "0x00554b10",
    "name": "AddNumPlayer",
-   "accuracy": 0.2222222222222222,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00554b80",
    "name": "MomentaryDisplayPlayerNumber",
-   "accuracy": 0.2962962962962963,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00554bc0",
    "name": "AddNumRing",
-   "accuracy": 0.19047619047619047,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00554c40",
    "name": "MomentaryDisplayRingNumber",
-   "accuracy": 0.2962962962962963,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29444,9 +29492,17 @@
   {
    "address": "0x0056d220",
    "name": "HintMessageInit",
-   "accuracy": 0.13513513513513514,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0056d310",
+   "name": "FUN_0056d310",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -29492,17 +29548,17 @@
   {
    "address": "0x0056d4e0",
    "name": "field_message_init",
-   "accuracy": 0.06944444444444445,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056d680",
    "name": "FUN_0056d680",
-   "accuracy": 0.17857142857142858,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29540,33 +29596,33 @@
   {
    "address": "0x0056d830",
    "name": "FUN_0056d830",
-   "accuracy": 0.19607843137254902,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056d8b0",
    "name": "disp_message_wait",
-   "accuracy": 0.14035087719298245,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056d970",
    "name": "disp_message_get",
-   "accuracy": 0.12121212121212122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056da30",
    "name": "field_msg_front_fade",
-   "accuracy": 0.13333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29580,9 +29636,9 @@
   {
    "address": "0x0056db40",
    "name": "FUN_0056db40",
-   "accuracy": 0.13333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29604,17 +29660,17 @@
   {
    "address": "0x0056dc40",
    "name": "FUN_0056dc40",
-   "accuracy": 0.17777777777777778,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056dcc0",
    "name": "disp_message_draw_wait_button",
-   "accuracy": 0.2222222222222222,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29628,25 +29684,25 @@
   {
    "address": "0x0056e0d0",
    "name": "disp_main_message",
-   "accuracy": 0.1568627450980392,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056e170",
    "name": "disp_main_messageTime",
-   "accuracy": 0.15384615384615385,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056e210",
    "name": "field_msg_create_man",
-   "accuracy": 0.1509433962264151,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -91873,6 +91929,41 @@
    "library": false
   },
   {
+   "address": "0x0098aca4",
+   "name": "DAT_0098aca4",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0098acb0",
+   "name": "DAT_0098acb0",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0098acbc",
+   "name": "DAT_0098acbc",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0098acc8",
+   "name": "DAT_0098acc8",
+   "size": 54,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0098ad00",
+   "name": "DAT_0098ad00",
+   "size": 9,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x0098af20",
    "name": "color_tbl",
    "size": 8,
@@ -98491,6 +98582,13 @@
    "address": "0x02675d70",
    "name": "DAT_02675d70",
    "size": 20,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02678598",
+   "name": "DAT_02678598",
+   "size": 1032,
    "match": false,
    "library": false
   },
@@ -107849,5 +107947,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "9b0e29ee36f4ce00188d83dd578f37b570eef26aba37d5d9528d0c7a5b593e04"
+ "inputs_sha256": "dff49c25aa91f58f5d5d0e437781cbb303016d8dc4edabbc9ab166e7572587e2"
 }

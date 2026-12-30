@@ -124,24 +124,70 @@ void SetDefaultNumPlayer(void)
 	}
 }
 
-// STUB: SADX 0x00554b10
+// FUNCTION: SADX 0x00554b10
 void AddNumPlayer(short ssNumber)
 {
+	if (ssNumber > 0)
+	{
+		dsPlay_oneshot(0x2e7, 0, 0, 0);
+	}
+	scNumPlayer += (signed char)ssNumber;
+	if (scNumPlayer < 0 && ssNumber > 0)
+	{
+		scNumPlayer = 0x7f;
+	}
+	if (GM_CheckMode() == 1)
+	{
+		CreateElementalTask(8, 6, MomentaryDisplayPlayerNumber);
+	}
 }
 
-// STUB: SADX 0x00554b80
+// FUNCTION: SADX 0x00554b80
 void MomentaryDisplayPlayerNumber(struct task *tp)
 {
+	if (tp->awp->work.sl[0]++ > 180)
+	{
+		FreeTask(tp);
+		return;
+	}
+	else
+	{
+		score_d_display = 0;
+	}
 }
 
-// STUB: SADX 0x00554bc0
+// FUNCTION: SADX 0x00554bc0
 void AddNumRing(short ssNumber)
 {
+	short local_10;
+	int local_8w;
+	int local_cn;
+	local_10 = ssNumRing;
+	ssNumRing += ssNumber;
+	local_8w = local_10 / 100;
+	local_cn = ssNumRing / 100;
+	if (local_8w < local_cn)
+	{
+		AddNumPlayer(local_cn - local_8w);
+	}
+	if (GM_CheckMode() == 1)
+	{
+		CreateElementalTask(8, 6, MomentaryDisplayRingNumber);
+	}
 }
 
-// STUB: SADX 0x00554c40
+// FUNCTION: SADX 0x00554c40
 void MomentaryDisplayRingNumber(struct task *tp)
 {
+	if (tp->awp->work.sl[0]++ > 180)
+	{
+		FreeTask(tp);
+		return;
+	}
+	else
+	{
+		score_u_display = 0;
+	}
 }
 
 // FUNCTION: SADX 0x00554c80
