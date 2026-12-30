@@ -43,7 +43,7 @@ struct SystemTime_t
 }
 #include "types.h"
 
-// PLACEHOLDER: UNKNOWN_NO_CODE: the original has a statement or an empty body here that makes no code, so its text is unknown.
+// PLACEHOLDER: UNKNOWN_NO_CODE: the original has a conditional body or an exception handler here that makes no code, so its text is unknown.
 #define UNKNOWN_NO_CODE()
 
 // PLACEHOLDER: UNKNOWN_CONDITION: the original tests a condition here that makes no code and takes one register, so its text is unknown and a constant stands in for it.

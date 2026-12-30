@@ -4,6 +4,6 @@
 double njTan(Angle n)
 {
 	double var1;
-	var1 = njSin(n) / njCos(n);
+	var1 = UNKNOWN_DOUBLE_MACRO(njSin(n)) / njCos(n);
 	return (float)var1;
 }
