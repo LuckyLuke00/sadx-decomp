@@ -15,12 +15,24 @@ void AlgKinderOrthoEnd()
 	njSetZUpdateMode(1);
 }
 
-#pragma optimize("", off)
-// STUB: SADX 0x0044ead0
+// FUNCTION: SADX 0x0044ead0
 void AlgKinderOrthoQuadDraw(const struct SAlgKinderOrthoQuad *q, unsigned long color)
 {
+	struct NJS_QUAD_TEXTURE vtx;
+
+	vtx.x1 = q->x0;
+	vtx.x2 = q->x1;
+	vtx.y1 = q->y0;
+	vtx.y2 = q->y1;
+	vtx.u1 = q->u0 / 4096.0;
+	vtx.u2 = q->u1 / 4096.0;
+	vtx.v1 = q->v0 / 4096.0;
+	vtx.v2 = q->v1 / 4096.0;
+	njQuadTextureStart((color & 0xff000000) != 0xff);
+	njSetQuadTexture(___dsSetTexture(), (color >> 8) | (color << 24));
+	njDrawQuadTexture(&vtx, 1.0f);
+	njQuadTextureEnd();
 }
-#pragma optimize("", on)
 
 // FUNCTION: SADX 0x0044ebd0
 void FUN_0044ebd0(const struct SAlgKinderOrthoQuad *param_1, int param_2, unsigned long param_3)
@@ -41,20 +53,20 @@ void FUN_0044ebd0(const struct SAlgKinderOrthoQuad *param_1, int param_2, unsign
 void AlgKinderOrthoQuadDrawArrayOffset(const struct SAlgKinderOrthoQuad *q, int len, unsigned long color, int ox, int oy)
 {
 	int var1;
-	struct SAlgKinderOrthoQuad local_18;
+	struct SAlgKinderOrthoQuad local_14;
 
 	if (len > 0) {
 		var1 = len;
 		do {
-			local_18.x0 = q->x0 + ox;
-			local_18.x1 = q->x1 + ox;
-			local_18.y0 = q->y0 + oy;
-			local_18.y1 = q->y1 + oy;
-			local_18.u0 = q->u0;
-			local_18.u1 = q->u1;
-			local_18.v0 = q->v0;
-			local_18.v1 = q->v1;
-			AlgKinderOrthoQuadDraw(&local_18, color);
+			local_14.x0 = q->x0 + ox;
+			local_14.x1 = q->x1 + ox;
+			local_14.y0 = q->y0 + oy;
+			local_14.y1 = q->y1 + oy;
+			local_14.u0 = q->u0;
+			local_14.u1 = q->u1;
+			local_14.v0 = q->v0;
+			local_14.v1 = q->v1;
+			AlgKinderOrthoQuadDraw(&local_14, color);
 			q = (const struct SAlgKinderOrthoQuad *)((char *)q + 0x10);
 			var1--;
 		} while (var1 != 0);

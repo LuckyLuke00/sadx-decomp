@@ -1,3 +1,4 @@
+#include "decls.h"
 #include "../advertise.h"
 
 // GLOBAL: SADX 0x05ad9670

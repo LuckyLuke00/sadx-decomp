@@ -57,14 +57,13 @@ extern int DAT_05b3e06c;
 extern int jimakucnt;
 extern struct MSGC jimakumsgc;
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004abe70
 void _prolog()
 {
 	njUserInit();
 	mesdatareserve = 0;
 	FUN_005b5aa0();
-	if (!DCTitleTex)
+	if (DCTitleTex == 0)
 	{
 		SOCFileStream local_b4;
 
@@ -74,7 +73,7 @@ void _prolog()
 			DCTitleTex->Load(local_b4.GetBuffer(), 1, local_b4.GetSize(), 0, 1, 0);
 		}
 	}
-	if (!DCTitleTex1)
+	if (DCTitleTex1 == 0)
 	{
 		SOCFileStream local_bc;
 

@@ -337,7 +337,9 @@ changed, except for `DrawLB` (row 3).
    short.
 9. **The header switch in `advertise.h` plays no part.** The block that sets `_HAS_CPP0X`, `_HAS_TR1` and
    `_HAS_TR1_IMPORTS` to 0 around `<vector>`, `<list>` and `<map>` was tested in three forms: `_HAS_CPP0X`
-   alone, `_HAS_CPP0X` for `<string>` too, and no block. `padconfig` has the same differences in each.
+   alone, `_HAS_CPP0X` for `<string>` too, and no block. `padconfig` has the same differences in each. The block
+   is gone since 2026-12-30: it gave other files a third parameter register that the game's files do not
+   have, see `docs/PORTING.md`.
 10. **A compiler without the re-added amounts does not fit either.** The re-added amounts are 5041 of the
     35032. Without them the count is 29991 at the deciding call, far under the cap. The later string
     constructors would then inline too, and the game calls them. This is a calculation on the trace, not a
@@ -843,7 +845,8 @@ Local tools for this part, in `build/witness/slot/`: `sib.sh` (added local plus 
 
 ### Result of 2026-11-15, fifth part: the main loop holds source that makes no code
 
-The main loop 0x004abe70 is the first of four controls. It is in `src/main.c` at 94.97%.
+The main loop 0x004abe70 is the first of four controls. It is in `src/main.c`. It was at 94.97% here, and it is
+at 100% since 2026-12-30, see item 8.
 
 1. **One `if` with an empty body is in the game's source.** It sits after the frame rate statement. It makes
    no code, but the compiler takes one register for its condition. So the three bit tests after it use the
@@ -876,6 +879,11 @@ The main loop 0x004abe70 is the first of four controls. It is in `src/main.c` at
 7. **Meaning for `padconfig`:** source that makes no code can only raise the own count. `padconfig` needs
    91 to 113 nodes less, so this does not close its gap. It shows that such source exists in this code base,
    and it gives the cost of each form.
+8. **Added 2026-12-30: the function matches.** `== 0` in place of `!` on its two texture tests
+   (`DCTitleTex`, `DCTitleTex1`) adds 4 nodes and gives the game's frame. A scan of each count shows that the
+   frame is the game's from 1340 to 1356 nodes, so the steps of 8 in item 3 missed the start of the range. Other
+   ordinary spellings fit too, and the exe cannot tell them apart. `== 0` is the simplest one. The empty `if`
+   of item 1 stays a placeholder.
 
 Local tools for this part, in `build/witness/slot/`: `reg.sh` (build one variant and list the register lines),
 `nd.py` (line by line compare), `ed/` (the variants).
@@ -917,7 +925,7 @@ plain form: 14 file loads with `Load`, 6 calls of `FUN_004b23e0`, two `switch` b
    (8676 bytes): no instruction is missing, extra or on another register. Slots of locals are still in
    another order. They are not in the tree yet.
 9. **Meaning for `padconfig`:** two functions now show source that makes no code (about 16 to 31 nodes in the
-   main loop, 39 to 41 here). Both need more nodes, `padconfig` needs less. What can lower a count is in the
+   main loop by the coarse scan, 4 by the later one; 39 to 41 here). Both need more nodes, `padconfig` needs less. What can lower a count is in the
    table: an argument type that is wrong in the tree costs 1 node per call, and `== 0` costs 2 more than `!`.
 
 Local tools for this part, in `build/witness/ctl/`: `BRIEF.md` (the brief for a draft), `one.sh` (own count

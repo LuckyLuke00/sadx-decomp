@@ -19,6 +19,17 @@ namespace Base
 {
 struct SystemTime_t
 {
+	SystemTime_t()
+	{
+		m_Year = 0;
+		m_Month = 0;
+		m_DayOfWeek = 0;
+		m_Day = 0;
+		m_Hour = 0;
+		m_Minute = 0;
+		m_Second = 0;
+		m_Milliseconds = 0;
+	}
 	unsigned short m_Year;
 	unsigned short m_Month;
 	unsigned short m_DayOfWeek;
@@ -102,8 +113,8 @@ struct SystemTime_t
 // PLACEHOLDER: UNKNOWN_DOUBLE_MACRO: the bytes do this math in double precision; the source form of the conversion is unknown.
 #define UNKNOWN_DOUBLE_MACRO(param_1) (double)(param_1)
 
-namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; class Material; class LockedSurface; class InputLayout; class RenderDevice; } namespace MEDIA { class MC_MovieSystem; } }
-namespace Magic { namespace Base { template<class T> class Singleton; } }
+namespace Magic { namespace RenderCore { class Texture; class VertexBuffer; class VertexShader; class PixelShader; class Material; class LockedSurface; class InputLayout; class RenderDevice; } namespace MEDIA { class MC_MovieSystem; } }
+namespace Magic { namespace Base { template<class T> class Singleton; struct FileTree_t; } }
 class SOCSystem;
 class SOCTimer;
 namespace Magic { namespace MEDIA { class MC_AudioSystemFactory; } }

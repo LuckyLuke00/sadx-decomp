@@ -29,11 +29,12 @@ import stubpairs
 
 ROOT = progress.ROOT
 # The repo files and tools that can change a score. summary.json stores their hash.
-BUILD_INPUTS = ["src", "CMakeLists.txt", "game.cmake", "data/codegen-groups.csv", "data/functions.csv",
-                "reccmp-project.yml", "requirements.txt", "tools/accesses.py", "tools/check.py", "tools/codegen.py",
-                "tools/constants.py", "tools/datafiles.py", "tools/endrefs.py", "tools/fakematch.py",
-                "tools/immediates.py", "tools/libobjects.py", "tools/library.py", "tools/names.py", "tools/osutil.py",
-                "tools/pe.py", "tools/progress.py", "tools/project.py", "tools/report.py", "tools/runner.py",
+BUILD_INPUTS = ["src", "CMakeLists.txt", "game.cmake", "data/codegen-groups.csv", "data/folds.csv",
+                "data/functions.csv", "reccmp-project.yml", "requirements.txt", "tools/accesses.py", "tools/check.py",
+                "tools/codegen.py", "tools/constants.py", "tools/datafiles.py", "tools/ehdata.py", "tools/endrefs.py",
+                "tools/fakematch.py", "tools/folds.py", "tools/immediates.py", "tools/libobjects.py",
+                "tools/library.py", "tools/names.py", "tools/osutil.py", "tools/pe.py", "tools/progress.py",
+                "tools/project.py", "tools/report.py", "tools/runner.py",
                 "tools/scoring.py", "tools/selftest.py", "tools/toolchain.py", "tools/tricks.py", "tools/varfiles.py"]
 BINARY_SUFFIXES = {".exe", ".dll", ".pdb", ".lib", ".obj", ".ilk", ".iso", ".msi"}
 MAX_FILE_BYTES = 10 * 1024 * 1024

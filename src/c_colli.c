@@ -327,17 +327,16 @@ int FUN_004d0a20(struct taskwk *param_1, struct taskwk *param_2)
 	return local_8g;
 }
 
-// DIFF: code: the floating-point subtractions evaluate their operands in the opposite order.
+// PLACEHOLDER: UNKNOWN_LENGTH_SQUARED_INLINE: likely an inline function, since the code subtracts in the order in which an inlined call evaluates its arguments.
+static __inline float UNKNOWN_LENGTH_SQUARED_INLINE(float param_1, float param_2, float param_3)
+{
+	return param_1 * param_1 + param_2 * param_2 + param_3 * param_3;
+}
+
 // FUNCTION: SADX 0x004d0ad0
 static __inline float FUN_004d0ad0(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2)
 {
-	float local_10;
-	float local_cj;
-	float local_8g;
-	local_10 = param_1->x - param_2->x;
-	local_cj = param_1->y - param_2->y;
-	local_8g = param_1->z - param_2->z;
-	return local_8g * local_8g + (local_cj * local_cj + local_10 * local_10);
+	return UNKNOWN_LENGTH_SQUARED_INLINE(param_1->x - param_2->x, param_1->y - param_2->y, param_1->z - param_2->z);
 }
 
 // STUB: SADX 0x004d0b30

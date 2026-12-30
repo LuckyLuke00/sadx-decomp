@@ -1,3 +1,9 @@
+#include <windows.h>
+#include <shlobj.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "decls.h"
 #include "../advertise.h"
 extern float ScreenRaitoX;
@@ -32,6 +38,10 @@ extern struct task *pFirstSaveTask;
 extern struct task *FileSelTp;
 extern Magic::RenderCore::Texture *NewFileTex1;
 extern Magic::RenderCore::Texture *NewFileTex2;
+extern char DAT_060ee900[260];
+
+void FUN_00419350(const std::string& param_1, Magic::Base::FileTree_t* param_2);
+static void AddLineList(const char *param_1, std::vector<Magic::Base::FileTree_t::FileInfo_t>::iterator param_2);
 
 // FUNCTION: SADX 0x004b6b50
 void DrawFileDelDlgSub(struct DDlgType *dlgp)
@@ -278,6 +288,61 @@ void ChooseFileSelBg(struct FileSelWk *wkp)
 	AvaDrawInfo(wkp);
 }
 
+// FUNCTION: SADX 0x004ba3f0
+unsigned char CountSaveNum()
+{
+	char local_158t[260];
+	LPITEMIDLIST local_15ci;
+	unsigned char local_15dj;
+	char local_268g[260];
+	Magic::Base::FileTree_t *local_26cg;
+	unsigned char local_26dg;
+
+	local_15dj = 0;
+	local_26dg = 0;
+	local_26cg = new Magic::Base::FileTree_t;
+	if (SHGetSpecialFolderLocation(0, CSIDL_PERSONAL, &local_15ci) >= 0)
+	{
+		if (SHGetPathFromIDListA(local_15ci, local_158t))
+		{
+			sprintf(local_268g, "%s\\SEGA\\Sonic Adventure DX\\SAVEDATA", local_158t);
+		}
+		CoTaskMemFree(local_15ci);
+	}
+	sprintf(DAT_060ee900, "%s\\", local_268g);
+	FUN_00419350(DAT_060ee900, local_26cg);
+	FUN_004ba980();
+	std::vector<Magic::Base::FileTree_t::FileInfo_t>::iterator local_50x = local_26cg->m_FileInfoList.begin();
+	for (; local_50x != local_26cg->m_FileInfoList.end(); ++local_50x)
+	{
+		size_t local_278g = strlen("SonicAdventure");
+		if (local_50x->m_Name.size() != strlen("SonicAdventure**.snc")
+			|| _strnicmp(local_50x->m_Name.c_str(), "SonicAdventure", local_278g) != 0
+			|| !isdigit(local_50x->m_Name.c_str()[local_278g])
+			|| !isdigit(local_50x->m_Name.c_str()[local_278g + 1]))
+		{
+			continue;
+		}
+		sprintf(DAT_060ee900, "%s\\%s", local_268g, local_50x->m_Name.c_str());
+		local_26dg = atoi(local_50x->m_Name.c_str() + local_278g);
+		SOCFile file;
+		if (!file.Open(DAT_060ee900, 1))
+		{
+			continue;
+		}
+		unsigned long local_274v = 0;
+		if (file.Read(SaveData, sizeof(struct SAVE_DATA), &local_274v) && local_26dg > 0 && local_26dg < 100)
+		{
+			sprintf(DAT_060ee900, "SonicAdventure%02d.snc", local_26dg);
+			AddLineList(DAT_060ee900, local_50x);
+			local_15dj++;
+		}
+	}
+	delete local_26cg;
+	return local_15dj;
+	return 0;
+}
+
 // FUNCTION: SADX 0x004ba980
 void FUN_004ba980(void)
 {
@@ -288,9 +353,28 @@ void FUN_004ba980(void)
 	}
 }
 
-// STUB: SADX 0x004ba9c0
-void FUN_004ba9c0(const char *param_1, void *param_2)
+// FUNCTION: SADX 0x004ba9c0
+static void AddLineList(const char *param_1, std::vector<Magic::Base::FileTree_t::FileInfo_t>::iterator param_2)
 {
+	struct _LIST_DATA *local_cg;
+	int local_8g;
+
+	if (listData == 0)
+	{
+		FUN_004ba980();
+	}
+	local_cg = listData;
+	while (local_cg->next)
+	{
+		local_cg = (struct _LIST_DATA *)local_cg->next;
+	}
+	local_cg->next = (unsigned long *)_SOCMalloc(sizeof(struct _LIST_DATA), "..\\..\\src\\Advertise\\filesel.cpp", 3634);
+	local_cg = (struct _LIST_DATA *)local_cg->next;
+	local_8g = param_2->m_Name.size();
+	local_cg->name = (char *)_SOCMalloc(local_8g + 1, "..\\..\\src\\Advertise\\filesel.cpp", 3637);
+	strcpy(local_cg->name, param_1);
+	local_cg->time = SaveData[0].m_LastWritenTime;
+	local_cg->next = 0;
 }
 
 // FUNCTION: SADX 0x004baaa0

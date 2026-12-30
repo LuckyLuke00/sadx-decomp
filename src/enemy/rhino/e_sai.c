@@ -259,7 +259,6 @@ void SaiMove(struct taskwk *twp, struct enemywk *ewp)
 	twp->pos.z -= UNKNOWN_DOUBLE_MACRO(ewp->velo.x) * njSin(twp->ang.y);
 }
 
-// DIFF: code: the two FUN_004a88c0 calls load the frame before they reserve its stack slot.
 // FUNCTION: SADX 0x008d8110
 void SaiDraw(struct taskwk *twp, struct enemywk *ewp)
 {
@@ -296,12 +295,12 @@ void SaiDraw(struct taskwk *twp, struct enemywk *ewp)
 	FUN_0067d2d0(0, twp->scl.x, twp->scl.y, twp->scl.x);
 	if (twp->mode == 3)
 	{
-		FUN_004a88c0(action_rhino_attack, ewp->nframe);
+		FUN_004a88c0(action_rhino_attack, (ewp->nframe));
 		ewp->nframe += 0.75;
 	}
 	else
 	{
-		FUN_004a88c0(action_rhino, ewp->nframe);
+		FUN_004a88c0(action_rhino, (ewp->nframe));
 		ewp->nframe += 0.5;
 	}
 	ResetMaterial();

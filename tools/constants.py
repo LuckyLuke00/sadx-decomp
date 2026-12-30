@@ -81,16 +81,13 @@ from reccmp.formats import detect_image
 from reccmp.tools import asmcmp
 from reccmp.types import EntityType, ImageId
 
+import ehdata
 import endrefs
 import immediates
 import folds
 import varfiles
 
 HEX = re.compile(r"0x[0-9a-f]+")
-HANDLER_START = (b"\xb8", b"\x8b\x54\x24\x08")  # mov eax, offset FuncInfo; or mov edx, [esp + 8] for cookie checks
-HANDLER_END = re.compile(rb"\xb8(.{4})\xe9", re.DOTALL)  # mov eax, offset FuncInfo; jmp
-HANDLER_LENGTH = 64  # bytes enough for a handler that checks two security cookies
-FUNCINFO_MAGIC = (0x19930520, 0x19930521, 0x19930522)  # as reccmp lists them for Visual C++ 6 to 8; 2010 uses the last
 
 
 class Constant(NamedTuple):
@@ -135,7 +132,7 @@ class Scan:
         if length != 6 or (code[offset], code[offset + 1]) not in FLOAT_OPCODES:
             return False
         pointer = int.from_bytes(code[offset + 2:offset + 6], "little")
-        if not inside(pointer, self.const):
+        if not ehdata.inside(pointer, self.const):
             return False
         self.floats[pointer] = 4 if (code[offset], code[offset + 1]) in SINGLE_PRECISION_OPCODES else 8
         return True
@@ -164,7 +161,7 @@ def other_constants(image, scan: Scan, regions: Regions) -> list[Constant]:
         if exception_handler(image, address, regions):
             found.append(Constant(address, "global", 1))
             continue
-        if address < end or address in covered or address in imports or not inside(address, regions.data):
+        if address < end or address in covered or address in imports or not ehdata.inside(address, regions.data):
             continue
         size, kind = literal(image, address, pooled, regions.const)
         if kind is not None:
@@ -177,7 +174,7 @@ def literal(image, address: int, pooled: bool, const: list[range]) -> tuple[int,
     """The size of the literal at an operand address in data, and the kind of the row it needs. The kind is None
     where it needs no row: reccmp names Latin-1 text itself. Other bytes in writable data are no literal, so their
     size is 0. POOLED says whether a function that pools strings uses the address."""
-    in_const = inside(address, const)
+    in_const = ehdata.inside(address, const)
     wide = wide_text(image, address) if pooled and in_const else ""
     if wide:
         return 2 * len(wide) + 2, "widechar"
@@ -201,21 +198,8 @@ def wide_text(image, address: int) -> str:
 
 
 def exception_handler(image, address: int, regions: Regions) -> bool:
-    """Whether address starts an exception handler that the compiler made: it ends with
-    mov eax, offset FuncInfo; jmp ___CxxFrameHandler3, after the security cookie checks."""
-    span = next((span for span in regions.code if address in span), None)
-    if span is None:
-        return False
-    handler = image.read(address, min(HANDLER_LENGTH, span.stop - address))
-    tail = HANDLER_END.search(handler)
-    if not handler.startswith(HANDLER_START) or tail is None:
-        return False
-    funcinfo = int.from_bytes(tail[1], "little")
-    return inside(funcinfo, regions.const) and int.from_bytes(image.read(funcinfo, 4), "little") in FUNCINFO_MAGIC
-
-
-def inside(address: int, ranges: list[range]) -> bool:
-    return any(address in span for span in ranges)
+    """Whether address starts an exception handler that the compiler made."""
+    return ehdata.handler_tail(image, address, regions.code, regions.const) is not None
 
 
 def free_rows(db, image_id, rows: list) -> Iterator[tuple[int, dict]]:

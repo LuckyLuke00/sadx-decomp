@@ -274,7 +274,31 @@ static void CreateShutterParticles(struct taskwk *twp)
 	njPopMatrix(1);
 }
 
-void FUN_008b1850(struct taskwk *param_1);
+// FUNCTION: SADX 0x008b1850
+static void FUN_008b1850(struct taskwk *param_1)
+{
+	struct erctrlstr local_24;
+
+	local_24.command = 0;
+	local_24.pos0.z = 0.0f;
+	local_24.pos0.y = 10.0f;
+	local_24.pos0.x = 0.0f;
+	local_24.pos1.z = -20.0f;
+	local_24.pos1.y = 10.0f;
+	local_24.pos1.x = 0.0f;
+
+	njPushMatrix(0);
+	njUnitMatrix(0);
+	njTranslateV(0, &param_1->pos);
+	if (param_1->ang.y)
+	{
+		njRotateY(0, (unsigned short)param_1->ang.y);
+	}
+	njCalcPoint(0, &local_24.pos0, &local_24.pos0);
+	njCalcPoint(0, &local_24.pos1, &local_24.pos1);
+	ERobStart(&local_24);
+	njPopMatrix(1);
+}
 
 // FUNCTION: SADX 0x008b1910
 static void InitATask(struct task *tp)
@@ -307,7 +331,7 @@ static void InitATask(struct task *tp)
 static void CreateShutterParts(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	bool var10 = false;
+	int local_14 = 0;
 	njPushMatrix(0);
 	njUnitMatrix(0);
 	njTranslateV(0, &var1->pos);
@@ -317,47 +341,56 @@ static void CreateShutterParts(struct task *tp)
 	}
 	for (struct obj *var2 = object_breakkabe_br_part_br_part[0].child; var2; var2 = var2->sibling)
 	{
-		struct task *var3 = CreateChildTask(3, ShutterParts, tp);
-		struct taskwk *var4 = var3->twp;
-		struct motionwk *var5 = var3->mwp;
-		var4->smode = var10;
-		var10 = !var10;
-		njCalcPoint(0, (struct NJS_POINT3 *)var2->pos, &var4->pos);
-		float var6 = var2->pos[0];
-		float var7 = var2->pos[1];
-		float var8 = var2->pos[2];
-		float var9 = 1.0f / njSqrt(var8 * var8 + var6 * var6 + var7 * var7);
-		var8 *= var9;
-		var5->spd.z = var8 - ((float)(rand() * 0.000030517578125) * 2.5 + 1.0);
-		var5->spd.y = var9 * var7;
-		var5->spd.x = var9 * var6;
-		njCalcVector(0, &var5->spd, &var5->spd);
-		var4->counter.ptr = var2->model;
-		var4->ang.y = var1->ang.y;
-		var4->ang.z = 0;
-		var5->ang_spd.z = 1024 - (long)((float)(rand() * 0.000030517578125) * -1024.0);
-		var5->height = var1->pos.y + 3.0;
-		var5->weight = 1.0f;
+		{
+			struct task *var3 = CreateChildTask(3, ShutterParts, tp);
+			struct taskwk *var4 = var3->twp;
+			struct motionwk *var5 = var3->mwp;
+			var4->smode = local_14;
+			local_14 = !local_14;
+			njCalcPoint(0, (struct NJS_POINT3 *)var2->pos, &var4->pos);
+			float *var10 = var2->pos;
+			float var6 = *var10++;
+			float var7 = *var10++;
+			float var8 = *var10;
+			float var9 = 1.0f / njSqrt(var6 * var6 + var7 * var7 + var8 * var8);
+			var8 *= var9;
+			var8 -= (float)(rand() * 0.000030517578125) * 2.5 + 1.0;
+			float *var11 = &var5->spd.z;
+			*var11-- = var8;
+			*var11-- = var9 * var7;
+			*var11 = var9 * var6;
+			njCalcVector(0, &var5->spd, &var5->spd);
+			var4->counter.ptr = var2->model;
+			var4->ang.y = var1->ang.y;
+			var4->ang.z = 0;
+			var5->ang_spd.z = 1024 - (long)((float)(rand() * 0.000030517578125) * -1024.0);
+			var5->height = var1->pos.y + 3.0;
+			var5->weight = 1.0f;
+		}
 		for (int local_c = 3; local_c; local_c--)
 		{
-			var3 = CreateChildTask(3, ShutterBrokenPiece, tp);
-			var4 = var3->twp;
-			var5 = var3->mwp;
+			struct task *var3 = CreateChildTask(3, ShutterBrokenPiece, tp);
+			struct taskwk *var4 = var3->twp;
+			struct motionwk *var5 = var3->mwp;
 			FEGG_SetBrokenPiece(var4, var2->model);
-			var6 = var2->pos[0];
-			var7 = var2->pos[1];
-			var8 = var2->pos[2];
+			float *var10 = var2->pos;
+			float var6 = *var10++;
+			float var7 = *var10++;
+			float var8 = *var10;
 			var6 += ((float)(rand() * 0.000030517578125) - 0.5) * 10.0;
 			var7 += ((float)(rand() * 0.000030517578125) - 0.5) * 10.0;
 			var8 += ((float)(rand() * 0.000030517578125) - 0.5) * 10.0;
-			var4->pos.z = var8;
-			var4->pos.y = var7;
-			var4->pos.x = var6;
-			var9 = 1.0f / njSqrt(var6 * var6 + var7 * var7 + var8 * var8);
+			float *var13 = &var4->pos.z;
+			*var13-- = var8;
+			*var13-- = var7;
+			*var13 = var6;
+			float var9 = 1.0f / njSqrt(var6 * var6 + var7 * var7 + var8 * var8);
 			var8 *= var9;
-			var5->spd.z = var8 - ((float)(rand() * 0.000030517578125) * 2.0 + 2.0);
-			var5->spd.y = var9 * var7;
-			var5->spd.x = var9 * var6;
+			var8 -= (float)(rand() * 0.000030517578125) * 2.0 + 2.0;
+			float *var12 = &var5->spd.z;
+			*var12-- = var8;
+			*var12-- = var9 * var7;
+			*var12 = var9 * var6;
 			var4->ang.x = (long)((float)(rand() * 0.000030517578125) * 65536.0);
 			var4->ang.y = var1->ang.y;
 			var4->ang.z = (long)((float)(rand() * 0.000030517578125) * 65536.0);
@@ -372,7 +405,6 @@ static void CreateShutterParts(struct task *tp)
 	njPopMatrix(1);
 }
 
-// DIFF: code: the stub for FUN_008b1850 takes a stack argument where the original passes a register argument.
 // FUNCTION: SADX 0x008b1dc0
 void ObjShelterBreakKabe(struct task *tp)
 {

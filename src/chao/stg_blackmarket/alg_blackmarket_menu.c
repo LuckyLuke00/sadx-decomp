@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "decls.h"
+#include "../../advertise.h"
 
 struct SWork
 {
@@ -462,14 +463,16 @@ static void FUN_00470bc0(struct SAlItem *param_1)
 // FUNCTION: SADX 0x00470bd0
 static void FSellListStart(struct SWork *w)
 {
-	struct SAlItem local_8;
-
 	FUN_0046eb20(w, 1);
 	w->field_0xc0 = 1;
 	w->field_0xc1 = 0;
-	FUN_00470bc0(&local_8);
-	FItemDescSet(w, &local_8);
-	FUN_0046e7f0(w, FUN_0046eae0(w, w->field_0x60), w->field_0x60->mPriceSell);
+	{
+		struct SAlItem item;
+
+		FUN_00470bc0(&item);
+		FItemDescSet(w, &item);
+		FUN_0046e7f0(w, FUN_0046eae0(w, w->field_0x60), w->field_0x60->mPriceSell);
+	}
 	FUN_0046e990(w, 10);
 	FUN_0046e9a0(w);
 }
@@ -497,8 +500,8 @@ static void FUN_00470c70(struct SWork *param_1)
 // FUNCTION: SADX 0x00470e10
 static void FSellListExec(struct SWork *w)
 {
-	struct ALK_SWINDOW_TABLE local_90;
-	char local_88[128];
+	struct ALK_SWINDOW_TABLE swindow;
+	char a[128];
 
 	if (w->field_0xc0 == 0)
 	{
@@ -509,17 +512,18 @@ static void FSellListExec(struct SWork *w)
 	case 0:
 		if (FUN_0046e9c0(w))
 		{
-			local_90.select_color = 0xffee6400;
-			local_90.checkID = &w->field_0xc2;
+			swindow.select_color = 0xffee6400;
+			swindow.checkID = &w->field_0xc2;
 			w->field_0xc2 = -1;
-			w->field_0xc4 = ALK_SelectWindowCreate(w->field_0x0, 0, &kWinTable_SellListSelect[0], &local_90);
-			w->field_0xc8 = ALK_SelectWindowCreate(w->field_0x0, 1, &kWinTable_SellListSelect[1], &local_90);
-			AlMsgStrEmbed(local_88, (const char *)w->field_0x10 + w->field_0x10[25], w->field_0x30);
-			FUN_0046e970(w, local_88);
+			w->field_0xc4 = ALK_SelectWindowCreate(w->field_0x0, 0, &kWinTable_SellListSelect[0], &swindow);
+			w->field_0xc8 = ALK_SelectWindowCreate(w->field_0x0, 1, &kWinTable_SellListSelect[1], &swindow);
+			AlMsgStrEmbed(a, (const char *)w->field_0x10 + w->field_0x10[25], w->field_0x30);
+			FUN_0046e970(w, a);
 			w->field_0xc1 = 1;
 		}
 		break;
 	case 1:
+		UNKNOWN_NO_CODE();
 	default:
 		if (per[0]->on & 0x200)
 		{

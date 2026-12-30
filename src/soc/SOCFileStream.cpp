@@ -21,7 +21,7 @@ SOCFileStream::~SOCFileStream()
 // FUNCTION: SADX 0x0042b460
 bool SOCFileStream::ReadFile(const std::string& param_1)
 {
-	std::string local_30 = FUN_0092cd20(param_1);
+	std::string local_30 = Magic::Base::Path::Normalize(param_1);
 	Magic::Base::File local_50;
 	char var1 = local_50.Open(local_30, 1);
 	if (var1 == 0)

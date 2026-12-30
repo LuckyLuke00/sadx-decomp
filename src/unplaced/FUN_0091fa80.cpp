@@ -102,7 +102,7 @@ void __fastcall FUN_0091ffb0(int param_1, int param_2)
 }
 
 // STUB: SADX 0x00920060
-void FUN_00920060(FUN_00920060_0 *param_1, int param_2, float *param_3)
+void FUN_00920060(struct FUN_00920060_0 *param_1, int param_2, float *param_3)
 {
 }
 
@@ -135,21 +135,4 @@ void FUN_00920f40()
 // STUB: SADX 0x00920f50
 void FUN_00920f50(int *param_1)
 {
-}
-
-// STUB: SADX 0x00920f60
-void FUN_00920f60(int *param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x00920f70
-int FUN_00920f70(int param_1)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x00920f80
-int FUN_00920f80(int param_1)
-{
-	return (int)0;
 }

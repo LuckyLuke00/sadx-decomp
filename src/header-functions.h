@@ -194,7 +194,7 @@
 // ?allocate@?$allocator@UFUN_00420960_0@@@std@@QAEPAUFUN_00420960_0@@I@Z
 
 // TEMPLATE: SADX 0x0041ca20
-// ??$_Uninit_copy@PAUFUN_004208c0_0@@PAU1@V?$allocator@UFUN_004208c0_0@@@std@@@std@@YAPAUFUN_004208c0_0@@PAU1@00AAV?$allocator@UFUN_004208c0_0@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+// ??$_Uninit_move@PAUFUN_004208c0_0@@PAU1@V?$allocator@UFUN_004208c0_0@@@std@@U1@@std@@YAPAUFUN_004208c0_0@@PAU1@00AAV?$allocator@UFUN_004208c0_0@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z
 
 // TEMPLATE: SADX 0x0041ca60
 // ??$_Uninit_move@PAUFUN_00420960_0@@PAU1@V?$allocator@UFUN_00420960_0@@@std@@U1@@std@@YAPAUFUN_00420960_0@@PAU1@00AAV?$allocator@UFUN_00420960_0@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z
@@ -267,3 +267,107 @@
 
 // LIBRARY: SADX 0x0041a400
 // ?GetSubject@?$Singleton@VSOCTimer@@@Base@Magic@@QAEPAVSOCTimer@@XZ
+
+// TEMPLATE: SADX 0x0040c290
+// ?clear@?$TrieShaderParam@PAV?$ShaderParam@_N@RenderCore@Magic@@@RenderCore@Magic@@QAEXXZ
+
+// TEMPLATE: SADX 0x0040c340
+// ??0?$list@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@QAE@XZ
+
+// TEMPLATE: SADX 0x0040c3a0
+// ??1?$list@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@QAE@XZ
+
+// TEMPLATE: SADX 0x0040c3e0
+// ?erase@?$list@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@@2@0@Z
+
+// TEMPLATE: SADX 0x0040c470
+// ?_Buynode@?$_List_val@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@QAEPAU_Node@?$_List_nod@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@2@PAU342@0ABQAVResource@RenderCore@Magic@@@Z
+
+// TEMPLATE: SADX 0x0040c4d0
+// ??$remove@V?$_List_iterator@V?$_List_val@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@@std@@PAVResource@RenderCore@Magic@@@std@@YA?AV?$_List_iterator@V?$_List_val@PAVResource@RenderCore@Magic@@V?$allocator@PAVResource@RenderCore@Magic@@@std@@@std@@@0@V10@0ABQAVResource@RenderCore@Magic@@@Z
+
+// std::operator+(std::string&&, const char *)
+// LIBRARY: SADX 0x00407370
+// ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@$$QAV10@PBD@Z
+
+// std::operator+(std::string&&, std::string&&)
+// LIBRARY: SADX 0x00433bb0
+// ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@$$QAV10@0@Z
+
+// LIBRARY: SADX 0x00433860
+// ?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IABV12@II@Z
+
+// SYNTHETIC: SADX 0x00403980
+// IModule::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040b900
+// Magic::RenderCore::Material::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040b930
+// Magic::RenderCore::ShaderParamData::ShaderParamData
+
+// SYNTHETIC: SADX 0x0040b9b0
+// Magic::RenderCore::ShaderParamData::~ShaderParamData
+
+// TEMPLATE: SADX 0x0040bb40
+// ??1?$ShaderParamPool@_N@RenderCore@Magic@@QAE@XZ
+
+// TEMPLATE: SADX 0x0040bb90
+// ??0?$TrieShaderParam@PAV?$ShaderParam@_N@RenderCore@Magic@@@RenderCore@Magic@@QAE@XZ
+
+// TEMPLATE: SADX 0x0040bc10
+// ?Destroy@?$TrieShaderParam@PAV?$ShaderParam@_N@RenderCore@Magic@@@RenderCore@Magic@@AAEXPAUNode@123@@Z
+
+// SYNTHETIC: SADX 0x0040bc50
+// Magic::RenderCore::VertexBuffer::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040c080
+// Magic::RenderCore::PixelShader::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040c110
+// Magic::RenderCore::VertexShader::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040c1e0
+// Magic::RenderCore::Resource::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040c260
+// Magic::RenderCore::ShaderStage::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x0040c300
+// Magic::RenderCore::ResourceProfiler::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x004191b0
+// Magic::RenderCore::IndexBuffer::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x00404590
+// BossChaos0Models::`scalar deleting destructor'
+
+// SYNTHETIC: SADX 0x00406ea0
+// Magic::Base::FileTree_t::`scalar deleting destructor'
+
+// TEMPLATE: SADX 0x00407240
+// ??$FUN_00407240@UDir_t@FileTree_t@Base@Magic@@@Base@Magic@@YAXAAV?$vector@PAUDir_t@FileTree_t@Base@Magic@@V?$allocator@PAUDir_t@FileTree_t@Base@Magic@@@std@@@std@@@Z
+
+// LIBRARY: SADX 0x004072a0
+// ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+
+// LIBRARY: SADX 0x00409a70
+// ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@$$QAV10@ABV10@@Z
+
+// LIBRARY: SADX 0x00406fb0
+// ?push_back@?$vector@UFileInfo_t@FileTree_t@Base@Magic@@V?$allocator@UFileInfo_t@FileTree_t@Base@Magic@@@std@@@std@@QAEXABUFileInfo_t@FileTree_t@Base@Magic@@@Z
+
+// LIBRARY: SADX 0x0040ae40
+// ?_Reserve@?$vector@PAUDir_t@FileTree_t@Base@Magic@@V?$allocator@PAUDir_t@FileTree_t@Base@Magic@@@std@@@std@@IAEXI@Z
+
+// LIBRARY: SADX 0x004075d0
+// ??$_Destroy_range@V?$allocator@UFileInfo_t@FileTree_t@Base@Magic@@@std@@@std@@YAXPAUFileInfo_t@FileTree_t@Base@Magic@@0AAV?$allocator@UFileInfo_t@FileTree_t@Base@Magic@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+
+// LIBRARY: SADX 0x00408c90
+// ??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z
+
+// LIBRARY: SADX 0x00406f60
+// ??0?$vector@UFileInfo_t@FileTree_t@Base@Magic@@V?$allocator@UFileInfo_t@FileTree_t@Base@Magic@@@std@@@std@@QAE@XZ
+
+// LIBRARY: SADX 0x00403130
+// ?_Myptr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ

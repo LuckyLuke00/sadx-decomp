@@ -17,10 +17,11 @@ when it matches no function of the game and is the same code as exactly one
 function that does. A static copy must share that function's name. An instance
 of a template must share its name but for the template arguments. Same code is
 the same size, the same instructions and the same targets, where an address
-inside each function counts as its offset from the start. A call to a copy that
-folds counts as a call to the copy it folds into, so a chain of copies folds
-too. Only the name changes, so a call to the copy scores as a call to the kept
-one, as in the game.
+inside each function counts as its offset from the start. The compiler makes an
+exception handler for each function that needs one, so a handler counts as what
+it does: see ehdata.record(). A call to a copy that folds counts as a call to
+the copy it folds into, so a chain of copies folds too. Only the name changes, so
+a call to the copy scores as a call to the kept one, as in the game.
 
 The link also folds functions whose names differ, such as an empty helper of
 the standard library and an empty function of the game, or the static
@@ -53,6 +54,8 @@ from pathlib import Path
 from reccmp.compare import core
 from reccmp.compare.asm.parse import ParseAsm
 from reccmp.types import EntityType, ImageId
+
+import ehdata
 
 TEMPLATE_INSTANCE = "?$"  # in the decorated name of each instance of a template
 LISTED_FOLDS = Path("data") / "folds.csv"  # under the tree's root
@@ -196,7 +199,8 @@ def our_address(db, value: int) -> int | None:
 
 def code(image, start: int, size: int, target: Callable[[int], int | None]) -> list[str]:
     """The instructions of the function at START as reccmp shows them, with each address written the same way in every
-    copy: an address inside the function as its offset from the start, any other as TARGET gives it."""
+    copy: an address inside the function as its offset from the start, its exception handler as what the handler does,
+    any other as TARGET gives it."""
 
     def address(value: int, exact: bool = False, indirect: bool = False) -> str:
         if start <= value < start + size:
@@ -204,7 +208,10 @@ def code(image, start: int, size: int, target: Callable[[int], int | None]) -> l
         ours = target(value)
         return f"<game {value:#x}>" if ours is None else hex(ours)
 
-    parser = ParseAsm(addr_test=lambda value, operand: True, name_lookup=address)
+    def operand(value: int, exact: bool = False, indirect: bool = False) -> str:
+        return ehdata.record(image, value, address) or address(value)
+
+    parser = ParseAsm(addr_test=lambda value, kind: True, name_lookup=operand)
     return [text for _, text in parser.parse_asm(image.read(start, size), start)]
 
 

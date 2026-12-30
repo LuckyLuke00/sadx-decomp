@@ -4941,11 +4941,17 @@ class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXTEXTURE_NT;
 // GLOBAL: SADX 0x05ab39a4
 class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON;
 
+// GLOBAL: SADX 0x05ab39a8
+class Magic::RenderCore::Texture *DAT_05ab39a8;
+
 // GLOBAL: SADX 0x05ab39ac
 class SOCRender *g_pSOCRender;
 
 // GLOBAL: SADX 0x05ab39b0
 wchar_t DAT_05ab39b0[1024];
+
+// GLOBAL: SADX 0x05ab41b0
+class Magic::RenderCore::Texture *DAT_05ab41b0;
 
 // GLOBAL: SADX 0x05ab41f4
 class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX;
@@ -4974,8 +4980,44 @@ unsigned char DAT_05ab4243;
 // GLOBAL: SADX 0x05ab4248
 float DAT_05ab4248;
 
+// GLOBAL: SADX 0x05ab424c
+class Magic::RenderCore::VertexShader *DAT_05ab424c;
+
+// GLOBAL: SADX 0x05ab4250
+class Magic::RenderCore::PixelShader *DAT_05ab4250;
+
+// GLOBAL: SADX 0x05ab4254
+class Magic::RenderCore::PixelShader *DAT_05ab4254;
+
+// GLOBAL: SADX 0x05ab4258
+class Magic::RenderCore::PixelShader *DAT_05ab4258;
+
+// GLOBAL: SADX 0x05ab425c
+class Magic::RenderCore::VertexShader *DAT_05ab425c;
+
+// GLOBAL: SADX 0x05ab4260
+class Magic::RenderCore::PixelShader *DAT_05ab4260;
+
+// GLOBAL: SADX 0x05ab4264
+class Magic::RenderCore::VertexShader *DAT_05ab4264;
+
+// GLOBAL: SADX 0x05ab4268
+class Magic::RenderCore::PixelShader *DAT_05ab4268;
+
+// GLOBAL: SADX 0x05ab426c
+class Magic::RenderCore::Material *DAT_05ab426c;
+
+// GLOBAL: SADX 0x05ab4270
+class Magic::RenderCore::Material *DAT_05ab4270;
+
+// GLOBAL: SADX 0x05ab4274
+class Magic::RenderCore::Material *DAT_05ab4274;
+
 // GLOBAL: SADX 0x05ab4278
 class Magic::RenderCore::Material *DAT_05ab4278;
+
+// GLOBAL: SADX 0x05ab427c
+class Magic::RenderCore::Material *DAT_05ab427c;
 
 // GLOBAL: SADX 0x05ab4280
 class Magic::Font::cFontManager *g_pFontManager;
@@ -4986,6 +5028,12 @@ class Magic::RenderCore::VertexBuffer *g_pUIVertexBuffer;
 // GLOBAL: SADX 0x05ab4288
 unsigned int DAT_05ab4288;
 
+// GLOBAL: SADX 0x05ab4292
+bool DAT_05ab4292;
+
+// GLOBAL: SADX 0x05ab4293
+bool DAT_05ab4293;
+
 // GLOBAL: SADX 0x05ab42a0
 int g_SavintStartTime;
 
@@ -4994,6 +5042,12 @@ int DAT_05ab42a4;
 
 // GLOBAL: SADX 0x05ab42ac
 int DAT_05ab42ac;
+
+// GLOBAL: SADX 0x05ab42b8
+bool DAT_05ab42b8;
+
+// GLOBAL: SADX 0x05ab42b9
+bool DAT_05ab42b9;
 
 // GLOBAL: SADX 0x05ab42ba
 bool DAT_05ab42ba;
@@ -5403,6 +5457,15 @@ const struct SAlEntAnimArray *gpAlEntAnimArray_title = 0;
 // GLOBAL: SADX 0x05b3304c
 const unsigned long *gspMsgList = 0;
 
+// GLOBAL: SADX 0x05b3307c
+struct NJS_TEXLIST *texlist_garden02mr_all;
+
+// GLOBAL: SADX 0x05b33080
+struct _OBJ_LANDTABLE *objLandTableGarden02_All;
+
+// GLOBAL: SADX 0x05b33084
+struct obj * *stg_garden02_mr_objects;
+
 // GLOBAL: SADX 0x05b33088
 long gLoadingAnotherGarden;
 
@@ -5459,6 +5522,9 @@ int DAT_05b360c0;
 
 // GLOBAL: SADX 0x05b360c8
 int SummaryFlag;
+
+// GLOBAL: SADX 0x05b360d4
+bool g_bNotBuildMipMap;
 
 // GLOBAL: SADX 0x05b367f8
 unsigned char mi_tuto_nowpage;
@@ -8229,9 +8295,6 @@ float c7mouth_matrix[16];
 // GLOBAL: SADX 0x060c44d8
 int c7_message_flag[4];
 
-// GLOBAL: SADX 0x060c451c
-struct TGT_WK *spTgtWk;
-
 // GLOBAL: SADX 0x060c4538
 int nBossE101Missile;
 
@@ -9079,6 +9142,9 @@ unsigned char DAT_060ee6c8[256];
 // GLOBAL: SADX 0x060ee7d0
 class IModule *bosschaos0;
 
+// GLOBAL: SADX 0x060ee900
+char DAT_060ee900[260];
+
 // GLOBAL: SADX 0x060eea04
 struct NJS_SPRITE HR_NJS_SPRITE[9];
 
@@ -9197,7 +9263,7 @@ struct _OBJ_LANDTABLE **___LANDTABLEBOSSCHAOS0;
 int DAT_06298d24;
 
 // GLOBAL: SADX 0x062992fc
-int DAT_062992fc;
+class Magic::RenderCore::RenderDevice *DAT_062992fc;
 
 // GLOBAL: SADX 0x06299468
 int DAT_06299468;

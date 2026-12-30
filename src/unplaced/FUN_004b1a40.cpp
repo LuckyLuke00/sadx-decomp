@@ -1,11 +1,12 @@
-#include "decls.h"
+#include <windows.h>
+
 #include <string.h>
 #include <new>
 #include <vector>
-#include <windows.h>
+
+#include "decls.h"
 #include "../advertise.h"
 extern char DAT_05b42418[0x104];
-void FUN_004b1cb0(int param_1, int param_2, int param_3, int param_4);
 struct FUN_004b6590_0
 {
 	GUID field_0x0;
@@ -64,6 +65,8 @@ std::vector<FUN_004b2330_0 *> DAT_05b422dc;
 
 extern unsigned int DAT_05b42414;
 extern int DAT_05b42400;
+// GLOBAL: SADX 0x05b422f8
+char DAT_05b422f8[0x104];
 // GLOBAL: SADX 0x05b42404
 struct _GUID DAT_05b42404;
 // GLOBAL: SADX 0x025adbd8
@@ -108,12 +111,130 @@ bool FUN_004b1a80(char *param_1, int param_2)
 	return false;
 }
 
-// STUB: SADX 0x004b2330
-FUN_004b2330_0::FUN_004b2330_0()
+// FUNCTION: SADX 0x004b1b00
+void FUN_004b1b00(Magic::RenderCore::Texture *param_1, Magic::RenderCore::Texture *param_2)
 {
+	if (param_1 != 0 && param_2 != 0 && param_1->IsLoaded() && param_1->IsLoaded())
+	{
+		Magic::RenderCore::LockedSurface local_34h;
+		Magic::RenderCore::LockedSurface local_20g;
+		int local_38x = param_1->GetMipmapLevelCount();
+		int local_40k = param_1->GetHeight();
+		int local_3cg = param_1->GetWidth();
+		int local_44 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(param_1->GetFormat()), 8);
+		int local_24k = 0;
+		if (param_2->Lock(local_24k, &local_20g, 0, 2))
+		{
+			if (param_1->Lock(local_24k, &local_34h, 0, 1))
+			{
+				for (int local_48 = 0; local_48 < local_3cg; local_48++)
+				{
+					for (int local_4c = 0; local_4c < local_40k; local_4c++)
+					{
+						memcpy(local_34h.GetTexelAddr(local_48, local_4c), local_20g.GetTexelAddr(local_48, local_4c), local_44);
+					}
+				}
+				param_1->Unlock();
+			}
+			param_2->Unlock();
+		}
+	}
 }
 
-// DIFF: code: the allocation temporaries use different stack offsets and the inner vector call resolves to a different specialization.
+// FUNCTION: SADX 0x004b1cb0
+void FUN_004b1cb0(Magic::RenderCore::Texture **param_1, Magic::RenderCore::Texture *param_2, const char *param_3, int param_4)
+{
+	Magic::RenderCore::Texture *local_34 = param_2;
+	Magic::RenderCore::Texture *local_38x = 0;
+	std::string local_30(param_3);
+	bool local_39i = false;
+
+	for (int local_40 = 0; local_40 < 0x20e; local_40++)
+	{
+		FUN_004b38e0_0 *local_44 = (FUN_004b38e0_0 *)DAT_025adde0[local_40];
+		if (local_44 != 0 && strcmp(local_44->field_0x4, param_3) == 0 && local_44->field_0x108 == param_4 && !FUN_004b1a80((char *)param_3, param_4))
+		{
+			local_38x = new Magic::RenderCore::Texture;
+			if (local_38x != 0)
+			{
+				sprintf_s(DAT_05b422f8, 0x104, "system/texture_repalce/%s%s", local_44->field_0x4, ".dds");
+				FILE *local_48g;
+				void *local_50 = 0;
+				long local_4c = 0;
+				fopen_s(&local_48g, DAT_05b422f8, "rb");
+				if (local_48g != 0)
+				{
+					fseek(local_48g, 0, SEEK_END);
+					local_4c = ftell(local_48g);
+					rewind(local_48g);
+					local_50 = malloc(local_4c);
+					if (local_50 != 0)
+					{
+						fread(local_50, 1, local_4c, local_48g);
+					}
+					fclose(local_48g);
+				}
+				if (local_50 != 0 && local_4c != 0)
+				{
+					if (local_38x->Load(local_50, 1, local_4c, 0, 1, 0) == true)
+					{
+						free(local_50);
+						local_4c = 0;
+						local_39i = true;
+					}
+					else
+					{
+						local_38x->Unload();
+						delete local_38x;
+						local_38x = 0;
+					}
+				}
+			}
+		}
+	}
+	for (int local_54 = 0; local_54 < 0x20e; local_54++)
+	{
+		FUN_004b38e0_0 *local_58 = (FUN_004b38e0_0 *)DAT_025adde0[local_54];
+		if (strcmp(local_58->field_0x4, param_3) == 0 && local_58->field_0x108 == param_4 && !FUN_004b1a80((char *)param_3, param_4))
+		{
+			FUN_004b2330_0 *local_5cl = new FUN_004b2330_0;
+			strcpy_s(local_5cl->field_0x0, 0x100, local_58->field_0x4);
+			local_5cl->field_0x104 = param_4;
+			local_5cl->field_0x108 = param_1;
+			local_5cl->field_0x10c = local_34;
+			local_5cl->field_0x110 = local_39i ? local_38x : 0;
+			Magic::RenderCore::Texture *local_60 = local_39i ? local_38x : local_34;
+			local_5cl->field_0x114 = new Magic::RenderCore::Texture;
+			local_5cl->field_0x114->Create(1, local_60->GetWidth(), local_60->GetHeight(), 1, local_60->GetFormat(), local_60->GetMipmapLevelCount(), 1, local_60->GetTexFlags());
+			FUN_004b1b00(local_5cl->field_0x114, local_60);
+			local_5cl->field_0x118 = new Magic::RenderCore::Texture;
+			local_5cl->field_0x118->Create(1, local_60->GetWidth(), local_60->GetHeight(), 1, local_60->GetFormat(), local_60->GetMipmapLevelCount(), 1, local_60->GetTexFlags());
+			FUN_004b1b00(local_5cl->field_0x118, local_60);
+			for (unsigned int local_64 = 0; FUN_0040efd0(), local_64 < DAT_0629948c.field_0x0.size(); local_64++)
+			{
+				FUN_004b6590_0 *local_68 = new FUN_004b6590_0;
+				FUN_0040efd0();
+				local_68->field_0x0 = DAT_0629948c.field_0x0[local_64].field_0x0;
+				local_68->field_0x10 = new Magic::RenderCore::Texture;
+				local_68->field_0x10->Create(1, local_60->GetWidth(), local_60->GetHeight(), 1, local_60->GetFormat(), local_60->GetMipmapLevelCount(), 1, local_60->GetTexFlags());
+				FUN_004b1b00(local_68->field_0x10, local_60);
+				local_5cl->field_0x11c.push_back(local_68);
+			}
+			FUN_004b38e0(local_5cl);
+			DAT_05b422dc.push_back(local_5cl);
+			DAT_025addd8 = 1;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2330
+FUN_004b2330_0::FUN_004b2330_0()
+	: field_0x104(0), field_0x108(0), field_0x10c(0), field_0x110(0), field_0x114(0), field_0x118(0)
+{
+	memset(field_0x0, 0, 0x104);
+}
+
+// DIFF: frame: the original frame has 8 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004b23e0
 void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned long param_3, const char *param_4, int param_5)
 {
@@ -686,7 +807,6 @@ void FUN_004b5ad0(void)
 	}
 }
 
-// DIFF: code: an always false loop test precedes the iterator dereference in the original.
 // FUNCTION: SADX 0x004b5e70
 void FUN_004b5e70(Magic::RenderCore::Texture **param_1)
 {
@@ -763,7 +883,7 @@ void FUN_004b6460(struct NJS_TEXLIST *param_1, char *param_2)
 				{
 					memset(DAT_05b42418, 0, 0x104);
 					sprintf_s(DAT_05b42418, 0x104, "%s_%d_", param_2, local_c);
-					FUN_004b1cb0((int)((char *)local_10 + 0x34), local_14, (int)DAT_05b42418, 1);
+					FUN_004b1cb0((Magic::RenderCore::Texture **)((char *)local_10 + 0x34), (Magic::RenderCore::Texture *)local_14, DAT_05b42418, 1);
 				}
 			}
 		}

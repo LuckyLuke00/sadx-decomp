@@ -1,7 +1,7 @@
 #include "decls.h"
 #include <windows.h>
+#include "../advertise.h"
 void __stdcall FUN_00929140(int *param_1);
-void FUN_009288d0(void *param_1);
 
 // FUNCTION: SADX 0x00928840
 void __fastcall FUN_00928840(int *param_1)
@@ -22,31 +22,45 @@ void __fastcall FUN_00928870(int *param_1, int param_2, int param_3)
 {
 }
 
-// FUNCTION: SADX 0x009288c0
-void __fastcall FUN_009288c0(void *param_1)
+namespace Magic
 {
-	LeaveCriticalSection((LPCRITICAL_SECTION)*(void **)param_1);
+namespace Base
+{
+class CriticalSectionImpl
+{
+public:
+	CriticalSectionImpl() { InitializeCriticalSection(&m_Handle); }
+	~CriticalSectionImpl() { DeleteCriticalSection(&m_Handle); }
+	void Acquire() { EnterCriticalSection(&m_Handle); }
+	void Release() { LeaveCriticalSection(&m_Handle); }
+private:
+	CRITICAL_SECTION m_Handle;
+};
+}
 }
 
-// STUB: SADX 0x009288d0
-void FUN_009288d0(void *param_1)
+// FUNCTION: SADX 0x009288c0
+void Magic::Base::CriticalSection::Release()
 {
+	m_pImpl->Release();
+}
+
+// FUNCTION: SADX 0x009288d0
+void Magic::Base::CriticalSection::Acquire()
+{
+	m_pImpl->Acquire();
 }
 
 // FUNCTION: SADX 0x009288e0
-void __fastcall FUN_009288e0(int *param_1)
+Magic::Base::CriticalSection::~CriticalSection()
 {
-	int var1 = *param_1;
-	if (var1 != 0)
-	{
-		DeleteCriticalSection((LPCRITICAL_SECTION)var1);
-		operator delete((void *)var1);
-	}
+	delete m_pImpl;
 }
 
-// STUB: SADX 0x00928900
-void __fastcall FUN_00928900(int *param_1)
+// FUNCTION: SADX 0x00928900
+Magic::Base::CriticalSection::CriticalSection() : m_pImpl(0)
 {
+	m_pImpl = new CriticalSectionImpl;
 }
 
 // STUB: SADX 0x00928940
