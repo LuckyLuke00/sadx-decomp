@@ -262,7 +262,6 @@ bool Magic::RenderCore::Texture::Create(int param_1, int param_2, int param_3, i
 	return IsLoaded();
 }
 
-// DIFF: code: the original has no exception state store before the call of ~Resource, since /GL sees there that ~Resource throws nothing, and that function is not decompiled.
 // FUNCTION: SADX 0x00922bf0
 Magic::RenderCore::Texture::~Texture()
 {
@@ -274,5 +273,5 @@ Magic::RenderCore::Texture::Texture() : m_TexSize(0), m_TexFlags(0), m_Width(0),
 {
 	m_ResType = 0;
 	m_TexType = 1;
-	DAT_062992fc->GetResourceProfiler()->AddResource(this, 0);
+	AddToProfiler(0);
 }

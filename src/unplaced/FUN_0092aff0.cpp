@@ -1,16 +1,6 @@
 #include "decls.h"
 #include "../advertise.h"
 
-// STUB: SADX 0x0092b030
-void __fastcall FUN_0092b030(int *param_1, int *param_2, int *param_3)
-{
-}
-
-// STUB: SADX 0x0092b080
-void __stdcall FUN_0092b080(void *param_1, int param_2)
-{
-}
-
 // FUNCTION: SADX 0x0092b110
 int Magic::Base::IniFile::ChkParam(const std::string& param_1, const std::string& param_2)
 {
@@ -31,7 +21,7 @@ Magic::Base::IniFile::IniFile()
 	blChanged = false;
 }
 
-// DIFF: code: operator+ and the map's operator[] take their arguments in other registers, since the first has another caller at 0x00929b20 that is not decompiled and the second kept the normal convention for a user that is not in the exe.
+// DIFF: code: the game passes the map in ecx and the key on the stack to operator[], and our link does the reverse, since it expands the string compare that the game's operator[] calls.
 // FUNCTION: SADX 0x0092b1b0
 int Magic::Base::IniFile::SetString(const std::string& section, const std::string& key, const std::string& Rntvalue)
 {

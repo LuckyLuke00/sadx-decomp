@@ -66,7 +66,7 @@ bool SOCFile::Open(const std::string& param_1, int param_2)
 	{
 		local_30 = param_1;
 	}
-	std::string local_4c = FUN_0092cd20(local_30);
+	std::string local_4c = Magic::Base::Path::Normalize(local_30);
 	return File::Open(local_4c, param_2);
 }
 

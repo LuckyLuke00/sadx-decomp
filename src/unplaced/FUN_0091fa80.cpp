@@ -136,20 +136,3 @@ void FUN_00920f40()
 void FUN_00920f50(int *param_1)
 {
 }
-
-// STUB: SADX 0x00920f60
-void FUN_00920f60(int *param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x00920f70
-int FUN_00920f70(int param_1)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x00920f80
-int FUN_00920f80(int param_1)
-{
-	return (int)0;
-}

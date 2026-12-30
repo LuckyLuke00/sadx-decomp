@@ -130,6 +130,14 @@
    "library": true
   },
   {
+   "address": "0x00403130",
+   "name": "std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Myptr(void)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
    "address": "0x00403140",
    "name": "std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(char const *, unsigned int)",
    "accuracy": 1.0,
@@ -578,6 +586,46 @@
    "library": false
   },
   {
+   "address": "0x00406ea0",
+   "name": "Magic::Base::FileTree_t::`scalar deleting destructor'",
+   "accuracy": 0.8846153846153846,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00406f60",
+   "name": "std::vector<Magic::Base::FileTree_t::FileInfo_t,std::allocator<Magic::Base::FileTree_t::FileInfo_t> >::vector<Magic::Base::FileTree_t::FileInfo_t,std::allocator<Magic::Base::FileTree_t::FileInfo_t> >",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
+   "address": "0x00406fb0",
+   "name": "std::vector<Magic::Base::FileTree_t::FileInfo_t,std::allocator<Magic::Base::FileTree_t::FileInfo_t> >::push_back",
+   "accuracy": 0.9491525423728814,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
+   "address": "0x00407240",
+   "name": "Magic::Base::FUN_00407240<Magic::Base::FileTree_t::Dir_t>",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004072a0",
+   "name": "std::operator+<char,std::char_traits<char>,std::allocator<char> >(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, char const *)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
    "address": "0x00407370",
    "name": "std::operator+<char,std::char_traits<char>,std::allocator<char> >(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &&, char const *)",
    "accuracy": 1.0,
@@ -602,6 +650,14 @@
    "library": true
   },
   {
+   "address": "0x004075d0",
+   "name": "std::_Destroy_range<std::allocator<Magic::Base::FileTree_t::FileInfo_t> >(struct Magic::Base::FileTree_t::FileInfo_t *, struct Magic::Base::FileTree_t::FileInfo_t *, class std::allocator<struct Magic::Base::FileTree_t::FileInfo_t> &, struct std::_Nonscalar_ptr_iterator_tag)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
    "address": "0x00407770",
    "name": "FUN_00407770",
    "accuracy": 1.0,
@@ -611,8 +667,8 @@
   },
   {
    "address": "0x004077a0",
-   "name": "std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find",
-   "accuracy": 0.1686746987951807,
+   "name": "std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(char const *, unsigned int, unsigned int)",
+   "accuracy": 0.9019607843137255,
    "effective": false,
    "stub": false,
    "library": true
@@ -938,6 +994,14 @@
    "library": false
   },
   {
+   "address": "0x00408c90",
+   "name": "std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::operator[]",
+   "accuracy": 0.3157894736842105,
+   "effective": false,
+   "stub": false,
+   "library": true
+  },
+  {
    "address": "0x00408df0",
    "name": "FUN_00408df0",
    "accuracy": 0.0,
@@ -984,6 +1048,14 @@
    "effective": false,
    "stub": false,
    "library": false
+  },
+  {
+   "address": "0x00409a70",
+   "name": "std::operator+<char,std::char_traits<char>,std::allocator<char> >(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &&, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": true
   },
   {
    "address": "0x00409cb0",
@@ -1088,6 +1160,14 @@
    "effective": false,
    "stub": true,
    "library": false
+  },
+  {
+   "address": "0x0040ae40",
+   "name": "std::vector<Magic::Base::FileTree_t::Dir_t *,std::allocator<Magic::Base::FileTree_t::Dir_t *> >::_Reserve",
+   "accuracy": 0.9705882352941176,
+   "effective": false,
+   "stub": false,
+   "library": true
   },
   {
    "address": "0x0040af10",
@@ -1195,31 +1275,119 @@
   },
   {
    "address": "0x0040b900",
-   "name": "FUN_0040b900",
-   "accuracy": 0.0,
+   "name": "Magic::RenderCore::Material::`scalar deleting destructor'",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040b930",
+   "name": "Magic::RenderCore::ShaderParamData::ShaderParamData",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040b9b0",
+   "name": "Magic::RenderCore::ShaderParamData::~ShaderParamData",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040bb40",
+   "name": "Magic::RenderCore::ShaderParamPool<bool>::~ShaderParamPool<bool>",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040bb90",
+   "name": "Magic::RenderCore::TrieShaderParam<Magic::RenderCore::ShaderParam<bool> *>::TrieShaderParam<Magic::RenderCore::ShaderParam<bool> *>",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040bc10",
+   "name": "Magic::RenderCore::TrieShaderParam<Magic::RenderCore::ShaderParam<bool> *>::Destroy",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040bc50",
+   "name": "Magic::RenderCore::VertexBuffer::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040c080",
+   "name": "Magic::RenderCore::PixelShader::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040c110",
+   "name": "Magic::RenderCore::VertexShader::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040c1e0",
+   "name": "Magic::RenderCore::Resource::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040c260",
+   "name": "Magic::RenderCore::ShaderStage::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0040c290",
+   "name": "Magic::RenderCore::TrieShaderParam<Magic::RenderCore::ShaderParam<bool> *>::clear",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0040c300",
-   "name": "FUN_0040c300",
-   "accuracy": 0.09523809523809523,
+   "name": "Magic::RenderCore::ResourceProfiler::`scalar deleting destructor'",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0040c340",
-   "name": "FUN_0040c340",
-   "accuracy": 0.06451612903225806,
+   "name": "std::list<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> >::list<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> >",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0040c3a0",
-   "name": "FUN_0040c3a0",
+   "name": "std::list<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> >::~list<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> >",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1227,10 +1395,10 @@
   },
   {
    "address": "0x0040c3e0",
-   "name": "FUN_0040c3e0",
-   "accuracy": 0.0,
+   "name": "std::list<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> >::erase(class std::_List_const_iterator<class std::_List_val<class Magic::RenderCore::Resource *, class std::allocator<class Magic::RenderCore::Resource *>>>, class std::_List_const_iterator<class std::_List_val<class Magic::RenderCore::Resource *, class std::allocator<class Magic::RenderCore::Resource *>>>)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -1243,10 +1411,10 @@
   },
   {
    "address": "0x0040c4d0",
-   "name": "FUN_0040c4d0",
-   "accuracy": 0.04081632653061224,
+   "name": "std::remove<std::_List_iterator<std::_List_val<Magic::RenderCore::Resource *,std::allocator<Magic::RenderCore::Resource *> > >,Magic::RenderCore::Resource *>",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -1319,6 +1487,14 @@
    "accuracy": 0.038338658146964855,
    "effective": false,
    "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0040e8f0",
+   "name": "FUN_0040e8f0_0::FUN_0040e8f0_0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -1810,6 +1986,54 @@
    "library": false
   },
   {
+   "address": "0x004191b0",
+   "name": "Magic::RenderCore::IndexBuffer::`scalar deleting destructor'",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00419350",
+   "name": "FUN_00419350",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004193d0",
+   "name": "FUN_004193d0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004193f0",
+   "name": "FUN_004193f0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00419470",
+   "name": "FUN_00419470",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004194f0",
+   "name": "FUN_004194f0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x00419570",
    "name": "SOCCreateDevice",
    "accuracy": 0.09090909090909091,
@@ -1828,6 +2052,14 @@
   {
    "address": "0x004196a0",
    "name": "_stSetDepthHigh",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004196b0",
+   "name": "SOCGetVertexSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1930,6 +2162,14 @@
    "library": false
   },
   {
+   "address": "0x00419f10",
+   "name": "SOCRender::SetDeviceShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x0041a170",
    "name": "UnknowTochar",
    "accuracy": 0.04878048780487805,
@@ -1956,6 +2196,14 @@
   {
    "address": "0x0041a370",
    "name": "SOCRender::FUN_0041a370",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0041a380",
+   "name": "FUN_0041a380",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2231,6 +2479,22 @@
    "accuracy": 0.08,
    "effective": false,
    "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0041ec00",
+   "name": "SOCRender::ShaderSet",
+   "accuracy": 0.0055248618784530384,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0041f050",
+   "name": "SOCRender::LoadShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -4674,11 +4938,67 @@
    "library": false
   },
   {
+   "address": "0x00433e60",
+   "name": "stVSCreate",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x00433f40",
    "name": "stVSRelease",
-   "accuracy": 0.26666666666666666,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00433f80",
+   "name": "stVSReady",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00433fa0",
+   "name": "stVSLock",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00434020",
+   "name": "stVSLockList",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004340a0",
+   "name": "stVSUnlock",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004340b0",
+   "name": "stVSDraw",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00434170",
+   "name": "stVSDrawList",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -17898,6 +18218,14 @@
    "library": false
   },
   {
+   "address": "0x004ba3f0",
+   "name": "CountSaveNum",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x004ba980",
    "name": "FUN_004ba980",
    "accuracy": 1.0,
@@ -17907,10 +18235,10 @@
   },
   {
    "address": "0x004ba9c0",
-   "name": "FUN_004ba9c0",
-   "accuracy": 0.11594202898550725,
+   "name": "AddLineList",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -87979,31 +88307,31 @@
   },
   {
    "address": "0x0091d490",
-   "name": "FUN_0091d490",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::IndexBuffer::IsLocked",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0091d4a0",
-   "name": "FUN_0091d4a0",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::IndexBuffer::GetIndexSize",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0091d4b0",
-   "name": "FUN_0091d4b0",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::IndexBuffer::GetIndexNum",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0091d4c0",
-   "name": "FUN_0091d4c0",
+   "name": "Magic::RenderCore::IndexBuffer::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88011,15 +88339,15 @@
   },
   {
    "address": "0x0091d4d0",
-   "name": "FUN_0091d4d0",
-   "accuracy": 0.08695652173913043,
+   "name": "Magic::RenderCore::IndexBuffer::Unload",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0091d510",
-   "name": "FUN_0091d510",
+   "name": "Magic::RenderCore::IndexBuffer::IsLoaded",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88027,16 +88355,16 @@
   },
   {
    "address": "0x0091d520",
-   "name": "FUN_0091d520",
-   "accuracy": 0.05,
+   "name": "Magic::RenderCore::IndexBuffer::~IndexBuffer",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0091d5a0",
    "name": "FUN_0091d5a0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88044,7 +88372,7 @@
   {
    "address": "0x0091d5b0",
    "name": "FUN_0091d5b0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88052,7 +88380,7 @@
   {
    "address": "0x0091d5c0",
    "name": "FUN_0091d5c0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88060,7 +88388,7 @@
   {
    "address": "0x0091d5d0",
    "name": "FUN_0091d5d0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88068,7 +88396,7 @@
   {
    "address": "0x0091d5e0",
    "name": "FUN_0091d5e0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88076,7 +88404,7 @@
   {
    "address": "0x0091d5f0",
    "name": "FUN_0091d5f0",
-   "accuracy": 0.5,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -88715,26 +89043,50 @@
   },
   {
    "address": "0x00920f60",
-   "name": "FUN_00920f60",
-   "accuracy": 0.6666666666666666,
+   "name": "Magic::RenderCore::ShaderStage::SetConstTableHandle",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00920f70",
-   "name": "FUN_00920f70",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::ShaderStage::GetConstTableHandle",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00920f80",
-   "name": "FUN_00920f80",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::ShaderStage::GetShaderStageType",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00920f90",
+   "name": "Magic::RenderCore::ShaderStage::IsLoaded",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00920fa0",
+   "name": "Magic::RenderCore::ShaderStage::~ShaderStage",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00920fb0",
+   "name": "Magic::RenderCore::ShaderStage::ShaderStage",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -88803,74 +89155,82 @@
   },
   {
    "address": "0x009210a0",
-   "name": "FUN_009210a0",
-   "accuracy": 0.4,
+   "name": "Magic::RenderCore::Resource::SetPool",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009210b0",
-   "name": "FUN_009210b0",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::Resource::GetPool",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009210c0",
-   "name": "FUN_009210c0",
-   "accuracy": 0.6666666666666666,
+   "name": "Magic::RenderCore::Resource::SetType",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009210d0",
-   "name": "FUN_009210d0",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::Resource::GetType",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009210e0",
-   "name": "FUN_009210e0",
-   "accuracy": 0.6666666666666666,
+   "name": "Magic::RenderCore::Resource::SetUserData",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009210f0",
-   "name": "FUN_009210f0",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::Resource::GetUserData",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921100",
-   "name": "FUN_00921100",
-   "accuracy": 0.0625,
+   "name": "Magic::RenderCore::Resource::RemoveFromProfiler",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921150",
-   "name": "FUN_00921150",
-   "accuracy": 0.05714285714285714,
+   "name": "Magic::RenderCore::Resource::AddToProfiler",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009211b0",
    "name": "Magic::RenderCore::Resource::~Resource",
-   "accuracy": 0.3373493975903614,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921250",
+   "name": "Magic::RenderCore::Resource::Resource",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -88924,7 +89284,7 @@
   {
    "address": "0x009213a0",
    "name": "FUN_009213a0",
-   "accuracy": 0.0425531914893617,
+   "accuracy": 0.0851063829787234,
    "effective": false,
    "stub": true,
    "library": false
@@ -88947,7 +89307,7 @@
   },
   {
    "address": "0x009215a0",
-   "name": "FUN_009215a0",
+   "name": "Magic::RenderCore::VertexShader::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88955,39 +89315,39 @@
   },
   {
    "address": "0x009215b0",
-   "name": "FUN_009215b0",
-   "accuracy": 0.125,
+   "name": "Magic::RenderCore::VertexShader::Unload",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009215e0",
-   "name": "FUN_009215e0",
-   "accuracy": 0.043478260869565216,
+   "name": "Magic::RenderCore::VertexShader::Load",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921640",
-   "name": "FUN_00921640",
-   "accuracy": 0.06060606060606061,
+   "name": "Magic::RenderCore::VertexShader::~VertexShader",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009216c0",
-   "name": "FUN_009216c0",
-   "accuracy": 0.03225806451612903,
+   "name": "Magic::RenderCore::VertexShader::VertexShader",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921780",
-   "name": "FUN_00921780",
+   "name": "Magic::RenderCore::PixelShader::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88995,26 +89355,34 @@
   },
   {
    "address": "0x00921790",
-   "name": "FUN_00921790",
-   "accuracy": 0.125,
+   "name": "Magic::RenderCore::PixelShader::Unload",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009217c0",
-   "name": "FUN_009217c0",
-   "accuracy": 0.0,
+   "name": "Magic::RenderCore::PixelShader::Load",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921820",
+   "name": "Magic::RenderCore::PixelShader::~PixelShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009218a0",
-   "name": "FUN_009218a0",
-   "accuracy": 0.0625,
+   "name": "Magic::RenderCore::PixelShader::PixelShader",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -89051,34 +89419,186 @@
   },
   {
    "address": "0x00921c70",
-   "name": "FUN_00921c70",
-   "accuracy": 0.5,
+   "name": "Magic::RenderCore::VertexBuffer::IsLocked",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921c80",
+   "name": "Magic::RenderCore::VertexBuffer::Unload",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921cc0",
+   "name": "Magic::RenderCore::VertexBuffer::Load",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921d50",
+   "name": "Magic::RenderCore::VertexBuffer::IsLoaded",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921d60",
+   "name": "Magic::RenderCore::VertexBuffer::GetVertexSize",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921d70",
+   "name": "Magic::RenderCore::VertexBuffer::GetVertexNum",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921d80",
+   "name": "Magic::RenderCore::VertexBuffer::SetPrimitiveType",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921d90",
+   "name": "Magic::RenderCore::VertexBuffer::GetPrimitiveType",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921da0",
    "name": "Magic::RenderCore::VertexBuffer::Unlock",
-   "accuracy": 0.08333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921dd0",
    "name": "Magic::RenderCore::VertexBuffer::Lock",
-   "accuracy": 0.2,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921e20",
+   "name": "Magic::RenderCore::VertexBuffer::GetSize",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921e30",
+   "name": "Magic::RenderCore::VertexBuffer::~VertexBuffer",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921eb0",
+   "name": "Magic::RenderCore::VertexBuffer::VertexBuffer",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921f70",
+   "name": "Magic::RenderCore::Material::UnsetDeviceShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00921f80",
-   "name": "Magic::RenderCore::Material::CommitDeviceShader",
-   "accuracy": 0.10526315789473684,
+   "name": "Magic::RenderCore::Material::SetDeviceShader",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00921fb0",
+   "name": "Magic::RenderCore::Material::IsLoaded",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922060",
+   "name": "Magic::RenderCore::Material::GetSize",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922100",
+   "name": "Magic::RenderCore::Material::ClearSampler",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922140",
+   "name": "Magic::RenderCore::Material::SetPixelShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x009221e0",
+   "name": "Magic::RenderCore::Material::SetVertexShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922270",
+   "name": "Magic::RenderCore::Material::SetShader",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922390",
+   "name": "Magic::RenderCore::Material::~Material",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00922440",
+   "name": "Magic::RenderCore::Material::Material",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -89300,7 +89820,7 @@
   {
    "address": "0x00922bf0",
    "name": "Magic::RenderCore::Texture::~Texture",
-   "accuracy": 0.989010989010989,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -90602,16 +91122,24 @@
    "library": false
   },
   {
-   "address": "0x00929870",
-   "name": "FUN_00929870",
-   "accuracy": 0.09523809523809523,
+   "address": "0x00929800",
+   "name": "Magic::Base::FileTimeToSystemTime",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00929870",
+   "name": "Magic::Base::Directory::Create",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009298a0",
-   "name": "FUN_009298a0",
+   "name": "Magic::Base::Directory::GetSpecifiedFileAttributes",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -90619,7 +91147,7 @@
   },
   {
    "address": "0x00929900",
-   "name": "FUN_00929900",
+   "name": "Magic::Base::Directory::SetCurrentWorkingDirectory",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -90627,42 +91155,50 @@
   },
   {
    "address": "0x00929920",
-   "name": "FUN_00929920",
-   "accuracy": 0.2857142857142857,
+   "name": "Magic::Base::FileTree_t::Dir_t::Dir_t",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00929940",
-   "name": "FUN_00929940",
-   "accuracy": 0.038461538461538464,
+   "name": "Magic::Base::FileTree_t::~FileTree_t",
+   "accuracy": 0.88,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009299d0",
-   "name": "FUN_009299d0",
-   "accuracy": 0.05128205128205128,
+   "name": "Magic::Base::Directory::GetCurrentModuleDirectory",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00929a50",
-   "name": "FUN_00929a50",
-   "accuracy": 0.0625,
+   "name": "Magic::Base::Directory::GetCurrentWorkingDirectory",
+   "accuracy": 0.9310344827586207,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00929ab0",
-   "name": "FUN_00929ab0",
-   "accuracy": 0.06060606060606061,
+   "name": "Magic::Base::FileTree_t::Dir_t::~Dir_t",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00929b20",
+   "name": "Magic::Base::Directory::GetFileTree",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -90810,19 +91346,35 @@
    "library": false
   },
   {
-   "address": "0x0092b030",
-   "name": "FUN_0092b030",
-   "accuracy": 0.0,
+   "address": "0x0092aff0",
+   "name": "Magic::RenderCore::ResourceProfiler::~ResourceProfiler",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0092b010",
+   "name": "Magic::RenderCore::ResourceProfiler::ResourceProfiler",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0092b030",
+   "name": "Magic::RenderCore::ResourceProfiler::RemoveResource",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0092b080",
-   "name": "FUN_0092b080",
-   "accuracy": 0.0,
+   "name": "Magic::RenderCore::ResourceProfiler::AddResource",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -90844,7 +91396,7 @@
   {
    "address": "0x0092b1b0",
    "name": "Magic::Base::IniFile::SetString",
-   "accuracy": 0.9202453987730062,
+   "accuracy": 0.975609756097561,
    "effective": false,
    "stub": false,
    "library": false
@@ -90906,11 +91458,19 @@
    "library": false
   },
   {
-   "address": "0x0092cd20",
-   "name": "FUN_0092cd20",
-   "accuracy": 0.2857142857142857,
+   "address": "0x0092cc30",
+   "name": "Magic::Base::Path::NormalizeSlash",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0092cd20",
+   "name": "Magic::Base::Path::Normalize",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -91072,6 +91632,13 @@
    "name": "DAT_00956b1c",
    "size": 26,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x00956e50",
+   "name": "DAT_00956e50",
+   "size": 16,
+   "match": true,
    "library": false
   },
   {
@@ -107254,5 +107821,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "552d7a38328aa95e713cc99f0db5517c4d0d05fab19ccc8d9e416b1f5e526356"
+ "inputs_sha256": "c1dfbeb84dedd7196bdb5b7c77af111e29d02b81a95c1fa3aad10f9b86de18d0"
 }

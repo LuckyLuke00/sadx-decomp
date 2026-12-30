@@ -275,7 +275,6 @@ struct LEV_TIKAL;
 struct LEV_TUBU;
 struct LightInfo;
 struct LOADED_TEX_INFO;
-struct Magic_Base_SystemTime_t;
 struct MDHANDLE;
 struct MDHEADER;
 struct MENU_CURSOR;
@@ -6988,21 +6987,9 @@ struct htsystemstr {
 };
 static_assert(sizeof(htsystemstr) == 0x604, "sizeof htsystemstr");
 
-struct Magic_Base_SystemTime_t {
-    unsigned short m_Year;
-    unsigned short m_Month;
-    unsigned short m_DayOfWeek;
-    unsigned short m_Day;
-    unsigned short m_Hour;
-    unsigned short m_Minute;
-    unsigned short m_Second;
-    unsigned short m_Milliseconds;
-};
-static_assert(sizeof(Magic_Base_SystemTime_t) == 0x10, "sizeof Magic_Base_SystemTime_t");
-
 struct _LIST_DATA {
     char *name;
-    struct Magic_Base_SystemTime_t time;
+    Magic::Base::SystemTime_t time;
     unsigned long *next;
 };
 static_assert(sizeof(_LIST_DATA) == 0x18, "sizeof _LIST_DATA");

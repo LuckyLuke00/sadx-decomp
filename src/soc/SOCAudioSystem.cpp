@@ -4,7 +4,6 @@
 extern float DAT_025acd78;
 extern Magic::Base::Singleton<Magic::MEDIA::MC_AudioSystemFactory> DAT_05ad9670;
 float FUN_00425ce0(const float& param_1, const float& param_2, const float& param_3);
-std::string FUN_0092cd20(const std::string& param_1);
 
 // FUNCTION: SADX 0x00425a40
 SOCAudio::SOCAudio()
@@ -376,5 +375,5 @@ bool SOCAudio::Open(const std::string& param_1)
 	{
 		return false;
 	}
-	return m_pAudio->Open(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, true);
+	return m_pAudio->Open(Magic::Base::Path::Normalize(SOCFile::ToLower(param_1)), 0, true);
 }

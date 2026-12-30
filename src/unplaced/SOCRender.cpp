@@ -1,6 +1,7 @@
 #include "decls.h"
 #include <new>
 #include "../advertise.h"
+#include <windows.h>
 #include <wchar.h>
 #include <string.h>
 extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX_CS_N_D8;
@@ -12,6 +13,59 @@ extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON_NT;
 void FUN_004207b0(void);
 void UnknowTochar(char *param_1, unsigned long param_2);
 extern unsigned char DAT_05ab4243;
+extern bool DAT_05ab4292;
+extern bool DAT_05ab4293;
+extern bool DAT_05ab42b8;
+extern bool DAT_05ab42b9;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern class Magic::RenderCore::VertexShader *DAT_05ab424c;
+extern class Magic::RenderCore::PixelShader *DAT_05ab4250;
+extern class Magic::RenderCore::PixelShader *DAT_05ab4254;
+extern class Magic::RenderCore::PixelShader *DAT_05ab4258;
+extern class Magic::RenderCore::VertexShader *DAT_05ab425c;
+extern class Magic::RenderCore::PixelShader *DAT_05ab4260;
+extern class Magic::RenderCore::PixelShader *DAT_05ab4268;
+extern class Magic::RenderCore::VertexShader *DAT_05ab4264;
+extern class Magic::RenderCore::Material *DAT_05ab426c;
+extern class Magic::RenderCore::Material *DAT_05ab4270;
+extern class Magic::RenderCore::Material *DAT_05ab4274;
+extern class Magic::RenderCore::Material *DAT_05ab4278;
+extern class Magic::RenderCore::Material *DAT_05ab427c;
+extern class Magic::RenderCore::Texture *DAT_05ab41b0;
+extern class Magic::RenderCore::Texture *DAT_05ab39a8;
+void FUN_00426980(void);
+
+// FUNCTION: SADX 0x004196b0
+int SOCGetVertexSize(int param_1)
+{
+	switch (param_1)
+	{
+		case 68:
+		case 194:
+			return 20;
+		case 66:
+		case 130:
+			return 16;
+		case 2:
+			return 12;
+		case 338:
+			return 36;
+		case 82:
+		case 324:
+		case 450:
+			return 28;
+		case 18:
+		case 322:
+		case 386:
+			return 24;
+		case 258:
+			return 20;
+		case 274:
+			return 32;
+	}
+	return 0;
+}
 
 // FUNCTION: SADX 0x004198d0
 class Magic::RenderCore::InputLayout *SOCGetInputLayout(int param_1)
@@ -115,7 +169,66 @@ extern class Magic::RenderCore::Material *DAT_05ab4278;
 extern unsigned int DAT_05ab4288;
 extern class Magic::RenderCore::RenderDevice *g_pRenderDevice;
 
+// FUNCTION: SADX 0x00419f10
+void SOCRender::SetDeviceShader(bool param_1)
+{
+	if (param_1)
+	{
+		DAT_05ab4278->SetDeviceShader();
+		return;
+	}
+	switch (field_0x27a4)
+	{
+		case 0:
+			DAT_05ab426c->SetDeviceShader();
+			break;
+		case 1:
+			DAT_05ab4270->SetDeviceShader();
+			break;
+		case 2:
+			DAT_05ab4274->SetDeviceShader();
+			break;
+		case 4:
+			DAT_05ab427c->SetDeviceShader();
+			break;
+		default:
+			switch (ssStageNumber << 8 | ssActNumber)
+			{
+				case 0x200:
+				case 0x201:
+				case 0x601:
+				case 0x700:
+					DAT_05ab4274->SetDeviceShader();
+					break;
+				default:
+					if (field_0x7 || field_0x278c || DAT_05ab42b9 || DAT_05ab4292 || DAT_05ab42b8 || DAT_05ab4293)
+					{
+						DAT_05ab426c->SetDeviceShader();
+					}
+					else
+					{
+						DAT_05ab4270->SetDeviceShader();
+					}
+					break;
+			}
+			break;
+	}
+}
 
+// FOLD: the game's link folded this copy into the one of GTask.cpp (0x007f25a0).
+void SOCRender::CommitDeviceShader(bool param_1)
+{
+}
+
+// FOLD: the game's link folded this copy into the one of GTask.cpp (0x007f25a0).
+void SOCRender::UnsetDeviceShader(bool param_1)
+{
+}
+
+// FOLD: the game's link folded this copy into the one of GTask.cpp (0x007f25a0).
+void SOCRender::SetFVF(int param_1)
+{
+}
 
 // STUB: SADX 0x0041a170
 void UnknowTochar(char *param_1, unsigned long param_2)
@@ -137,6 +250,32 @@ bool SOCGetZwrite(void)
 void SOCRender::FUN_0041a370(int param_1)
 {
 	field_0x27a4 = param_1;
+}
+
+// FUNCTION: SADX 0x0041a380
+void FUN_0041a380(void)
+{
+	OutputDebugStringA("Render::OnLostDevice\n");
+	if (DAT_05ab41b0 != 0)
+	{
+		delete DAT_05ab41b0;
+		DAT_05ab41b0 = 0;
+	}
+	if (DAT_05ab39a8 != 0)
+	{
+		delete DAT_05ab39a8;
+		DAT_05ab39a8 = 0;
+	}
+	if (g_pUIVertexBuffer != 0)
+	{
+		g_pUIVertexBuffer->Unload();
+		if (g_pUIVertexBuffer != 0)
+		{
+			delete g_pUIVertexBuffer;
+			g_pUIVertexBuffer = 0;
+		}
+	}
+	FUN_00426980();
 }
 
 // STUB: SADX 0x0041a620
@@ -184,7 +323,7 @@ void RenderTexture(int param_1, int param_2, int param_3, int param_4, float par
 		g_pUIVertexBuffer->Unlock();
 	}
 	g_pSOCRender->UIShaderSet();
-	DAT_05ab4278->CommitDeviceShader();
+	DAT_05ab4278->SetDeviceShader();
 	g_pRenderDevice->DrawPrimitive(g_InputLayout_VERTEXTEXTURE, g_pUIVertexBuffer, DAT_05ab4288 / 28, 4, 0, 0, 0);
 	DAT_05ab4288 += 112;
 	if (DAT_05ab4288 >= 112000)
@@ -233,6 +372,160 @@ extern class Magic::Font::cFontManager *g_pFontManager;
 // STUB: SADX 0x0041e270
 void __fastcall FUN_0041e270(void *param_1, void *param_2, int param_3, int param_4)
 {
+}
+
+// STUB: SADX 0x0041ec00
+void SOCRender::ShaderSet()
+{
+}
+
+// FUNCTION: SADX 0x0041f050
+void SOCRender::LoadShader()
+{
+	{
+		SOCFileStream var1;
+		if (var1.ReadFile("Shader/SonicVS.wvu"))
+		{
+			if (DAT_05ab424c != 0)
+			{
+				delete DAT_05ab424c;
+				DAT_05ab424c = 0;
+			}
+			DAT_05ab424c = new Magic::RenderCore::VertexShader();
+			DAT_05ab424c->Load(var1.GetBuffer(), var1.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var2;
+		if (var2.ReadFile("Shader/SonicPS.wpu"))
+		{
+			if (DAT_05ab4250 != 0)
+			{
+				delete DAT_05ab4250;
+				DAT_05ab4250 = 0;
+			}
+			DAT_05ab4250 = new Magic::RenderCore::PixelShader();
+			DAT_05ab4250->Load(var2.GetBuffer(), var2.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var3;
+		if (var3.ReadFile("Shader/SonicPS_Simple.wpu"))
+		{
+			if (DAT_05ab4254 != 0)
+			{
+				delete DAT_05ab4254;
+				DAT_05ab4254 = 0;
+			}
+			DAT_05ab4254 = new Magic::RenderCore::PixelShader();
+			DAT_05ab4254->Load(var3.GetBuffer(), var3.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var4;
+		if (var4.ReadFile("Shader/SonicPS_No_Lighting.wpu"))
+		{
+			if (DAT_05ab4258 != 0)
+			{
+				delete DAT_05ab4258;
+				DAT_05ab4258 = 0;
+			}
+			DAT_05ab4258 = new Magic::RenderCore::PixelShader();
+			DAT_05ab4258->Load(var4.GetBuffer(), var4.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var5;
+		if (var5.ReadFile("Shader/SonicUIVS.wvu"))
+		{
+			if (DAT_05ab425c != 0)
+			{
+				delete DAT_05ab425c;
+				DAT_05ab425c = 0;
+			}
+			DAT_05ab425c = new Magic::RenderCore::VertexShader();
+			DAT_05ab425c->Load(var5.GetBuffer(), var5.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var6;
+		if (var6.ReadFile("Shader/SonicUIPS.wpu"))
+		{
+			if (DAT_05ab4260 != 0)
+			{
+				delete DAT_05ab4260;
+				DAT_05ab4260 = 0;
+			}
+			DAT_05ab4260 = new Magic::RenderCore::PixelShader();
+			DAT_05ab4260->Load(var6.GetBuffer(), var6.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var7;
+		if (var7.ReadFile("Shader/SonicFXAA.wpu"))
+		{
+			if (DAT_05ab4268 != 0)
+			{
+				delete DAT_05ab4268;
+				DAT_05ab4268 = 0;
+			}
+			DAT_05ab4268 = new Magic::RenderCore::PixelShader();
+			DAT_05ab4268->Load(var7.GetBuffer(), var7.GetSize(), 0);
+		}
+	}
+	{
+		SOCFileStream var8;
+		if (var8.ReadFile("Shader/SonicFXAA.wvu"))
+		{
+			if (DAT_05ab4264 != 0)
+			{
+				delete DAT_05ab4264;
+				DAT_05ab4264 = 0;
+			}
+			DAT_05ab4264 = new Magic::RenderCore::VertexShader();
+			DAT_05ab4264->Load(var8.GetBuffer(), var8.GetSize(), 0);
+		}
+	}
+	DAT_05ab426c->UnsetDeviceShader();
+	if (DAT_05ab426c != 0)
+	{
+		delete DAT_05ab426c;
+		DAT_05ab426c = 0;
+	}
+	DAT_05ab426c = new Magic::RenderCore::Material();
+	DAT_05ab426c->SetShader(DAT_05ab424c, DAT_05ab4250);
+	DAT_05ab4270->UnsetDeviceShader();
+	if (DAT_05ab4270 != 0)
+	{
+		delete DAT_05ab4270;
+		DAT_05ab4270 = 0;
+	}
+	DAT_05ab4270 = new Magic::RenderCore::Material();
+	DAT_05ab4270->SetShader(DAT_05ab424c, DAT_05ab4254);
+	DAT_05ab4274->UnsetDeviceShader();
+	if (DAT_05ab4274 != 0)
+	{
+		delete DAT_05ab4274;
+		DAT_05ab4274 = 0;
+	}
+	DAT_05ab4274 = new Magic::RenderCore::Material();
+	DAT_05ab4274->SetShader(DAT_05ab424c, DAT_05ab4258);
+	DAT_05ab4278->UnsetDeviceShader();
+	if (DAT_05ab4278 != 0)
+	{
+		delete DAT_05ab4278;
+		DAT_05ab4278 = 0;
+	}
+	DAT_05ab4278 = new Magic::RenderCore::Material();
+	DAT_05ab4278->SetShader(DAT_05ab425c, DAT_05ab4260);
+	DAT_05ab427c->UnsetDeviceShader();
+	if (DAT_05ab427c != 0)
+	{
+		delete DAT_05ab427c;
+		DAT_05ab427c = 0;
+	}
+	DAT_05ab427c = new Magic::RenderCore::Material();
+	DAT_05ab427c->SetShader(DAT_05ab4264, DAT_05ab4268);
 }
 
 // STUB: SADX 0x004207b0

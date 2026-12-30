@@ -28,9 +28,3 @@ void* Magic::Base::App::Get(const char* param_1)
 {
 	return 0;
 }
-
-// STUB: SADX 0x0092cd20
-std::string FUN_0092cd20(const std::string& param_1)
-{
-	return std::string();
-}

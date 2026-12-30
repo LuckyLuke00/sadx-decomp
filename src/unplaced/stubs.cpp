@@ -317,11 +317,6 @@ Bool njPushMatrixEx(void)
 	return (Bool)0;
 }
 
-// STUB: SADX 0x00433f40
-extern void stVSRelease(struct _sSTVERTEXSTREAM *)
-{
-}
-
 // STUB: SADX 0x00434580
 void stFogEnable(void)
 {

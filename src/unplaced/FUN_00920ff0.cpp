@@ -50,54 +50,6 @@ int FUN_00921060(int param_1)
 	return (int)0;
 }
 
-// STUB: SADX 0x009210a0
-void FUN_009210a0(int param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x009210b0
-int FUN_009210b0(int param_1)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x009210c0
-void FUN_009210c0(int *param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x009210d0
-int FUN_009210d0(int param_1)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x009210e0
-void FUN_009210e0(int *param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x009210f0
-int FUN_009210f0(int param_1)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x00921100
-void FUN_00921100(int param_1)
-{
-}
-
-// STUB: SADX 0x00921150
-void __fastcall FUN_00921150(int param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x009211b0
-Magic::RenderCore::Resource::~Resource()
-{
-}
-
 // FUNCTION: SADX 0x00921290
 class Magic::RenderCore::RenderDevice *FUN_00921290()
 {

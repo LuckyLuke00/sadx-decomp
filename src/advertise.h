@@ -301,6 +301,50 @@ private:
 	FileImpl* m_pFile;
 	std::string m_FileName;
 };
+template <class T> void FUN_00407240(std::vector<T*>& param_1)
+{
+	for (typename std::vector<T*>::iterator var1 = param_1.begin(); var1 != param_1.end(); ++var1)
+	{
+		delete *var1;
+	}
+	param_1.clear();
+}
+struct FileTree_t
+{
+	struct FileInfo_t
+	{
+		SystemTime_t m_CreationTime;
+		SystemTime_t m_LastAccessTime;
+		SystemTime_t m_LastWriteTime;
+		std::string m_Name;
+	};
+	struct Dir_t
+	{
+		Dir_t();
+		~Dir_t();
+		std::string m_DirName;
+		FileTree_t* m_pSubFileTree;
+	};
+	~FileTree_t();
+	std::vector<FileInfo_t> m_FileInfoList;
+	std::vector<Dir_t*> m_DirList;
+};
+class Directory
+{
+public:
+	static void GetFileTree(const std::string& path, FileTree_t* pFileTree);
+	static std::string GetCurrentModuleDirectory();
+	static std::string GetCurrentWorkingDirectory();
+	static void SetCurrentWorkingDirectory(const std::string& param_1);
+	static int GetSpecifiedFileAttributes(const std::string& param_1);
+	static bool Create(const std::string& param_1);
+};
+class Path
+{
+public:
+	static std::string Normalize(const std::string& param_1);
+	static std::string NormalizeSlash(const std::string& param_1, char param_2);
+};
 class IniFile
 {
 public:
@@ -388,6 +432,8 @@ public:
 
 namespace MATH
 {
+template <class T> class Vector4;
+template <class T> class Matrix4;
 class Math
 {
 public:
@@ -401,14 +447,23 @@ public:
 
 namespace RenderCore
 {
+// VTABLE: SADX 0x00a5cfc0
 class Resource
 {
 public:
-	Resource() : m_ResType(11), m_ResPool(1), m_pUserData(0), m_ResMask(0) {}
+	Resource();
 	virtual ~Resource();
 	virtual int GetSize() = 0;
 	virtual bool IsLoaded() const = 0;
+	int GetType() const;
+	int GetPool() const;
+	void* GetUserData() const;
+	void SetUserData(void* param_1);
 protected:
+	void SetType(int param_1);
+	void SetPool(int param_1);
+	void AddToProfiler(int param_1);
+	void RemoveFromProfiler();
 	int m_ResType;
 	int m_ResPool;
 	void* m_pUserData;
@@ -677,8 +732,18 @@ public:
 	void FUN_004207c0();
 	void FUN_0041a370(int param_1);
 	void SetWorldMatrix(const float *param_1);
+	void ShaderSet();
+	void SetFVF(int param_1);
+	void SetDeviceShader(bool param_1);
+	void CommitDeviceShader(bool param_1);
+	void UnsetDeviceShader(bool param_1);
+	void LoadShader();
 private:
-	char field_0x0[0x2798];
+	char field_0x0[7];
+	bool field_0x7;
+	char field_0x8[0x2784];
+	bool field_0x278c;
+	char field_0x278d[0xb];
 	int m_SkipCount;
 	int m_LoadingCount;
 	int field_0x27a0;
@@ -748,26 +813,229 @@ namespace Magic
 namespace RenderCore
 {
 class InputLayout;
-class IndexBuffer;
-class VertexBuffer
+class ShaderGroup;
+// VTABLE: SADX 0x00a5dd90
+class IndexBuffer : public Resource
 {
 public:
+	virtual ~IndexBuffer();
+	int GetIndexNum() const;
+	int GetIndexSize() const;
+	virtual int GetSize();
+	virtual bool IsLoaded() const;
+	void Unload();
+	bool IsLocked() const;
+private:
+	int m_IndexNum;
+	int m_IndexSize;
+	bool m_IsLocked;
+};
+// VTABLE: SADX 0x00a5ce20
+class VertexBuffer : public Resource
+{
+public:
+	enum PrimitiveType
+	{
+		PT_POINT_LIST,
+		PT_LINE_LIST,
+		PT_LINE_STRIP,
+		PT_TRIANGLE_LIST,
+		PT_TRIANGLE_STRIP,
+		PT_TRIANGLE_FAN,
+		PT_MAX
+	};
+	VertexBuffer();
+	virtual ~VertexBuffer();
+	PrimitiveType GetPrimitiveType() const;
+	void SetPrimitiveType(PrimitiveType param_1);
+	int GetVertexNum() const;
+	int GetVertexSize() const;
+	virtual int GetSize();
+	virtual bool IsLoaded() const;
+	bool Load(PrimitiveType param_1, void *param_2, int param_3, int param_4, int param_5);
+	void Unload();
+	bool IsLocked() const;
 	bool Lock(void **param_1, int param_2, int param_3, int param_4);
 	void Unlock();
+private:
+	PrimitiveType m_PrimitiveType;
+	int m_VertexNum;
+	int m_VertexSize;
+	bool m_IsLocked;
 };
-class Material
+// VTABLE: SADX 0x00a5cfd0
+class ShaderStage : public Resource
 {
 public:
-	void CommitDeviceShader();
+	enum StageType
+	{
+		VERTEX_SHADER_STAGE,
+		PIXEL_SHADER_STAGE,
+		STAGE_MAX
+	};
+	ShaderStage();
+	virtual ~ShaderStage();
+	int GetShaderStageType() const;
+	void* GetConstTableHandle() const;
+	void SetConstTableHandle(void* param_1);
+	virtual bool IsLoaded() const;
+protected:
+	int m_ShaderStageType;
+	void* m_ConstTableHandle;
+	int m_ShaderCodeSize;
 };
+// VTABLE: SADX 0x00a5ce3c
+class VertexShader : public ShaderStage
+{
+public:
+	VertexShader();
+	virtual ~VertexShader();
+	bool Load(void *param_1, int param_2, int param_3);
+	void Unload();
+	virtual int GetSize();
+};
+// VTABLE: SADX 0x00a5ce30
+class PixelShader : public ShaderStage
+{
+public:
+	PixelShader();
+	virtual ~PixelShader();
+	bool Load(void *param_1, int param_2, int param_3);
+	void Unload();
+	virtual int GetSize();
+};
+
+struct SamplerState_t
+{
+	int m_MinFilter;
+	int m_MagFilter;
+	int m_MipFilter;
+	int m_AddressU;
+	int m_AddressV;
+	int m_AddressW;
+	int m_BorderColor;
+};
+
+class Sampler : public SamplerState_t
+{
+public:
+	virtual ~Sampler();
+	Texture *GetTexture() const { return m_pTexture; }
+private:
+	std::string m_Name;
+	Texture *m_pTexture;
+	int m_Index;
+};
+
+template <class T> class ShaderParam
+{
+public:
+	std::string m_Name;
+	T m_Param;
+};
+
+template <class T> class TrieShaderParam
+{
+public:
+	typedef T *iterator;
+	TrieShaderParam()
+	{
+		m_Size = 0;
+		m_Container = new T[512]();
+		root = GetNewNode();
+	}
+	~TrieShaderParam()
+	{
+		Destroy(root);
+		delete[] m_Container;
+	}
+	iterator begin() const { return m_Container; }
+	iterator end() const { return m_Container + m_Size; }
+	void clear()
+	{
+		Destroy(root);
+		root = GetNewNode();
+		m_Size = 0;
+	}
+private:
+	struct Node
+	{
+		Node() : field_0x200(0), field_0x204(0) { memset(field_0x0, 0, sizeof(field_0x0)); }
+		Node *field_0x0[128];
+		int field_0x200;
+		int field_0x204;
+	};
+	Node *GetNewNode() { return new Node; }
+	void Destroy(Node *param_1)
+	{
+		for (unsigned int var1 = 0; var1 < 128; var1++)
+		{
+			if (param_1->field_0x0[var1])
+				Destroy(param_1->field_0x0[var1]);
+		}
+		delete param_1;
+	}
+	Node *root;
+	T *m_Container;
+	unsigned int m_Size;
+};
+
+template <class T> class ShaderParamPool
+{
+public:
+	void Clear() { m_Params.clear(); }
+	TrieShaderParam<ShaderParam<T> *> m_Params;
+};
+
+class ShaderParamData
+{
+public:
+	void Clear()
+	{
+		m_BoolParamPool.Clear();
+		m_IntParamPool.Clear();
+		m_FloatParamPool.Clear();
+		m_VectorParamPool.Clear();
+		m_MatrixParamPool.Clear();
+		m_SamplerParamPool.Clear();
+	}
+	ShaderParamPool<bool> m_BoolParamPool;
+	ShaderParamPool<int> m_IntParamPool;
+	ShaderParamPool<float> m_FloatParamPool;
+	ShaderParamPool<MATH::Vector4<float> > m_VectorParamPool;
+	ShaderParamPool<MATH::Matrix4<float> > m_MatrixParamPool;
+	ShaderParamPool<Sampler *> m_SamplerParamPool;
+};
+// VTABLE: SADX 0x00a5ce14
+class Material : public Resource
+{
+public:
+	Material();
+	virtual ~Material();
+	void SetShader(VertexShader *param_1, PixelShader *param_2);
+	void SetVertexShader(VertexShader *param_1);
+	void SetPixelShader(PixelShader *param_1);
+	void UnsetDeviceShader();
+	void SetDeviceShader();
+	virtual int GetSize();
+	virtual bool IsLoaded() const;
+protected:
+	void ClearSampler(int param_1);
+private:
+	int m_MaterialState;
+	int m_AlphaRef;
+	ShaderParamData m_ShaderParamData[2];
+	VertexShader *m_pVertexShader;
+	PixelShader *m_pPixelShader;
+};
+// VTABLE: SADX 0x00a5cff0
 class ResourceProfiler
 {
 public:
+	ResourceProfiler();
 	virtual ~ResourceProfiler();
-	void AddResource(Resource *param_1, int param_2)
-	{
-		m_pResources[param_2].push_back(param_1);
-	}
+	void AddResource(Resource *param_1, int param_2);
+	void RemoveResource(Resource *param_1);
 private:
 	std::list<Resource *> m_pResources[11];
 };
@@ -794,7 +1062,7 @@ public:
 	virtual void FUN_0091e2b0() = 0;
 	virtual void FUN_0091e5c0() = 0;
 	virtual void FUN_009200d0() = 0;
-	virtual void FUN_009206c0() = 0;
+	virtual void FUN_009206c0(int param_1, int param_2) = 0;
 	virtual void FUN_00920240() = 0;
 	virtual void FUN_00920920() = 0;
 	virtual void FUN_0091faa0() = 0;
@@ -809,19 +1077,19 @@ public:
 	virtual void FUN_0091feb0() = 0;
 	virtual void FUN_0091fb20() = 0;
 	virtual void FUN_0091fe50() = 0;
-	virtual void FUN_009212d0() = 0;
-	virtual void FUN_009212c0() = 0;
-	virtual void FUN_009212b0() = 0;
-	virtual void FUN_0091e800() = 0;
-	virtual void FUN_0091ec10() = 0;
-	virtual void FUN_0091e8c0() = 0;
-	virtual void FUN_0091e7f0() = 0;
-	virtual void FUN_0091ebc0() = 0;
-	virtual void FUN_0091e880() = 0;
-	virtual void FUN_0091eba0() = 0;
+	virtual void LockShader(const ShaderGroup &param_1) = 0;
 	virtual void UnlockShader() = 0;
-	virtual void FUN_0091e850() = 0;
-	virtual void FUN_0091e810() = 0;
+	virtual bool IsShaderLocked() const = 0;
+	virtual VertexShader *GetVertexShader() const = 0;
+	virtual void SetVertexShader(VertexShader *param_1) = 0;
+	virtual void UnsetVertexShader() = 0;
+	virtual PixelShader *GetPixelShader() const = 0;
+	virtual void SetPixelShader(PixelShader *param_1) = 0;
+	virtual void UnsetPixelShader() = 0;
+	virtual void GetShader(ShaderGroup &param_1) const = 0;
+	virtual void SetShader(VertexShader *param_1, PixelShader *param_2) = 0;
+	virtual void SetShader(const ShaderGroup &param_1) = 0;
+	virtual void UnsetShader() = 0;
 	virtual void FUN_0091ee10() = 0;
 	virtual void FUN_0091ea10() = 0;
 	virtual void FUN_0091ea60() = 0;
@@ -843,12 +1111,12 @@ public:
 	virtual void FUN_0091fb00() = 0;
 	virtual void FUN_0092a470() = 0;
 	virtual void FUN_0092a2c0() = 0;
-	virtual void FUN_0092a210() = 0;
-	virtual void FUN_0092a1e0() = 0;
-	virtual void FUN_0092a420() = 0;
-	virtual void FUN_0092a1c0() = 0;
+	virtual bool LoadVertexBuffer(VertexBuffer *param_1, void *param_2, int param_3, int param_4, int param_5) = 0;
+	virtual void UnloadVertexBuffer(VertexBuffer *param_1) = 0;
+	virtual bool LockVertexBuffer(VertexBuffer *param_1, void **param_2, int param_3, int param_4, int param_5) = 0;
+	virtual void UnlockVertexBuffer(VertexBuffer *param_1) = 0;
 	virtual void FUN_0092a0e0() = 0;
-	virtual void FUN_0092a0b0() = 0;
+	virtual void UnloadIndexBuffer(IndexBuffer *param_1) = 0;
 	virtual void FUN_0092a3d0() = 0;
 	virtual void FUN_0092a090() = 0;
 	virtual bool CreateTexture(Texture *param_1, int param_2, int *param_3, int *param_4, int *param_5, int *param_6, int *param_7, int *param_8, int *param_9) = 0;
@@ -857,6 +1125,10 @@ public:
 	virtual bool LockTexture(Texture *param_1, int param_2, void **param_3, int *param_4, GRect_t *param_5, int param_6) = 0;
 	virtual void UnlockTexture(Texture *param_1) = 0;
 	virtual int GetLockedTexelOffset(Texture *param_1, int param_2, int param_3, int param_4, int param_5) = 0;
+	virtual bool LoadVertexShader(VertexShader *param_1, void *param_2, int param_3, int param_4) = 0;
+	virtual void UnloadVertexShader(VertexShader *param_1) = 0;
+	virtual bool LoadPixelShader(PixelShader *param_1, void *param_2, int param_3, int param_4) = 0;
+	virtual void UnloadPixelShader(PixelShader *param_1) = 0;
 	ResourceProfiler *GetResourceProfiler()
 	{
 		return m_pResourceProfiler;
