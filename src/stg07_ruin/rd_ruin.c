@@ -1,8 +1,8 @@
 #include "decls.h"
 extern signed char DAT_060d12b6;
 extern short DAT_060d12b4;
-extern struct taskwk *DAT_05baf368[8];
-void FUN_0058b860(int param_1, int param_2);
+extern struct taskwk *playertwp[8];
+void SetSwitchOnOff(unsigned int ID, int OnOff);
 int GetSwitchOnOff(unsigned int ID);
 void SetLineringEffect(long on);
 static void ExecuteBg(struct task *tp);
@@ -28,7 +28,7 @@ void FUN_0084eb00(struct task *param_1)
 {
 	struct taskwk *var1;
 	float var2;
-	var1 = DAT_05baf368[0];
+	var1 = playertwp[0];
 	var2 = njSqrt((-2421.0 - var1->pos.y) * (-2421.0 - var1->pos.y) + (6441.0 - var1->pos.x) * (6441.0 - var1->pos.x) + (1162.0 - var1->pos.z) * (1162.0 - var1->pos.z));
 	if (var2 < 50.0)
 	{
@@ -37,7 +37,7 @@ void FUN_0084eb00(struct task *param_1)
 		AddSetStage(1);
 		AddCameraStage(1);
 		AdvanceAct(1);
-		SetPlayerInitialPosition(DAT_05baf368[0]);
+		SetPlayerInitialPosition(playertwp[0]);
 		param_1->twp->mode = 0;
 	}
 }
@@ -55,9 +55,9 @@ void LongLineRingExec()
 			}
 			break;
 		case 1:
-			if (DAT_05baf368[0]->pos.x < 7600.0)
+			if (playertwp[0]->pos.x < 7600.0)
 			{
-				FUN_0058b860(3, 1);
+				SetSwitchOnOff(3, 1);
 				SetLineringEffect(0);
 				DAT_060d12b6 = 2;
 			}
@@ -68,7 +68,7 @@ void LongLineRingExec()
 				{
 					DAT_060d12b4 = 0;
 					SetLineringEffect(1);
-					FUN_0058b860(3, 0);
+					SetSwitchOnOff(3, 0);
 					DAT_060d12b6 = 0;
 				}
 			}
@@ -81,7 +81,7 @@ void LongLineRingExec()
 				SetLineringEffect(1);
 				DAT_060d12b6 = 0;
 			}
-			FUN_0058b860(3, 0);
+			SetSwitchOnOff(3, 0);
 			break;
 	}
 }

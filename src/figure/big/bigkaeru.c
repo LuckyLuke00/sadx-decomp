@@ -1,7 +1,7 @@
 #include "decls.h"
-extern int DAT_05cd2978;
+extern struct task *Big_Fish_Ptr;
 extern struct NJS_ACTION action_f_f0023_frog[1];
-extern unsigned short DAT_05cd296c;
+extern unsigned short Big_Fish_Flag;
 void FUN_00595f80(int param_1, int param_2);
 
 // STUB: SADX 0x00595dd0
@@ -46,7 +46,7 @@ void setCatchingKaeru(struct task *tp)
 	local_8->ang.y = 0;
 	local_8->ang.x = 0;
 	local_8->ang.z = 0x4000;
-	DAT_05cd296c |= 0x400;
+	Big_Fish_Flag |= 0x400;
 	FUN_00595f80((int)tp, (int)&action_f_f0023_frog);
 }
 
@@ -82,6 +82,6 @@ void setKaeruFree(struct task *tp)
 	{
 		tp->mwp->height -= 1.0f;
 	}
-	DAT_05cd2978 = 0;
+	Big_Fish_Ptr = 0;
 	FUN_00595f80((int)tp, (int)&action_f_f0021_frog);
 }

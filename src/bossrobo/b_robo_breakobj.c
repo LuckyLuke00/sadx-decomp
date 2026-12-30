@@ -1,6 +1,6 @@
 #include "decls.h"
 void dispUnit(struct obj *pObj, struct OBJ_UNIT **ppUnit);
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x006e0a20
 void calcModelNum(struct obj *pObj, int *pNum)
@@ -19,7 +19,7 @@ void calcModelNum(struct obj *pObj, int *pNum)
 // FUNCTION: SADX 0x006e0af0
 void dispUnit(struct obj *pObj, struct OBJ_UNIT * *ppUnit)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		do
 		{

@@ -1,11 +1,11 @@
 #include "decls.h"
-extern struct NJS_SPRITE DAT_060eea04;
+extern struct NJS_SPRITE HR_NJS_SPRITE[];
 extern void SetMatMatMaterial();
 extern void CalcScreenRaito_SPR2D_CR(struct NJS_SPRITE *spr);
 extern void late_DrawSprite2D(struct NJS_SPRITE *sp, int n, float pri, unsigned long atr, int flgs);
-extern int DAT_05b3ebbc;
-extern const struct SAlEntAnimArray *DAT_05b3301c;
-extern const struct SAlEntAnimArray *DAT_05b33020;
+extern long Language;
+extern const struct SAlEntAnimArray *gpAlEntAnimArray_char;
+extern const struct SAlEntAnimArray *gpAlEntAnimArray_title;
 extern const struct SAlEntAnimArray gAlEntAnimArray_char_e[];
 extern const struct SAlEntAnimArray gAlEntAnimArray_char_j[];
 extern const struct SAlEntAnimArray gAlEntAnimArray_title_e[];
@@ -14,15 +14,15 @@ extern const struct SAlEntAnimArray gAlEntAnimArray_title_j[];
 // FUNCTION: SADX 0x004729d0
 void AlEntAnimArrayInit()
 {
-	if (DAT_05b3ebbc != 0)
+	if (Language != 0)
 	{
-		DAT_05b33020 = &gAlEntAnimArray_title_e[0];
-		DAT_05b3301c = &gAlEntAnimArray_char_e[0];
+		gpAlEntAnimArray_title = &gAlEntAnimArray_title_e[0];
+		gpAlEntAnimArray_char = &gAlEntAnimArray_char_e[0];
 	}
 	else
 	{
-		DAT_05b33020 = &gAlEntAnimArray_title_j[0];
-		DAT_05b3301c = &gAlEntAnimArray_char_j[0];
+		gpAlEntAnimArray_title = &gAlEntAnimArray_title_j[0];
+		gpAlEntAnimArray_char = &gAlEntAnimArray_char_j[0];
 	}
 }
 
@@ -42,5 +42,5 @@ void AL_EntranceDrawSprite2D(struct NJS_SPRITE *pSprite, long SpriteNum, float z
 	{
 		local_10 = local_10 + 22048.0f;
 	}
-	late_DrawSprite2D(&DAT_060eea04, (int)SpriteNum, local_10, (unsigned long)local_8, 4);
+	late_DrawSprite2D(HR_NJS_SPRITE, (int)SpriteNum, local_10, (unsigned long)local_8, 4);
 }

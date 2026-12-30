@@ -1,21 +1,21 @@
 #include "decls.h"
-extern int DAT_060b9908;
-extern float DAT_060dd890;
+extern int Egm1_TikalDamage;
+extern struct stcWaterSurface gasPoolStat[2];
 
 // FUNCTION: SADX 0x006c13a0
 void BgDisplayer(struct task *tp)
 {
-	FUN_004a0520(DAT_05b3e080.x, DAT_05b3e080.y);
+	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
 	___njFogDisable();
 	___njSetTexture(&texlist_egm1sora);
 	njPushMatrix(NULL);
-	FUN_0067d830((float *)0, DAT_05b42a7c->pos.x, 0.0f, DAT_05b42a7c->pos.z);
-	njScaleV(NULL, &DAT_05b3e074);
-	ds_DrawObjectClip((struct obj *)&object_mra_s_sora_hare_s_sora_hare, FUN_004a1e90((float *)&DAT_05b3e074));
+	FUN_0067d830((float *)0, camera_twp->pos.x, 0.0f, camera_twp->pos.z);
+	njScaleV(NULL, &gSkyScale);
+	ds_DrawObjectClip((struct obj *)&object_mra_s_sora_hare_s_sora_hare, FUN_004a1e90((float *)&gSkyScale));
 	njPopMatrix(1);
 	___njFogEnable();
-	FUN_004a0520(DAT_05b3e050.x, DAT_05b3e050.y);
-	late_SetFunc((void (__cdecl *)(void *))DrawSaltWater3D_20, &DAT_060dd890, -7952.0f, 1);
+	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	late_SetFunc((void (__cdecl *)(void *))DrawSaltWater3D_20, gasPoolStat, -7952.0f, 1);
 }
 
 // FUNCTION: SADX 0x006c1470
@@ -35,7 +35,7 @@ void Rd_Bossegm1(struct task *tp)
 		InitIndirectEffect3D_20();
 		if (GetCountKilledPlayer() == 0)
 		{
-			DAT_060b9908 = 0;
+			Egm1_TikalDamage = 0;
 		}
 		break;
 	case 2:
@@ -46,6 +46,6 @@ void Rd_Bossegm1(struct task *tp)
 }
 
 // STUB: SADX 0x006c14e0
-void FUN_006c14e0(struct task *param_1)
+void Bg_Bossegm1(struct task *tp)
 {
 }

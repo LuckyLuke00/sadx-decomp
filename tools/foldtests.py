@@ -8,6 +8,7 @@ import collections
 import struct
 
 from reccmp.compare.db import EntityDb
+from reccmp.formats.image import ImageRegion
 from reccmp.types import EntityType, ImageId
 
 import folds
@@ -18,10 +19,15 @@ CALLEE = 0x405000  # a function that the code calls
 
 
 class FakeImage:
-    """Our image: the code of each function at its address."""
+    """Our image: the code of each function or the bytes of each constant at its address. READ_ONLY: the addresses of
+    the constants in read-only data."""
 
-    def __init__(self, code: dict[int, bytes]):
+    def __init__(self, code: dict[int, bytes], read_only: tuple[int, ...] = ()):
         self.code = code
+        self.read_only = read_only
+
+    def get_const_regions(self) -> list[ImageRegion]:
+        return [ImageRegion(address, self.code[address]) for address in self.read_only]
 
     def read(self, address: int, size: int) -> bytes:
         return self.code[address][:size]
@@ -192,10 +198,59 @@ def check_listed_static() -> list[str]:
     return failures
 
 
+def check_listed_stub() -> list[str]:
+    """A listed copy whose kept function is a stub folds when it is the same code as the game's own function, whose
+    call may go to another address than ours. With other code, or without the game's image, it does not fold."""
+    kept, copy = 0x401000, 0x402000
+    listed = {"sdServer": ORIGINAL + kept}
+    given = [(kept, "FUN_10401000", b"\xc3", True, None), (CALLEE, "Callee", b"\xc3", True, None),
+             (copy, "sdServer", calls(copy, CALLEE), False, None)]
+    game = {"the game's code": calls(ORIGINAL + kept, ORIGINAL + CALLEE),
+            "a call to another function": calls(ORIGINAL + kept, ORIGINAL + kept + 0x100),
+            "no image of the game": None}
+    failures = []
+    for case, game_code in game.items():
+        db, image = database(given)
+        with db.batch() as batch:
+            batch.set(ImageId.ORIG, ORIGINAL + kept, stub=True)
+        original = None if game_code is None else FakeImage({ORIGINAL + kept: game_code})
+        found = folds.alias_folds(db, image, listed, original)
+        wanted = {copy: kept} if case == "the game's code" else {}
+        if found != wanted:
+            failures.append(failure("alias_folds", found, f"a copy of a stub with {case}", wanted))
+    return failures
+
+
+def check_constants() -> list[str]:
+    """A listed constant folds into the constant at its row's game address when both are read-only and have the same
+    bytes, also under another name. With other bytes, or in data that the game can write, it does not fold, and
+    not_folded() names it. A constant without a row does not fold."""
+    kept, copy = 0x403000, 0x403010
+    zeros, others = bytes(12), bytes([1, *bytes(11)])
+    listed = {"speed": ORIGINAL + kept}
+    cases = (("the same bytes", zeros, (kept, copy), listed, ({copy: kept}, "angle", [])),
+             ("other bytes", others, (kept, copy), listed, ({}, "speed", ["speed"])),
+             ("a copy that can change", zeros, (kept,), listed, ({}, "speed", ["speed"])),
+             ("a kept one that can change", zeros, (copy,), listed, ({}, "speed", ["speed"])),
+             ("no row", zeros, (kept, copy), {}, ({}, "speed", [])))
+    failures = []
+    for case, content, read_only, rows, wanted in cases:
+        db = EntityDb()
+        db.bulk_insert(ImageId.RECOMP, [(kept, {"type": EntityType.DATA, "name": "angle", "recomp_size": 12}),
+                                        (copy, {"type": EntityType.DATA, "name": "speed", "recomp_size": 12})])
+        db.bulk_insert(ImageId.ORIG, [(ORIGINAL + kept, {"type": EntityType.DATA})])
+        db.bulk_match([(ORIGINAL + kept, kept)])
+        folded = folds.alias_constants(db, FakeImage({kept: zeros, copy: content}, read_only), rows)
+        found = (folded, names(db)[copy], folds.not_folded(db, rows, folded))
+        if found != wanted:
+            failures.append(failure("alias_constants", found, f"a constant with {case}", wanted))
+    return failures
+
+
 def run() -> list[str]:
     """Every check of the fold rule, in order: the failures of all."""
     failures = []
     for check in (check_copy, check_same_code, check_template, check_not_folded, check_chain, check_listed,
-                  check_listed_static):
+                  check_listed_static, check_listed_stub, check_constants):
         failures += check()
     return failures

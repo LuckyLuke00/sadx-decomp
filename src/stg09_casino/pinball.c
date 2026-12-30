@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_060dbcb0;
+extern unsigned long PinballFlag;
 
 // STUB: SADX 0x0086ae40
 void SetReplayNow()
@@ -52,5 +52,5 @@ float GetBallSpeed()
 // FUNCTION: SADX 0x0086b800
 void CardCombinationDestructor(struct task *tp)
 {
-	DAT_060dbcb0 &= 0xfff0ffff;
+	PinballFlag &= 0xfff0ffff;
 }

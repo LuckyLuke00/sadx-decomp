@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 
 // FUNCTION: SADX 0x0067d350
 void njTranslateV(NJS_MATRIX *m, NJS_VECTOR *v)
@@ -13,7 +13,7 @@ void njTranslateV(NJS_MATRIX *m, NJS_VECTOR *v)
 	fVar3 = v->z;
 	if (m == NULL)
 	{
-		m = (NJS_MATRIX *)DAT_0629c518;
+		m = (NJS_MATRIX *)_nj_current_matrix_ptr_;
 	}
 	(*m)[12] += fVar1 * (*m)[0] + fVar2 * (*m)[4] + fVar3 * (*m)[8];
 	(*m)[13] += fVar1 * (*m)[1] + fVar2 * (*m)[5] + fVar3 * (*m)[9];

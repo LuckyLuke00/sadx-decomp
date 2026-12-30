@@ -3,33 +3,33 @@
 #include "../advertise.h"
 #include <wchar.h>
 #include <string.h>
-extern int DAT_05ab3998;
-extern int DAT_05ab39a0;
-extern int DAT_05ab39a4;
-extern int DAT_05ab41f4;
-extern int DAT_05ab421c;
-extern int DAT_05ab4220;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX_CS_N_D8;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXTEXTURE_NT;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEX;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXTEXTURE;
+extern class Magic::RenderCore::InputLayout *g_InputLayout_VERTEXPOLYGON_NT;
 void FUN_004207b0(void);
 void UnknowTochar(char *param_1, unsigned long param_2);
 extern unsigned char DAT_05ab4243;
 
 // FUNCTION: SADX 0x004198d0
-int SOCGetInputLayout(int param_1)
+class Magic::RenderCore::InputLayout *SOCGetInputLayout(int param_1)
 {
 	switch (param_1)
 	{
 		case 66:
-			return DAT_05ab4220;
+			return g_InputLayout_VERTEXPOLYGON_NT;
 		case 68:
-			return DAT_05ab39a4;
+			return g_InputLayout_VERTEXPOLYGON;
 		case 82:
-			return DAT_05ab3998;
+			return g_InputLayout_VERTEX_CS_N_D8;
 		case 322:
-			return DAT_05ab39a0;
+			return g_InputLayout_VERTEXTEXTURE_NT;
 		case 324:
-			return DAT_05ab421c;
+			return g_InputLayout_VERTEXTEXTURE;
 		case 338:
-			return DAT_05ab41f4;
+			return g_InputLayout_VERTEX;
 	}
 	return 0;
 }
@@ -75,15 +75,15 @@ void __fastcall FUN_00419b40(float param_1, void *param_2)
 }
 
 // FUNCTION: SADX 0x00419cf0
-void SOCRender::FUN_00419cf0(int param_1)
+void SOCRender::SetSkipPresent(int param_1)
 {
-	field_0x2798 = param_1;
+	m_SkipCount = param_1;
 }
 
 // FUNCTION: SADX 0x00419d00
-void SOCRender::FUN_00419d00(int param_1)
+void SOCRender::SetDrawLoadingCount(int param_1)
 {
-	field_0x279c = param_1;
+	m_LoadingCount = param_1;
 }
 
 // STUB: SADX 0x00419d40
@@ -107,13 +107,13 @@ struct FUN_0041b7e0_0
 	float field_0x18;
 };
 
-extern class SOCRender *DAT_05ab39ac;
-extern unsigned char DAT_05ab4239;
-extern unsigned char DAT_05ab423b;
-extern class Magic::RenderCore::VertexBuffer *DAT_05ab4284;
+extern class SOCRender *g_pSOCRender;
+extern unsigned char g_bSetShaderTex;
+extern unsigned char g_bNeedPresent;
+extern class Magic::RenderCore::VertexBuffer *g_pUIVertexBuffer;
 extern class Magic::RenderCore::Material *DAT_05ab4278;
 extern unsigned int DAT_05ab4288;
-extern void *DAT_05ab8060;
+extern class Magic::RenderCore::RenderDevice *g_pRenderDevice;
 
 
 
@@ -133,10 +133,21 @@ bool SOCGetZwrite(void)
 	return (bool)0;
 }
 
+// FUNCTION: SADX 0x0041a370
+void SOCRender::FUN_0041a370(int param_1)
+{
+	field_0x27a4 = param_1;
+}
+
+// STUB: SADX 0x0041a620
+void SOCRender::SetWorldMatrix(const float *param_1)
+{
+}
+
 // FUNCTION: SADX 0x0041a7d0
 void FUN_0041a7d0(int param_1)
 {
-	DAT_05ab39ac->FUN_00419cf0(param_1);
+	g_pSOCRender->SetSkipPresent(param_1);
 }
 
 // STUB: SADX 0x0041b120
@@ -147,19 +158,19 @@ void SOCRender::FUN_0041b120(int param_1, int param_2)
 // FUNCTION: SADX 0x0041b7e0
 void RenderTexture(int param_1, int param_2, int param_3, int param_4, float param_5, Magic::RenderCore::Texture *param_6, float param_7, float param_8, float param_9, float param_10, int param_11)
 {
-	DAT_05ab423b = 1;
+	g_bNeedPresent = 1;
 	float local_8 = (float)param_1;
 	float local_c = (float)param_2;
 	float var1 = (float)param_3;
 	float var2 = (float)param_4;
-	if (*(Magic::RenderCore::Texture **)((char *)DAT_05ab39ac + 0x168) != param_6)
+	if (*(Magic::RenderCore::Texture **)((char *)g_pSOCRender + 0x168) != param_6)
 	{
-		*(Magic::RenderCore::Texture **)((char *)DAT_05ab39ac + 0x168) = param_6;
+		*(Magic::RenderCore::Texture **)((char *)g_pSOCRender + 0x168) = param_6;
 	}
-	*(int *)((char *)DAT_05ab39ac + 0x150) = 2;
-	*(int *)((char *)DAT_05ab39ac + 0x14c) = 2;
-	DAT_05ab4239 = 0;
-	*(int *)((char *)DAT_05ab39ac + 0x154) = 2;
+	*(int *)((char *)g_pSOCRender + 0x150) = 2;
+	*(int *)((char *)g_pSOCRender + 0x14c) = 2;
+	g_bSetShaderTex = 0;
+	*(int *)((char *)g_pSOCRender + 0x154) = 2;
 	FUN_0041b7e0_0 local_7c[4] = {
 		{local_8, local_c + var2, param_5, 1.0f, (unsigned long)param_11, param_7, param_10},
 		{local_8, local_c, param_5, 1.0f, (unsigned long)param_11, param_7, param_8},
@@ -167,14 +178,14 @@ void RenderTexture(int param_1, int param_2, int param_3, int param_4, float par
 		{local_8 + var1, local_c, param_5, 1.0f, (unsigned long)param_11, param_9, param_8}
 	};
 	void *var3 = 0;
-	if (DAT_05ab4284->Lock(&var3, DAT_05ab4288, 112, 0))
+	if (g_pUIVertexBuffer->Lock(&var3, DAT_05ab4288, 112, 0))
 	{
 		memcpy(var3, local_7c, sizeof(local_7c));
-		DAT_05ab4284->Unlock();
+		g_pUIVertexBuffer->Unlock();
 	}
-	DAT_05ab39ac->UIShaderSet();
+	g_pSOCRender->UIShaderSet();
 	DAT_05ab4278->CommitDeviceShader();
-	((void (__thiscall *)(void *, int, Magic::RenderCore::VertexBuffer *, unsigned int, int, int, int, int))(*(void ***)DAT_05ab8060)[14])(DAT_05ab8060, DAT_05ab421c, DAT_05ab4284, DAT_05ab4288 / 28, 4, 0, 0, 0);
+	g_pRenderDevice->DrawPrimitive(g_InputLayout_VERTEXTEXTURE, g_pUIVertexBuffer, DAT_05ab4288 / 28, 4, 0, 0, 0);
 	DAT_05ab4288 += 112;
 	if (DAT_05ab4288 >= 112000)
 		DAT_05ab4288 = 0;
@@ -208,12 +219,12 @@ void __fastcall FUN_0041d130(void *param_1, void *param_2, int param_3)
 // FUNCTION: SADX 0x0041dc60
 void GetTextSize(const wchar_t *param_1, int& param_2, int& param_3)
 {
-	DAT_05ab4280->GetTextSize(param_1, Magic::Font::_FTFontInfo(), param_2, param_3);
+	g_pFontManager->GetTextSize(param_1, Magic::Font::_FTFontInfo(), param_2, param_3);
 	param_2 = (int)(param_2 * ScreenRaitoX);
 	param_3 = (int)(param_3 * ScreenRaitoY);
 }
 
-extern class Magic::Font::cFontManager *DAT_05ab4280;
+extern class Magic::Font::cFontManager *g_pFontManager;
 
 
 
@@ -253,7 +264,7 @@ extern wchar_t DAT_05ab39b0[1024];
 static std::vector<FUN_004208c0_0> DAT_05ab42cc;
 
 // FUNCTION: SADX 0x004208c0
-void FUN_004208c0(int param_1, int param_2, const wchar_t *param_3, int param_4, float param_5, float param_6)
+void DrawStringWZ(int param_1, int param_2, const wchar_t *param_3, int param_4, float param_5, float param_6)
 {
 	int var1 = wcslen(param_3);
 	int var2 = DAT_05ab42ac + var1;
@@ -273,14 +284,14 @@ void FUN_004208c0(int param_1, int param_2, const wchar_t *param_3, int param_4,
 	}
 }
 
-extern unsigned char DAT_05ab423b;
+extern unsigned char g_bNeedPresent;
 // GLOBAL: SADX 0x05ab42dc
-std::vector<struct FUN_00420960_0, std::allocator<struct FUN_00420960_0> > DAT_05ab42dc;
+std::vector<struct FUN_00420960_0, std::allocator<struct FUN_00420960_0> > g_UITextureDrawInfos;
 
 // FUNCTION: SADX 0x00420960
 void DrawTexture(int param_1, int param_2, int param_3, int param_4, float param_5, Magic::RenderCore::Texture *param_6, float param_7, float param_8, float param_9, float param_10, int param_11)
 {
-	DAT_05ab423b = 1;
+	g_bNeedPresent = 1;
 	FUN_00420960_0 local_30;
 	local_30.field_0x0 = param_1;
 	local_30.field_0x4 = param_2;
@@ -293,11 +304,11 @@ void DrawTexture(int param_1, int param_2, int param_3, int param_4, float param
 	local_30.field_0x20 = param_9;
 	local_30.field_0x24 = param_10;
 	local_30.field_0x28 = param_11;
-	DAT_05ab42dc.push_back(local_30);
+	g_UITextureDrawInfos.push_back(local_30);
 }
 
 // FUNCTION: SADX 0x00421180
 void DrawStringW(int param_1, int param_2, const wchar_t *param_3, int param_4, float param_5)
 {
-	FUN_004208c0(param_1, param_2, param_3, param_4, param_5, 0.0f);
+	DrawStringWZ(param_1, param_2, param_3, param_4, param_5, 0.0f);
 }

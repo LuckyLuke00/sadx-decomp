@@ -1,6 +1,6 @@
 #include "decls.h"
-extern void *DAT_060dfb48;
-extern float DAT_060dfb58;
+extern float (*bubble_matrix)[16];
+extern float bubble_set_num_ofs;
 
 // STUB: SADX 0x008c67b0
 void CreateBubble()
@@ -20,11 +20,11 @@ void setChaosBubble(struct taskwk *twp, struct chaoswk *cwp, struct BUBBLE_DATA 
 // FUNCTION: SADX 0x008c6ba0
 void deleteBubbleChaos()
 {
-	Free(DAT_060dfb48);
+	Free(bubble_matrix);
 }
 
 // FUNCTION: SADX 0x008c6bc0
 void ChaosBubbleAdd(float num)
 {
-	DAT_060dfb58 = num;
+	bubble_set_num_ofs = num;
 }

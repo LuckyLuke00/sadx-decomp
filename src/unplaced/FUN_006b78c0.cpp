@@ -1,5 +1,13 @@
 #include "decls.h"
-extern struct NJS_MOTION DAT_060b9144[16];
+
+struct FUN_006b78c0_0
+{
+	struct obj *field_0x0;
+	void *field_0x4;
+};
+
+// GLOBAL: SADX 0x060b91e0
+static struct FUN_006b78c0_0 ObjInfo[7];
 
 // FUNCTION: SADX 0x006b78c0
 void FUN_006b78c0(struct task *param_1)
@@ -15,7 +23,7 @@ void FUN_006b78c0(struct task *param_1)
 	((int *)var2)[1] = 0;
 	((int *)var2)[2] = 0;
 	((int *)var2)[3] = 0;
-	var4 = *(struct obj **)((char *)DAT_060b9144 + 0x9c + var1->btimer * 8);
+	var4 = ObjInfo[var1->btimer].field_0x0;
 	var3 = GetMobileLandObject();
 	var1->counter.ptr = var3;
 	var3->evalflags = var4->evalflags;
@@ -35,7 +43,7 @@ void FUN_006b78c0(struct task *param_1)
 }
 
 // STUB: SADX 0x006b7990
-void FUN_006b7990(struct task *param_1)
+void FUN_006b7990(struct task *tp)
 {
 }
 

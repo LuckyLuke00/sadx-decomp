@@ -1,12 +1,12 @@
 #include "decls.h"
 extern struct PL_JOIN_VERTEX chaos1_jv_list[1];
 extern struct NJS_ACTION action_c1_kihon0_chaos1[1];
-extern struct task *DAT_060ccb48;
+extern struct task *p_Chaos1Task;
 
 // FUNCTION: SADX 0x007dc050
 void ToHumanChaos1()
 {
-	struct taskwk *var1 = DAT_060ccb48->twp;
+	struct taskwk *var1 = p_Chaos1Task->twp;
 	var1->timer.l = 0;
 	var1->mode = 2;
 }

@@ -1,7 +1,7 @@
 #include "decls.h"
-extern int DAT_05b9d838;
-extern float DAT_05b3df40;
-extern struct obj *DAT_060eea9c;
+extern int loop_count;
+extern float late_z_ofs___;
+extern struct obj **___ADV02_OBJECTS;
 long SetObjectTexture();
 void late_DrawObjectClipEx(struct obj *obj, int flgs, float clipScl);
 
@@ -10,7 +10,7 @@ void TreeDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -18,9 +18,9 @@ void TreeDisplayer(struct task *tp)
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
 	njRotateZXY(0, var1->ang.x, var1->ang.y, var1->ang.z);
-	DAT_05b3df40 = -37952.0f;
-	late_DrawObjectClipEx(*(struct obj **)((char *)DAT_060eea9c + 0x168), 1, 1.0);
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = -37952.0f;
+	late_DrawObjectClipEx(*(struct obj **)((char *)___ADV02_OBJECTS + 0x168), 1, 1.0);
+	late_z_ofs___ = 0.0f;
 	njPopMatrix(1);
 }
 

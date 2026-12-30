@@ -1,22 +1,22 @@
 #include "decls.h"
 void FUN_00878e40();
-extern int DAT_060dc428;
+extern struct taskwk *psoniczotwp;
 
 // FUNCTION: SADX 0x00878cf0
 void ObjectCasinoSetSoniczoLevel(int lev)
 {
-	if (DAT_060dc428 != 0 && lev <= 4)
+	if (psoniczotwp != 0 && lev <= 4)
 	{
-		*(char *)((char *)DAT_060dc428 + 0x1) = (char)lev;
+		psoniczotwp->smode = (char)lev;
 	}
 }
 
 // FUNCTION: SADX 0x00878d10
 void ObjectCasinoSoniczoEnd(struct task *tp)
 {
-	if (DAT_060dc428 == (int)tp->twp)
+	if (psoniczotwp == tp->twp)
 	{
-		DAT_060dc428 = 0;
+		psoniczotwp = 0;
 	}
 }
 
@@ -42,9 +42,9 @@ void ObjectCasinoSoniczo(struct task *tp)
 			return;
 		}
 		FUN_00878e40();
-		if (FUN_004c39c0(tp) == 0 && DAT_060dc428 == 0)
+		if (FUN_004c39c0(tp) == 0 && psoniczotwp == 0)
 		{
-			DAT_060dc428 = (int)var1;
+			psoniczotwp = var1;
 		}
 	}
 }

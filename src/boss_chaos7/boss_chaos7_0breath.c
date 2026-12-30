@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct NJS_POINT3 DAT_060c4208;
+extern float c7mouth_matrix[16];
 extern struct NJS_POINT3 DAT_060c36cc;
 extern struct NJS_POINT3 DAT_02b11480;
 static void objNormalR(struct task *tp);
@@ -8,10 +8,10 @@ extern struct NJS_ARGB DAT_02b1148c;
 extern struct NJS_SPRITE sprite_breathp;
 extern struct NJS_TEXANIM anim_breathp[1];
 static void objNormalBT(struct task *tp);
-extern struct obj object_c7_breath_tame_breath_tame;
+extern struct obj object_c7_breath_tame_breath_tame[];
 extern struct NJS_TEXLIST texlist_chaos7_0breath;
-extern int DAT_060c36c4;
-extern int DAT_05b9d838;
+extern long c70breathtame_angofs;
+extern int loop_count;
 
 #pragma optimize("", off)
 // STUB: SADX 0x006feba0
@@ -45,7 +45,7 @@ static void objNormalR(struct task *tp)
 		DestroyTask(tp);
 		return;
 	}
-	njPushMatrix((NJS_MATRIX *)&DAT_060c4208);
+	njPushMatrix(&c7mouth_matrix);
 	njCalcPoint(NULL, &DAT_060c36cc, &var1->pos);
 	njCalcVector(NULL, &DAT_02b11480, (struct NJS_POINT3 *)((char *)var2 + 4));
 	njPopMatrix(1);
@@ -69,7 +69,7 @@ void Chaos7BreathParticleDisplay(struct task *tp)
 	struct taskwk *var2 = tp->twp;
 	int var3 = var2->timer.l;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 0xa);
 		___njColorBlendingMode(1, 0xa);
@@ -104,23 +104,23 @@ void Chaos7BreathParticleNormal(struct task *tp)
 void objDisplayBT(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njFogDisable();
 		___njSetTexture(&texlist_chaos7_0breath);
-		object_c7_breath_tame_breath_tame.model->mats->attr_texId = var1->timer.w[1] + 0x23;
+		object_c7_breath_tame_breath_tame[0].model->mats->attr_texId = var1->timer.w[1] + 0x23;
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);
 		if (var1->ang.y != 0)
 		{
 			njRotateY(NULL, (unsigned short)var1->ang.y);
 		}
-		if (DAT_060c36c4 != 0)
+		if (c70breathtame_angofs != 0)
 		{
-			njRotateZ(NULL, (unsigned short)DAT_060c36c4);
+			njRotateZ(NULL, (unsigned short)c70breathtame_angofs);
 		}
 		FUN_0067d2d0((float *)0, 5.0f, 5.0f, 5.0f);
-		late_DrawObject(&object_c7_breath_tame_breath_tame, 4);
+		late_DrawObject(object_c7_breath_tame_breath_tame, 4);
 		njPopMatrix(1);
 		___njFogEnable();
 	}

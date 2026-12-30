@@ -1,21 +1,21 @@
 #include "decls.h"
-extern struct AlrReal *DAT_05b33108;
+extern struct AlrReal *AlrReal_Ptr;
 
 // FUNCTION: SADX 0x0048f770
 int GetIdLookChao(int *look)
 {
-	if (DAT_05b33108 == 0)
+	if (AlrReal_Ptr == 0)
 		return 0;
-	*look = DAT_05b33108->look;
+	*look = AlrReal_Ptr->look;
 	return 1;
 }
 
 // FUNCTION: SADX 0x0048f790
 enum Voice_Mode GetVoiceMode()
 {
-	if (DAT_05b33108 == 0)
+	if (AlrReal_Ptr == 0)
 		return (enum Voice_Mode)0;
-	switch (DAT_05b33108->alrcam.mode)
+	switch (AlrReal_Ptr->alrcam.mode)
 	{
 	case 3:
 	case 4:
@@ -30,9 +30,9 @@ enum Voice_Mode GetVoiceMode()
 // FUNCTION: SADX 0x0048f7e0
 int GetHomeTownFromId(enum IAM *i_am, int id)
 {
-	if (DAT_05b33108 == 0)
+	if (AlrReal_Ptr == 0)
 		return 0;
-	switch (DAT_05b33108->entry[id].garden)
+	switch (AlrReal_Ptr->entry[id].garden)
 	{
 	case 0:
 		*i_am = (enum IAM)0;

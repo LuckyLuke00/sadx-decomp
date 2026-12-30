@@ -1,8 +1,8 @@
 #include "decls.h"
-extern unsigned char DAT_05cd27e8;
-extern int DAT_05cd27f0;
-extern int DAT_05cd14d4;
-extern float DAT_05b36808;
+extern bool g_bUsePreMode;
+extern int g_howToPlayPlayerID;
+extern int pause_flg;
+extern float FadeRate;
 
 // GLOBAL: SADX 0x0234f5ec
 static unsigned char DAT_0234f5ec[7] = {5, 4, 3, 0, 1, 2, 20};
@@ -12,14 +12,14 @@ long TutorialExit(void *Param)
 {
 	int var1;
 	npSetZCompareMode(1);
-	DAT_05cd14d4 = 1;
-	if (DAT_05cd27e8 == 0)
+	pause_flg = 1;
+	if (g_bUsePreMode == 0)
 	{
 		var1 = GetAdvertisePlayerNumber((unsigned char)GetPlayerNumber());
 	}
 	else
 	{
-		var1 = DAT_05cd27f0;
+		var1 = g_howToPlayPlayerID;
 	}
 	BGM_Stop();
 	Serif_Stop();
@@ -31,10 +31,10 @@ long TutorialExit(void *Param)
 	ReleaseTutorialBookTexture(var1);
 	late_ReleaseTexture(&texlist_adv_window);
 	late_ReleaseTexture(&texlist_ava_csr);
-	late_ReleaseTexture(&DAT_025ddb78);
+	late_ReleaseTexture(&texlist_ava_dlg);
 	FUN_004b6520((int)&texlist_tuto_cmn);
 	late_ReleaseTexture(&texlist_tuto_cmn);
-	if (DAT_05cd27e8 == 0)
+	if (g_bUsePreMode == 0)
 	{
 		___njReleaseTextureAll();
 	}
@@ -44,7 +44,7 @@ long TutorialExit(void *Param)
 		setPreflagstat();
 	}
 	FUN_007d21b0((void *)1);
-	DAT_05cd14d4 = 0;
+	pause_flg = 0;
 	return 1;
 }
 
@@ -72,13 +72,13 @@ void TutorialTaskDestructor(struct task *tp)
 void TutorialBgmTask(struct task *tp)
 {
 	int iVar1;
-	if (DAT_05cd27e8 == 0)
+	if (g_bUsePreMode == 0)
 	{
 		iVar1 = GetAdvertisePlayerNumber((unsigned char)GetPlayerNumber());
 	}
 	else
 	{
-		iVar1 = DAT_05cd27f0;
+		iVar1 = g_howToPlayPlayerID;
 	}
 	if (iVar1 != -1)
 	{
@@ -95,7 +95,7 @@ void FUN_00496400(int param_1)
 // FUNCTION: SADX 0x00496430
 float MiTutoGetFade()
 {
-	return DAT_05b36808;
+	return FadeRate;
 }
 
 // FUNCTION: SADX 0x00496670

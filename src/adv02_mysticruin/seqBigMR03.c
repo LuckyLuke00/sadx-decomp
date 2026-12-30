@@ -6,7 +6,7 @@ void mainBigMR03(int seqno)
 	switch (seqno)
 	{
 		case 0:
-			FUN_004f5550(0x1cb);
+			SeqSetFlag(0x1cb);
 			SeqNext();
 			break;
 		case 1:

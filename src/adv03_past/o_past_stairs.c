@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct taskwk *DAT_05b42a7c;
-extern struct obj *DAT_060eeaa4;
+extern struct taskwk *camera_twp;
+extern struct obj **___ADV03_OBJECTS;
 void FUN_007d21b0(...);
 
 // FUNCTION: SADX 0x006c0800
@@ -16,15 +16,15 @@ void PyramidStairsDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	var2 = njSqrt((var1->pos.x - DAT_05b42a7c->pos.x) * (var1->pos.x - DAT_05b42a7c->pos.x) + (var1->pos.y - DAT_05b42a7c->pos.y) * (var1->pos.y - DAT_05b42a7c->pos.y) + (var1->pos.z - DAT_05b42a7c->pos.z) * (var1->pos.z - DAT_05b42a7c->pos.z));
+	var2 = njSqrt((var1->pos.x - camera_twp->pos.x) * (var1->pos.x - camera_twp->pos.x) + (var1->pos.y - camera_twp->pos.y) * (var1->pos.y - camera_twp->pos.y) + (var1->pos.z - camera_twp->pos.z) * (var1->pos.z - camera_twp->pos.z));
 	if (var2 < 400.0)
 	{
-		late_DrawObjectClipEx((struct obj *)(*(void **)((char *)DAT_060eeaa4 + 0x54)), 1, 1.0);
+		late_DrawObjectClipEx((struct obj *)(*(void **)((char *)___ADV03_OBJECTS + 0x54)), 1, 1.0);
 		njPopMatrix(1);
 	}
 	else
 	{
-		late_DrawObjectClipEx((struct obj *)(*(void **)((char *)DAT_060eeaa4 + 0x58)), 1, 1.0);
+		late_DrawObjectClipEx((struct obj *)(*(void **)((char *)___ADV03_OBJECTS + 0x58)), 1, 1.0);
 		njPopMatrix(1);
 	}
 }
@@ -42,14 +42,14 @@ void BigStairsDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	var2 = njSqrt((var1->pos.x - DAT_05b42a7c->pos.x) * (var1->pos.x - DAT_05b42a7c->pos.x) + (var1->pos.y - DAT_05b42a7c->pos.y) * (var1->pos.y - DAT_05b42a7c->pos.y) + (var1->pos.z - DAT_05b42a7c->pos.z) * (var1->pos.z - DAT_05b42a7c->pos.z));
+	var2 = njSqrt((var1->pos.x - camera_twp->pos.x) * (var1->pos.x - camera_twp->pos.x) + (var1->pos.y - camera_twp->pos.y) * (var1->pos.y - camera_twp->pos.y) + (var1->pos.z - camera_twp->pos.z) * (var1->pos.z - camera_twp->pos.z));
 	if (var2 < 400.0f)
 	{
-		late_DrawObjectClipEx(*(struct obj **)((char *)DAT_060eeaa4 + 0x50), 1, 1.0f);
+		late_DrawObjectClipEx(*(struct obj **)((char *)___ADV03_OBJECTS + 0x50), 1, 1.0f);
 	}
 	else
 	{
-		late_DrawObjectClipEx(*(struct obj **)((char *)DAT_060eeaa4 + 0x4c), 1, 1.0f);
+		late_DrawObjectClipEx(*(struct obj **)((char *)___ADV03_OBJECTS + 0x4c), 1, 1.0f);
 	}
 	njPopMatrix(1);
 }

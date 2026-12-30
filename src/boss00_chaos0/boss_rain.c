@@ -1,7 +1,7 @@
 #include "decls.h"
 extern struct NJS_ARGB DAT_0286df48;
-extern struct NJS_SPRITE DAT_060df55c;
-extern struct task *DAT_060bd48c;
+extern struct NJS_SPRITE sprite_c0_ato;
+extern struct task *tp_raineff;
 
 // FUNCTION: SADX 0x006e2a80
 void DisplayRain(struct task *tp)
@@ -32,7 +32,7 @@ void DisplayDrop(struct task *tp)
 	var2 = var1->counter.f * 0.25;
 	njRotateX(0, 0x4000);
 	FUN_0067d2d0(0, var2, var2, var2);
-	___njDrawSprite3D(&DAT_060df55c, 0, 0x22);
+	___njDrawSprite3D(&sprite_c0_ato, 0, 0x22);
 	njPopMatrix(1);
 	ResetMaterial();
 	___njColorBlendingMode(0, 8);
@@ -60,5 +60,5 @@ void ctrlRainEffect(struct task *tp)
 // FUNCTION: SADX 0x006e2da0
 void setRainEffect()
 {
-	DAT_060bd48c = CreateElementalTask(2, 2, ctrlRainEffect);
+	tp_raineff = CreateElementalTask(2, 2, ctrlRainEffect);
 }

@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct obj object_fun_test_funkaball_funkaball;
+extern struct obj object_fun_test_funkaball_funkaball[];
 extern void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 
 // FUNCTION: SADX 0x00832500
@@ -26,7 +26,7 @@ void DisplayLavaBall(struct task *tp)
 			njRotateY(NULL, (unsigned short)local_8->ang.y);
 		}
 		FUN_0067d2d0(NULL, local_c->rad, local_c->rad, local_c->rad);
-		ds_DrawObjectClip(&object_fun_test_funkaball_funkaball, local_c->rad);
+		ds_DrawObjectClip(object_fun_test_funkaball_funkaball, local_c->rad);
 		njPopMatrix(1);
 		SetMaterial(1.0f, 0.0f, 0.0f, 0.0f);
 	}

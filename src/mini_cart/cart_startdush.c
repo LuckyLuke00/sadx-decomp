@@ -3,15 +3,15 @@ extern void setDashParam(struct task *tp);
 void setDashParam(struct task *tp);
 void SetCartBonusAdd(float spd);
 void FreeTask(struct task *tp);
-extern float DAT_060cd270;
-extern int DAT_060cd26c;
+extern float add_rate;
+extern long e_flame;
 
 // FUNCTION: SADX 0x007e4e70
 void setDashParam(struct task *tp)
 {
 	unsigned short var1;
 
-	SetCartBonusAdd(DAT_060cd270);
+	SetCartBonusAdd(add_rate);
 	var1 = tp->twp->wtimer;
 	tp->twp->wtimer = var1 + 1;
 	if (var1 > 0x3c)
@@ -29,5 +29,5 @@ void startDushCheck(struct task *tp)
 void InitStartDushCheck()
 {
 	CreateElementalTask(2, 3, startDushCheck);
-	DAT_060cd26c = 0;
+	e_flame = 0;
 }

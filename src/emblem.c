@@ -6,9 +6,9 @@ struct NJS_TEXLIST;
 struct NJS_TEXANIM;
 struct _SC_NUMBERS;
 struct SAVE_DATA;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern struct NJS_TEXLIST texlist_get_emblem;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern struct NJS_TEXLIST texlist_get_emblem[];
 extern void dispGetEmblem(struct task *);
 extern void destGetEmblem(struct task *);
 extern long NeonuLoadTexture(struct NJS_TEXLIST *);
@@ -16,15 +16,15 @@ extern struct task *CreateElementalTask(unsigned short, long, void (*)(struct ta
 extern void ADX_Close();
 extern struct task *ADXTaskInit();
 
-extern int DAT_05b3e05c;
-extern int DAT_05cc3574;
-extern unsigned char DAT_05cc3631;
-extern unsigned char DAT_05bb00a9;
-extern int DAT_05b9d838;
-extern struct taskwk *DAT_05baf368[8];
-extern struct taskwk *DAT_05b42a7c;
-extern struct SAVE_DATA DAT_05ccca18;
-extern char emblem_num[0x20];
+extern long ulGlobalMode;
+extern int GB_vmsdisable;
+extern unsigned char SaveReady;
+extern unsigned char gu8flgPlayingMetalSonic;
+extern int loop_count;
+extern struct taskwk *playertwp[8];
+extern struct taskwk *camera_twp;
+extern struct SAVE_DATA SaveData[3];
+extern struct _SC_NUMBERS emblem_num;
 
 void FUN_0055de60(struct _SC_NUMBERS *);
 static void Exec(struct task *);
@@ -37,11 +37,11 @@ void GetEmblem(struct SAVE_DATA *psd, long no)
 	long local_cg = 1 << (no % 8);
 
 	*((char *)psd + local_8g + 0x240) |= local_cg;
-	if (DAT_05b3e05c == 5 || DAT_05b3e05c == 10)
+	if (ulGlobalMode == 5 || ulGlobalMode == 10)
 	{
-		if (DAT_05cc3574 == 0)
+		if (GB_vmsdisable == 0)
 		{
-			DAT_05cc3631 = 1;
+			SaveReady = 1;
 		}
 		else
 		{
@@ -154,13 +154,13 @@ long CheckEmblemofEnding(struct SAVE_DATA *psd, long chara)
 // FUNCTION: SADX 0x0049e330
 long CheckEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long level)
 {
-	if (!DAT_05bb00a9)
+	if (!gu8flgPlayingMetalSonic)
 	{
 		return FUN_0049d410((int)psd, GetEmblemNumberofStageClear(chara, stage, level));
 	}
 	else
 	{
-		return 1 << FUN_0049f2a0(stage, level) & DAT_05ccca18.M_emblem;
+		return 1 << FUN_0049f2a0(stage, level) & SaveData[0].M_emblem;
 	}
 }
 
@@ -212,7 +212,7 @@ void ObjectEmblem(struct task *tp)
  switch(local_8g->mode)
  {
  case 0:
-  switch(((DAT_05b9d724<<8)|DAT_05b9d744)>>8)
+  switch(((ssStageNumber<<8)|ssActNumber)>>8)
   {
   default: local_8g->value.l=0x76; break;
   case 0x1d:
@@ -224,7 +224,7 @@ void ObjectEmblem(struct task *tp)
   if(local_8g->scl.x>=3.0) local_8g->value.l+=3;
   else if(local_8g->scl.x>=2.0) local_8g->value.l+=2;
   else if(local_8g->scl.x>=1.0) local_8g->value.l++;
-  if(FUN_0049d410((int)&DAT_05ccca18,local_8g->value.l)) local_8g->mode=2;
+  if(FUN_0049d410((int)SaveData,local_8g->value.l)) local_8g->mode=2;
   else local_8g->mode=1;
   local_8g->counter.ptr=object_o_emblm_emblm;
   tp->disp=dispEmblem;
@@ -237,7 +237,7 @@ void ObjectEmblem(struct task *tp)
   {
    local_9=local_8g->cwp->hit_cwp->mytask->twp->counter.b[0];
    VibShot(local_9,4);
-   GetEmblem(&DAT_05ccca18,local_8g->value.l);
+   GetEmblem(SaveData,local_8g->value.l);
    local_8g->mode=2;
    FUN_0049e8d0(&local_8g->pos);
   }
@@ -254,7 +254,7 @@ void dispEmblem(struct task *tp)
 {
 	struct taskwk *local_8 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -286,7 +286,7 @@ struct task *FUN_0049e8d0(struct NJS_POINT3 *param_1)
 		local_8->twp->pos.x = param_1->x;
 		local_8->twp->pos.y = param_1->y;
 		local_8->twp->pos.z = param_1->z;
-		if (DAT_05baf368[0]->flag & 1)
+		if (playertwp[0]->flag & 1)
 		{
 			PadReadOff();
 		}
@@ -308,13 +308,13 @@ void ObjectGetEmblem(struct task *tp)
 	local_8->value.l = 0;
 	local_8->timer.f = 0.0f;
 	local_8->scl.x = 1.0f;
-	if (DAT_05baf368[0]->flag & 1)
+	if (playertwp[0]->flag & 1)
 	{
 		PadReadOff();
 	}
-	*(float *)(emblem_num + 0xc) = ScreenRaitoX * 320.0;
-	*(float *)(emblem_num + 0x10) = ScreenRaitoY * 370.0;
-	*(float *)(emblem_num + 0x18) = ScreenRaitoX * 2.5;
+	emblem_num.pos.x = ScreenRaitoX * 320.0;
+	emblem_num.pos.y = ScreenRaitoY * 370.0;
+	emblem_num.scl = ScreenRaitoX * 2.5;
 	tp->exec = Exec;
 	tp->disp = Disp;
 }
@@ -332,7 +332,7 @@ static void Exec(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05baf368[0]->flag & 1)
+	if (playertwp[0]->flag & 1)
 	{
 		PadReadOff();
 	}
@@ -341,7 +341,7 @@ static void Exec(struct task *tp)
 	case 0:
 		local_8g->mode = 1;
 		local_8g->wtimer = 0;
-		local_8g->value.l = GetTotalNumberEmblem(&DAT_05ccca18);
+		local_8g->value.l = GetTotalNumberEmblem(SaveData);
 		dsPlay_oneshot(12, 0, 0, 0);
 		break;
 	case 1:
@@ -351,24 +351,24 @@ static void Exec(struct task *tp)
 			local_8g->wtimer = 0;
 			local_8g->mode = 2;
 		}
-		local_10m = DAT_05b42a7c->pos.x - local_8g->pos.x;
-		local_cj = DAT_05b42a7c->pos.z - local_8g->pos.z;
+		local_10m = camera_twp->pos.x - local_8g->pos.x;
+		local_cj = camera_twp->pos.z - local_8g->pos.z;
 		local_8g->ang.y = (long)(atan2((double)local_10m, (double)local_cj) * 65536.0 / 6.283184);
-		*(long *)(emblem_num + 8) = local_8g->value.l;
-		FUN_0055de60((struct _SC_NUMBERS *)emblem_num);
+		emblem_num.value = local_8g->value.l;
+		FUN_0055de60(&emblem_num);
 		break;
 	case 2:
 		local_8g->wtimer++;
 		if (local_8g->wtimer == 12)
 		{
 			local_8g->wtimer = 0;
-			*(long *)(emblem_num + 0x1c) = -1;
+			emblem_num.color = -1;
 		}
 		else if (local_8g->wtimer == 6)
 		{
-			*(long *)(emblem_num + 0x1c) = 0x3fffffff;
+			emblem_num.color = 0x3fffffff;
 		}
-		FUN_0055de60((struct _SC_NUMBERS *)emblem_num);
+		FUN_0055de60(&emblem_num);
 		local_8g->counter.f -= 0.02f;
 		if (local_8g->counter.f <= -1.0)
 		{
@@ -386,8 +386,8 @@ static void Exec(struct task *tp)
 		}
 		else
 		{
-			local_18 = DAT_05b42a7c->pos.x - local_8g->pos.x;
-			local_14 = DAT_05b42a7c->pos.z - local_8g->pos.z;
+			local_18 = camera_twp->pos.x - local_8g->pos.x;
+			local_14 = camera_twp->pos.z - local_8g->pos.z;
 			local_8g->ang.y = (long)(atan2((double)local_18, (double)local_14) * 65536.0 / 6.283184);
 			local_8g->scl.x += 0.08f;
 		}
@@ -431,7 +431,7 @@ struct task *InitGetEmblem()
 {
 	struct task *local_8;
 
-	if (DAT_05bb00a9)
+	if (gu8flgPlayingMetalSonic)
 	{
 		return 0;
 	}
@@ -439,7 +439,7 @@ struct task *InitGetEmblem()
 	if (local_8)
 	{
 		ADX_Close();
-		NeonuLoadTexture(&texlist_get_emblem);
+		NeonuLoadTexture(texlist_get_emblem);
 		ADXTaskInit();
 		local_8->twp->wtimer = 0;
 		*((char *)local_8->twp) = 0;
@@ -451,15 +451,138 @@ struct task *InitGetEmblem()
 	return 0;
 }
 
-// STUB: SADX 0x0049ee00
+// FUNCTION: SADX 0x0049ee00
 void dispGetEmblem(struct task *tp)
 {
+	struct NJS_SPRITE spr;
+	struct NJS_ARGB argb;
+	struct taskwk *local_2ci = tp->twp;
+	float local_44i;
+	float local_40k;
+	float local_48;
+	float local_4cg;
+	if (0 > score_display)
+	{
+		return;
+	}
+	if (0 != EV_CheckCansel())
+	{
+		FreeTask(tp);
+		return;
+	}
+	switch (local_2ci->mode)
+	{
+	case 0:
+		if (local_2ci->wtimer++ <= 40)
+		{
+			return;
+		}
+		local_2ci->scl.x = 1.0f;
+		local_2ci->scl.y = 1.0f;
+		local_2ci->scl.z = 1.0f;
+		local_2ci->mode = 1;
+		local_2ci->wtimer = 30;
+		PadReadOff();
+		dsPlay_oneshot(12, 0, 0, 0);
+		local_2ci->value.l = GetTotalNumberEmblem(SaveData);
+		emblem_sc.value = local_2ci->value.l - 1;
+		emblem_sc.pos.x = ScreenRaitoX * 272.0f;
+		emblem_sc.pos.y = 336.0f * ScreenRaitoY;
+		emblem_sc.scl = 2.0f * ScreenRaitoX;
+		if (emblem_sc.value > 9)
+		{
+			emblem_sc.pos.x = ScreenRaitoX * 272.0f + 8.0;
+		}
+		if (emblem_sc.value > 99)
+		{
+			emblem_sc.pos.x = ScreenRaitoX * 272.0f + 16.0f;
+		}
+		break;
+	case 1:
+		if (--local_2ci->wtimer <= 0)
+		{
+			local_2ci->mode = 2;
+			local_2ci->wtimer = 120;
+			emblem_sc.value = local_2ci->value.l;
+			if (emblem_sc.value > 9)
+			{
+				emblem_sc.pos.x = ScreenRaitoX * 272.0f + 8.0;
+			}
+			if (emblem_sc.value > 99)
+			{
+				emblem_sc.pos.x = ScreenRaitoX * 272.0f + 16.0f;
+			}
+		}
+		break;
+	case 2:
+		if (--local_2ci->wtimer <= 0)
+		{
+			local_2ci->mode = 3;
+		}
+		if (local_2ci->wtimer % 30 < 15)
+		{
+			emblem_sc.color = -1;
+		}
+		else
+		{
+			emblem_sc.color = 0x3fffffff;
+		}
+		break;
+	case 3:
+		local_2ci->scl.z = local_2ci->scl.z - 0.025f;
+		if (local_2ci->scl.z <= 0.0 || EV_CheckCansel())
+		{
+			PadReadOn();
+			FreeTask(tp);
+			return;
+		}
+		break;
+	}
+	if (!loop_count)
+	{
+		spr.tlist = texlist_get_emblem;
+		spr.tanim = anim_get_emblem;
+		spr.sx = local_2ci->scl.x * ScreenRaitoX;
+		spr.sy = local_2ci->scl.y * ScreenRaitoY;
+		spr.p.x = local_2ci->pos.x * ScreenRaitoX;
+		spr.p.y = local_2ci->pos.y * ScreenRaitoY;
+		___njColorBlendingMode(0, 8);
+		___njColorBlendingMode(1, 6);
+		___njSetTexture(texlist_get_emblem);
+		local_44i = ScreenRaitoX * 640.0f;
+		local_40k = 480.0f * ScreenRaitoY;
+		late_DrawBoxFill2D(0.0f, 0.0f, local_44i, local_40k, 22047.998f, 0xbb080808, 1);
+		argb.a = local_2ci->scl.z;
+		argb.r = argb.g = argb.b = 1.0f;
+		___njSetConstantMaterial(&argb);
+		local_48 = -0.001f;
+		if (local_48 >= -3.0f)
+		{
+			if (local_48 < 12048.0f)
+			{
+				local_48 += 22048.0f;
+			}
+		}
+		late_DrawSprite2D(&spr, 0, local_48, 0x22, 4);
+		local_4cg = -0.001f;
+		if (-3.0f <= local_4cg)
+		{
+			if (local_4cg < 12048.0f)
+			{
+				local_4cg += 22048.0f;
+			}
+		}
+		late_DrawSprite2D(&spr, 1, local_4cg, 0x22, 4);
+		ResetMaterial();
+		emblem_sc.color = ((unsigned long)(local_2ci->scl.z * 255.0) << 24 | 0x00ffffff) & emblem_sc.color;
+		FUN_0055de60(&emblem_sc);
+	}
 }
 
 // FUNCTION: SADX 0x0049f280
 void destGetEmblem(struct task *tp)
 {
-	late_ReleaseTexture(&texlist_get_emblem);
+	late_ReleaseTexture(texlist_get_emblem);
 }
 
 // FUNCTION: SADX 0x0049f2a0

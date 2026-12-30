@@ -2,7 +2,7 @@
 extern struct obj object_sssikake_hotelele_hotelele[1];
 extern struct CCL_INFO door_c_info[1];
 void FUN_00689420(struct task *param_1);
-void FUN_006898a0(struct task *param_1);
+void ExecClosed(struct task *tp);
 void Exec(struct task *tp);
 static void Exec(struct task *tp);
 void FUN_00689420(struct task *param_1);
@@ -32,26 +32,26 @@ static void Exec(struct task *tp)
 }
 
 // FUNCTION: SADX 0x006898a0
-void FUN_006898a0(struct task *param_1)
+void ExecClosed(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
-	if (CheckRangeOut(param_1) == 0)
+	if (CheckRangeOut(tp) == 0)
 	{
-		if (FUN_004c39c0(param_1) == 0)
+		if (FUN_004c39c0(tp) == 0)
 		{
 			if (var1->timer.ptr != 0)
 			{
 				if (((int (*)(void))var1->timer.ptr)() != 0)
 				{
 					var1->mode = 0;
-					param_1->exec = Exec;
+					tp->exec = Exec;
 				}
 			}
 			EntryColliList(var1);
-			LoopTaskC(param_1);
+			LoopTaskC(tp);
 		}
-		FUN_00689420(param_1);
+		FUN_00689420(tp);
 	}
 }
 

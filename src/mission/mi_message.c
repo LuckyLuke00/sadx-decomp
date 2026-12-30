@@ -1,20 +1,20 @@
 #include "decls.h"
 extern void ReleaseMiMessage();
 void ReleaseMiMessage();
-void FUN_004c3310(int *param_1);
-void FUN_004c1c20();
+void NH_MSG_Close(struct MSGC *msgc);
+void MSG_ReleaseTexture2();
 void MSG_Close(struct MSGC *msgc);
 void MSG_Disp(struct MSGC *msgc);
-extern struct DAT_05b3730c_0 *DAT_05b3730c;
+extern struct stcMiMessage *pMiMsg;
 
 // FUNCTION: SADX 0x00498b00
 unsigned short GetMiMsgMode()
 {
-	if (DAT_05b3730c == 0)
+	if (pMiMsg == 0)
 	{
 		return 5;
 	}
-	return *(unsigned short *)((char *)DAT_05b3730c + 0x50);
+	return pMiMsg->u16Mode;
 }
 
 // STUB: SADX 0x00498b20
@@ -25,22 +25,22 @@ void ChangeMiMessageNo(unsigned short u16MsgNo)
 // FUNCTION: SADX 0x00498b80
 void ReleaseMiMessage()
 {
-	if (DAT_05b3730c)
+	if (pMiMsg)
 	{
-		if (*(int *)DAT_05b3730c != 0)
+		if ((int)pMiMsg->pBuf != 0)
 		{
-			FUN_004c3310((int *)((char *)DAT_05b3730c + 8));
-			FUN_004c1c20();
-			syFree(*(void **)DAT_05b3730c);
+			NH_MSG_Close((struct MSGC *)((char *)pMiMsg + 8));
+			MSG_ReleaseTexture2();
+			syFree(pMiMsg->pBuf);
 		}
 		else
 		{
-			MSG_Close((struct MSGC *)((char *)DAT_05b3730c + 8));
-			FUN_004c1c20();
+			MSG_Close((struct MSGC *)((char *)pMiMsg + 8));
+			MSG_ReleaseTexture2();
 		}
 		MSG_Disp(0);
-		syFree(DAT_05b3730c);
-		DAT_05b3730c = 0;
+		syFree(pMiMsg);
+		pMiMsg = 0;
 	}
 }
 

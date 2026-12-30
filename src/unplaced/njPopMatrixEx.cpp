@@ -1,13 +1,13 @@
 #include "decls.h"
-extern int DAT_0629c518;
-extern int DAT_0629c72c;
+extern int _nj_current_matrix_ptr_;
+extern int _nj_stack_size_;
 
 // FUNCTION: SADX 0x00430990
 void njPopMatrixEx(void)
 {
-	if (DAT_0629c72c > 0)
+	if (_nj_stack_size_ > 0)
 	{
-		DAT_0629c518 -= 0x40;
-		DAT_0629c72c--;
+		_nj_current_matrix_ptr_ -= 0x40;
+		_nj_stack_size_--;
 	}
 }

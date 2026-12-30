@@ -20,7 +20,7 @@ struct task *CreateEarthShake_Casino(struct NJS_POINT3 *pos, float rad, float sh
 	struct taskwk *var3;
 	float var4;
 
-	var3 = DAT_05baf368[0];
+	var3 = playertwp[0];
 	var4 = njSqrt((pos->x - var3->pos.x) * (pos->x - var3->pos.x) + (pos->y - var3->pos.y) * (pos->y - var3->pos.y) + (pos->z - var3->pos.z) * (pos->z - var3->pos.z));
 	if (var4 < rad)
 	{

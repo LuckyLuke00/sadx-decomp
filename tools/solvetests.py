@@ -23,6 +23,7 @@ import fakematch
 import llm
 import llmclient
 import names
+import notes
 import progress
 import project
 import stubpairs
@@ -551,6 +552,9 @@ def check_fakematch_kinds() -> list[str]:
              ("neighbor_address", ["\tp = &x - 0x2;"], "p = &x - 0x2;", ["\tp = &x;"]),
              ("neighbor_address", ["\treturn *(int *)((char *)&g + p[0] * 4);"],
               "return *(int *)((char *)&g + p[0] * 4);", ["\treturn *(int *)((char *)&x + p[0] * 4);"]),
+             ("neighbor_address", ["\t*(short *)(Foo() * 0xe + (char *)&g + x * 2 + 2) = 4;"],
+              "*(short *)(Foo() * 0xe + (char *)&g + x * 2 + 2) = 4;",
+              ["\t*(short *)(Foo() * 0xe, (char *)&g + x * 2 + 2) = 4;"]),
              ("neighbor_address", ["\tFoo((int)&g + 4);"], "Foo((int)&g + 4);", ["\tFoo((int)&g + 3);"]),
              ("neighbor_address", ["\treturn *((char *)&g - 1);"], "return *((char *)&g - 1);",
               ["\treturn *((short *)&g + 1);"]),
@@ -560,6 +564,21 @@ def check_fakematch_kinds() -> list[str]:
               ["\treturn *((char *)&s + 0x40);"]),
              ("neighbor_address", ["\treturn *(int *)((char *)&big + x * 0x40 + 4);"],
               "return *(int *)((char *)&big + x * 0x40 + 4);", ["\treturn *(int *)((char *)&big + x * 4 + 2);"]),
+             ("foreign_step", ["\treturn *(int *)((char *)&big[0] + x * 6);"],
+              "return *(int *)((char *)&big[0] + x * 6);", ["\treturn *(int *)((char *)&big[0] + x * 8);"]),
+             ("foreign_step", ["\treturn *(int *)((char *)&big + x * 6);"], "return *(int *)((char *)&big + x * 6);",
+              ["\treturn *(int *)((char *)&big + x * 2);", "\treturn *(int *)((char *)&g + x);"]),
+             ("foreign_step", ["\treturn *(int *)(x * 6 + (char *)big);"], "return *(int *)(x * 6 + (char *)big);",
+              ["\treturn *(int *)(x * 8 + (char *)big);"]),
+             ("foreign_step", ["\treturn *(int *)((char *)big + x * 6);"], "return *(int *)((char *)big + x * 6);",
+              ["\treturn *(int *)((char *)big + x * 8);", "\treturn *(int *)((char *)big[0] + x * 6);",
+               "\treturn *(int *)((char *)p + x * 6);"]),
+             ("neighbor_address", ["\treturn *(&big[15] + x);"], "return *(&big[15] + x);",
+              ["\treturn *(&big[14] + x);"]),
+             ("neighbor_address", ["\treturn *(&big[0x10] + x);"], "return *(&big[0x10] + x);",
+              ["\treturn (int)(&p[15] + x);"]),
+             ("address_pun", ["\treturn *(float *)(big + 4);"], "return *(float *)(big + 4);",
+              ["\treturn *(int *)(big + 4);", "\treturn *(float *)(p + 4);", "\treturn *(float *)(big + x);"]),
              ("address_pun", ["\treturn *(int *)&x;"], "return *(int *)&x;", ["\treturn *p;"]),
              ("address_pun", ["\treturn (*(int (*)[1])&x)[0];"], "return (*(int (*)[1])&x)[0];", ["\treturn p[0];"]),
              ("address_pun", ["\t*(void (**)(struct task *))(void *)(&tp->dest) = f;"],
@@ -598,19 +617,45 @@ def check_fakematch_kinds() -> list[str]:
               ["\tfld:", "\tif (x--)", "\t\tgoto fld;", "\treturn x;"]),
              ("unused_label", ["\tdone:", "\treturn x;"], "done:",
               ["\tswitch (x)", "\t{", "\tdefault:", "\t\treturn 1;", "\t}", "\treturn x;"]),
+             ("forced_call", ["\tvoid (*f)(int) = Bar;", "\tf(x);"], "void (*f)(int) = Bar;",
+              ["\tvoid (*f)(int) = Bar;", "\tif (x)", "\t\tf = Baz;", "\tf(x);"]),
+             ("forced_call", ["\tint (*f)();", "\tf = &Bar;", "\treturn (*f)();"], "int (*f)();",
+              ["\tint (*f)() = g;", "\treturn f();"]),
+             ("forced_call", ["\tint (__cdecl *f)(int) = Bar;", "\treturn f(x) + f(1);"],
+              "int (__cdecl *f)(int) = Bar;", ["\tint (*f)() = Bar;", "\tp[0] = (int)f;", "\treturn f();"]),
              ("address_number", ["\tFoo((int)&DAT_04000002, x);"], "Foo((int)&DAT_04000002, x);",
               ["\tFoo((int)&DAT_0400000c, x);"]),
              ("lone_conditional", ["\tp ? Foo(p, x) : 0;"], "p ? Foo(p, x) : 0;",
               ["\tx = p ? Foo(p, x) : 0;", "\tFoo(p, x > 1 ? x : 1);", "\treturn x == 1 ? 2 : 3;"]),
              ("lone_conditional", ["\tx == 1 ? Foo(p, 1) : Foo(p, 2);"], "x == 1 ? Foo(p, 1) : Foo(p, 2);",
               ["\tx <<= x > 1 ? 1 : 2;", "\tx += x != 1 ? 1 : 2;"])]
-    failures = []
+    unnamed = {case[0] for case in cases} - {*llm.PLAIN_FORMS}
+    failures = [f"PLAIN_FORMS has no text for {kind}" for kind in sorted(unnamed)]
     for kind, hit, line, plain in cases:
         for body, wanted in ((hit, [(kind, line)]), (plain, [])):
             func = [llm.function_line(ADDRESS), "int Foo(int *p, int x)", "{", *body, "}"]
             found = fakematch.found(func, 1, IMAGE.__contains__, TREE)
             if found != wanted:
                 failures.append(f"{kind}: {body} gives {found}, not {wanted}")
+    return failures
+
+
+def check_note_places() -> list[str]:
+    """notes.tagged_problems accepts a FOLD note above any function definition, and a PLACEHOLDER note above the #define
+    or the inline function that it names, and nothing else."""
+    fold, holder = notes.FOLD_NOTE.format("b.c", "0x00500000"), "// PLACEHOLDER: UNKNOWN_X: likely a macro."
+    cases = [([fold, "static void Mine(int a)", "{"], []), ([fold, "struct s *Mine(int a, int b)", "{"], []),
+             ([fold, "void Mine(int a);"], [1]), ([fold, "static int DAT_00500000;"], [1]),
+             ([fold, "// FUNCTION: SADX 0x00401000", "void Mine(int a)"], [1]),
+             ([holder, "#define UNKNOWN_X(a) (a)"], []), ([holder, "static __inline int UNKNOWN_X(int a)", "{"], []),
+             ([holder, "static __inline int UNKNOWN_X(int a);"], [1]),
+             ([holder, "static __inline int Mine(int a)"], [1]),
+             ([holder, "int UNKNOWN_X;"], [1])]
+    failures = []
+    for lines, wanted in cases:
+        found = [number for number, _ in notes.tagged_problems("\n".join(lines))]
+        if found != wanted:
+            failures.append(f"tagged_problems flags the lines {found} of {lines}, not {wanted}")
     return failures
 
 
@@ -622,6 +667,7 @@ def check_debug_kinds() -> list[str]:
     cases = [(["\tp[0] = p[0];"], []), (["\tint y;", "\treturn x;"], [("unused_local", "y")]),
              (["\tfloat y = 0.0f;", "\treturn x;"], []), (["\tint y; int z = x;", "\treturn x;"], [("unused_local", "y")]),
              (["\tif (0) x = 1;"], [("constant_test", "if (0) x = 1;")]),
+             (["\tint (*f)() = Bar;", "\treturn f();"], []),
              (["\tif (x)", "\t{", "\t}", "\tif (x) {}", "\twhile (x) ;", "\tfor (x = 0; x < 4; x++)", "\t{}"], []),
              (["\tx = 1;", "\t;"], [("empty_statement", ";")]),
              (["\tif (x)", "\t\tx = 1;", "\telse", "\t{", "\t}"], [("empty_block", "{")]),
@@ -1165,7 +1211,7 @@ def run() -> list[str]:
                   check_stop_below, check_feedback_from, check_sent_log, check_fence_prefill, check_try_tokens,
                   check_forbidden_reply, check_tries_flag,
                   check_prefix_feedback, check_recipes, check_twins, check_refuse_fakematch, check_fn_trick,
-                  check_fakematch_kinds,
+                  check_fakematch_kinds, check_note_places,
                   check_debug_kinds, check_exe_targets, check_member_path, check_struct_section, check_header_layouts,
                   check_unlaid_structs, check_fold_copies, check_own_stubs, check_own_globals, check_try_globals,
                   check_address_test, check_table_test, check_read_tree, check_refusal_names, check_constant_globals,

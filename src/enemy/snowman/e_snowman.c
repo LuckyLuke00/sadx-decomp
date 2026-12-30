@@ -6,14 +6,14 @@ void snowfaceEscape(struct taskwk *twp, struct enemywk *ewp);
 struct taskwk;
 struct enemywk;
 extern struct NJS_TEXLIST texlist_snowman;
-extern struct obj object_snowball_m_atama_atama;
-extern struct obj object_snowball_m_tank_tank;
+extern struct obj object_snowball_m_atama_atama[];
+extern struct obj object_snowball_m_tank_tank[];
 extern struct NJS_ACTION action_snowball_m_atama[1];
 void snowfaceRunaway(struct taskwk *twp, struct enemywk *ewp);
 void SnowfaceAction(struct taskwk *twp, struct enemywk *ewp);
 void SnowfaceRectifyPosition(struct taskwk *twp, struct enemywk *ewp);
 long AdjustAngle(long ang0, long ang1, long dang);
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 void FUN_0060a360(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_0060a5e0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_0060a0c0(struct taskwk *param_1, struct enemywk *param_2);
@@ -23,13 +23,13 @@ extern void FUN_00609e40(int param_1, int param_2);
 void FUN_00609ad0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_00609b40(int param_1);
 void FUN_00609ba0(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_00609d20(struct taskwk *param_1, struct enemywk *param_2);
+void snowmanWakeup(struct taskwk *twp, struct enemywk *ewp);
 void snowmanChase(struct taskwk *twp, struct enemywk *ewp);
 void snowmanTurn(struct taskwk *twp, struct enemywk *ewp);
 void FUN_0060a7c0(char *param_1, int param_2);
 void snowmanDestroy(struct taskwk *twp, struct enemywk *ewp);
 void SnowMobile(struct task *tp);
-void FUN_0060b190(struct task *param_1);
+void SnowfaceRegular(struct task *tp);
 void SnowfaceDisplayer(struct task *tp);
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
 extern struct particle_entry particle_pom;
@@ -163,7 +163,7 @@ void FUN_00609ba0(struct taskwk *param_1, struct enemywk *param_2)
 	struct taskwk *local_8g;
 	float local_cg;
 
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	local_cg = (local_8g->pos.x - param_1->pos.x) * (local_8g->pos.x - param_1->pos.x) +
 	           (local_8g->pos.z - param_1->pos.z) * (local_8g->pos.z - param_1->pos.z);
 	if (local_cg < param_2->radius * param_2->radius)
@@ -205,32 +205,32 @@ void SnowmanRectifyPosition(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // FUNCTION: SADX 0x00609d20
-void FUN_00609d20(struct taskwk *param_1, struct enemywk *param_2)
+void snowmanWakeup(struct taskwk *twp, struct enemywk *ewp)
 {
-	switch (param_1->smode)
+	switch (twp->smode)
 	{
 	case 0:
-		param_1->wtimer = 0;
-		param_1->value.f = 0.3f;
-		param_2->angz_spd = 0x2000;
-		param_1->smode++;
+		twp->wtimer = 0;
+		twp->value.f = 0.3f;
+		ewp->angz_spd = 0x2000;
+		twp->smode++;
 	case 1:
-		param_1->timer.w[0] += 0x100;
-		param_1->timer.w[1] += 0x100;
-		if (param_1->wtimer++ == 5)
+		twp->timer.w[0] += 0x100;
+		twp->timer.w[1] += 0x100;
+		if (twp->wtimer++ == 5)
 		{
-			if (param_1->mode != -1)
+			if (twp->mode != -1)
 			{
-				param_1->mode = 2;
-				param_1->smode = 0;
+				twp->mode = 2;
+				twp->smode = 0;
 			}
 		}
-		param_2->velo.x += njCos(param_1->ang.y) * 0.08f;
-		param_2->velo.z += -njSin(param_1->ang.y) * 0.08f;
+		ewp->velo.x += njCos(twp->ang.y) * 0.08f;
+		ewp->velo.z += -njSin(twp->ang.y) * 0.08f;
 		break;
 	}
-	FUN_00609e40((int)param_1, (int)param_2);
-	SnowmanRectifyPosition(param_1, param_2);
+	FUN_00609e40((int)twp, (int)ewp);
+	SnowmanRectifyPosition(twp, ewp);
 }
 
 // FUNCTION: SADX 0x00609e40
@@ -245,7 +245,7 @@ void snowmanChase(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct taskwk *local_8g;
 	float local_cg;
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	local_cg = (local_8g->pos.x - twp->pos.x) * (local_8g->pos.x - twp->pos.x) + (local_8g->pos.z - twp->pos.z) * (local_8g->pos.z - twp->pos.z);
 	switch (twp->smode)
 	{
@@ -271,7 +271,7 @@ void snowmanChase(struct taskwk *twp, struct enemywk *ewp)
 			if (DiffAngle(twp->ang.y, ewp->aim_angle) < 0x800)
 			{
 				ewp->aim = local_8g->pos;
-				FUN_005e3d10(twp, ewp);
+				EnemyTurnToAim(twp, ewp);
 				if (twp->mode != -1)
 				{
 					twp->mode = 6;
@@ -424,7 +424,7 @@ void snowmanTurn(struct taskwk *twp, struct enemywk *ewp)
 	twp->timer.w[0] += 0x10;
 	twp->timer.w[1] += 0x100;
 	FUN_0060a360(twp, ewp);
-	FUN_005e3d10(twp, ewp);
+	EnemyTurnToAim(twp, ewp);
 	SnowmanTurnToAim(twp, ewp);
 	if (DiffAngle(ewp->aim_angle, twp->ang.y) == 0 && twp->mode != -1)
 	{
@@ -461,7 +461,7 @@ void snowmanBreathe(struct taskwk *twp, struct enemywk *ewp)
 		case 1:
 			twp->timer.w[0] += 0x10;
 			twp->timer.w[1] += 0x100;
-			if (FUN_005e3d10(twp, ewp) == 0)
+			if (EnemyTurnToAim(twp, ewp) == 0)
 			{
 				twp->smode = 2;
 			}
@@ -552,7 +552,7 @@ void SnowMobile(struct task *tp)
 }
 
 // STUB: SADX 0x0060b190
-void FUN_0060b190(struct task *param_1)
+void SnowfaceRegular(struct task *tp)
 {
 }
 
@@ -720,11 +720,11 @@ void SnowfaceAction(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // FUNCTION: SADX 0x0060bb60
-void SnowfaceRegular(struct taskwk *tp)
+void FUN_0060bb60(struct taskwk *param_1)
 {
-	CreateFlash2(tp->pos.x, tp->pos.y + 5.0f, tp->pos.z, 1.4f);
-	CreateExpParts(tp, snowface_model, &texlist_snowman);
-	CreateAnimal(1, tp->pos.x, tp->pos.y + 15.0f, tp->pos.z);
+	CreateFlash2(param_1->pos.x, param_1->pos.y + 5.0f, param_1->pos.z, 1.4f);
+	CreateExpParts(param_1, snowface_model, &texlist_snowman);
+	CreateAnimal(1, param_1->pos.x, param_1->pos.y + 15.0f, param_1->pos.z);
 }
 
 // STUB: SADX 0x0060bbf0
@@ -748,7 +748,7 @@ void DisplaySnowMobile(struct taskwk *twp, struct enemywk *ewp)
 	UNKNOWN_ROTATE_Y_MACRO(0, ewp->sub_angle[3] + 0x4000);
 	FUN_0067d2d0(0, 1.0f, 1.0f, 1.0f);
 	FUN_0067d2d0(0, twp->scl.x, twp->scl.y, twp->scl.x);
-	local_8 = &object_snowball_m_tank_tank;
+	local_8 = object_snowball_m_tank_tank;
 	___njSetTexture(&texlist_snowman);
 	njPushMatrix(0);
 	njTranslateV(0, (NJS_VECTOR *)local_8->pos);
@@ -792,10 +792,10 @@ void SnowmanOnEdit(struct task *tp)
 	FUN_0067d2d0(0, 1.0, 1.0, 1.0);
 	njPushMatrix(0);
 	FUN_0067d830(0, 0.0, 9.0, 0.0);
-	late_DrawObjectMesh(&object_snowball_m_atama_atama, 0);
+	late_DrawObjectMesh(object_snowball_m_atama_atama, 0);
 	njPopMatrix(1);
 	njPushMatrix(0);
-	___dsDrawObject(&object_snowball_m_tank_tank);
+	___dsDrawObject(object_snowball_m_tank_tank);
 	njPopMatrix(1);
 	njPopMatrix(1);
 	DrawSnowmanRange(&local_8->pos, local_8->scl.x);

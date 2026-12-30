@@ -1,12 +1,10 @@
 #include "decls.h"
-extern float DAT_0629c6e0;
-extern float DAT_0629c6ec;
-extern float DAT_0629c6f0;
+extern struct NJS_SCREEN _nj_screen_;
 
 // FUNCTION: SADX 0x0067ee70
-void njSetScreen(float *s)
+void njSetScreen(NJS_SCREEN *s)
 {
-	DAT_0629c6e0 = s[0];
-	DAT_0629c6ec = s[3];
-	DAT_0629c6f0 = s[4];
+	_nj_screen_.dist = s->dist;
+	_nj_screen_.cx = s->cx;
+	_nj_screen_.cy = s->cy;
 }

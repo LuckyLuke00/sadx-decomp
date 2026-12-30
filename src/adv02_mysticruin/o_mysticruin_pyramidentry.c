@@ -1,14 +1,32 @@
 #include "decls.h"
+extern unsigned char seqVars[512];
+
+// GLOBAL: SADX 0x026f1d8c
+static int SeqVarID[8];
 
 // STUB: SADX 0x006abfb0
 void DispAllStones(struct TMyWork *MyWork)
 {
 }
 
-// STUB: SADX 0x006ac0f0
+// FUNCTION: SADX 0x006ac0f0
 int CheckOpenState()
 {
-	return (int)0;
+	if (GetPlayerCharacterName(0) == 0)
+	{
+		if (SeqCheckFlag(0xae))
+		{
+			return SeqCheckFlag(0xaf);
+		}
+	}
+	{
+		int var1 = SeqVarID[GetPlayerCharacterName(0)];
+		if (var1 >= 0)
+		{
+			return seqVars[var1];
+		}
+		return 0;
+	}
 }
 
 // FUNCTION: SADX 0x006ac750

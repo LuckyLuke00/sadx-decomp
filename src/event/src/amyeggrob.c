@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060ccb94;
+extern struct task *pAmy;
 
 // FUNCTION: SADX 0x007dd4c0
 void amyeggrob_cons(struct task *tp)
@@ -20,7 +20,7 @@ struct task *set_amy()
 	var1 = CreateElementalTask(2, 3, amyeggrob_cons);
 	if (var1 != 0)
 	{
-		DAT_060ccb94 = var1;
+		pAmy = var1;
 	}
 	return var1;
 }

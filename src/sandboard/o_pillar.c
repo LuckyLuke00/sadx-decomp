@@ -6,7 +6,7 @@ extern struct ActionParam DAT_00a0a9ac;
 static void destObject(struct task *task_p);
 static void dispObject(struct task *task_p);
 static void execObject(struct task *task_p);
-static void initObject(struct task *task_p, void *param_p);
+static void initObject(struct task *task_p, const struct ActionParam *param_p);
 
 // FUNCTION: SADX 0x007e78a0
 void ObjectPillarS(struct task *task_p)
@@ -38,7 +38,7 @@ static void destObject(struct task *task_p)
 }
 
 // STUB: SADX 0x007e7a10
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const struct ActionParam *param_p)
 {
 }
 
@@ -48,4 +48,4 @@ static void execObject(struct task *task_p)
 }
 
 // GLOBAL: SADX 0x00a0a97c
-static struct TaskInfo PillarTaskInfo = {48, 6, initObject, execObject, dispObject, destObject};
+static struct TaskInfo PillarTaskInfo = {48, 6, (void (__cdecl *)(struct task *, void *))initObject, execObject, dispObject, destObject};

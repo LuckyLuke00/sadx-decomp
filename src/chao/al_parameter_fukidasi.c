@@ -1,12 +1,12 @@
 #include "decls.h"
-extern struct task *DAT_05b314d8;
+extern struct task *pChaoParamFukidasiTask;
 
 // FUNCTION: SADX 0x0045cac0
 void ParamFukidasiDestructor(struct task *tp)
 {
-	if (DAT_05b314d8 == tp)
+	if (pChaoParamFukidasiTask == tp)
 	{
-		DAT_05b314d8 = 0;
+		pChaoParamFukidasiTask = 0;
 	}
 	if (tp->awp != 0)
 	{
@@ -18,13 +18,13 @@ void ParamFukidasiDestructor(struct task *tp)
 // FUNCTION: SADX 0x0045caf0
 void AL_CloseParameterFukidasi(struct task *pChaoTask)
 {
-	if (DAT_05b314d8 != NULL)
+	if (pChaoParamFukidasiTask != NULL)
 	{
-		struct OBJ_CONDITION *var1 = (struct OBJ_CONDITION *)DAT_05b314d8->awp;
+		struct OBJ_CONDITION *var1 = (struct OBJ_CONDITION *)pChaoParamFukidasiTask->awp;
 		if ((*(int *)((char *)var1 + 0x38) == (int)pChaoTask) || (pChaoTask == NULL))
 		{
 			var1->scCount = 7;
-			DAT_05b314d8 = NULL;
+			pChaoParamFukidasiTask = NULL;
 		}
 	}
 }
@@ -34,11 +34,11 @@ void AL_CloseParameterFukidasiWait(struct task *pChaoTask)
 {
 	struct anywk *var1;
 
-	if (DAT_05b314d8 == 0)
+	if (pChaoParamFukidasiTask == 0)
 	{
 		return;
 	}
-	var1 = DAT_05b314d8->awp;
+	var1 = pChaoParamFukidasiTask->awp;
 	if (*(struct task **)((char *)var1 + 0x38) != pChaoTask)
 	{
 		return;

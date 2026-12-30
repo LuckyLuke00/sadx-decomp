@@ -1,7 +1,7 @@
 #include "decls.h"
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 void late_DrawObjectClipEx(struct obj *obj, int flgs, float clipScl);
-extern struct obj *object_egg_m1_em_mis_em_mis;
+extern struct obj object_egg_m1_em_mis_em_mis[];
 extern struct NJS_TEXLIST texlist_egm1mis;
 
 // FUNCTION: SADX 0x006c4c20

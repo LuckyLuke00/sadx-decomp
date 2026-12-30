@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct task *DAT_060ccdc8;
+extern struct task *ptaskEgg2;
 
 // FUNCTION: SADX 0x007de470
 void eggmoble2_draw(struct task *tp)
@@ -67,7 +67,7 @@ void EV_eggmoble2(float x, float y, float z, long ax, long ay, long az)
 		var2->ang.z = az;
 		var3 = var1->mwp;
 		var3->work.f = 0.0f;
-		DAT_060ccdc8 = var1;
+		ptaskEgg2 = var1;
 		var3->rad = 0.0f;
 	}
 }
@@ -75,16 +75,16 @@ void EV_eggmoble2(float x, float y, float z, long ax, long ay, long az)
 // FUNCTION: SADX 0x007de9c0
 void ChgEgg2Mod(signed char mode)
 {
-	DAT_060ccdc8->twp->mode = mode;
+	ptaskEgg2->twp->mode = mode;
 }
 
 // FUNCTION: SADX 0x007de9d0
 void EV_deleggmoble2()
 {
-	if (DAT_060ccdc8)
+	if (ptaskEgg2)
 	{
-		FreeTask(DAT_060ccdc8);
-		DAT_060ccdc8 = 0;
+		FreeTask(ptaskEgg2);
+		ptaskEgg2 = 0;
 	}
 }
 

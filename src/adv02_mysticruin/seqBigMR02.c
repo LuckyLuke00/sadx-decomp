@@ -19,8 +19,8 @@ void mainBigMR02(int seqno)
 		case 0:
 			if (SeqCheckStage(0x21, 0))
 			{
-				FUN_004f5550(0x1cc);
-				FUN_004f5550(0x1cf);
+				SeqSetFlag(0x1cc);
+				SeqSetFlag(0x1cf);
 				SeqSave();
 				SeqEvent(0x17a);
 				SeqNext();
@@ -45,8 +45,8 @@ void mainBigMR02(int seqno)
 			}
 			break;
 		case 4:
-			FUN_004f5550(0x1d2);
-			FUN_004f5550(0x57);
+			SeqSetFlag(0x1d2);
+			SeqSetFlag(0x57);
 			SeqNext();
 			return;
 		case 5:

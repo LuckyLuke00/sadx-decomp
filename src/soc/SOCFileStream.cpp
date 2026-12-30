@@ -28,14 +28,14 @@ bool SOCFileStream::ReadFile(const std::string& param_1)
 	{
 		return false;
 	}
-	field_0x4 = local_50.FUN_009285c0();
+	field_0x4 = local_50.GetSize();
 	if (field_0x0 != 0)
 	{
 		_SOCFree(field_0x0, "..\\src\\soc\\SOCFileStream.cpp", 32);
 		field_0x0 = 0;
 	}
-	field_0x0 = _SOCMalloc(field_0x4, "..\\src\\soc\\SOCFileStream.cpp", 33);
-	var1 = local_50.FUN_009286c0(field_0x0, field_0x4, 0);
+	field_0x0 = (char *)_SOCMalloc(field_0x4, "..\\src\\soc\\SOCFileStream.cpp", 33);
+	var1 = local_50.Read(field_0x0, field_0x4, 0);
 	if (var1 == 0)
 	{
 		return false;

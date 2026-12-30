@@ -33,8 +33,8 @@ void TornadeDisp(struct task *tp)
 	FUN_0067d830(NULL, 0.0f, 0.0f, 4001.0f);
 	___njSetTexture(&texlist_shooting0);
 	FUN_0067d2d0(NULL, 0.5f, 0.5f, 0.5f);
-	FUN_004a88c0((struct NJS_ACTION *)&action_shot_bf_s_bodya, 0.0f);
-	late_ActionClipEx((struct NJS_ACTION *)&action_shot_s_ecfire, var1->counter.f, 4, 1.0f);
+	FUN_004a88c0((struct NJS_ACTION *)&action_shot_bf_s_bodya[0], 0.0f);
+	late_ActionClipEx((struct NJS_ACTION *)&action_shot_s_ecfire[0], var1->counter.f, 4, 1.0f);
 	njPopMatrix(1);
 	njPushMatrix(NULL);
 	FUN_0067d830(NULL, 0.0f, 0.0f, 0.0f);

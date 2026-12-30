@@ -1,11 +1,11 @@
 #include "decls.h"
-extern char objLandTableGarden00[36];
-extern const unsigned long *DAT_05b3304c;
+extern struct _OBJ_LANDTABLE objLandTableGarden00;
+extern const unsigned long *gspMsgList;
 
 // FUNCTION: SADX 0x00476b00
 const unsigned long *AL_G00_MsgListGet()
 {
-	return DAT_05b3304c;
+	return gspMsgList;
 }
 
 // FUNCTION: SADX 0x00476b10
@@ -21,7 +21,7 @@ void AL_Garden00MasterExecutor(struct task *tp)
 	struct taskwk *var1;
 
 	LoopTaskC(tp);
-	var1 = DAT_05baf368[0];
+	var1 = playertwp[0];
 	if (var1->pos.z < -160.0f)
 	{
 		AL_ChangeStageLater((enum eCHAO_STAGE_NUMBER)2);
@@ -58,8 +58,8 @@ void AL_Garden00MasterDestructor(struct task *tp)
 	Serif_Stop();
 	AL_MinimalExit();
 	AL_ReleaseTex(1);
-	syFree((void *)DAT_05b3304c);
-	FUN_0044db20();
+	syFree((void *)gspMsgList);
+	AlMsgFontExit();
 	AL_ReleaseModule((enum EChaoModuleEntry)2);
 }
 
@@ -68,6 +68,6 @@ void _alg_garden00_ss_prolog()
 {
 	___OutputDebugString("ChaoStgGarden00SS Prolog begin\n");
 	CreateElementalTask(2, 2, AL_Garden00Master);
-	LandChangeLandTable((struct _OBJ_LANDTABLE *)objLandTableGarden00);
+	LandChangeLandTable(&objLandTableGarden00);
 	___OutputDebugString("ChaoStgGarden00SS Prolog end\n");
 }

@@ -1,14 +1,14 @@
 #include "decls.h"
-extern struct SAVE_DATA DAT_05ccca18;
+extern struct SAVE_DATA SaveData[3];
 
 // FUNCTION: SADX 0x007f2180
-int FUN_007f2180()
+long GetGG_EmblemNum()
 {
-	return GetTotalNumberEmblem(&DAT_05ccca18);
+	return GetTotalNumberEmblem(SaveData);
 }
 
 // FUNCTION: SADX 0x007f2190
-int FUN_007f2190()
+long GetGG_MissionNum()
 {
 	int var1;
 	int var2;
@@ -17,17 +17,17 @@ int FUN_007f2190()
 	var2 = 0;
 	do
 	{
-		if ((DAT_05ccca18.MissionData[var2] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2] & 0x80) != 0)
 			var1++;
-		if ((DAT_05ccca18.MissionData[var2 + 1] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2 + 1] & 0x80) != 0)
 			var1++;
-		if ((DAT_05ccca18.MissionData[var2 + 2] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2 + 2] & 0x80) != 0)
 			var1++;
-		if ((DAT_05ccca18.MissionData[var2 + 3] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2 + 3] & 0x80) != 0)
 			var1++;
-		if ((DAT_05ccca18.MissionData[var2 + 4] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2 + 4] & 0x80) != 0)
 			var1++;
-		if ((DAT_05ccca18.MissionData[var2 + 5] & 0x80) != 0)
+		if ((SaveData[0].MissionData[var2 + 5] & 0x80) != 0)
 			var1++;
 		var2 += 6;
 	}
@@ -56,7 +56,7 @@ void FUN_007f2220()
 }
 
 // FUNCTION: SADX 0x007f2240
-void FUN_007f2240()
+void MainBGM_Play()
 {
 	SetAdvaBGM(0x48);
 }

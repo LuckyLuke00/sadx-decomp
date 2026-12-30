@@ -1,8 +1,9 @@
 #include "decls.h"
-extern int DAT_05b9d838;
-extern unsigned char DAT_025acd84;
+#include "ghmath.h"
+extern int loop_count;
+extern struct ___stcFogEmu gFogEmu;
 extern int tikal_sw;
-extern float DAT_05b3df40;
+extern float late_z_ofs___;
 extern long tikal_int;
 extern struct NJS_SPRITE sprite_o_tikal;
 void tikal_draw_sprite(struct NJS_SPRITE *spr_p, struct NJS_POINT3 *pos_p, struct NJS_ARGB *argb_p, long frame, float scale);
@@ -60,9 +61,15 @@ void TikalSetIllusion(struct task *tikal_task_p)
 	}
 }
 
-// STUB: SADX 0x005bb190
+// FUNCTION: SADX 0x005bb190
 void TikalGotoTarget(struct NJS_POINT3 *from_p, struct NJS_POINT3 *target_p, float speed)
 {
+	njSubVector(target_p, from_p);
+	ghUnitVector(target_p, target_p);
+	target_p->x = target_p->x * speed;
+	target_p->y = target_p->y * speed;
+	target_p->z = target_p->z * speed;
+	njAddVector(from_p, target_p);
 }
 
 // STUB: SADX 0x005bb200
@@ -132,7 +139,7 @@ void tikal_dispSwitch(int sw)
 // FUNCTION: SADX 0x005bb820
 void tikal_draw_sprite(struct NJS_SPRITE *spr_p, struct NJS_POINT3 *pos_p, struct NJS_ARGB *argb_p, long frame, float scale)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -142,17 +149,17 @@ void tikal_draw_sprite(struct NJS_SPRITE *spr_p, struct NJS_POINT3 *pos_p, struc
 	spr_p->sy = scale;
 	___njColorBlendingMode(0, 8);
 	___njColorBlendingMode(1, 0xa);
-	if (((DAT_025acd84 & 2) >> 1) != 0 && (DAT_025acd84 & 1) != 0)
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0)
 	{
 		___njFogDisable();
 	}
 	if (tikal_sw != 0)
 	{
-		DAT_05b3df40 = 20048.0f;
+		late_z_ofs___ = 20048.0f;
 	}
 	late_DrawSprite3D(spr_p, frame, 0x32, 1);
-	DAT_05b3df40 = 0.0f;
-	if (((DAT_025acd84 & 2) >> 1) != 0 && (DAT_025acd84 & 1) != 0)
+	late_z_ofs___ = 0.0f;
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0)
 	{
 		___njFogEnable();
 	}

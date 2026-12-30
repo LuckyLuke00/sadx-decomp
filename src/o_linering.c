@@ -1,8 +1,8 @@
 #include "decls.h"
 static void LineringInit(struct task *tp);
 static void Exec(struct task *tp);
-extern int DAT_05b9d838;
-extern struct obj object_sphere01;
+extern int loop_count;
+extern struct obj object_sphere01[];
 
 // FUNCTION: SADX 0x008b9b80
 void ObjectLinering(struct task *tp)
@@ -51,7 +51,7 @@ void LineringDisp(struct task *tp)
 
 	local_10 = tp->twp;
 	local_ci = tp->mwp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	njPushMatrix(0);
 	njTranslateV(0, &local_10->pos);
@@ -59,7 +59,7 @@ void LineringDisp(struct task *tp)
 	{
 		njPushMatrix(0);
 		FUN_0067d2d0(0, 0.3f, 0.3f, 0.3f);
-		late_DrawObject(&object_sphere01, 4);
+		late_DrawObject(object_sphere01, 4);
 		njPopMatrix(1);
 		njTranslateV(0, (struct NJS_POINT3 *)((char *)local_ci + 4));
 	}

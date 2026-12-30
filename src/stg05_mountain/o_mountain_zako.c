@@ -45,9 +45,9 @@ void GCInit_ZakoB(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0082a6b0
-void FUN_0082a6b0(struct task *param_1)
+void GC_ZakoB(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 	struct OBJ_CONDITION *var2 = (struct OBJ_CONDITION *)var1->counter.ptr;
 	if (var2 != 0)
 	{

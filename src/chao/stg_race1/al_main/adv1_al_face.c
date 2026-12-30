@@ -3,7 +3,7 @@ void FUN_00492b00(int param_1, int param_2);
 void FUN_00492b20(int param_1, int param_2);
 void FUN_00492b80(int param_1, int param_2, int param_3);
 extern unsigned char mouse_tex_num[7][2];
-extern unsigned char eye_tex_num[];
+extern unsigned char eye_tex_num[8];
 
 // STUB: SADX 0x00492a90
 void ADV1_AL_SetEyeNum(struct alifewk *awp, long num, long timer)

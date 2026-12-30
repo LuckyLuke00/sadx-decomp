@@ -1,11 +1,5 @@
 #include "decls.h"
-extern unsigned char DAT_05bafb2b;
-extern unsigned char DAT_05bafb90;
-extern unsigned char DAT_05bafbcf;
-extern unsigned char DAT_05bafc0b;
-extern unsigned char DAT_05bafc49;
-extern unsigned char DAT_05bafc87;
-extern unsigned char DAT_05bafcc8;
+extern unsigned char seqVars[512];
 
 // STUB: SADX 0x00699870
 void LiftDisplayer(struct task *tp)
@@ -17,23 +11,23 @@ int chk_active()
 {
 	if (slEventBossName != -1)
 	{
-		DAT_05bafb2b = 1;
+		seqVars[43] = 1;
 		return 0;
 	}
 	switch (GetPlayerNumber())
 	{
 		case 0:
-			return DAT_05bafb90;
+			return seqVars[144];
 		case 2:
-			return DAT_05bafbcf;
+			return seqVars[207];
 		case 3:
-			return DAT_05bafc0b;
+			return seqVars[267];
 		case 5:
-			return DAT_05bafc49;
+			return seqVars[329];
 		case 6:
-			return DAT_05bafc87;
+			return seqVars[391];
 		case 7:
-			return DAT_05bafcc8;
+			return seqVars[456];
 	}
 	return 0;
 }

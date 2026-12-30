@@ -14,7 +14,7 @@ static void DrawBoxColli(struct taskwk *twp)
 	float local_c = twp->scl.x * 0.20000000298023224;
 	float local_10 = twp->scl.y * 0.20000000298023224;
 	float local_14 = twp->scl.z * 0.20000000298023224;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -35,7 +35,7 @@ void ColliFinalEggAppearZERO(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct CCL_INFO *var2;
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
 		DrawBoxColli(var1);
 		return;
@@ -75,7 +75,7 @@ void ColliFinalEggKillZERO(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct CCL_INFO *var2;
-	if (DAT_05ccde90)
+	if (ssEditorStatus)
 	{
 		DrawBoxColli(var1);
 		return;

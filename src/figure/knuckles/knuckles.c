@@ -4,9 +4,7 @@ extern "C" double atan2(double v, double u);
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 long FUN_0052aea0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern unsigned short DAT_05cc63b6;
-extern unsigned short DAT_05cc63c6;
-extern unsigned short DAT_05cc63d6;
+extern struct PL_ACTION knuckles_action[];
 extern "C" int rand(void);
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 extern long action_button;
@@ -16,13 +14,10 @@ long FUN_0052aea0(struct taskwk *param_1, struct motionwk2 *param_2, struct play
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 long FUN_0052aea0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 long FUN_0052aea0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern int DAT_05cc603c;
-extern int DAT_05cc6040;
-extern int DAT_06274af0;
+extern struct NJS_MODEL *headmdl_list[3];
+extern struct obj **___KNUCKLES_OBJECTS;
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern int DAT_06274afc;
-extern int DAT_05cc62c0;
-extern int DAT_05cc62d0;
+extern struct NJS_ACTION **___KNUCKLES_ACTIONS;
 
 // FUNCTION: SADX 0x00527600
 void KnucklesDestruct(struct task *tp)
@@ -67,7 +62,7 @@ int FUN_005290f0(struct taskwk *param_1, int param_2, struct taskwk *param_3)
 // FUNCTION: SADX 0x005293e0
 long FUN_005293e0(struct taskwk *param_1, char *param_2, struct playerwk *param_3)
 {
-	if (DAT_05b932e8[param_1->counter.b[0]].press & action_button)
+	if (perG[param_1->counter.b[0]].press & action_button)
 	{
 		param_1->mode = 9;
 		param_3->spd.z = 0.0f;
@@ -258,7 +253,7 @@ long FUN_0052bc30(struct taskwk *param_1, struct motionwk2 *param_2, struct play
 // FUNCTION: SADX 0x0052bcd0
 long FUN_0052bcd0(struct taskwk *param_1, int param_2, struct taskwk *param_3)
 {
-	if (DAT_05b932e8[param_1->counter.b[0]].press & action_button)
+	if (perG[param_1->counter.b[0]].press & action_button)
 	{
 		param_1->mode = 4;
 		*(short *)((char *)param_3 + 0x124) = 0xf;
@@ -275,11 +270,11 @@ long FUN_0052bcd0(struct taskwk *param_1, int param_2, struct taskwk *param_3)
 // FUNCTION: SADX 0x0052bd30
 long KnucklesCheckStartPunch(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if ((DAT_05b932e8[twp->counter.b[0]].press & action_button) != 0)
+	if ((perG[twp->counter.b[0]].press & action_button) != 0)
 	{
-		DAT_05cc63b6 = 0;
-		DAT_05cc63c6 = 0;
-		DAT_05cc63d6 = 0;
+		knuckles_action[54].next = 0;
+		knuckles_action[55].next = 0;
+		knuckles_action[56].next = 0;
 		twp->mode = 0x1a;
 		pwp->mj.reqaction = 0x36;
 		pwp->free.sw[5] = 0;
@@ -314,8 +309,8 @@ long FUN_0052bda0(struct taskwk *param_1, struct motionwk2 *param_2, struct play
 // FUNCTION: SADX 0x0052c320
 void KnucklesHeadSpikesShakeEnd(struct task *tp)
 {
-	*(int *)(*(int *)(DAT_06274af0 + 0xc4) + 4) = DAT_05cc603c;
-	*(int *)(*(int *)(DAT_06274af0 + 0xc8) + 4) = DAT_05cc6040;
+	___KNUCKLES_OBJECTS[49]->model = headmdl_list[1];
+	___KNUCKLES_OBJECTS[50]->model = headmdl_list[2];
 }
 
 // FUNCTION: SADX 0x0052c350
@@ -399,7 +394,7 @@ long Knuckles_Status(long plnmb)
 {
 	struct taskwk *local_8;
 
-	local_8 = DAT_05baf368[plnmb];
+	local_8 = playertwp[plnmb];
 	if ((local_8 == 0) || (local_8->counter.b[1] != 3))
 	{
 		return 0;
@@ -534,6 +529,6 @@ long IsKnucklesShakingTree(struct taskwk *twp)
 // FUNCTION: SADX 0x00530150
 void _knucklesmot_init()
 {
-	DAT_05cc62c0 = *(int *)(DAT_06274afc + 0xa0);
-	DAT_05cc62d0 = *(int *)(DAT_06274afc + 0xa4);
+	knuckles_action[39].actptr = ___KNUCKLES_ACTIONS[40];
+	knuckles_action[40].actptr = ___KNUCKLES_ACTIONS[41];
 }

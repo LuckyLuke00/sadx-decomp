@@ -16,7 +16,7 @@ void mainMilesMR04(int seqno)
 		break;
 	case 1:
 		Playable(7);
-		FUN_004f5550(0xd8);
+		SeqSetFlag(0xd8);
 		SeqClrFlag(0xdc);
 		SeqClrFlag(0x53);
 		SeqNext();
@@ -33,8 +33,8 @@ void mainMilesMR04(int seqno)
 		}
 		break;
 	case 3:
-		FUN_004f5550(0xdc);
-		FUN_004f5550(0x53);
+		SeqSetFlag(0xdc);
+		SeqSetFlag(0x53);
 		SeqChangeStage(5, 1);
 		SeqEndSection();
 		SeqNext();

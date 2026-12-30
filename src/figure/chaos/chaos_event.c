@@ -1,16 +1,16 @@
 #include "decls.h"
-extern unsigned char DAT_05edd13f;
-extern unsigned char DAT_05edd140;
+extern signed char chaos_event_flag;
+extern signed char chaos_event_exit_flag;
 
 // FUNCTION: SADX 0x008c5b80
 void EvChaosInit()
 {
-	DAT_05edd13f = 1;
-	DAT_05edd140 = 0;
+	chaos_event_flag = 1;
+	chaos_event_exit_flag = 0;
 }
 
 // FUNCTION: SADX 0x008c5ba0
 void EvChaosExit()
 {
-	DAT_05edd140 = 1;
+	chaos_event_exit_flag = 1;
 }

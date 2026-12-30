@@ -7,60 +7,60 @@ void FUN_0056b8b0(void);
 struct thread *TH_CreateChild(struct thread *parent, void (*func)(void *), void *pParam, unsigned int stack_size);
 extern unsigned char DAT_0098b338;
 void FUN_0056b6d0(struct task *param_1);
-void FUN_0056b920(struct task *param_1);
-void FUN_004e2f70(int param_1, int param_2);
+void EV_LookFree(struct task *tp);
+void PClearSpeed(struct motionwk2 *mwp, struct playerwk *pwp);
 void *TH_GetWork(struct thread *tp);
 void EV_Destruct();
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 void ___njSetPerspective(long a);
 int HokanInt(int mode, int time, int count, int va, int vb);
 void FUN_0056ccc0(int param_1);
-extern int DAT_05ccdd28;
+extern struct EV_CAMERA_W evCameraW;
 void FUN_0056cc30(int param_1);
-extern unsigned char DAT_05ccddfc;
-extern struct NJS_POINT3 DAT_05ccdd34;
-extern struct Angle3 DAT_05ccdd40;
+extern unsigned char cameraTest;
 void FUN_0056a200(struct task *param_1);
 struct eventwk;
 void ___OutputDebugString(char *str, ...);
-extern int DAT_05ccde18;
-extern int DAT_05ccde00;
-extern int DAT_05ccde0c;
-extern signed char DAT_05baf900[0x200];
-extern int DAT_05ccddf8;
-extern char DAT_05ccddfd;
-extern char DAT_05ccddfe;
-extern char DAT_05b42c1c;
-extern int DAT_05cd14d4;
-extern int DAT_05b9d728;
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_05ccde10;
-extern int DAT_05ccde14;
-extern void *DAT_05eda1d8;
-extern int DAT_05b42a80;
-extern int DAT_05ccde08;
-extern int DAT_05ccddf4;
-extern int DAT_05cda168;
-extern short DAT_05b9d73c;
-int FUN_0056ab50(int *param_1);
-void FUN_005a4d70();
-void FUN_0056a970(unsigned long param_1);
-void FUN_004c3310(int *param_1);
-void FUN_0056aa50(int *param_1);
+extern struct TEX_PVMTABLE *EVReleaseTable;
+extern struct EVINFO2 evInfo;
+extern struct EVINFO2 *canselEvent;
+extern char evExecFlag[512];
+extern struct EVTABLE2 *evTable;
+extern unsigned char eventNum;
+extern unsigned char padRecord;
+extern char evMessageOn;
+extern int pause_flg;
+extern int fadeout_flg;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern int canselcansel;
+extern int canselcanseltimer;
+extern struct thread *cThread;
+extern long perspective_value;
+extern struct EVINFO2 *DAT_05ccddf4;
+extern long DemoFlag;
+extern short ssGameMode;
+int FUN_0056ab50(struct EVINFO2 *param_1);
+void TH_Wait();
+void EV_ReleasePvm(struct TEX_PVMTABLE *param_1);
+void NH_MSG_Close(struct MSGC *msgc);
+void EV_LoadPvm(struct TEX_PVMTABLE *param_1);
 void FUN_0056ab30();
-void FUN_0056ab80(int *param_1, void (*param_2)(void (*)(int)));
+void EV_Create(struct EVINFO2 *param_1, void (*param_2)(void (*)(int)));
 void FUN_0056aea0(int param_1);
 void FUN_0056b2f0(struct task **param_1);
 static void dsEventFinish();
 static void dsEventADXReinit(struct task *tp);
 static void EV_CanselThread(void (*func)(int));
 
+// GLOBAL: SADX 0x02603708
+struct EVTABLE2 *eventrytable[0x200];
+
 // FUNCTION: SADX 0x0056a200
 void FUN_0056a200(struct task *param_1)
 {
 	struct motionwk *local_8g;
-	int local_cg;
+	struct playerwk *local_cg;
 	if (param_1 != 0)
 	{
 		if (param_1->mwp != 0)
@@ -68,8 +68,8 @@ void FUN_0056a200(struct task *param_1)
 			local_8g = param_1->mwp;
 			if (local_8g->work.ptr != 0)
 			{
-				local_cg = (int)local_8g->work.ptr;
-				FUN_004e2f70((int)local_8g, local_cg);
+				local_cg = (struct playerwk *)local_8g->work.ptr;
+				PClearSpeed((struct motionwk2 *)local_8g, local_cg);
 			}
 		}
 	}
@@ -78,12 +78,12 @@ void FUN_0056a200(struct task *param_1)
 // FUNCTION: SADX 0x0056a250
 void EV_Init()
 {
-	memset(DAT_05baf900, 0, 0x200);
-	DAT_05ccddf8 = 0;
-	DAT_05ccde0c = 0;
-	DAT_05ccddfd = 0;
-	DAT_05b42c1c = 1;
-	DAT_05ccddfe = 0;
+	memset(evExecFlag, 0, 0x200);
+	evTable = 0;
+	canselEvent = 0;
+	eventNum = 0;
+	evMessageOn = 1;
+	padRecord = 0;
 	current_event = -1;
 }
 
@@ -104,9 +104,9 @@ void FUN_0056a2c0()
 {
 	void *local_8;
 	local_8 = TH_GetWork(0);
-	if (DAT_05ccde0c == 0)
+	if (canselEvent == 0)
 	{
-		DAT_05ccde0c = *(int *)local_8;
+		canselEvent = *(struct EVINFO2 **)local_8;
 	}
 }
 
@@ -124,11 +124,11 @@ void dsFadeout_flgend(struct task *tp)
 		local_8->wtimer++;
 		if (local_8->wtimer == 7)
 		{
-			DAT_05cd14d4 = 0;
+			pause_flg = 0;
 		}
 		else if (local_8->wtimer == 8)
 		{
-			DAT_05b9d728 = 0;
+			fadeout_flg = 0;
 			DestroyTask(tp);
 		}
 	}
@@ -144,16 +144,16 @@ void dsEventBGMRestart(struct task *tp)
 	{
 		local_8g->wtimer = 0;
 		local_8g->mode = 1;
-		local_8g->smode = (DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff;
+		local_8g->smode = (ssStageNumber << 8 | ssActNumber) & 0xff;
 	}
 	else
 	{
 		local_8g->wtimer++;
 		if (local_8g->wtimer == 8)
 		{
-			if (current_event < 0 && local_8g->smode == ((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff))
+			if (current_event < 0 && local_8g->smode == ((ssStageNumber << 8 | ssActNumber) & 0xff))
 			{
-				local_cj = DAT_05b9d724 << 8 | DAT_05b9d744;
+				local_cj = ssStageNumber << 8 | ssActNumber;
 				local_10 = local_cj & 0xff;
 				local_cj >>= 8;
 				switch (local_cj)
@@ -207,12 +207,12 @@ void dsEventCtrlPauseflg(struct task *tp)
 		local_8->wtimer++;
 		if (local_8->wtimer == 0x10)
 		{
-			DAT_05cd14d4 = 0;
+			pause_flg = 0;
 			DestroyTask(tp);
 		}
 		else
 		{
-			DAT_05cd14d4 = 1;
+			pause_flg = 1;
 		}
 	}
 }
@@ -242,12 +242,12 @@ int dsCheckBGMActive()
 // FUNCTION: SADX 0x0056a6a0
 void EV_MainThread(void (*func)(int))
 {
-	int *local_8g = (int *)TH_GetWork(0);
+	struct EVINFO2 **local_8g = (struct EVINFO2 **)TH_GetWork(0);
 	int local_cj;
 	int local_10m;
 	int local_14;
-	DAT_05ccde10 = 0;
-	DAT_05ccde14 = 0x3c;
+	canselcansel = 0;
+	canselcanseltimer = 0x3c;
 	if (func == 0)
 	{
 		___OutputDebugString("\nERROR : EV_MainThread() func=NULL\n\n");
@@ -260,7 +260,7 @@ void EV_MainThread(void (*func)(int))
 		{
 			func(1);
 		}
-		DAT_05cd14d4 = 1;
+		pause_flg = 1;
 		TH_SetStatus(0, 2);
 		if (func != 0)
 		{
@@ -269,8 +269,8 @@ void EV_MainThread(void (*func)(int))
 		ResetCameraTimer();
 		SpDestroyTaskAll();
 		EV_MsgClose();
-		FUN_0056a970(*(unsigned long *)(DAT_05ccddf8 + 4));
-		FUN_004f3f60(DAT_05eda1d8);
+		EV_ReleasePvm(evTable->pvmtable);
+		FUN_004f3f60(cThread);
 		late_execCancelNoErase();
 		pdVibMxStop(0);
 		local_cj = (int)TH_GetWork(0);
@@ -280,15 +280,15 @@ void EV_MainThread(void (*func)(int))
 			dsStop_id(local_14);
 			local_cj++;
 		}
-		FUN_005a4d70();
+		TH_Wait();
 		dsEventFinish();
-		FUN_005a4d70();
+		TH_Wait();
 		___njSetPerspective(0x31c7);
-		DAT_05b42a80 = 0x31c7;
+		perspective_value = 0x31c7;
 		EV_CreateNpcMilesPlayerTask();
-		if (DAT_05ccde0c == *local_8g)
+		if (canselEvent == *local_8g)
 		{
-			DAT_05ccde0c = 0;
+			canselEvent = 0;
 		}
 		ReleaseModule(5);
 	}
@@ -304,7 +304,7 @@ static void dsEventFinish()
 	dsLoadCharacterVoice();
 	EV_PcNpcInit();
 	CreateElementalTask(2, 0, dsFadeout_flgend);
-	DAT_05b9d728 = -1;
+	fadeout_flg = -1;
 	local_8g = 0;
 	local_cg = evnobgmtbl;
 	while (*local_cg >= 0 || local_8g != 0)
@@ -335,14 +335,14 @@ static void dsEventADXReinit(struct task *tp)
 	{
 		local_8->wtimer = 0;
 		local_8->mode = 1;
-		local_8->smode = (DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff;
+		local_8->smode = (ssStageNumber << 8 | ssActNumber) & 0xff;
 	}
 	else
 	{
 		local_8->wtimer++;
 		if (local_8->wtimer == 8)
 		{
-			if (current_event < 0 && local_8->smode == ((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff))
+			if (current_event < 0 && local_8->smode == ((ssStageNumber << 8 | ssActNumber) & 0xff))
 			{
 				ADXTaskInit();
 			}
@@ -352,18 +352,45 @@ static void dsEventADXReinit(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0056a970
-void FUN_0056a970(unsigned long param_1)
+void EV_ReleasePvm(struct TEX_PVMTABLE *param_1)
 {
-	DAT_05ccde18 = param_1;
+	EVReleaseTable = param_1;
 }
 
-// STUB: SADX 0x0056a980
+// FUNCTION: SADX 0x0056a980
 void EV_Load2(int no)
 {
+	char str[32];
+
+	gbLoadTexByThread = 1;
+	if (no < 0)
+	{
+		goto LAB_0056a9d3;
+	}
+	SPrintf(str, "ev%04X.rel", no);
+	ADX_Close();
+	njWaitVSync();
+	if (FUN_004c39c0(str, 5) != -1)
+	{
+LAB_0056a9d3:
+		evTable = eventrytable[no];
+		eventNum = 1;
+		evInfo.tp = 0;
+		evInfo.func = evTable->func;
+		evInfo.no = no;
+		PadReadOff();
+		EV_LoadPvm(evTable->pvmtable);
+		if (evInfo.func != 0)
+		{
+			evInfo.func(0);
+		}
+	}
+	ADXTaskInit();
+	gbLoadTexByThread = 0;
 }
 
 // FUNCTION: SADX 0x0056aa50
-void FUN_0056aa50(int *param_1)
+void EV_LoadPvm(struct TEX_PVMTABLE *param_1)
 {
 	if (param_1 == 0)
 	{
@@ -371,17 +398,17 @@ void FUN_0056aa50(int *param_1)
 	}
 	else
 	{
-		while (param_1[1] != 0)
+		while (param_1->ptexlist != 0)
 		{
-			if (*param_1 != 0)
+			if (param_1->pname != 0)
 			{
-				texLoadTexturePvmFile((char *)*param_1, (struct NJS_TEXLIST *)param_1[1]);
+				texLoadTexturePvmFile(param_1->pname, param_1->ptexlist);
 			}
 			else
 			{
-				NeonuLoadTexture((struct NJS_TEXLIST *)param_1[1]);
+				NeonuLoadTexture(param_1->ptexlist);
 			}
-			param_1 = param_1 + 2;
+			param_1++;
 		}
 	}
 }
@@ -389,54 +416,54 @@ void FUN_0056aa50(int *param_1)
 // FUNCTION: SADX 0x0056aab0
 void EV_Exec2()
 {
-	if (FUN_0056ab50(&DAT_05ccde00) == 4)
+	if (FUN_0056ab50(&evInfo) == 4)
 	{
-		DAT_05cd14d4 = 1;
+		pause_flg = 1;
 		CreateElementalTask(2, 0, dsEventCtrlPauseflg);
-		FUN_0056ab80(&DAT_05ccde00, EV_MainThread);
-		DAT_05baf900[DAT_05ccde08] = 1;
+		EV_Create(&evInfo, EV_MainThread);
+		evExecFlag[evInfo.no] = 1;
 		FUN_0056ab30();
-		current_event = DAT_05ccde08;
+		current_event = evInfo.no;
 		HintMessageStop();
 	}
 	else
 	{
 		dsEventFinish();
 	}
-	DAT_05cda168 = 0;
+	DemoFlag = 0;
 }
 
 // STUB: SADX 0x0056ab80
-void FUN_0056ab80(int *param_1, void (*param_2)(void (*)(int)))
+void EV_Create(struct EVINFO2 *info, void (*func)(void (*)(int)))
 {
 }
 
 // FUNCTION: SADX 0x0056ac20
 void EV_Destruct()
 {
-	int *local_8g = (int *)TH_GetWork(0);
-	int local_cg = *local_8g;
-	FUN_004c3310(local_8g + 1);
-	if (DAT_05ccde0c == local_cg)
+	struct EVINFO2 **local_8g = (struct EVINFO2 **)TH_GetWork(0);
+	struct EVINFO2 *local_cg = *local_8g;
+	NH_MSG_Close((struct MSGC *)(local_8g + 1));
+	if (canselEvent == local_cg)
 	{
-		DAT_05ccde0c = 0;
+		canselEvent = 0;
 	}
 	if (DAT_05ccddf4 == local_cg)
 	{
 		EV_CameraOff();
 	}
-	*(int *)(local_cg + 4) = 0;
+	local_cg->tp = 0;
 }
 
 // FUNCTION: SADX 0x0056ac80
 void FUN_0056ac80()
 {
 	___OutputDebugString("EV_Cansel\n");
-	if (DAT_05ccde0c != 0)
+	if (canselEvent != 0)
 	{
-		if (FUN_0056ab50((int *)DAT_05ccde0c) == 1)
+		if (FUN_0056ab50(canselEvent) == 1)
 		{
-			FUN_0056ab80((int *)DAT_05ccde0c, EV_CanselThread);
+			EV_Create(canselEvent, EV_CanselThread);
 		}
 	}
 }
@@ -448,7 +475,7 @@ static void EV_CanselThread(void (*func)(int))
 	int local_cj;
 	int local_10;
 	___OutputDebugString("EV_CanselThread\n");
-	DAT_05cd14d4 = 1;
+	pause_flg = 1;
 	MSG_Disp(0);
 	if (func == 0)
 	{
@@ -461,9 +488,9 @@ static void EV_CanselThread(void (*func)(int))
 		SpDestroyTaskAll();
 		EV_MsgClose();
 		___OutputDebugString("before EV_ReleasePvm on EV_Cansel_Thread\n");
-		FUN_0056a970(*(unsigned long *)(DAT_05ccddf8 + 4));
+		EV_ReleasePvm(evTable->pvmtable);
 		___OutputDebugString("before deleteThreadTask on EV_Cansel_Thread\n");
-		FUN_004f3f60((void *)*(int *)(DAT_05ccde0c + 4));
+		FUN_004f3f60(canselEvent->tp);
 		___OutputDebugString("before deleteThreadTask on EV_Cansel_Thread\n");
 		late_execCancelNoErase();
 		ResetCameraTimer();
@@ -476,27 +503,27 @@ static void EV_CanselThread(void (*func)(int))
 			dsStop_id(local_10);
 			local_8g++;
 		}
-		FUN_005a4d70();
+		TH_Wait();
 		dsEventFinish();
-		FUN_005a4d70();
+		TH_Wait();
 		___OutputDebugString("before njSetPerspective on EV_Cansel_Thread\n");
 		___njSetPerspective(0x31c7);
-		DAT_05b42a80 = 0x31c7;
+		perspective_value = 0x31c7;
 		EV_CreateNpcMilesPlayerTask();
 		ReleaseModule(5);
-		if (DAT_05b9d73c == 4)
+		if (ssGameMode == 4)
 		{
-			DAT_05b9d73c = 0xf;
+			ssGameMode = 0xf;
 		}
-		DAT_05cd14d4 = 1;
-		DAT_05ccde10 = 0x3c;
+		pause_flg = 1;
+		canselcansel = 0x3c;
 	}
 }
 
 // FUNCTION: SADX 0x0056ae50
 int EV_Check(int no)
 {
-	if (FUN_0056ab50(&DAT_05ccde00) != 4)
+	if (FUN_0056ab50(&evInfo) != 4)
 	{
 		return 1;
 	}
@@ -506,13 +533,13 @@ int EV_Check(int no)
 // FUNCTION: SADX 0x0056ae70
 int EV_CheckCansel()
 {
-	return DAT_05ccde0c != 0;
+	return canselEvent != 0;
 }
 
 // FUNCTION: SADX 0x0056ae90
 int EV_CheckExec(int no)
 {
-	return DAT_05baf900[no];
+	return evExecFlag[no];
 }
 
 // FUNCTION: SADX 0x0056b020
@@ -575,11 +602,11 @@ void EV_MsgClose()
 		___OutputDebugString("EV_MsgClose 2\n");
 		MSG_WinFadeOut(local_cg);
 		___OutputDebugString("EV_MsgClose 3\n");
-		FUN_004c3310((int *)local_cg);
+		NH_MSG_Close(local_cg);
 		___OutputDebugString("EV_MsgClose 4\n");
 	}
 	___OutputDebugString("EV_MsgClose 5\n");
-	FUN_005a4d70();
+	TH_Wait();
 }
 
 // FUNCTION: SADX 0x0056b1c0
@@ -650,7 +677,7 @@ void FUN_0056b320(struct task *param_1)
 	{
 		FUN_0056b6d0(param_1);
 		EV_ClrPath(param_1);
-		FUN_0056b920(param_1);
+		EV_LookFree(param_1);
 		EV_MoveFree(param_1);
 		EV_ClrFace(param_1);
 	}
@@ -753,11 +780,11 @@ void FUN_0056b6d0(struct task *param_1)
 }
 
 // FUNCTION: SADX 0x0056b6f0
-void FUN_0056b6f0(void *param_1)
+void EV_WaitAction(struct task *tp)
 {
-	if (0 != param_1)
+	if (0 != tp)
 	{
-		while (*(int **)((char *)*(int **)((char *)*(int **)((char *)param_1 + 0x20) + 0x3c) + 0x40) != 0)
+		while (tp->twp->ewp->action.list != 0)
 		{
 			FUN_0056aea0(1);
 		}
@@ -783,11 +810,11 @@ void EV_ClrPath(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0056b770
-void FUN_0056b770(int param_1)
+void FUN_0056b770(struct task *param_1)
 {
 	if (0 != param_1)
 	{
-		while (*(int **)((char *)*(int **)((char *)*(int **)((char *)param_1 + 0x20) + 0x3c) + 0x4c) != 0)
+		while (param_1->twp->ewp->path.list != 0)
 		{
 			FUN_0056aea0(1);
 		}
@@ -795,7 +822,7 @@ void FUN_0056b770(int param_1)
 }
 
 // FUNCTION: SADX 0x0056b7a0
-void FUN_0056b7a0(int param_1, int param_2)
+void EV_PlayPad(int no, const struct PADREC_DATA_TAG *tag)
 {
 	void *local_cg;
 	struct thread *local_8g;
@@ -805,10 +832,10 @@ void FUN_0056b7a0(int param_1, int param_2)
 	if (local_8g != 0)
 	{
 		local_cg = TH_GetWork(local_8g);
-		*(char *)local_cg = (char)param_1;
-		*(int *)((char *)local_cg + 4) = param_2;
+		*(char *)local_cg = (char)no;
+		*(const struct PADREC_DATA_TAG **)((char *)local_cg + 4) = tag;
 	}
-	FUN_0056b810(param_1, &DAT_0098b338);
+	FUN_0056b810(no, &DAT_0098b338);
 	FUN_0056aea0(1);
 }
 
@@ -818,10 +845,10 @@ void FUN_0056b810(int param_1, unsigned char *param_2)
 }
 
 // FUNCTION: SADX 0x0056b920
-void FUN_0056b920(struct task *param_1)
+void EV_LookFree(struct task *tp)
 {
-	if (param_1 != 0)
-		param_1->twp->ewp->look.mode = 0;
+	if (tp != 0)
+		tp->twp->ewp->look.mode = 0;
 }
 
 // FUNCTION: SADX 0x0056b940
@@ -880,17 +907,17 @@ void EV_MoveFree(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0056ba50
-void FUN_0056ba50(struct task *param_1, float param_2, float param_3, float param_4)
+void EV_MovePoint(struct task *tp, float x, float y, float z)
 {
 	struct taskwk *local_8g;
-	if (param_1 != 0)
+	if (tp != 0)
 	{
-		local_8g = (struct taskwk *)param_1->twp->ewp;
-		FUN_0056a200(param_1);
+		local_8g = (struct taskwk *)tp->twp->ewp;
+		FUN_0056a200(tp);
 		*(unsigned char *)((char *)local_8g + 0x24) = 2;
-		local_8g->pos.z = param_2;
-		local_8g->scl.x = param_3;
-		local_8g->scl.y = param_4;
+		local_8g->pos.z = x;
+		local_8g->scl.x = y;
+		local_8g->scl.y = z;
 		local_8g->scl.z = 0.0f;
 		*(float *)((char *)local_8g + 0x38) = 0.0f;
 	}
@@ -944,11 +971,11 @@ void FUN_0056bb50(struct task *param_1)
 // FUNCTION: SADX 0x0056bcd0
 void EV_CameraOff()
 {
-	int *local_8g = (int *)TH_GetWork(0);
-	int *local_cg = (int *)&DAT_05ccdd28;
-	if (*(int *)((char *)local_cg + 0xcc) == *local_8g)
+	struct EVINFO2 **local_8g = (struct EVINFO2 **)TH_GetWork(0);
+	struct EV_CAMERA_W *local_cg = &evCameraW;
+	if (local_cg->event == *local_8g)
 	{
-		*(int *)((char *)local_cg + 0xcc) = 0;
+		local_cg->event = 0;
 		CameraReleaseEventCamera();
 	}
 }
@@ -967,14 +994,14 @@ int HokanInt(int mode, int time, int count, int va, int vb)
 // FUNCTION: SADX 0x0056be40
 void CalcEventCamera()
 {
-	if (DAT_05ccddfc == 0)
+	if (cameraTest == 0)
 	{
 		CalcEventCameraPos();
 		CalcEventCameraAng();
 		CalcEventCameraPers();
 	}
-	DAT_05b42a7c->pos = DAT_05ccdd34;
-	DAT_05b42a7c->ang = DAT_05ccdd40;
+	camera_twp->pos = evCameraW.pos;
+	camera_twp->ang = evCameraW.ang;
 }
 
 // FUNCTION: SADX 0x0056c640
@@ -999,26 +1026,37 @@ int ExecCameraPath()
 	return (int)0;
 }
 
-// STUB: SADX 0x0056cab0
-void CalcAng(struct NJS_POINT3 *pos, struct NJS_POINT3 *target, struct Angle3 *ang)
+// FUNCTION: SADX 0x0056cab0
+int FUN_0056cab0(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
+	float local_8;
+
+	switch (param_1)
+	{
+	case 0:
+		return (short)(param_5 - param_4) * param_3 / param_2 + param_4;
+	case 1:
+		local_8 = (-njCos(param_3 * 0x8000 / param_2) + 1.0) / 2.0;
+		return (int)((short)(param_5 - param_4) * local_8 + 0.5) + param_4;
+	}
+	return 0;
 }
 
 // STUB: SADX 0x0056cb30
-void FUN_0056cb30(float *param_1, float *param_2, int *param_3)
+void CalcAng(struct NJS_POINT3 *pos, struct NJS_POINT3 *target, struct Angle3 *ang)
 {
 }
 
 // FUNCTION: SADX 0x0056cbf0
 void EV_CameraAng(int mode, int time, long x, long y, long z)
 {
-	int *local_8;
+	struct EV_CAMERA_W *local_8;
 
-	local_8 = (int *)&DAT_05ccdd28;
-	*(char *)((char *)local_8 + 1) = (char)mode;
-	*(long *)((char *)local_8 + 0x48) = x;
-	*(long *)((char *)local_8 + 0x4c) = y;
-	*(long *)((char *)local_8 + 0x50) = z;
+	local_8 = &evCameraW;
+	local_8->angHokanMode = (char)mode;
+	local_8->newang.x = x;
+	local_8->newang.y = y;
+	local_8->newang.z = z;
 	FUN_0056cc30(time);
 }
 
@@ -1030,11 +1068,11 @@ void FUN_0056cc30(int param_1)
 // FUNCTION: SADX 0x0056cc80
 void EV_CameraPos(int mode, int time, float x, float y, float z)
 {
-	int *local_8 = (int *)&DAT_05ccdd28;
-	*(char *)local_8 = (char)mode;
-	*(float *)((char *)local_8 + 0x3c) = x;
-	*(float *)((char *)local_8 + 0x40) = y;
-	*(float *)((char *)local_8 + 0x44) = z;
+	struct EV_CAMERA_W *local_8 = &evCameraW;
+	local_8->posHokanMode = (char)mode;
+	local_8->newpos.x = x;
+	local_8->newpos.y = y;
+	local_8->newpos.z = z;
 	FUN_0056ccc0(time);
 }
 
@@ -1051,43 +1089,43 @@ void EV_CameraPosORY(int mode, int time, struct task *tp, float x, float y, floa
 // FUNCTION: SADX 0x0056cde0
 void FUN_0056cde0(void)
 {
-	int *local_8 = (int *)&DAT_05ccdd28;
-	*(char *)((char *)local_8 + 0x54) = 0;
+	struct EV_CAMERA_W *local_8 = &evCameraW;
+	local_8->target.mode = 0;
 }
 
 // FUNCTION: SADX 0x0056ce00
-void FUN_0056ce00(char param_1, int param_2, float param_3, float param_4, float param_5, int param_6)
+void EV_CameraTargetPos(int mode, int time, float x, float y, float z, long az)
 {
-	int *local_8 = (int *)&DAT_05ccdd28;
-	*(char *)((char *)local_8 + 0x01) = param_1;
-	*(char *)((char *)local_8 + 0x54) = 1;
-	*(float *)((char *)local_8 + 0x58) = param_3;
-	*(float *)((char *)local_8 + 0x5c) = param_4;
-	*(float *)((char *)local_8 + 0x60) = param_5;
-	*(int *)((char *)local_8 + 0x50) = param_6;
-	FUN_0056cc30(param_2);
+	struct EV_CAMERA_W *local_8 = &evCameraW;
+	local_8->angHokanMode = mode;
+	local_8->target.mode = 1;
+	local_8->target.pos.x = x;
+	local_8->target.pos.y = y;
+	local_8->target.pos.z = z;
+	local_8->newang.z = az;
+	FUN_0056cc30(time);
 }
 
 // FUNCTION: SADX 0x0056ce50
 void FUN_0056ce50(char param_1, int param_2, int param_3, float param_4, float param_5, float param_6, int param_7)
 {
-	char *local_8;
-	local_8 = (char *)&DAT_05ccdd28;
-	*(char *)(local_8 + 1) = param_1;
-	*(char *)(local_8 + 0x54) = 2;
-	*(int *)(local_8 + 0x64) = param_3;
-	*(float *)(local_8 + 0x58) = param_4;
-	*(float *)(local_8 + 0x5c) = param_5;
-	*(float *)(local_8 + 0x60) = param_6;
-	*(int *)(local_8 + 0x50) = param_7;
+	struct EV_CAMERA_W *local_8;
+	local_8 = &evCameraW;
+	local_8->angHokanMode = param_1;
+	local_8->target.mode = 2;
+	local_8->target.obj = (struct task *)param_3;
+	local_8->target.pos.x = param_4;
+	local_8->target.pos.y = param_5;
+	local_8->target.pos.z = param_6;
+	local_8->newang.z = param_7;
 	FUN_0056cc30(param_2);
 }
 
 // FUNCTION: SADX 0x0056ceb0
 void EV_CameraChaseFree()
 {
-	int *local_8 = (int *)&DAT_05ccdd28;
-	*(char *)((char *)local_8 + 0x68) = 0;
+	struct EV_CAMERA_W *local_8 = &evCameraW;
+	local_8->chase.mode = 0;
 }
 
 // STUB: SADX 0x0056cf40
@@ -1098,13 +1136,13 @@ void EV_CameraChaseRM(int mode, int time, struct task *tp, float height, long x0
 // FUNCTION: SADX 0x0056d010
 void EV_CameraPerspective(int mode, int time, long ang)
 {
-	int *local_8;
-	local_8 = (int *)&DAT_05ccdd28;
-	*(char *)((char *)local_8 + 0xac) = (char)mode;
-	*(short *)((char *)local_8 + 0xae) = (short)time;
-	*(short *)((char *)local_8 + 0xb0) = 0;
-	*(int *)((char *)local_8 + 0xb8) = *(int *)((char *)local_8 + 0xb4);
-	*(int *)((char *)local_8 + 0xbc) = (int)ang;
+	struct EV_CAMERA_W *local_8;
+	local_8 = &evCameraW;
+	local_8->pers.hokanMode = (char)mode;
+	local_8->pers.time = (short)time;
+	local_8->pers.count = 0;
+	local_8->pers.oldang = local_8->pers.ang;
+	local_8->pers.newang = (int)ang;
 	if (time == 0)
 		CalcEventCameraPers();
 }
@@ -1139,11 +1177,11 @@ void EV_ClrFace(struct task *tp)
 // FUNCTION: SADX 0x0056d110
 void FUN_0056d110()
 {
-	long local_8g = FUN_004f6400();
+	long local_8g = Serif_Status();
 	while (local_8g != 0 && local_8g != 5)
 	{
 		FUN_0056aea0(1);
-		local_8g = FUN_004f6400();
+		local_8g = Serif_Status();
 	}
 }
 
@@ -1155,7 +1193,7 @@ void EV_SerifPlay(int id)
 }
 
 // FUNCTION: SADX 0x0056d160
-void FUN_0056d160(struct AlrReal *param_1)
+void EV_SerifStop()
 {
 	Serif_Stop();
 }

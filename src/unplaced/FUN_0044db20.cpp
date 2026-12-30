@@ -1,10 +1,10 @@
 #include "decls.h"
-extern int DAT_05b31398;
-void AlMsgFontExit();
+extern int gRefCount;
+void FUN_0044cb60();
 
 // FUNCTION: SADX 0x0044db20
-void FUN_0044db20()
+void AlMsgFontExit()
 {
-	if (--DAT_05b31398 == 0)
-		AlMsgFontExit();
+	if (--gRefCount == 0)
+		FUN_0044cb60();
 }

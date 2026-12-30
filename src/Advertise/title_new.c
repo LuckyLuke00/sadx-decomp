@@ -1,24 +1,24 @@
 #include "decls.h"
 #include "../advertise.h"
-extern unsigned char DAT_05cda1a8;
+extern bool g_bWaitForEnterGame;
 extern unsigned char DAT_05cd14ec;
 extern unsigned char DAT_05cd14e3;
-extern int DAT_05b9d840;
-extern int DAT_05cc3624;
-extern bool DAT_05b3e359;
-extern int DAT_05b3e35c;
+extern int adva_loop_count;
+extern int GB_activeport;
+extern bool g_bGoToMenu;
+extern int activeIndex_Pre;
 
 
 extern unsigned char DAT_026313a8;
 extern int DAT_026313a4;
-extern int DAT_05a92334;
+extern int Bgm_Switch;
 extern int DAT_05cda1ac;
 void DisplayFinTitle(struct TitleNewWk *wkp, float basez);
 void DrawDXTitle(struct TitleNewWk *wkp);
 void FUN_005fe110(struct task *param_1, struct ModeSelPrmType *param_2);
-void FUN_005a0070(struct task *param_1);
-void FUN_005a0070(struct task *param_1);
-extern struct task *DAT_05cda19c;
+void title_new_disp(struct task *tp);
+void title_new_disp(struct task *tp);
+extern struct task *TitleNewTp;
 
 // FUNCTION: SADX 0x0059f950
 struct task *SetAdvaTitleNewTask(struct ModeSelPrmType *prmp)
@@ -27,14 +27,14 @@ struct task *SetAdvaTitleNewTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(8, 3, title_new_exec);
-	DAT_05cda19c = local_8g;
-	if (DAT_05cda19c)
+	TitleNewTp = local_8g;
+	if (TitleNewTp)
 	{
 		local_cg = CAlloc(1, 0x48);
 		local_8g->awp = (struct anywk *)local_cg;
 		FUN_005fe110(local_8g, prmp);
 		local_8g->exec = title_new_exec;
-		local_8g->disp = FUN_005a0070;
+		local_8g->disp = title_new_disp;
 	}
 	return local_8g;
 }
@@ -42,11 +42,11 @@ struct task *SetAdvaTitleNewTask(struct ModeSelPrmType *prmp)
 // FUNCTION: SADX 0x0059fc10
 void TitleNewWakeProcedure(struct TitleNewWk *wkp)
 {
-	unsigned char local_5;
-	FUN_00405f00()->FUN_00424950(-1);
-	local_5 = DAT_05ad95e1;
-	DAT_05ad95e1 = 1;
-	DAT_05cda1a8 = 0;
+	bool local_5;
+	FUN_00405f00()->SetActiveIndex(-1);
+	local_5 = gbLoadTexByThread;
+	gbLoadTexByThread = 1;
+	g_bWaitForEnterGame = 0;
 	SetStageNumber(0, 0);
 	dsEditLightInit();
 	wkp->titletimer = 0;
@@ -69,8 +69,8 @@ void TitleNewWakeProcedure(struct TitleNewWk *wkp)
 	}
 	wkp->wavetimer = 0;
 	AvaLoadTexForEachMode((AdvaModeEnum)5);
-	DAT_05ab39ac->FUN_00419d00(6);
-	if (!DAT_05b3ebbc)
+	g_pSOCRender->SetDrawLoadingCount(6);
+	if (!Language)
 		texLoadTexturePvmFile("ava_gtitle0", &texlist_ava_title_sub);
 	if (DAT_05cd14ec || DAT_05cd14e3 == 1)
 	{
@@ -82,7 +82,7 @@ void TitleNewWakeProcedure(struct TitleNewWk *wkp)
 	else
 		wkp->SubMode = (TitleNewSbMdEnum)0;
 	wkp->bBgmEnabled = 0;
-	DAT_05ad95e1 = local_5;
+	gbLoadTexByThread = local_5;
 }
 
 // FUNCTION: SADX 0x0059fd80
@@ -96,45 +96,45 @@ void FUN_0059fd80(struct task *param_1)
 }
 
 // FUNCTION: SADX 0x0059fdb0
-void FUN_0059fdb0(struct TitleNewWk *param_1)
+void title_new_sub_exec(struct TitleNewWk *wkp)
 {
 	int local_8;
-	switch (param_1->SubMode)
+	switch (wkp->SubMode)
 	{
 	case 0:
-		param_1->SubMode = (TitleNewSbMdEnum)2;
+		wkp->SubMode = (TitleNewSbMdEnum)2;
 		calcvsyncsyoriochi();
-		DAT_05b9d838 = 0;
-		DAT_05b9d840 = DAT_05b9d848;
-		param_1->titletimer = 0;
-		param_1->titleblinktimer = 0;
+		loop_count = 0;
+		adva_loop_count = gu32loop_count;
+		wkp->titletimer = 0;
+		wkp->titleblinktimer = 0;
 		DAT_05cd14e3 = 0;
-		DAT_05cc3574 = 1;
-		DAT_05cc3624 = 0;
-		DAT_05cc3620 = 0;
+		GB_vmsdisable = 1;
+		GB_activeport = 0;
+		GB_playnum = 0;
 		break;
 	case 2:
-		DAT_05b9d848 = DAT_05b9d840;
-		if (!param_1->bBgmEnabled)
+		gu32loop_count = adva_loop_count;
+		if (!wkp->bBgmEnabled)
 		{
-			param_1->bBgmEnabled = 1;
+			wkp->bBgmEnabled = 1;
 			SetAdvaModeBGM((AvaBgmEnum)0);
 		}
-		if (param_1->titletimer < 0)
+		if (wkp->titletimer < 0)
 		{
-			param_1->titletimer = DAT_05b9d848 + param_1->titletimer;
-			param_1->titleblinktimer = 0;
+			wkp->titletimer = gu32loop_count + wkp->titletimer;
+			wkp->titleblinktimer = 0;
 			break;
 		}
 		KeyGetPress(0x29);
 		local_8 = -1;
-		FUN_00405f00()->FUN_00424950(-1);
-		if (DAT_05b3e359 || ((local_8 = FUN_00405f00()->FUN_00424910(0)) != -1 && DAT_05b40a48 == 1))
+		FUN_00405f00()->SetActiveIndex(-1);
+		if (g_bGoToMenu || ((local_8 = FUN_00405f00()->WhoPress(SOCController::BTN_START)) != -1 && TldFlg == 1))
 		{
-			if (DAT_05b3e359)
-				local_8 = DAT_05b3e35c;
-			FUN_00405f00()->FUN_00424950(local_8);
-			DAT_05b3e359 = 0;
+			if (g_bGoToMenu)
+				local_8 = activeIndex_Pre;
+			FUN_00405f00()->SetActiveIndex(local_8);
+			g_bGoToMenu = 0;
 			if (!FUN_0040ae00())
 			{
 				if (DAT_026313a8)
@@ -144,33 +144,33 @@ void FUN_0059fdb0(struct TitleNewWk *param_1)
 				}
 				else
 				{
-					char local_9g = DAT_05ccca18.option;
-					char local_ag = DAT_05ccca18.vibration;
+					char local_9g = SaveData[0].option;
+					char local_ag = SaveData[0].vibration;
 					CreateInitData();
-					DAT_05ccca18.vibration = local_ag;
-					DAT_05ccca18.option = local_9g;
+					SaveData[0].vibration = local_ag;
+					SaveData[0].option = local_9g;
 				}
 				ExtractLoadData();
 				CmnAdvaModeProcedure((AdvaModeEnum)14);
 			}
 			else
-				CmnAdvaModeProcedure(param_1->NextMode);
+				CmnAdvaModeProcedure(wkp->NextMode);
 			AdvaSndCsrClick();
-			param_1->SubMode = (TitleNewSbMdEnum)3;
+			wkp->SubMode = (TitleNewSbMdEnum)3;
 			break;
 		}
 		{
 		int local_10 = 0;
-		if (IsSoundSystem() && DAT_05a92334)
+		if (IsSoundSystem() && Bgm_Switch)
 		{
-			if (DAT_05cda1a8)
-				DAT_026313a4 = FUN_0041a800()->FUN_004caf80();
-			else if (FUN_0041a800()->FUN_004caf80() - DAT_026313a4 > 5000 && GetStatAdvaBGM() == 5)
+			if (g_bWaitForEnterGame)
+				DAT_026313a4 = FUN_0041a800()->TimeGetTime();
+			else if (FUN_0041a800()->TimeGetTime() - DAT_026313a4 > 5000 && GetStatAdvaBGM() == 5)
 				local_10 = 1;
 		}
 		else
 		{
-			DAT_05cda1ac += DAT_05b9d848;
+			DAT_05cda1ac += gu32loop_count;
 			if (DAT_05cda1ac >= 300)
 			{
 				DAT_05cda1ac = 0;
@@ -179,9 +179,9 @@ void FUN_0059fdb0(struct TitleNewWk *param_1)
 		}
 		if (local_10)
 		{
-			*(int *)((char *)DAT_05cda18c->awp + 0x10) = 107;
+			*(int *)((char *)SeqTp->awp + 0x10) = 107;
 			CmnAdvaModeProcedure((AdvaModeEnum)0);
-			param_1->SubMode = (TitleNewSbMdEnum)3;
+			wkp->SubMode = (TitleNewSbMdEnum)3;
 		}
 		}
 		break;
@@ -189,11 +189,11 @@ void FUN_0059fdb0(struct TitleNewWk *param_1)
 }
 
 // FUNCTION: SADX 0x005a0070
-void FUN_005a0070(struct task *param_1)
+void title_new_disp(struct task *tp)
 {
 	struct anywk *local_8;
 
-	local_8 = param_1->awp;
+	local_8 = tp->awp;
 	if (*(int *)((char *)local_8 + 0x14) == 0)
 	{
 		return;
@@ -205,30 +205,30 @@ void FUN_005a0070(struct task *param_1)
 	ghDefaultBlendingMode();
 	ghSetPvrTexBaseColor(*(unsigned long *)((char *)local_8 + 0x14));
 	FUN_007d21b0((void *)3);
-	title_new_disp((struct task *)local_8);
+	FUN_005a00d0((struct task *)local_8);
 }
 
 // FUNCTION: SADX 0x005a00d0
-void title_new_disp(struct task *tp)
+void FUN_005a00d0(struct task *param_1)
 {
 	if (!FUN_0040ae00())
 	{
-		DisplayFinTitle((struct TitleNewWk *)tp, ((struct TitleNewWk *)tp)->BaseZ);
+		DisplayFinTitle((struct TitleNewWk *)param_1, ((struct TitleNewWk *)param_1)->BaseZ);
 	}
-	DrawDXTitle((struct TitleNewWk *)tp);
+	DrawDXTitle((struct TitleNewWk *)param_1);
 }
 
 // FUNCTION: SADX 0x005a06b0
 void FreeAdvaTitleNewTask()
 {
-	if (DAT_05cda19c)
+	if (TitleNewTp)
 	{
-		DestroyTask(DAT_05cda19c);
+		DestroyTask(TitleNewTp);
 	}
 }
 
 // FUNCTION: SADX 0x005a06d0
 void ChgSeqTitleNew()
 {
-	DAT_05cda19c->awp->work.ul[2] = 0xe;
+	TitleNewTp->awp->work.ul[2] = 0xe;
 }

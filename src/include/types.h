@@ -6,18 +6,27 @@
 
 struct ___stcClip;
 struct ___stcFog;
+struct ___stcFogEmu;
 struct __HPPOS;
 struct __MYMEM_DATA;
+struct _al_status;
 struct _camcontwk;
 struct _CameraSystemWork;
 struct _emtnjvwk;
 struct _eventobjwk;
 struct _GUID;
+struct _INPUT;
+struct _KIKANSLOT;
+struct _LIST_DATA;
+struct _MIZUSLOT;
 struct _OBJ_ADJUSTPARAM;
+struct _OBJ_CAMERAADJUST;
 struct _OBJ_CAMERAENTRY;
 struct _OBJ_CAMERAENTRYTABLE;
+struct _OBJ_CAMERAMODE;
 struct _OBJ_CAMERAPARAM;
 struct _OBJ_EDITENTRY;
+struct _OBJ_EDITTABLE;
 struct _OBJ_ITEMENTRY;
 struct _OBJ_ITEMTABLE;
 struct _OBJ_LANDENTRY;
@@ -40,12 +49,18 @@ struct ADV1_AL_MOTION_CTRL;
 struct ADV1_AL_PERCEPTION;
 struct ADV1_AL_SHADOW;
 struct ADV1_AL_TMP_STATUS;
+struct ADVERTISE_WORK;
+struct AI_MAGNI_WK;
+struct AI_POS;
 struct al_action_ctrl;
 struct AL_BODY_INFO;
 struct AL_BUYO_PARAM;
+struct AL_CAMERA_WORK;
 struct AL_EMOTION;
+struct AL_ENT_MENU_WORK;
 struct al_entry_work;
 struct AL_GENE;
+struct AL_HOLDING_ITEM_INFO;
 struct AL_ITEM_INFO;
 struct AL_KARATE_PERSONAL_INFO;
 struct AL_KNOWLEDGE_BTL;
@@ -60,6 +75,8 @@ struct AL_PARTS;
 struct AL_RACE_INFO;
 struct AL_RACE_PERSONAL_INFO;
 struct AL_RACE_PERSONAL_INFO_DX;
+struct AL_RECORD;
+struct AL_SHAPE_ELEMENT;
 struct AL_ST_POS;
 struct al_status;
 struct AL_TIME;
@@ -70,6 +87,8 @@ struct alifewk;
 struct ALK_BWINDOW_TABLE;
 struct ALK_SWINDOW_TABLE;
 struct ALK_WINDOW_TABLE;
+struct ALMC_INFO;
+struct ALMC_SLOT_INFO;
 struct Alr;
 struct AlrCam;
 struct AlrCamAround;
@@ -97,16 +116,21 @@ struct AlrVmsTime;
 struct AlrZoneUnit;
 struct amyhndlstr;
 struct Angle3;
+struct ANIMDATA;
 struct anywk;
+struct AvaCmnPrmT;
 struct AvaStgActPrmT;
 struct AvaStgActT;
 struct bankdata;
 struct bankdatalist;
+struct bbl_small_taskwk;
 struct BEST3_CART;
 struct BEST3_SCORE;
 struct BEST3_TIME;
 struct BEST3_WEIGHT;
 struct BgTask;
+struct Big_ydata;
+struct Big_ypos;
 struct BIGGEST_WEIGHT;
 struct BOSSPLAYER_CREATE_PARAM;
 struct bosswk;
@@ -118,15 +142,23 @@ struct BUBBLE_TABLE;
 struct ButtonInfo;
 struct C7ACAM_PARAM;
 struct c_colli_hit_info;
+struct CAM_ANYPARAM;
+struct camtaskwk;
 struct CART_PLAYER_PARAMETER;
 struct CCL_INFO;
+struct CCL_SEARCH;
 struct chao_colliwk;
 struct CHAO_GARDEN_INFO;
 struct CHAO_GLOBAL;
 struct CHAO_ID;
+struct CHAO_INFO;
+struct chao_list;
+struct CHAO_MENU_MANAGER_WORK;
+struct CHAO_MENU_TEX_INFO;
 struct CHAO_PARAM_GC;
 struct chao_save_info;
 struct CHAOS_OBJPVTBL;
+struct CHAOS_PARAM;
 struct chaoswk;
 struct CharMdlWk;
 struct CharSelWk;
@@ -138,8 +170,10 @@ struct cloud_scroll;
 struct cloudtbl;
 struct CMoviePolyData;
 struct CMoviePolyTag;
+struct CMoviePolyWork;
 struct CNK_VN_VERTEX;
 struct cnkobj;
+struct colaround;
 struct colliwk;
 struct cpathtag;
 struct cpathtbl;
@@ -148,44 +182,57 @@ struct CRUSHLIGHT_DATA;
 struct CRUSHLIGHT_WK;
 struct csts;
 struct CUSTOM_OBJ;
+struct CUSTUM_PRINT_NUMBER;
 struct DAT_0044e380_0;
-struct DAT_05b35c40;
-struct DAT_05b3730c_0;
 struct DDlgType;
 struct DEMOPICTUREINFO;
 struct DialogPrmType;
 struct DialogWk;
 struct DlgSndPrmType;
 struct dummy_crushwk;
+struct E101R_WK;
+struct E102WK;
 struct EFFENEMYBOMBINFO;
 struct EFFENEMYBOMBPARAM;
 struct eggmoble_effect;
 struct Egm1SmokeManWk;
 struct Egm2CarData;
 struct EmblemViewWk;
+struct ENEMY_CART_DATA;
+struct ENEMY_MOGURA_DATA;
 struct enemywk;
 struct EPATHTAG;
 struct epathtbl;
 struct erctrlstr;
+struct erinflstr;
+struct EV_CAMERA_W;
+struct EVAL_TABLE;
 struct EVENT_ACTION_LIST;
 struct EVENT_PATH_LIST;
 struct eventwk;
+struct EVINFO2;
 struct EVTABLE2;
+struct EXTRA;
 struct FACETBL;
 struct facewk;
+struct FCWRK;
 struct fe_dynamicswk;
 struct FileSelWk;
 struct Flicky;
 struct FlickyData;
 struct forcewk;
+struct FUN_0040edc0_2;
 struct FUN_00420960_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;
-struct FUN_0059db20_0;
 struct FUN_005a45d0_0;
 struct FUN_005a5490_0;
-struct FUN_00618530_0;
+struct FUN_0091e260_0;
 struct FUN_00924ae0_0;
+struct GameGear;
+struct GARDEN_ID;
+struct GBA_MANAGER_WORK;
+struct GBA_PORT_INFO;
 struct GH_FONT_INFO;
 struct GHPARTICLE;
 struct GHPARTICLE_INFO;
@@ -196,33 +243,62 @@ struct GHSPRITE_ANIM_TABLE;
 struct GHSPRITE_INIT_INFO;
 struct GM_EVENT_TABLE;
 struct GM_START_POSANG;
+struct hint_subwork;
+struct hint_taskwk;
 struct HintMessageMemory;
 struct HintMessageString;
 struct HintMessageTable;
+struct HOLE_DATA;
+struct hook_list;
+struct htsystemstr;
+struct htunitstr;
 struct InetDemoWk;
 struct ITEM_INFOMATION;
+struct ITEM_MANAGER;
+struct ITEM_MANAGER_DATA;
 struct ITEM_SAVE_INFO;
+struct KARATE_SAVE_INFO;
+struct KINDER_SAVE_INFO;
+struct LAND_ATTR_INDEX;
 struct LATE_FAR_Z_T;
 struct LATE_LNK;
 struct LATE_MDL_RQ;
+struct LATE_RQ;
+struct LBOnTexture;
+struct LBTexture;
 struct LE_LIGHT_ENV;
 struct LE_PALIGHT_ENV;
 struct LegModel;
+struct LEV_TIKAL;
+struct LEV_TUBU;
 struct LightInfo;
+struct LOADED_TEX_INFO;
+struct Magic_Base_SystemTime_t;
 struct MDHANDLE;
+struct MDHEADER;
+struct MENU_CURSOR;
+struct MENU_PORT;
+struct MENU_SLOT;
+struct mhead;
 struct MID_EXPLOSION_INFO;
 struct MiniGameSelWk;
+struct MirrorInfo;
 struct MirrorPlane;
+struct MISSILE_WK;
 struct MIZUIKIINFO;
 struct MJOIN_VERTEX;
 struct MLT_DATA;
 struct MLT_SE;
 struct ModeSelPrmType;
+struct MOGURA_SCORE;
+struct monitor_taskwk;
 struct MORPHWK;
 struct MOTION_CTRL;
 struct MOTION_TABLE;
+struct MOTIONDATA_INFO;
 struct motionwk;
 struct motionwk2;
+struct MOUSEMOVEDATA;
 struct MSGC;
 struct mtnjvwk;
 struct neon_info;
@@ -235,6 +311,9 @@ struct NJS_CACTION;
 struct NJS_CAMERA;
 struct NJS_CNK_MODEL;
 union NJS_COLOR;
+struct NJS_LIGHT;
+struct NJS_LIGHT_ATTR;
+struct NJS_LIGHT_CAL;
 struct NJS_MATERIAL;
 struct NJS_MESHSET;
 struct NJS_MKEY_A;
@@ -249,10 +328,10 @@ struct NJS_POINT2COL;
 struct NJS_POINT3;
 struct NJS_POINT3COL;
 struct NJS_RGB;
+struct NJS_SCREEN;
 struct NJS_SPRITE;
 struct NJS_TEX;
 struct NJS_TEXANIM;
-struct NJS_TEXINFO;
 struct NJS_TEXLIST;
 struct NJS_TEXMEMLIST;
 struct NJS_TEXNAME;
@@ -263,8 +342,14 @@ struct obj;
 struct OBJ_CONDITION;
 struct OBJ_UNIT;
 struct ObjCmnInfo;
+struct OBJECT_ITEMBOX_AIR_DATA;
+struct OBJECT_LEVELUPITEM_DATA;
+struct OBJECT_SAVEPOINT_DATA;
 struct OCMDATA;
+struct ODE_MENU_MASTER_WORK;
 struct OptCsrPrmT;
+struct PADREC_DATA;
+struct PADREC_DATA_TAG;
 struct PanelPrmType;
 struct particle_entry;
 struct particle_info;
@@ -273,6 +358,8 @@ struct PATHCAMERA1WORK;
 struct pathinfo;
 struct pathtag;
 struct pathtbl;
+struct PDS_KEYBOARD;
+struct PDS_KEYBOARDINFO;
 struct PDS_PERIPHERAL;
 struct PDS_PERIPHERALINFO;
 struct PDS_VIBPARAM;
@@ -283,13 +370,27 @@ struct PL_JOIN_VERTEX;
 struct PL_LANDPOSI;
 struct player_parameter;
 struct playerwk;
+struct POS_XZ;
+struct race_save_info;
 struct RAINEFF;
+struct ripple_source;
 struct SAlEntAnimArray;
 struct SAlgKinderOrthoQuad;
+struct SAlItem;
+struct SAlItemInfo;
+struct SAlJoyInputData;
+struct SAlMsgFontChar;
 struct SAlMsgFontStr;
 struct SAlMsgTelop;
 struct SAlMsgWin;
+struct SAlMsgWinComm;
+struct SAlMsgWinLine;
 struct SAVE_DATA;
+struct SAVE_DATA_CRC;
+struct SC_BOSS_TRIAL;
+struct SCache;
+struct sDemoChk;
+struct sDemoData;
 struct SEQ_CLEAR_EQUIV;
 struct SEQ_DATA;
 struct SEQ_SECTION;
@@ -299,6 +400,7 @@ struct SEQUENCE;
 struct shadowwk;
 struct sMobleCtrl;
 struct sMRacePath;
+struct SNAKE_PARTS;
 struct SNAPSHOT_DATA;
 struct SndTestWk;
 struct sp_info;
@@ -306,10 +408,17 @@ struct sp_link;
 struct sp_task;
 struct sParabola;
 struct sSonicCtrl;
+struct sStageFuncTbl;
 struct STAFF_DATA;
 struct STAFFROLL_DATA;
+struct stCAMERABACKUPMI;
+struct stcMiMessage;
+struct stcMissionControl;
+struct stcMissionNumDisplay;
+struct stcWaterSurface;
 struct strCamCartData;
 struct SuimenTask;
+struct SWork;
 struct task;
 struct TaskCommunication;
 struct TaskInfo;
@@ -321,12 +430,18 @@ struct TEX_PVMTABLE;
 struct TEXANIMINFO;
 struct TEXUVINFO;
 struct TEXUVINFO2;
+struct TGameGearPauseTask;
+struct TGameGearTask;
+struct TGT_WK;
 struct THahenInfo;
 struct thread;
 struct TitleMenuWk;
 struct TitleNewWk;
+struct TModeCtrl;
+struct TMRHandyKeyInfo;
 struct TREE_SAVE_INFO;
 struct TrialActSelWk;
+struct TURARAINFO;
 struct TvSettingWk;
 struct u4s;
 struct uv_info;
@@ -335,6 +450,8 @@ struct WIDELINE_TEXDATA;
 struct WIREMODEL;
 struct xssunit;
 struct xyyzzxsdwstr;
+union Z80_pair;
+struct Z80_Reg;
 struct zxsdwstr;
 
 enum AdvDlgSelEnum : int {
@@ -1546,7 +1663,7 @@ static_assert(offsetof(AlrCam, camera) == 0x40, "AlrCam::camera");
 
 struct AlrData {
     int cup_num;
-    const struct NJS_POINT3 (*startpos)[];
+    const struct NJS_POINT3 (*startpos)[8];
     const float *endpathpos;
     const struct AlrCamData *alrcamdata;
     const struct NJS_POINT3 *fixedposition;
@@ -1915,6 +2032,28 @@ static_assert(offsetof(BUBBLE_DATA, spline_num) == 0x1, "BUBBLE_DATA::spline_num
 static_assert(offsetof(BUBBLE_DATA, list) == 0x4, "BUBBLE_DATA::list");
 static_assert(offsetof(BUBBLE_DATA, tbl) == 0x8, "BUBBLE_DATA::tbl");
 static_assert(offsetof(BUBBLE_DATA, scl) == 0xc, "BUBBLE_DATA::scl");
+
+struct Big_ydata {
+    long attr;
+    long angx;
+    long angz;
+    float ypos;
+};
+static_assert(sizeof(Big_ydata) == 0x10, "sizeof Big_ydata");
+static_assert(offsetof(Big_ydata, attr) == 0x0, "Big_ydata::attr");
+static_assert(offsetof(Big_ydata, angx) == 0x4, "Big_ydata::angx");
+static_assert(offsetof(Big_ydata, angz) == 0x8, "Big_ydata::angz");
+static_assert(offsetof(Big_ydata, ypos) == 0xc, "Big_ydata::ypos");
+
+struct Big_ypos {
+    struct Big_ydata top;
+    struct Big_ydata bottom;
+    struct Big_ydata water;
+};
+static_assert(sizeof(Big_ypos) == 0x30, "sizeof Big_ypos");
+static_assert(offsetof(Big_ypos, top) == 0x0, "Big_ypos::top");
+static_assert(offsetof(Big_ypos, bottom) == 0x10, "Big_ypos::bottom");
+static_assert(offsetof(Big_ypos, water) == 0x20, "Big_ypos::water");
 
 struct ButtonInfo {
     float PosX;
@@ -2582,6 +2721,22 @@ static_assert(sizeof(CUSTOM_OBJ) == 0x8, "sizeof CUSTOM_OBJ");
 static_assert(offsetof(CUSTOM_OBJ, obj) == 0x0, "CUSTOM_OBJ::obj");
 static_assert(offsetof(CUSTOM_OBJ, exad) == 0x4, "CUSTOM_OBJ::exad");
 
+struct CUSTUM_PRINT_NUMBER {
+    float loc_x;
+    float loc_y;
+    float scale_x;
+    float scale_y;
+    float add_x;
+    float add_y;
+};
+static_assert(sizeof(CUSTUM_PRINT_NUMBER) == 0x18, "sizeof CUSTUM_PRINT_NUMBER");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, loc_x) == 0x0, "CUSTUM_PRINT_NUMBER::loc_x");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, loc_y) == 0x4, "CUSTUM_PRINT_NUMBER::loc_y");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, scale_x) == 0x8, "CUSTUM_PRINT_NUMBER::scale_x");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, scale_y) == 0xc, "CUSTUM_PRINT_NUMBER::scale_y");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, add_x) == 0x10, "CUSTUM_PRINT_NUMBER::add_x");
+static_assert(offsetof(CUSTUM_PRINT_NUMBER, add_y) == 0x14, "CUSTUM_PRINT_NUMBER::add_y");
+
 struct CharSelWk {
     enum AdvaStatEnum Stat;
     enum AdvaModeEnum PrevMode;
@@ -2807,6 +2962,18 @@ struct EPATHTAG {
 static_assert(sizeof(EPATHTAG) == 0x8, "sizeof EPATHTAG");
 static_assert(offsetof(EPATHTAG, points) == 0x0, "EPATHTAG::points");
 static_assert(offsetof(EPATHTAG, tblhead) == 0x4, "EPATHTAG::tblhead");
+
+struct EVAL_TABLE {
+    int kind;
+    struct NJS_POINT3 *pos;
+    int *start;
+    int *end;
+};
+static_assert(sizeof(EVAL_TABLE) == 0x10, "sizeof EVAL_TABLE");
+static_assert(offsetof(EVAL_TABLE, kind) == 0x0, "EVAL_TABLE::kind");
+static_assert(offsetof(EVAL_TABLE, pos) == 0x4, "EVAL_TABLE::pos");
+static_assert(offsetof(EVAL_TABLE, start) == 0x8, "EVAL_TABLE::start");
+static_assert(offsetof(EVAL_TABLE, end) == 0xc, "EVAL_TABLE::end");
 
 struct NJS_ACTION {
     struct obj *object;
@@ -3135,6 +3302,56 @@ static_assert(sizeof(LATE_FAR_Z_T) == 0xc, "sizeof LATE_FAR_Z_T");
 static_assert(offsetof(LATE_FAR_Z_T, nor) == 0x0, "LATE_FAR_Z_T::nor");
 static_assert(offsetof(LATE_FAR_Z_T, ex) == 0x4, "LATE_FAR_Z_T::ex");
 static_assert(offsetof(LATE_FAR_Z_T, mesh) == 0x8, "LATE_FAR_Z_T::mesh");
+
+struct LATE_RQ {
+    struct LATE_RQ *lnk;
+    float zkey;
+    unsigned char typ;
+    unsigned char alpMd;
+    unsigned short no;
+    struct NJS_TEXLIST *texLst;
+    struct NJS_ARGB argb;
+    unsigned long ctrl3dFlg;
+    unsigned long atrAnd;
+    unsigned long atrOr;
+    unsigned long etc;
+};
+static_assert(sizeof(LATE_RQ) == 0x30, "sizeof LATE_RQ");
+static_assert(offsetof(LATE_RQ, lnk) == 0x0, "LATE_RQ::lnk");
+static_assert(offsetof(LATE_RQ, zkey) == 0x4, "LATE_RQ::zkey");
+static_assert(offsetof(LATE_RQ, typ) == 0x8, "LATE_RQ::typ");
+static_assert(offsetof(LATE_RQ, alpMd) == 0x9, "LATE_RQ::alpMd");
+static_assert(offsetof(LATE_RQ, no) == 0xa, "LATE_RQ::no");
+static_assert(offsetof(LATE_RQ, texLst) == 0xc, "LATE_RQ::texLst");
+static_assert(offsetof(LATE_RQ, argb) == 0x10, "LATE_RQ::argb");
+static_assert(offsetof(LATE_RQ, ctrl3dFlg) == 0x20, "LATE_RQ::ctrl3dFlg");
+static_assert(offsetof(LATE_RQ, atrAnd) == 0x24, "LATE_RQ::atrAnd");
+static_assert(offsetof(LATE_RQ, atrOr) == 0x28, "LATE_RQ::atrOr");
+static_assert(offsetof(LATE_RQ, etc) == 0x2c, "LATE_RQ::etc");
+
+struct LBOnTexture {
+    float PosX;
+    float PosY;
+    float Windth;
+    float Height;
+};
+static_assert(sizeof(LBOnTexture) == 0x10, "sizeof LBOnTexture");
+static_assert(offsetof(LBOnTexture, PosX) == 0x0, "LBOnTexture::PosX");
+static_assert(offsetof(LBOnTexture, PosY) == 0x4, "LBOnTexture::PosY");
+static_assert(offsetof(LBOnTexture, Windth) == 0x8, "LBOnTexture::Windth");
+static_assert(offsetof(LBOnTexture, Height) == 0xc, "LBOnTexture::Height");
+
+struct LBTexture {
+    float PosX;
+    float PosY;
+    float Windth;
+    float Height;
+};
+static_assert(sizeof(LBTexture) == 0x10, "sizeof LBTexture");
+static_assert(offsetof(LBTexture, PosX) == 0x0, "LBTexture::PosX");
+static_assert(offsetof(LBTexture, PosY) == 0x4, "LBTexture::PosY");
+static_assert(offsetof(LBTexture, Windth) == 0x8, "LBTexture::Windth");
+static_assert(offsetof(LBTexture, Height) == 0xc, "LBTexture::Height");
 
 struct LE_LIGHT_ENV {
     unsigned char stgNo;
@@ -3722,6 +3939,38 @@ static_assert(offsetof(OBJ_CONDITION, pTask) == 0x4, "OBJ_CONDITION::pTask");
 static_assert(offsetof(OBJ_CONDITION, pObjEditEntry) == 0x8, "OBJ_CONDITION::pObjEditEntry");
 static_assert(offsetof(OBJ_CONDITION, unionStatus) == 0xc, "OBJ_CONDITION::unionStatus");
 
+struct ODE_MENU_MASTER_WORK {
+    long PreStage;
+    long CurrStage;
+    long NextStage;
+    long mode;
+    long timer;
+    long subtimer;
+    long counter;
+    enum OdeMenuState state;
+    long EndFlag;
+    long cursorX;
+    long cursorY;
+    struct task *tp;
+    void *mpStageWork;
+    void (*mfStageExit)(struct ODE_MENU_MASTER_WORK *);
+};
+static_assert(sizeof(ODE_MENU_MASTER_WORK) == 0x38, "sizeof ODE_MENU_MASTER_WORK");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, PreStage) == 0x0, "ODE_MENU_MASTER_WORK::PreStage");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, CurrStage) == 0x4, "ODE_MENU_MASTER_WORK::CurrStage");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, NextStage) == 0x8, "ODE_MENU_MASTER_WORK::NextStage");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, mode) == 0xc, "ODE_MENU_MASTER_WORK::mode");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, timer) == 0x10, "ODE_MENU_MASTER_WORK::timer");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, subtimer) == 0x14, "ODE_MENU_MASTER_WORK::subtimer");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, counter) == 0x18, "ODE_MENU_MASTER_WORK::counter");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, state) == 0x1c, "ODE_MENU_MASTER_WORK::state");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, EndFlag) == 0x20, "ODE_MENU_MASTER_WORK::EndFlag");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, cursorX) == 0x24, "ODE_MENU_MASTER_WORK::cursorX");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, cursorY) == 0x28, "ODE_MENU_MASTER_WORK::cursorY");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, tp) == 0x2c, "ODE_MENU_MASTER_WORK::tp");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, mpStageWork) == 0x30, "ODE_MENU_MASTER_WORK::mpStageWork");
+static_assert(offsetof(ODE_MENU_MASTER_WORK, mfStageExit) == 0x34, "ODE_MENU_MASTER_WORK::mfStageExit");
+
 struct ObjCmnInfo {
     unsigned char id;
     unsigned char copy;
@@ -3729,6 +3978,52 @@ struct ObjCmnInfo {
 static_assert(sizeof(ObjCmnInfo) == 0x2, "sizeof ObjCmnInfo");
 static_assert(offsetof(ObjCmnInfo, id) == 0x0, "ObjCmnInfo::id");
 static_assert(offsetof(ObjCmnInfo, copy) == 0x1, "ObjCmnInfo::copy");
+
+struct OptCsrPrmT {
+    float IconX;
+    float IconY;
+    float InfBoxX;
+    float InfBoxY;
+    float InfBoxSclX;
+    float InfBoxSclY;
+    unsigned char InfBoxPvrTex;
+    void (*DrawIconFnc)(struct _OptionSelWk *);
+    enum OptionSelEnum ToUp;
+    enum OptionSelEnum ToDw;
+    enum OptionSelEnum ToLf;
+    enum OptionSelEnum ToRt;
+};
+static_assert(sizeof(OptCsrPrmT) == 0x30, "sizeof OptCsrPrmT");
+static_assert(offsetof(OptCsrPrmT, IconX) == 0x0, "OptCsrPrmT::IconX");
+static_assert(offsetof(OptCsrPrmT, IconY) == 0x4, "OptCsrPrmT::IconY");
+static_assert(offsetof(OptCsrPrmT, InfBoxX) == 0x8, "OptCsrPrmT::InfBoxX");
+static_assert(offsetof(OptCsrPrmT, InfBoxY) == 0xc, "OptCsrPrmT::InfBoxY");
+static_assert(offsetof(OptCsrPrmT, InfBoxSclX) == 0x10, "OptCsrPrmT::InfBoxSclX");
+static_assert(offsetof(OptCsrPrmT, InfBoxSclY) == 0x14, "OptCsrPrmT::InfBoxSclY");
+static_assert(offsetof(OptCsrPrmT, InfBoxPvrTex) == 0x18, "OptCsrPrmT::InfBoxPvrTex");
+static_assert(offsetof(OptCsrPrmT, DrawIconFnc) == 0x1c, "OptCsrPrmT::DrawIconFnc");
+static_assert(offsetof(OptCsrPrmT, ToUp) == 0x20, "OptCsrPrmT::ToUp");
+static_assert(offsetof(OptCsrPrmT, ToDw) == 0x24, "OptCsrPrmT::ToDw");
+static_assert(offsetof(OptCsrPrmT, ToLf) == 0x28, "OptCsrPrmT::ToLf");
+static_assert(offsetof(OptCsrPrmT, ToRt) == 0x2c, "OptCsrPrmT::ToRt");
+
+struct PADREC_DATA {
+    unsigned char on;
+    unsigned char angle;
+    unsigned char stroke;
+};
+static_assert(sizeof(PADREC_DATA) == 0x3, "sizeof PADREC_DATA");
+static_assert(offsetof(PADREC_DATA, on) == 0x0, "PADREC_DATA::on");
+static_assert(offsetof(PADREC_DATA, angle) == 0x1, "PADREC_DATA::angle");
+static_assert(offsetof(PADREC_DATA, stroke) == 0x2, "PADREC_DATA::stroke");
+
+struct PADREC_DATA_TAG {
+    const struct PADREC_DATA *data;
+    int size;
+};
+static_assert(sizeof(PADREC_DATA_TAG) == 0x8, "sizeof PADREC_DATA_TAG");
+static_assert(offsetof(PADREC_DATA_TAG, data) == 0x0, "PADREC_DATA_TAG::data");
+static_assert(offsetof(PADREC_DATA_TAG, size) == 0x4, "PADREC_DATA_TAG::size");
 
 struct PATHCAMERA1WORK {
     int modeflag;
@@ -3842,6 +4137,20 @@ static_assert(sizeof(SAlEntAnimArray) == 0x8, "sizeof SAlEntAnimArray");
 static_assert(offsetof(SAlEntAnimArray, mpAnim) == 0x0, "SAlEntAnimArray::mpAnim");
 static_assert(offsetof(SAlEntAnimArray, mLen) == 0x4, "SAlEntAnimArray::mLen");
 
+struct SAlItemInfo {
+    long mPriceBuy;
+    long mPriceSell;
+    short mEmblem;
+    short mName;
+    short mExpl;
+};
+static_assert(sizeof(SAlItemInfo) == 0x10, "sizeof SAlItemInfo");
+static_assert(offsetof(SAlItemInfo, mPriceBuy) == 0x0, "SAlItemInfo::mPriceBuy");
+static_assert(offsetof(SAlItemInfo, mPriceSell) == 0x4, "SAlItemInfo::mPriceSell");
+static_assert(offsetof(SAlItemInfo, mEmblem) == 0x8, "SAlItemInfo::mEmblem");
+static_assert(offsetof(SAlItemInfo, mName) == 0xa, "SAlItemInfo::mName");
+static_assert(offsetof(SAlItemInfo, mExpl) == 0xc, "SAlItemInfo::mExpl");
+
 struct SAlgKinderOrthoQuad {
     short x0;
     short x1;
@@ -3870,6 +4179,14 @@ static_assert(sizeof(SEQ_CLEAR_EQUIV) == 0x4, "sizeof SEQ_CLEAR_EQUIV");
 static_assert(offsetof(SEQ_CLEAR_EQUIV, stageno) == 0x0, "SEQ_CLEAR_EQUIV::stageno");
 static_assert(offsetof(SEQ_CLEAR_EQUIV, flagno) == 0x2, "SEQ_CLEAR_EQUIV::flagno");
 
+struct SEQ_SECTION {
+    void (*init)();
+    void (*main)(int);
+};
+static_assert(sizeof(SEQ_SECTION) == 0x8, "sizeof SEQ_SECTION");
+static_assert(offsetof(SEQ_SECTION, init) == 0x0, "SEQ_SECTION::init");
+static_assert(offsetof(SEQ_SECTION, main) == 0x4, "SEQ_SECTION::main");
+
 struct SEQ_SECTIONTBL {
     struct SEQ_SECTION *psec;
     unsigned char stg;
@@ -3883,6 +4200,16 @@ static_assert(offsetof(SEQ_SECTIONTBL, stg) == 0x4, "SEQ_SECTIONTBL::stg");
 static_assert(offsetof(SEQ_SECTIONTBL, act) == 0x5, "SEQ_SECTIONTBL::act");
 static_assert(offsetof(SEQ_SECTIONTBL, entrance) == 0x6, "SEQ_SECTIONTBL::entrance");
 static_assert(offsetof(SEQ_SECTIONTBL, name) == 0x8, "SEQ_SECTIONTBL::name");
+
+struct SNAKE_PARTS {
+    struct obj *object;
+    struct NJS_TEXLIST *tex;
+    float pos;
+};
+static_assert(sizeof(SNAKE_PARTS) == 0xc, "sizeof SNAKE_PARTS");
+static_assert(offsetof(SNAKE_PARTS, object) == 0x0, "SNAKE_PARTS::object");
+static_assert(offsetof(SNAKE_PARTS, tex) == 0x4, "SNAKE_PARTS::tex");
+static_assert(offsetof(SNAKE_PARTS, pos) == 0x8, "SNAKE_PARTS::pos");
 
 struct SNAPSHOT_DATA {
     char **pvmfile;
@@ -5784,6 +6111,14 @@ static_assert(offsetof(sSonicCtrl, last_ang) == 0x30, "sSonicCtrl::last_ang");
 static_assert(offsetof(sSonicCtrl, pl_last_spd) == 0x34, "sSonicCtrl::pl_last_spd");
 static_assert(offsetof(sSonicCtrl, jump_cnt) == 0x38, "sSonicCtrl::jump_cnt");
 
+struct sStageFuncTbl {
+    void (*init)();
+    void (*finish)();
+};
+static_assert(sizeof(sStageFuncTbl) == 0x8, "sizeof sStageFuncTbl");
+static_assert(offsetof(sStageFuncTbl, init) == 0x0, "sStageFuncTbl::init");
+static_assert(offsetof(sStageFuncTbl, finish) == 0x4, "sStageFuncTbl::finish");
+
 struct sp_info {
     struct NJS_TEXLIST *texlist;
     struct NJS_TEXANIM *texanim;
@@ -6202,3 +6537,1705 @@ static_assert(offsetof(SAVE_DATA, M_miniCart) == 0x554, "SAVE_DATA::M_miniCart")
 static_assert(offsetof(SAVE_DATA, M_bossGame) == 0x563, "SAVE_DATA::M_bossGame");
 static_assert(offsetof(SAVE_DATA, M_emblem) == 0x56c, "SAVE_DATA::M_emblem");
 static_assert(offsetof(SAVE_DATA, m_LastWritenTime) == 0x570, "SAVE_DATA::m_LastWritenTime");
+
+struct AL_SHAPE_ELEMENT {
+    unsigned char type;
+    unsigned char DefaultEyeNum;
+    unsigned char DefaultMouthNum;
+    unsigned char HonbuNum;
+    unsigned char ObakeHead;
+    unsigned char ObakeBody;
+    unsigned char MedalNum;
+    unsigned char ColorNum;
+    unsigned char NonTex;
+    unsigned char JewelNum;
+    unsigned char MultiNum;
+    signed char MinimalParts[8];
+    short HPos;
+    short VPos;
+    short APos;
+    short Growth;
+    unsigned char name[8];
+    unsigned short Skill[8];
+};
+static_assert(sizeof(AL_SHAPE_ELEMENT) == 0x34, "sizeof AL_SHAPE_ELEMENT");
+static_assert(offsetof(AL_SHAPE_ELEMENT, HPos) == 0x14, "AL_SHAPE_ELEMENT::HPos");
+static_assert(offsetof(AL_SHAPE_ELEMENT, Skill) == 0x24, "AL_SHAPE_ELEMENT::Skill");
+
+struct AL_RECORD {
+    signed char RecordFlag;
+    struct AL_TIME time;
+    struct AL_SHAPE_ELEMENT ShapeElement;
+};
+static_assert(sizeof(AL_RECORD) == 0x38, "sizeof AL_RECORD");
+static_assert(offsetof(AL_RECORD, time) == 0x1, "AL_RECORD::time");
+static_assert(offsetof(AL_RECORD, ShapeElement) == 0x4, "AL_RECORD::ShapeElement");
+
+struct AlrMemory {
+    unsigned char HEADER[8];
+    unsigned long flag;
+    unsigned char name[5][3][8];
+    struct AlrTimerUnit score[5][3];
+};
+static_assert(sizeof(AlrMemory) == 0xb4, "sizeof AlrMemory");
+static_assert(offsetof(AlrMemory, flag) == 0x8, "AlrMemory::flag");
+static_assert(offsetof(AlrMemory, name) == 0xc, "AlrMemory::name");
+static_assert(offsetof(AlrMemory, score) == 0x84, "AlrMemory::score");
+
+struct EVINFO2 {
+    void (*func)(int);
+    struct thread *tp;
+    long no;
+};
+static_assert(sizeof(EVINFO2) == 0xc, "sizeof EVINFO2");
+static_assert(offsetof(EVINFO2, tp) == 0x4, "EVINFO2::tp");
+static_assert(offsetof(EVINFO2, no) == 0x8, "EVINFO2::no");
+
+struct SAlMsgWin {
+    struct SAlMsgWinLine *mLine;
+    struct SAlMsgWinComm *mComm;
+    short mNLine;
+    short mNComm;
+    float mPosZ;
+    float mPosX;
+    float mPosY;
+    float mSizeX;
+    float mSizeY;
+    float mScrY;
+    float mCurrY;
+    short mCount;
+    signed char mOpen;
+    unsigned long mMarkColor;
+};
+static_assert(sizeof(SAlMsgWin) == 0x30, "sizeof SAlMsgWin");
+static_assert(offsetof(SAlMsgWin, mPosZ) == 0xc, "SAlMsgWin::mPosZ");
+static_assert(offsetof(SAlMsgWin, mOpen) == 0x2a, "SAlMsgWin::mOpen");
+static_assert(offsetof(SAlMsgWin, mMarkColor) == 0x2c, "SAlMsgWin::mMarkColor");
+
+struct SAlItem {
+    signed char mCategory;
+    signed char mId;
+};
+static_assert(sizeof(SAlItem) == 0x2, "sizeof SAlItem");
+
+struct MISSILE_WK {
+    struct NJS_POINT3 spd;
+    int nLifeTime;
+    int type;
+    int flag;
+    int flagBrink;
+    float fShadowY;
+    struct colliwk *pIgnoreColliWk;
+};
+static_assert(sizeof(MISSILE_WK) == 0x24, "sizeof MISSILE_WK");
+
+enum monitor_mode : int {
+    ENUM_MONITOR_MODE_OFF = 0,
+    ENUM_MONITOR_MODE_ON = 1,
+    ENUM_MONITOR_MODE_MAX = 2,
+};
+
+struct monitor_taskwk {
+    struct NJS_MODEL **model_pp;
+    float color;
+    long frame;
+    struct task *par_task_p;
+    enum monitor_mode mode;
+};
+static_assert(sizeof(monitor_taskwk) == 0x14, "sizeof monitor_taskwk");
+
+struct hint_subwork {
+    long turn_speed;
+    long fuwa_ang;
+    long set_ang_y;
+    long to_player_ang;
+    float trans_y;
+    float colli_height;
+    float shadow_height;
+    float range;
+    struct NJS_MODEL *model_p;
+    struct task *menu_p;
+};
+static_assert(sizeof(hint_subwork) == 0x28, "sizeof hint_subwork");
+
+struct camtaskwk {
+    signed char mode;
+    signed char smode;
+    unsigned char id;
+    unsigned char btimer;
+    short flag;
+    unsigned short wtimer;
+    struct NJS_POINT3 lookat_pos;
+    struct Angle3 ang;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 camera_pos;
+    struct colliwk *cwp;
+    struct eventwk *ewp;
+};
+static_assert(sizeof(camtaskwk) == 0x40, "sizeof camtaskwk");
+
+struct hint_taskwk {
+    signed char mode;
+    signed char free1;
+    unsigned char id;
+    signed char mes_status;
+    short flag;
+    short frame;
+    long hook_status;
+    struct task *montask_p;
+    struct HintMessageMemory *data_p;
+    struct Angle3 ang;
+    struct NJS_POINT3 pos;
+    float cam_dist;
+    float cam_height;
+    float hint_index;
+    struct colliwk *cwp;
+    struct eventwk *ewp;
+};
+static_assert(sizeof(hint_taskwk) == 0x40, "sizeof hint_taskwk");
+
+struct LOADED_TEX_INFO {
+    char *filename;
+    struct NJS_TEXLIST *pTexlist;
+};
+static_assert(sizeof(LOADED_TEX_INFO) == 0x8, "sizeof LOADED_TEX_INFO");
+
+struct AI_POS {
+    struct NJS_POINT3 pos;
+    struct Angle3 ang;
+    long angMoveX;
+    long angMoveZ;
+    float fFrame;
+    float fEyeSlip;
+};
+static_assert(sizeof(AI_POS) == 0x28, "sizeof AI_POS");
+
+struct AI_MAGNI_WK {
+    struct AI_POS *pAfpos;
+    struct NJS_ACTION *pAction;
+    float fScale;
+    float fRate;
+};
+static_assert(sizeof(AI_MAGNI_WK) == 0x10, "sizeof AI_MAGNI_WK");
+
+struct HOLE_DATA {
+    long mode;
+    long timer;
+    long k_score;
+    signed char kind;
+    long gensui;
+    float frm_cnt;
+    float point;
+    float updown_spd;
+    float motion;
+    struct task *tp;
+    struct task *tpe;
+};
+static_assert(sizeof(HOLE_DATA) == 0x2c, "sizeof HOLE_DATA");
+
+struct ENEMY_MOGURA_DATA {
+    long wait;
+    long game_timer;
+    long score;
+    struct HOLE_DATA hole[8];
+    struct NJS_POINT3 notice_pos;
+    struct Angle3 notice_ang;
+    long disp_wait;
+    signed char otetuki;
+    signed char end_data;
+    signed char end_disp;
+    signed char last_disp;
+    float end_scroll;
+};
+static_assert(sizeof(ENEMY_MOGURA_DATA) == 0x190, "sizeof ENEMY_MOGURA_DATA");
+
+struct _KIKANSLOT {
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 spd;
+    float BombTimer;
+    long angRot;
+    struct _KIKANSLOT *pprev;
+    struct _KIKANSLOT *pnext;
+};
+static_assert(sizeof(_KIKANSLOT) == 0x28, "sizeof _KIKANSLOT");
+
+struct _MIZUSLOT {
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 spd;
+    short timer;
+    short eftimer;
+    short angRot;
+    float refY;
+    struct _MIZUSLOT *pprev;
+    struct _MIZUSLOT *pnext;
+};
+static_assert(sizeof(_MIZUSLOT) == 0x2c, "sizeof _MIZUSLOT");
+
+struct chao_colliwk {
+    unsigned short type;
+    unsigned short id;
+    unsigned long flag;
+    float radius;
+    signed char nbHit;
+    struct chao_colliwk *hit_ccwp[4];
+    struct task *mytask;
+    struct task *usertask;
+    struct chao_colliwk *pre;
+    struct chao_colliwk *next;
+    struct chao_colliwk *unison;
+};
+static_assert(sizeof(chao_colliwk) == 0x34, "sizeof chao_colliwk");
+
+struct CHAO_MENU_TEX_INFO {
+    struct NJS_TEXLIST *pTexlist;
+    unsigned long WindowTexNum;
+    unsigned long ParamTexNum;
+    unsigned long PortTexNum;
+};
+static_assert(sizeof(CHAO_MENU_TEX_INFO) == 0x10, "sizeof CHAO_MENU_TEX_INFO");
+
+struct MENU_CURSOR {
+    long enable;
+    long decide;
+    long x;
+    long y;
+};
+static_assert(sizeof(MENU_CURSOR) == 0x10, "sizeof MENU_CURSOR");
+
+struct MENU_SLOT {
+    long curr_garden;
+    long GardenChangeFlag;
+    unsigned long multiselect;
+};
+static_assert(sizeof(MENU_SLOT) == 0xc, "sizeof MENU_SLOT");
+
+struct MENU_PORT {
+    struct chao_save_info *pChaoInfo;
+    long changed;
+};
+static_assert(sizeof(MENU_PORT) == 0x8, "sizeof MENU_PORT");
+
+struct CHAO_MENU_MANAGER_WORK {
+    enum EMenuPurpose purpose;
+    float offsetx;
+    float offsety;
+    struct task *tp;
+    long IsEnd;
+    long IsBusy;
+    long status;
+    long tmpStatus;
+    struct MENU_CURSOR cursor;
+    struct MENU_SLOT slot[2];
+    struct MENU_PORT port[4];
+};
+static_assert(sizeof(CHAO_MENU_MANAGER_WORK) == 0x68, "sizeof CHAO_MENU_MANAGER_WORK");
+
+struct sDemoChk {
+    float x;
+    float y;
+    float z;
+};
+static_assert(sizeof(sDemoChk) == 0xc, "sizeof sDemoChk");
+
+struct sDemoData {
+    unsigned long on;
+    unsigned short l;
+    unsigned short r;
+    short x1;
+    short y1;
+    unsigned long off;
+    unsigned long press;
+    unsigned long release;
+};
+static_assert(sizeof(sDemoData) == 0x18, "sizeof sDemoData");
+
+struct thread {
+    struct thread *next;
+    struct thread *prev;
+    struct thread *parent;
+    struct thread *child;
+    void *sp;
+    void *spbase;
+    void (*dest)();
+    long control;
+    long status;
+};
+static_assert(sizeof(thread) == 0x24, "sizeof thread");
+
+struct OBJECT_SAVEPOINT_DATA {
+    long flag;
+    struct Angle3 ang;
+    struct Angle3 ang_spd;
+    struct task *tp[2];
+    float materiral[3];
+    long write_timer;
+    short kiseki_timer;
+};
+static_assert(sizeof(OBJECT_SAVEPOINT_DATA) == 0x38, "sizeof OBJECT_SAVEPOINT_DATA");
+
+struct _OBJ_EDITTABLE {
+    short ssCount;
+    short ssAttribute;
+    struct _OBJ_EDITENTRY *pObjEditEntry;
+    struct task *pTask;
+};
+static_assert(sizeof(_OBJ_EDITTABLE) == 0xc, "sizeof _OBJ_EDITTABLE");
+
+struct MDHEADER {
+    unsigned long nofs;
+    unsigned long fofs;
+    unsigned long fsize;
+};
+static_assert(sizeof(MDHEADER) == 0xc, "sizeof MDHEADER");
+
+struct MDHANDLE {
+    char header[16];
+    char *mdname;
+    void *data;
+    int mdnum;
+    struct MDHEADER md[1];
+};
+static_assert(sizeof(MDHANDLE) == 0x28, "sizeof MDHANDLE");
+
+struct _INPUT {
+    long angle;
+    float stroke;
+};
+static_assert(sizeof(_INPUT) == 0x8, "sizeof _INPUT");
+
+struct E102WK {
+    signed char laser_mode;
+    signed char gun_mode;
+    signed char lockon_noshot_num;
+    signed char ctrl_mode;
+    signed char lock_num;
+    signed char beam_num;
+    signed char actgundir;
+    short generaltimer;
+    short lock_combo_num;
+    short shot_combo_num;
+    short add_sec_total;
+    short laser_tmr;
+    short laser_lock_tmr;
+    short dead_eye_tmr;
+    short se_flag;
+    float fan_yofs;
+    long fan_ydif_ang;
+    long fan_ang[3];
+    long wrun_mov_yang;
+    struct task *lock_now_cs;
+    struct NJS_POINT3 laser_pos;
+    struct NJS_POINT3 laser_vec;
+    float laser_dist;
+    float laser_dist2;
+    struct NJS_POINT3 gunarm_pos;
+    struct NJS_POINT3 gunarm_vec;
+    struct task *searchtp;
+    float arm_frame;
+    long arm_ang_y;
+    long arm_ang_z;
+    struct NJS_ACTION *actwkptr;
+    struct NJS_ACTION *actgunptr;
+    float scope_frame;
+    long headfl_tmr;
+    long head_ang;
+    float shot_shock;
+    struct NJS_POINT3 koshi_pos[2];
+    float yspdbak;
+    struct WIREMODEL cursor1;
+    struct WIREMODEL cursor2;
+    struct task *shot_now_csp;
+    struct task *lock_tp[32];
+    struct task *beam_tp[32];
+    struct _INPUT input_buf[8];
+    float ground_ypos;
+    float ground_ydist;
+    unsigned long ground_attr;
+    float walk_dist;
+};
+static_assert(sizeof(E102WK) == 0x244, "sizeof E102WK");
+
+struct amyhndlstr {
+    long hndlmode;
+    long touchflag;
+    long turnang;
+    long hndlangy;
+    struct NJS_POINT3 hndlpos;
+};
+static_assert(sizeof(amyhndlstr) == 0x1c, "sizeof amyhndlstr");
+
+struct htunitstr {
+    struct NJS_POINT3 vrt[8];
+};
+static_assert(sizeof(htunitstr) == 0x60, "sizeof htunitstr");
+
+struct htsystemstr {
+    long entnmb;
+    struct htunitstr htu[16];
+};
+static_assert(sizeof(htsystemstr) == 0x604, "sizeof htsystemstr");
+
+struct Magic_Base_SystemTime_t {
+    unsigned short m_Year;
+    unsigned short m_Month;
+    unsigned short m_DayOfWeek;
+    unsigned short m_Day;
+    unsigned short m_Hour;
+    unsigned short m_Minute;
+    unsigned short m_Second;
+    unsigned short m_Milliseconds;
+};
+static_assert(sizeof(Magic_Base_SystemTime_t) == 0x10, "sizeof Magic_Base_SystemTime_t");
+
+struct _LIST_DATA {
+    char *name;
+    struct Magic_Base_SystemTime_t time;
+    unsigned long *next;
+};
+static_assert(sizeof(_LIST_DATA) == 0x18, "sizeof _LIST_DATA");
+
+struct E101R_WK {
+    struct bosswk bwk;
+    float fHitPoint;
+    int flag;
+    int timerGeneral;
+    int timerAttack;
+    int timerLocal;
+    int mode_req;
+    int mode_old;
+    int nAfterImage;
+    int nAfterImageParts[2];
+    long angMoveX;
+    long angMoveZ;
+    long angP2E;
+    long angP2ESpd;
+    long angP2T;
+    long angP2TSpd;
+    long angP2C;
+    float fPlayerSpd;
+    float fE101RSpd;
+    float fE2TDist2;
+    float fGroundYOld;
+    float fGroundY;
+    float fGroundDist;
+    float fFutureFrame;
+    struct NJS_POINT3 posOld;
+    struct NJS_POINT3 spd;
+    struct NJS_POINT3 posTargetNormal;
+    struct NJS_POINT3 posTargetAttack;
+    struct NJS_POINT3 posPlayerFuture;
+    struct NJS_POINT3 posWaveShot;
+    float fJetLength;
+    struct NJS_POINT3 posNozzle[2];
+    struct NJS_POINT3 vecNozzle[2];
+    struct NJS_POINT3 posWeak;
+    struct NJS_POINT3 vecWeak;
+    int nColorAI;
+    float fJolt;
+    struct Angle3 angJolt;
+    struct Angle3 angJoltSpd;
+    float fPitch;
+    float fPitchSpd;
+    float fPitchRegist;
+    int nAttackSequence;
+    int nAttackPattern;
+    int nWaveShotMeleeTime;
+    float fMissileProb;
+    int nMissile;
+    float fAccumeTime;
+    struct task *pTaskWave;
+    float fEyeSlip;
+};
+static_assert(sizeof(E101R_WK) == 0x178, "sizeof E101R_WK");
+
+union Z80_pair {
+    struct {
+        unsigned char l;
+        unsigned char h;
+        unsigned char h2;
+        unsigned char h3;
+    } B;
+    struct {
+        unsigned short l;
+        unsigned short h;
+    } W;
+    unsigned long D;
+};
+static_assert(sizeof(Z80_pair) == 0x4, "sizeof Z80_pair");
+
+struct Z80_Reg {
+    union Z80_pair AF;
+    union Z80_pair BC;
+    union Z80_pair DE;
+    union Z80_pair HL;
+    union Z80_pair AF2;
+    union Z80_pair BC2;
+    union Z80_pair DE2;
+    union Z80_pair HL2;
+    union Z80_pair PC;
+    union Z80_pair SP;
+    union Z80_pair IX;
+    union Z80_pair IY;
+    union Z80_pair I;
+    union Z80_pair R;
+    int HALT;
+    int IFF1;
+    int IFF2;
+    int MODE;
+    int INT_SOC;
+    int Z80_Cycle;
+    int Z80_OneCycle;
+    int Z80_IntCycle;
+    int Z80_Halt;
+    int Z80_SCycle;
+    unsigned long Z80_TotalCycle;
+    void *mmm;
+};
+static_assert(sizeof(Z80_Reg) == 0x68, "sizeof Z80_Reg");
+
+struct colaround {
+    struct taskwk *twp;
+    float dist;
+};
+static_assert(sizeof(colaround) == 0x8, "sizeof colaround");
+
+struct FCWRK {
+    float dist1;
+    float dist2;
+    float dist0;
+    float dist;
+    struct Angle3 _ang;
+    struct NJS_POINT3 cammovepos;
+    struct NJS_POINT3 campos;
+    int counter;
+    int timer;
+    struct Angle3 pang;
+    struct NJS_POINT3 camspd;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 _vec;
+};
+static_assert(sizeof(FCWRK) == 0x6c, "sizeof FCWRK");
+
+struct CAM_ANYPARAM {
+    struct NJS_POINT3 camAnyParamPos;
+    struct NJS_POINT3 camAnyParamTgt;
+    struct Angle3 camAnyParamAng;
+    long camAnyTmpSint32[2];
+    float camAnyTmpFloat[2];
+};
+static_assert(sizeof(CAM_ANYPARAM) == 0x34, "sizeof CAM_ANYPARAM");
+
+struct stCAMERABACKUPMI {
+    long inMicamera;
+    struct _OBJ_CAMERAENTRY *pCameraEntry;
+    signed char G_scCameraLevel;
+    short G_ssCameraEntry;
+    signed char G_scCameraAttribute;
+    signed char G_scCameraMode;
+    void (*G_pfnCamera)(struct _OBJ_CAMERAPARAM *);
+    unsigned char ucAdjType;
+    void (*fnAdjust)(struct taskwk *, struct taskwk *, struct _OBJ_ADJUSTPARAM *);
+};
+static_assert(sizeof(stCAMERABACKUPMI) == 0x1c, "sizeof stCAMERABACKUPMI");
+
+struct _OBJ_CAMERAADJUST {
+    long slAttribute;
+    void (*fnAdjust)(struct taskwk *, struct taskwk *, struct _OBJ_ADJUSTPARAM *);
+};
+static_assert(sizeof(_OBJ_CAMERAADJUST) == 0x8, "sizeof _OBJ_CAMERAADJUST");
+
+struct _OBJ_CAMERAMODE {
+    void (*fnCamera)(struct _OBJ_CAMERAPARAM *);
+    signed char scCameraLevel;
+    signed char scCameraDirectMode;
+    long boolManual;
+    void (*fnDebug)(struct _OBJ_CAMERAPARAM *);
+};
+static_assert(sizeof(_OBJ_CAMERAMODE) == 0x10, "sizeof _OBJ_CAMERAMODE");
+
+struct SEQUENCE {
+    signed char time;
+    signed char emerald;
+    short seqno;
+    short sec;
+    short nextsec;
+    unsigned short stage;
+    unsigned short destination;
+};
+static_assert(sizeof(SEQUENCE) == 0xc, "sizeof SEQUENCE");
+
+struct SC_BOSS_TRIAL {
+    unsigned long min;
+    unsigned long sec;
+    unsigned long frm;
+};
+static_assert(sizeof(SC_BOSS_TRIAL) == 0xc, "sizeof SC_BOSS_TRIAL");
+
+struct ripple_source {
+    float sx;
+    float sz;
+    float scl;
+    float rad;
+    float rad0;
+    float count;
+};
+static_assert(sizeof(ripple_source) == 0x18, "sizeof ripple_source");
+
+struct TMRHandyKeyInfo {
+    struct task *tp;
+    unsigned char Forced;
+};
+static_assert(sizeof(TMRHandyKeyInfo) == 0x8, "sizeof TMRHandyKeyInfo");
+
+struct cloudtbl {
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 disp_pos;
+    float scl;
+    long no;
+    long ang;
+    float alpha;
+    long falpha;
+};
+static_assert(sizeof(cloudtbl) == 0x2c, "sizeof cloudtbl");
+
+struct ___stcFogEmu {
+    unsigned char u8Emulation;
+    unsigned char u8FogSplitCnt;
+};
+static_assert(sizeof(___stcFogEmu) == 0x2, "sizeof ___stcFogEmu");
+
+struct AL_CAMERA_WORK {
+    signed char mode;
+    signed char smode;
+    unsigned char id;
+    unsigned char btimer;
+    short flag;
+    unsigned short wtimer;
+    union {
+        unsigned char b[4];
+        unsigned short w[2];
+        unsigned long l;
+        float f;
+        void *ptr;
+    } counter;
+    union {
+        signed char b[4];
+        short w[2];
+        long l;
+        float f;
+        void *ptr;
+    } timer;
+    union {
+        signed char b[4];
+        short w[2];
+        long l;
+        float f;
+        void *ptr;
+    } value;
+    struct Angle3 ang;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 scl;
+    struct colliwk *cwp;
+    void *ewp;
+    unsigned short type;
+    struct NJS_POINT3 velo;
+    struct NJS_POINT3 AimPos;
+    struct Angle3 AngSpd;
+    struct NJS_POINT3 target;
+    struct NJS_POINT3 AimTarget;
+    float dist;
+    long ViewAngle;
+    float TargetNormalOffsetY;
+    float TargetTreeOffsetY;
+    float PosOffsetY;
+    float PosItpRatio;
+    long StopFlag;
+};
+static_assert(sizeof(AL_CAMERA_WORK) == 0x9c, "sizeof AL_CAMERA_WORK");
+
+struct EXTRA {
+    signed char num;
+    float scale;
+    float alpha;
+};
+static_assert(sizeof(EXTRA) == 0xc, "sizeof EXTRA");
+
+struct CHAO_INFO {
+    long EntryFlag;
+};
+static_assert(sizeof(CHAO_INFO) == 0x4, "sizeof CHAO_INFO");
+
+struct AL_ENT_MENU_WORK {
+    long status;
+    long command;
+    enum eLayerNum LayerNum;
+    long nbRace;
+    long nbCourse;
+    long nbGarden;
+    enum eGardenNum GardenCursor;
+    long MaxLevel;
+    long nbCourseBeginner;
+    long nbCourseJewel;
+    long key;
+    long level;
+    long xpos;
+    long ypos;
+    long pre_xpos;
+    long pre_ypos;
+    long back_ypos;
+    long nbEntry;
+    struct task *ChaoTask[8];
+    struct CHAO_INFO ChaoInfo[4][8];
+    struct task *pManager;
+    struct task *pMessageBar;
+    struct task *pBackGround;
+    struct task *pLargeTitleBar;
+    struct task *pSmallTitleBar;
+    struct task *pBlueButtonModoru;
+    struct task *pBlueButtonSusumu;
+    long GardenActiveFlag[4];
+    const unsigned long *pMsgList;
+};
+static_assert(sizeof(AL_ENT_MENU_WORK) == 0x118, "sizeof AL_ENT_MENU_WORK");
+
+struct CHAOS_PARAM {
+    signed char hitpoint;
+    float height;
+    float leg_len;
+    float walk_spd;
+    long turn_spd;
+    struct NJS_POINT3 c_initpos;
+    float alpha_obj;
+    float morph_xsp;
+    float morph_ysp;
+    float limit_r;
+    float limit_r_sprate;
+    float arm_strtch_spd;
+    short atc_tame_time;
+    short model_alpha;
+    float puncheff_scl;
+    float arm_len;
+    struct NJS_POINT3 field_center_pos;
+    float sphere_scale;
+    short attack_time_base;
+    short attack_time_ofs;
+    float chaoseme_radius;
+    float chaoseme_yofs;
+};
+static_assert(sizeof(CHAOS_PARAM) == 0x60, "sizeof CHAOS_PARAM");
+
+struct _camcontwk {
+    unsigned char cammode;
+    unsigned char camsmode;
+    unsigned char bBlank;
+    unsigned char btimer;
+    unsigned short wtimer;
+    short ssFlag;
+    float tgtdist;
+    float camxpos;
+    float camypos;
+    float camzpos;
+    float tgtxpos;
+    float tgtypos;
+    float tgtzpos;
+    long angx;
+    long angy;
+    long angz;
+    float prevcamxpos;
+    float prevcamypos;
+    float prevcamzpos;
+    long angx_spd;
+    long angy_spd;
+    long angz_spd;
+    float xspd;
+    float yspd;
+    float zspd;
+    float xacc;
+    float yacc;
+    float zacc;
+};
+static_assert(sizeof(_camcontwk) == 0x60, "sizeof _camcontwk");
+
+struct _CameraSystemWork {
+    long G_boolSwitched;
+    short G_ssCameraEntry;
+    signed char G_scCameraMode;
+    signed char G_scCameraDirect;
+    signed char G_scCameraLevel;
+    signed char G_scCameraAdjust;
+    signed char G_scCameraPriority;
+    signed char G_scCameraAttribute;
+    void (*G_pfnCamera)(struct _OBJ_CAMERAPARAM *);
+    void (*G_pfnAdjust)(struct taskwk *, struct taskwk *, struct _OBJ_ADJUSTPARAM *);
+    unsigned long G_ulTimer;
+    long G_ssRestoreLevel[6];
+    short G_ssRestoreEntry[6];
+    signed char G_scRestoreAttribute[6];
+    void (*G_pfnRestoreCamera[6])(struct _OBJ_CAMERAPARAM *);
+    void (*G_pfnRestoreAdjust[6])(struct taskwk *, struct taskwk *, struct _OBJ_ADJUSTPARAM *);
+    struct _OBJ_CAMERAENTRY *G_pCameraEntry;
+    signed char G_scRestoreCameraMode[6];
+    signed char G_scRestoreCameraAdjust[6];
+    signed char G_scRestoreCameraDirect[6];
+    short G_scRestoreCameraLevel[6];
+    struct NJS_POINT3 G_vecCameraOffset;
+};
+static_assert(sizeof(_CameraSystemWork) == 0xa4, "sizeof _CameraSystemWork");
+
+struct chao_list {
+    unsigned char use;
+    unsigned char rhythm;
+    struct al_status *status;
+    struct chao_list *next;
+};
+static_assert(sizeof(chao_list) == 0xc, "sizeof chao_list");
+
+struct stcMiMessage {
+    char *pBuf;
+    unsigned long u32Size;
+    struct MSGC Msgc;
+    unsigned short u16Mode;
+    unsigned short u16Timer;
+    unsigned short u16EndFrame;
+    unsigned short u16No;
+};
+static_assert(sizeof(stcMiMessage) == 0x58, "sizeof stcMiMessage");
+
+struct stcMissionControl {
+    unsigned char u8ID;
+    unsigned char u8Link;
+    unsigned char u8Num;
+    unsigned char u8Break;
+};
+static_assert(sizeof(stcMissionControl) == 0x4, "sizeof stcMissionControl");
+
+struct stcMissionNumDisplay {
+    unsigned char u8Mode;
+    unsigned char u8Num;
+    unsigned char u8Timer;
+    unsigned char u8ID;
+};
+static_assert(sizeof(stcMissionNumDisplay) == 0x4, "sizeof stcMissionNumDisplay");
+
+struct mhead {
+    struct mhead *next_free;
+    struct mhead *last_free;
+    struct mhead *next_block;
+    struct mhead *last_block;
+};
+static_assert(sizeof(mhead) == 0x10, "sizeof mhead");
+
+struct CL_PolyInfo {
+    struct CL_PolyInfo *next;
+    struct CL_PolyInfo *before;
+    float cx;
+    float cy;
+    float cz;
+    float ndlenmax2;
+    struct NJS_POINT3 vrt[3];
+    unsigned long polatflg;
+};
+static_assert(sizeof(CL_PolyInfo) == 0x40, "sizeof CL_PolyInfo");
+
+struct CL_ObjInfo {
+    struct CL_ObjInfo *next;
+    struct CL_ObjInfo *before;
+    struct obj *objptr;
+    long objatt;
+    struct CL_PolyInfo *pri_start;
+    struct CL_PolyInfo *pri_end;
+    long pri_nmb;
+    struct CL_PolyInfo **pni_start;
+    struct CL_PolyInfo **pni_end;
+    long pni_nmb;
+    float zelen;
+    float xelen;
+    float cx;
+    float cy;
+    float cz;
+    float dummy;
+};
+static_assert(sizeof(CL_ObjInfo) == 0x40, "sizeof CL_ObjInfo");
+
+struct AL_HOLDING_ITEM_INFO {
+    long category;
+    struct ITEM_SAVE_INFO *pSaveInfo;
+};
+static_assert(sizeof(AL_HOLDING_ITEM_INFO) == 0x8, "sizeof AL_HOLDING_ITEM_INFO");
+
+struct LEV_TIKAL {
+    long mode;
+    long counter;
+    struct task *tp;
+    struct NJS_POINT3 pos;
+    float scl;
+    float alpha;
+};
+static_assert(sizeof(LEV_TIKAL) == 0x20, "sizeof LEV_TIKAL");
+
+struct LEV_TUBU {
+    struct Angle3 ang;
+    struct Angle3 spd;
+    float anim;
+    float anim_spd;
+};
+static_assert(sizeof(LEV_TUBU) == 0x20, "sizeof LEV_TUBU");
+
+struct OBJECT_LEVELUPITEM_DATA {
+    long flag;
+    long item;
+    long counter;
+    float motion_frame[3];
+    float alpha[3];
+    struct NJS_POINT3 item_pos;
+    struct Angle3 item_ang;
+    struct LEV_TIKAL tikal;
+    struct LEV_TUBU tubu[4];
+};
+static_assert(sizeof(OBJECT_LEVELUPITEM_DATA) == 0xdc, "sizeof OBJECT_LEVELUPITEM_DATA");
+
+struct CMoviePolyWork {
+    int active;
+    float progress;
+    float frame;
+};
+static_assert(sizeof(CMoviePolyWork) == 0xc, "sizeof CMoviePolyWork");
+
+struct hook_list {
+    struct hook_list *prev_p;
+    struct hook_list *next_p;
+    struct task *task_p;
+    struct NJS_POINT3 *pos_p;
+    long *ang_y_p;
+    long *status_p;
+    float range;
+    long check_type;
+};
+static_assert(sizeof(hook_list) == 0x20, "sizeof hook_list");
+
+struct sParabola {
+    struct NJS_POINT3 pos_start;
+    struct NJS_POINT3 pos_end;
+    float gravity;
+    long time;
+    struct NJS_POINT3 speed;
+};
+static_assert(sizeof(sParabola) == 0x2c, "sizeof sParabola");
+
+struct NpcMessageTable {
+    const short *code;
+    const char **message;
+};
+static_assert(sizeof(NpcMessageTable) == 0x8, "sizeof NpcMessageTable");
+
+struct OBJECT_ITEMBOX_AIR_DATA {
+    long flag;
+    long item;
+    struct NJS_POINT3 position;
+    long panel_ang;
+    float scale;
+    float timer;
+};
+static_assert(sizeof(OBJECT_ITEMBOX_AIR_DATA) == 0x20, "sizeof OBJECT_ITEMBOX_AIR_DATA");
+
+struct ITEM_MANAGER_DATA {
+    long item_list;
+    float item_pos;
+    float scale;
+    long random_ring;
+};
+static_assert(sizeof(ITEM_MANAGER_DATA) == 0x10, "sizeof ITEM_MANAGER_DATA");
+
+struct ITEM_MANAGER {
+    long mode;
+    long current_list;
+    unsigned long counter;
+    struct ITEM_MANAGER_DATA itemdata[20];
+};
+static_assert(sizeof(ITEM_MANAGER) == 0x14c, "sizeof ITEM_MANAGER");
+
+struct MOTIONDATA_INFO {
+    void *mdata;
+    void **key;
+    unsigned long *nbkeys;
+    float frame;
+    unsigned long nbframes;
+    unsigned long cnt;
+    unsigned long type;
+    float (*mtrx)[16];
+};
+static_assert(sizeof(MOTIONDATA_INFO) == 0x20, "sizeof MOTIONDATA_INFO");
+
+struct PL_FACE {
+    signed char lastface;
+    signed char face;
+    signed char reqface;
+    signed char tblpoint;
+    float frame;
+    float framespeed;
+    struct FACETBL *tbl;
+    struct obj *sibling;
+    struct obj *faceorg;
+    struct obj *facebuf;
+    struct NJS_MOTION *facetypes;
+};
+static_assert(sizeof(PL_FACE) == 0x20, "sizeof PL_FACE");
+
+enum eGardenNum : int {
+    ENT_MENU_GARDEN_MEMORY = 0,
+    ENT_MENU_GARDEN_SS = 1,
+    ENT_MENU_GARDEN_EC = 2,
+    ENT_MENU_GARDEN_MR = 3,
+    NB_ENT_MENU_GARDEN = 4,
+};
+static_assert(sizeof(eGardenNum) == 4, "sizeof eGardenNum");
+
+struct TGT_WK {
+    struct bosswk bwk;
+    float fHitPoint;
+    int timerGeneral;
+    int timerShot;
+    int flag;
+    int mode_req;
+    int mode_old;
+    int spotTarget;
+    long angHead;
+    long angSpdX;
+    float fGroundY;
+    float fGroundDist;
+    float fTargetDist2;
+    struct NJS_POINT3 oldPos;
+    struct NJS_POINT3 spd;
+    struct NJS_POINT3 posBody;
+    struct NJS_POINT3 posShoulder[2];
+    struct NJS_POINT3 posMuzzle[2];
+    struct NJS_POINT3 vecMissile[2];
+    long angFan;
+    float fFanOfsY;
+};
+static_assert(sizeof(TGT_WK) == 0xdc, "sizeof TGT_WK");
+
+enum GBAManMode {
+    MD_GBAMAN_SLEEP = 0,
+    MD_GBAMAN_ACTIVE = 1,
+    MD_GBAMAN_ERROR = 2,
+};
+
+enum EGbaCheck {
+    eGbaCheck_NotGba = 0,
+    eGbaCheck_NotChao = 1,
+    eGbaCheck_WaitRes = 2,
+    eGbaCheck_Ready = 3,
+    eGbaCheck__end = 4,
+};
+
+enum GBAPortMode {
+    MD_PORT_CHECK = 0,
+    MD_PORT_LOAD = 1,
+    MD_PORT_ODEKAKE = 2,
+    MD_PORT_ODEKAKE_JOYBOOT = 3,
+    MD_PORT_TORIDASU = 4,
+    MD_PORT_FILE_SAVE = 5,
+};
+
+struct chao_save_info {
+    struct CHAO_PARAM_GC param;
+    unsigned char dummy[736];
+};
+static_assert(sizeof(chao_save_info) == 0x800, "sizeof chao_save_info");
+
+struct GBA_PORT_INFO {
+    enum EGbaCheck check;
+    long NotGbaTimer;
+    unsigned short kind;
+    enum GBAPortMode mode;
+    long IsROM;
+    long KinderFlag;
+    long ToridasuFlag[11];
+    long ExistFlag[11];
+    struct CHAO_PARAM_GC *pToridasuChaoParam;
+    long ToridasuEggColor;
+    long ToridasuRing;
+    unsigned char ToridasuFruit[8];
+    struct chao_save_info data;
+    struct chao_save_info dataEgg;
+};
+static_assert(sizeof(GBA_PORT_INFO) == 0x1084, "sizeof GBA_PORT_INFO");
+
+struct GBA_MANAGER_WORK {
+    enum GBAManMode mode;
+    long debugDisp;
+    long IsBusy;
+    struct task *tp;
+    long IsOdekake;
+    struct CHAO_PARAM_GC *pChaoParam;
+    struct GBA_PORT_INFO PortInfo[4];
+};
+static_assert(sizeof(GBA_MANAGER_WORK) == 0x4228, "sizeof GBA_MANAGER_WORK");
+
+struct PDS_KEYBOARD {
+    unsigned char ctrl;
+    unsigned char led;
+    unsigned char key[6];
+    struct PDS_KEYBOARDINFO *info;
+};
+static_assert(sizeof(PDS_KEYBOARD) == 0xc, "sizeof PDS_KEYBOARD");
+
+struct ADVERTISE_WORK {
+    unsigned char flags[8];
+    unsigned char SelectedVmsNo;
+    unsigned char SelectedFileNo;
+    unsigned char MainMenuSelectedMode;
+    unsigned char CharSelCsr;
+    unsigned char TitleCnt;
+    unsigned char PlayerChar;
+    unsigned char Stage;
+    unsigned char Act;
+    unsigned short GamePlayerNumber;
+};
+static_assert(sizeof(ADVERTISE_WORK) == 0x12, "sizeof ADVERTISE_WORK");
+
+struct POS_XZ {
+    long x;
+    long z;
+};
+static_assert(sizeof(POS_XZ) == 0x8, "sizeof POS_XZ");
+
+struct LAND_ATTR_INDEX {
+    long nbIndex;
+    struct POS_XZ pos[1024];
+};
+static_assert(sizeof(LAND_ATTR_INDEX) == 0x2004, "sizeof LAND_ATTR_INDEX");
+
+struct ANIMDATA {
+    long (*pfunc)(void *, int, long *);
+    int timer;
+    void *phint;
+};
+static_assert(sizeof(ANIMDATA) == 0xc, "sizeof ANIMDATA");
+
+struct OCMDATA {
+    struct taskwk *twp;
+    long (*breakfunc)(struct NJS_POINT3 *, struct NJS_POINT3 *, struct taskwk *);
+    signed char num;
+    signed char flag;
+    signed char type;
+    signed char sflag;
+};
+static_assert(sizeof(OCMDATA) == 0xc, "sizeof OCMDATA");
+
+struct NJS_LIGHT_CAL {
+    float ratten;
+    float ipd;
+    float nrr;
+    float frr;
+    float cosi;
+    float cose;
+    float idev;
+    float odev;
+    float rate;
+    float intns;
+    int exp;
+    int reserve;
+    struct NJS_POINT3 lpnt;
+    struct NJS_POINT3 lvctr;
+    struct NJS_POINT3 lmvctr;
+    struct NJS_ARGB atten;
+    struct NJS_ARGB amb;
+    struct NJS_ARGB dif;
+    struct NJS_ARGB spc;
+    struct NJS_ARGB mamb;
+    struct NJS_ARGB mdif;
+    struct NJS_ARGB mspc;
+};
+static_assert(sizeof(NJS_LIGHT_CAL) == 0xc4, "sizeof NJS_LIGHT_CAL");
+
+struct NJS_LIGHT_ATTR {
+    int lsrc;
+    float iamb;
+    float idif;
+    float ispc;
+    float nrang;
+    float frang;
+    void *func;
+    long iang;
+    long oang;
+    struct NJS_ARGB argb;
+};
+static_assert(sizeof(NJS_LIGHT_ATTR) == 0x34, "sizeof NJS_LIGHT_ATTR");
+
+struct NJS_LIGHT {
+    float mtrx[16];
+    struct NJS_POINT3 pnt;
+    struct NJS_POINT3 vctr;
+    int stat;
+    int reserve;
+    struct NJS_LIGHT_CAL ltcal;
+    struct NJS_LIGHT_ATTR attr;
+};
+static_assert(sizeof(NJS_LIGHT) == 0x158, "sizeof NJS_LIGHT");
+
+struct EV_CAMERA_W {
+    unsigned char posHokanMode;
+    unsigned char angHokanMode;
+    unsigned short post;
+    unsigned short posc;
+    unsigned short angt;
+    unsigned short angc;
+    struct NJS_POINT3 pos;
+    struct Angle3 ang;
+    struct NJS_POINT3 oldpos;
+    struct Angle3 oldang;
+    struct NJS_POINT3 newpos;
+    struct Angle3 newang;
+    struct {
+        unsigned char mode;
+        struct NJS_POINT3 pos;
+        struct task *obj;
+    } target;
+    struct {
+        unsigned char mode;
+        unsigned short time;
+        unsigned short count;
+        struct NJS_POINT3 pos;
+        struct Angle3 ang;
+        float dist;
+        struct NJS_POINT3 pos2;
+        struct Angle3 ang2;
+        float dist2;
+        struct task *obj;
+    } chase;
+    struct {
+        unsigned char hokanMode;
+        unsigned short time;
+        unsigned short count;
+        long ang;
+        long oldang;
+        long newang;
+    } pers;
+    struct {
+        struct cpathtag *tag;
+        float timer;
+        float speed;
+    } path;
+    struct EVINFO2 *event;
+};
+static_assert(sizeof(EV_CAMERA_W) == 0xd0, "sizeof EV_CAMERA_W");
+
+struct stcWaterSurface {
+    float f32x0;
+    float f32y0;
+    float f32z0;
+    signed char s8AnimNo0;
+    signed char s8Frame0;
+    unsigned char u8WrapX;
+    unsigned char u8WrapZ;
+    float f32WrapXZ;
+    float f32TransScale;
+    unsigned char u8StripArrayNo;
+};
+static_assert(sizeof(stcWaterSurface) == 0x1c, "sizeof stcWaterSurface");
+
+struct MirrorInfo {
+    long numMirror;
+    struct MirrorPlane mirrorPlane[5];
+};
+static_assert(sizeof(MirrorInfo) == 0xcc, "sizeof MirrorInfo");
+
+struct MOUSEMOVEDATA {
+    int x;
+    int y;
+    int ps;
+    int px;
+    int py;
+};
+static_assert(sizeof(MOUSEMOVEDATA) == 0x14, "sizeof MOUSEMOVEDATA");
+
+struct erinflstr {
+    long blindflag;
+    struct NJS_POINT3 push;
+};
+static_assert(sizeof(erinflstr) == 0x10, "sizeof erinflstr");
+
+struct LATE_MDL_RQ {
+    struct LATE_RQ cmn;
+    float mtx[16];
+};
+static_assert(sizeof(LATE_MDL_RQ) == 0x70, "sizeof LATE_MDL_RQ");
+
+struct ENEMY_CART_DATA {
+    long flag;
+    long ring_timer;
+    float player_colli_r;
+    long fan_angle;
+    short cart_color;
+    short invincible_timer;
+    short motion_timer;
+    short ignor_collision;
+    short drift_mode;
+    short drift_timer;
+    long drift_angle;
+    signed char vitality;
+    struct Angle3 unstable;
+    long loop_pos;
+    float restless;
+    float restless_timer;
+    long smoke_timer;
+    long drift_effect_timer;
+    float shadow_pos;
+    struct NJS_POINT3 vector;
+    struct Angle3 shadow_ang;
+    float max_spd;
+    struct NJS_POINT3 add_key;
+    struct NJS_POINT3 add_nature;
+    float bonus_add;
+    long rest_timer;
+    unsigned char next_point;
+    unsigned char load_line;
+    unsigned char load_indp[2];
+    struct NJS_POINT3 last_pos;
+    signed char cart_type;
+    signed char start_wait;
+    short last_player_flag;
+    signed char explose_flag[10];
+    struct NJS_POINT3 explose_point[10];
+    struct NJS_POINT3 explose_spd[10];
+    struct Angle3 explose_angle[10];
+    struct Angle3 explose_rotate[10];
+    float tmp_posi[3];
+    long tmp_angle[3];
+    unsigned long hamari_cnt;
+};
+static_assert(sizeof(ENEMY_CART_DATA) == 0x2a0, "sizeof ENEMY_CART_DATA");
+
+struct SAlMsgFontStr {
+    short mNChar;
+    short mSizeX;
+    short mSizeY;
+    struct SAlMsgFontChar *mChar;
+};
+static_assert(sizeof(SAlMsgFontStr) == 0xc, "sizeof SAlMsgFontStr");
+
+struct TURARAINFO {
+    float groundshakespeed;
+    float groundshakepos;
+    long groundshakerot;
+    float underfallspeed;
+    float underheight;
+    float underfallheight;
+    float underfallheightstop;
+    int undermoveframe;
+    enum ICESTAT understat;
+    int icemoveframe[11];
+    float icefallheight[11];
+    float icespeed[11];
+    long iceanglespeed[11];
+    long iceangle[11];
+    long icexanglespeed[11];
+    long icexangle[11];
+    struct NJS_POINT3 icepos[11];
+    enum ICESTAT icestat[11];
+    struct obj objtmp;
+    struct NJS_MODEL modtmp;
+    struct NJS_MATERIAL mats;
+    long bHikari;
+    long bStart;
+};
+static_assert(sizeof(TURARAINFO) == 0x284, "sizeof TURARAINFO");
+
+enum ROBO_PUNCH_MODE {
+    ROBO_PUNCH_MODE_INIT = 0,
+    ROBO_PUNCH_MODE_SHOT = 1,
+    ROBO_PUNCH_MODE_ROTATE = 2,
+    ROBO_PUNCH_MODE_ROTATE_RETURN = 3,
+    ROBO_PUNCH_MODE_FLYING = 4,
+    ROBO_PUNCH_MODE_RETURN = 5,
+    ROBO_ROTATE_MODE_FLYING = 6,
+    ROBO_ROTATE_MODE_ROTATE = 7,
+    ROBO_ROTATE_MODE_RETURN = 8,
+    ROBO_ROTATE_MODE_RETURN2 = 9,
+    ROBO_PUNCH_MODE_MAX = 10,
+};
+
+enum ICESTAT {
+    STAT_NORM = 0,
+    STAT_FALL = 1,
+    STAT_ZZZ = 2,
+    STAT_FIX = 3,
+    STAT_FIN = 4,
+    STAT_LAST = 5,
+};
+
+enum PAUSE_TEXTURE_ID : int {
+    PAUSE_TEX_NBUTTON_ITA = 0,
+    PAUSE_TEX_NBUTTON_KAGE = 1,
+    PAUSE_TEX_NBUTTON_WAKU = 2,
+    PAUSE_TEX_NPA_ADVENTURE = 3,
+    PAUSE_TEX_NPA_RESTART = 4,
+    PAUSE_TEX_NPA_SAIKAI = 5,
+    PAUSE_TEX_NPA_STOP = 6,
+    PAUSE_TEX_NSS_B_KADO = 7,
+    PAUSE_TEX_NSS_B_NAKA = 8,
+    PAUSE_TEX_KADO_SHADO = 9,
+    PAUSE_TEX_YOKO_SHADO = 10,
+    PAUSE_TEX_CAMERA = 11,
+    PAUSE_TEX_FREECAMERA = 12,
+    PAUSE_TEX_MAP = 13,
+    PAUSE_TEX_MISSION = 14,
+    PAUSE_TEX_NPA_HELP = 15,
+    PAUSE_TEX_NPA_LEADER = 16,
+    PAUSE_TEX_NPA_UNLOCK = 17,
+    PAUSE_TEX_NPA_ARCHIEVE = 18,
+    PAUSE_TEX_LB_WEEKLY = 19,
+    PAUSE_TEX_LB_OVERALL = 20,
+    PAUSE_TEX_LB_BACK = 21,
+    PAUSE_TEX_LB_O_CONTROLS = 22,
+    PAUSE_TEX_LB_O_SETTING = 23,
+    PAUSE_TEX_LB_O_CREDITS = 24,
+    PAUSE_TEX_LB_T_SONIC = 25,
+    PAUSE_TEX_LB_T_TAILS = 26,
+    PAUSE_TEX_LB_T_KNUCKLES = 27,
+    PAUSE_TEX_LB_T_AMY = 28,
+    PAUSE_TEX_LB_T_BIG = 29,
+    PAUSE_TEX_LB_T_E102 = 30,
+    PAUSE_TEX_LB_S_RUMBLE = 31,
+    PAUSE_TEX_LB_S_MESSAGE = 32,
+    PAUSE_TEX_LB_S_LANG = 33,
+    PAUSE_TEX_LB_S_ON = 34,
+    PAUSE_TEX_LB_S_OFF = 35,
+    PAUSE_TEX_LB_S_ENGLISH = 36,
+    PAUSE_TEX_LB_S_FRENCH = 37,
+    PAUSE_TEX_LB_S_GERMAN = 38,
+    PAUSE_TEX_LB_S_SPAIN = 39,
+    PAUSE_TEX_LB_S_JAPANESE = 40,
+    PAUSE_TEX_LB_S_AND = 41,
+    PAUSE_TEX_LB_S_ONLY = 42,
+    PAUSE_TEX_NPA_TRIAL = 43,
+    PAUSE_TEX_NPA_MISSION = 44,
+    PAUSE_TEX_PAD_R = 45,
+    PAUSE_TEX_PAD_L = 46,
+    PAUSE_TEX_PAD_START = 47,
+    PAUSE_TEX_PAD_CANSEL = 48,
+    PAUSE_TEX_PAD_JUMP = 49,
+    PAUSE_TEX_PAD_ACTION = 50,
+    PAUSE_TEX_PAD_WHISTLE = 51,
+    PAUSE_TEX_PAD_CONFIG = 52,
+    PAUSE_TEX_PAD_CLEAR = 53,
+    PAUSE_TEX_MAX = 54,
+};
+
+// Offsets not checked against the code yet.
+struct CCL_SEARCH {
+    struct taskwk *pTaskwk;
+    void *FuncAddr;
+    long CurrNum;
+    long Kind;
+};
+static_assert(sizeof(CCL_SEARCH) == 0x10, "sizeof CCL_SEARCH");
+static_assert(offsetof(CCL_SEARCH, pTaskwk) == 0x0, "CCL_SEARCH::pTaskwk");
+static_assert(offsetof(CCL_SEARCH, FuncAddr) == 0x4, "CCL_SEARCH::FuncAddr");
+static_assert(offsetof(CCL_SEARCH, CurrNum) == 0x8, "CCL_SEARCH::CurrNum");
+static_assert(offsetof(CCL_SEARCH, Kind) == 0xc, "CCL_SEARCH::Kind");
+
+// Offsets not checked against the code yet.
+struct MOGURA_SCORE {
+    long hit;
+    long mogura_score;
+};
+static_assert(sizeof(MOGURA_SCORE) == 0x8, "sizeof MOGURA_SCORE");
+static_assert(offsetof(MOGURA_SCORE, hit) == 0x0, "MOGURA_SCORE::hit");
+static_assert(offsetof(MOGURA_SCORE, mogura_score) == 0x4, "MOGURA_SCORE::mogura_score");
+
+// Offsets not checked against the code yet.
+struct AvaCmnPrmT {
+    struct AvaStgActT StgAct;
+};
+static_assert(sizeof(AvaCmnPrmT) == 0x2, "sizeof AvaCmnPrmT");
+static_assert(offsetof(AvaCmnPrmT, StgAct) == 0x0, "AvaCmnPrmT::StgAct");
+
+// Offsets not checked against the code yet.
+struct ALMC_SLOT_INFO {
+    long IsBusy;
+    long result;
+    long memsize;
+    long sectorsize;
+    long IsMount;
+    unsigned long size;
+    void *pData;
+    void *buffer;
+};
+static_assert(sizeof(ALMC_SLOT_INFO) == 0x20, "sizeof ALMC_SLOT_INFO");
+static_assert(offsetof(ALMC_SLOT_INFO, IsBusy) == 0x0, "ALMC_SLOT_INFO::IsBusy");
+static_assert(offsetof(ALMC_SLOT_INFO, result) == 0x4, "ALMC_SLOT_INFO::result");
+static_assert(offsetof(ALMC_SLOT_INFO, memsize) == 0x8, "ALMC_SLOT_INFO::memsize");
+static_assert(offsetof(ALMC_SLOT_INFO, sectorsize) == 0xc, "ALMC_SLOT_INFO::sectorsize");
+static_assert(offsetof(ALMC_SLOT_INFO, IsMount) == 0x10, "ALMC_SLOT_INFO::IsMount");
+static_assert(offsetof(ALMC_SLOT_INFO, size) == 0x14, "ALMC_SLOT_INFO::size");
+static_assert(offsetof(ALMC_SLOT_INFO, pData) == 0x18, "ALMC_SLOT_INFO::pData");
+static_assert(offsetof(ALMC_SLOT_INFO, buffer) == 0x1c, "ALMC_SLOT_INFO::buffer");
+
+// Offsets not checked against the code yet.
+struct ALMC_INFO {
+    struct ALMC_SLOT_INFO slot[2];
+};
+static_assert(sizeof(ALMC_INFO) == 0x40, "sizeof ALMC_INFO");
+static_assert(offsetof(ALMC_INFO, slot) == 0x0, "ALMC_INFO::slot");
+
+// Offsets not checked against the code yet.
+struct AL_RACE_INFO {
+    signed char RaceActiveFlag[3];
+    signed char CourseChallengedLevel[5];
+    signed char CourseClearedLevel[5];
+    struct AL_RECORD CourseRecord[5];
+    struct AL_TIME time;
+    signed char CurrRaceNum;
+    signed char CurrCourseNum;
+    signed char CurrLevelNum;
+    signed char nbUserEntry;
+    struct chao_save_info ChaoInfo[8];
+};
+static_assert(sizeof(AL_RACE_INFO) == 0x4130, "sizeof AL_RACE_INFO");
+static_assert(offsetof(AL_RACE_INFO, RaceActiveFlag) == 0x0, "AL_RACE_INFO::RaceActiveFlag");
+static_assert(offsetof(AL_RACE_INFO, CourseChallengedLevel) == 0x3, "AL_RACE_INFO::CourseChallengedLevel");
+static_assert(offsetof(AL_RACE_INFO, CourseClearedLevel) == 0x8, "AL_RACE_INFO::CourseClearedLevel");
+static_assert(offsetof(AL_RACE_INFO, CourseRecord) == 0xe, "AL_RACE_INFO::CourseRecord");
+static_assert(offsetof(AL_RACE_INFO, time) == 0x126, "AL_RACE_INFO::time");
+static_assert(offsetof(AL_RACE_INFO, CurrRaceNum) == 0x129, "AL_RACE_INFO::CurrRaceNum");
+static_assert(offsetof(AL_RACE_INFO, CurrCourseNum) == 0x12a, "AL_RACE_INFO::CurrCourseNum");
+static_assert(offsetof(AL_RACE_INFO, CurrLevelNum) == 0x12b, "AL_RACE_INFO::CurrLevelNum");
+static_assert(offsetof(AL_RACE_INFO, nbUserEntry) == 0x12c, "AL_RACE_INFO::nbUserEntry");
+static_assert(offsetof(AL_RACE_INFO, ChaoInfo) == 0x130, "AL_RACE_INFO::ChaoInfo");
+
+// Offsets not checked against the code yet.
+struct race_save_info {
+    signed char RaceActiveFlag[3];
+    signed char CourseChallengedLevel[5];
+    signed char CourseClearedLevel[5];
+    struct AL_RECORD CourseRecord[5];
+};
+static_assert(sizeof(race_save_info) == 0x126, "sizeof race_save_info");
+static_assert(offsetof(race_save_info, RaceActiveFlag) == 0x0, "race_save_info::RaceActiveFlag");
+static_assert(offsetof(race_save_info, CourseChallengedLevel) == 0x3, "race_save_info::CourseChallengedLevel");
+static_assert(offsetof(race_save_info, CourseClearedLevel) == 0x8, "race_save_info::CourseClearedLevel");
+static_assert(offsetof(race_save_info, CourseRecord) == 0xe, "race_save_info::CourseRecord");
+
+// Offsets not checked against the code yet.
+struct KARATE_SAVE_INFO {
+    unsigned char free[32];
+};
+static_assert(sizeof(KARATE_SAVE_INFO) == 0x20, "sizeof KARATE_SAVE_INFO");
+static_assert(offsetof(KARATE_SAVE_INFO, free) == 0x0, "KARATE_SAVE_INFO::free");
+
+// Offsets not checked against the code yet.
+struct KINDER_SAVE_INFO {
+    signed char LessonNum[4];
+    long LessonStartTime[4];
+    unsigned char free[8];
+    long NextBuyListChangeTime;
+    long gAlItemBuyNum;
+    long gAlItemHaveNum;
+    struct SAlItem gAlItemBuyList[32];
+    unsigned char dummy[10];
+};
+static_assert(sizeof(KINDER_SAVE_INFO) == 0x74, "sizeof KINDER_SAVE_INFO");
+static_assert(offsetof(KINDER_SAVE_INFO, LessonNum) == 0x0, "KINDER_SAVE_INFO::LessonNum");
+static_assert(offsetof(KINDER_SAVE_INFO, LessonStartTime) == 0x4, "KINDER_SAVE_INFO::LessonStartTime");
+static_assert(offsetof(KINDER_SAVE_INFO, free) == 0x14, "KINDER_SAVE_INFO::free");
+static_assert(offsetof(KINDER_SAVE_INFO, NextBuyListChangeTime) == 0x1c, "KINDER_SAVE_INFO::NextBuyListChangeTime");
+static_assert(offsetof(KINDER_SAVE_INFO, gAlItemBuyNum) == 0x20, "KINDER_SAVE_INFO::gAlItemBuyNum");
+static_assert(offsetof(KINDER_SAVE_INFO, gAlItemHaveNum) == 0x24, "KINDER_SAVE_INFO::gAlItemHaveNum");
+static_assert(offsetof(KINDER_SAVE_INFO, gAlItemBuyList) == 0x28, "KINDER_SAVE_INFO::gAlItemBuyList");
+static_assert(offsetof(KINDER_SAVE_INFO, dummy) == 0x68, "KINDER_SAVE_INFO::dummy");
+
+// Offsets not checked against the code yet.
+struct GARDEN_ID {
+    unsigned long id[2];
+};
+static_assert(sizeof(GARDEN_ID) == 0x8, "sizeof GARDEN_ID");
+static_assert(offsetof(GARDEN_ID, id) == 0x0, "GARDEN_ID::id");
+
+// Offsets not checked against the code yet.
+struct SAVE_DATA_CRC {
+    unsigned char crc1;
+    unsigned char pre0;
+    unsigned char crc3;
+    unsigned char post;
+    unsigned char pre1;
+    unsigned char crc0;
+    unsigned char pre2;
+    unsigned char crc2;
+};
+static_assert(sizeof(SAVE_DATA_CRC) == 0x8, "sizeof SAVE_DATA_CRC");
+static_assert(offsetof(SAVE_DATA_CRC, crc1) == 0x0, "SAVE_DATA_CRC::crc1");
+static_assert(offsetof(SAVE_DATA_CRC, pre0) == 0x1, "SAVE_DATA_CRC::pre0");
+static_assert(offsetof(SAVE_DATA_CRC, crc3) == 0x2, "SAVE_DATA_CRC::crc3");
+static_assert(offsetof(SAVE_DATA_CRC, post) == 0x3, "SAVE_DATA_CRC::post");
+static_assert(offsetof(SAVE_DATA_CRC, pre1) == 0x4, "SAVE_DATA_CRC::pre1");
+static_assert(offsetof(SAVE_DATA_CRC, crc0) == 0x5, "SAVE_DATA_CRC::crc0");
+static_assert(offsetof(SAVE_DATA_CRC, pre2) == 0x6, "SAVE_DATA_CRC::pre2");
+static_assert(offsetof(SAVE_DATA_CRC, crc2) == 0x7, "SAVE_DATA_CRC::crc2");
+
+// Offsets not checked against the code yet.
+struct CHAO_GARDEN_INFO {
+    struct GARDEN_ID GardenID;
+    unsigned long flag;
+    unsigned long ToyGetFlag;
+    unsigned long timer;
+    unsigned long nbVisit;
+    unsigned long nbBorn;
+    struct TREE_SAVE_INFO tree[3][5];
+    struct ITEM_SAVE_INFO fruit[40];
+    struct ITEM_SAVE_INFO mask[24];
+    struct ITEM_SAVE_INFO minimal[10];
+    struct race_save_info race;
+    struct KARATE_SAVE_INFO karate;
+    struct KINDER_SAVE_INFO kinder;
+    struct chao_save_info chao[24];
+    struct SAVE_DATA_CRC crc;
+};
+static_assert(sizeof(CHAO_GARDEN_INFO) == 0xc820, "sizeof CHAO_GARDEN_INFO");
+static_assert(offsetof(CHAO_GARDEN_INFO, GardenID) == 0x0, "CHAO_GARDEN_INFO::GardenID");
+static_assert(offsetof(CHAO_GARDEN_INFO, flag) == 0x8, "CHAO_GARDEN_INFO::flag");
+static_assert(offsetof(CHAO_GARDEN_INFO, ToyGetFlag) == 0xc, "CHAO_GARDEN_INFO::ToyGetFlag");
+static_assert(offsetof(CHAO_GARDEN_INFO, timer) == 0x10, "CHAO_GARDEN_INFO::timer");
+static_assert(offsetof(CHAO_GARDEN_INFO, nbVisit) == 0x14, "CHAO_GARDEN_INFO::nbVisit");
+static_assert(offsetof(CHAO_GARDEN_INFO, nbBorn) == 0x18, "CHAO_GARDEN_INFO::nbBorn");
+static_assert(offsetof(CHAO_GARDEN_INFO, tree) == 0x1c, "CHAO_GARDEN_INFO::tree");
+static_assert(offsetof(CHAO_GARDEN_INFO, fruit) == 0x94, "CHAO_GARDEN_INFO::fruit");
+static_assert(offsetof(CHAO_GARDEN_INFO, mask) == 0x3b4, "CHAO_GARDEN_INFO::mask");
+static_assert(offsetof(CHAO_GARDEN_INFO, minimal) == 0x594, "CHAO_GARDEN_INFO::minimal");
+static_assert(offsetof(CHAO_GARDEN_INFO, race) == 0x65c, "CHAO_GARDEN_INFO::race");
+static_assert(offsetof(CHAO_GARDEN_INFO, karate) == 0x782, "CHAO_GARDEN_INFO::karate");
+static_assert(offsetof(CHAO_GARDEN_INFO, kinder) == 0x7a4, "CHAO_GARDEN_INFO::kinder");
+static_assert(offsetof(CHAO_GARDEN_INFO, chao) == 0x818, "CHAO_GARDEN_INFO::chao");
+static_assert(offsetof(CHAO_GARDEN_INFO, crc) == 0xc818, "CHAO_GARDEN_INFO::crc");
+
+// Offsets not checked against the code yet.
+struct SAlJoyInputData {
+    unsigned long on;
+    unsigned long edge;
+    unsigned long rept;
+};
+static_assert(sizeof(SAlJoyInputData) == 0xc, "sizeof SAlJoyInputData");
+static_assert(offsetof(SAlJoyInputData, on) == 0x0, "SAlJoyInputData::on");
+static_assert(offsetof(SAlJoyInputData, edge) == 0x4, "SAlJoyInputData::edge");
+static_assert(offsetof(SAlJoyInputData, rept) == 0x8, "SAlJoyInputData::rept");
+
+// Offsets not checked against the code yet.
+struct SCache {
+    unsigned short mCode;
+    signed char mProp;
+    signed char mRef;
+};
+static_assert(sizeof(SCache) == 0x4, "sizeof SCache");
+static_assert(offsetof(SCache, mCode) == 0x0, "SCache::mCode");
+static_assert(offsetof(SCache, mProp) == 0x2, "SCache::mProp");
+static_assert(offsetof(SCache, mRef) == 0x3, "SCache::mRef");
+
+enum EMenuStatus : int {
+    MenuStatus_OPEN = 0,
+    MenuStatus_ACTIVE = 1,
+    MenuStatus_CLOSE = 2,
+    MenuStatus_BACK = 3,
+    MenuStatus_FORWARD = 4,
+};

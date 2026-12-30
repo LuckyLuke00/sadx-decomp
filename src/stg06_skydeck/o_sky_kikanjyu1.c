@@ -1,35 +1,37 @@
 #include "decls.h"
-extern struct task *DAT_060d0ac8;
-extern struct task *DAT_060d0ac4;
+extern struct task *kikan_tp;
+
+// GLOBAL: SADX 0x060d0ac8
+static struct _KIKANSLOT *pslottop;
 
 // FUNCTION: SADX 0x0083d9b0
 void ObjectSkydeck_kikanjyu1_End(struct task *tp)
 {
-	struct task *var1 = DAT_060d0ac8;
+	struct _KIKANSLOT *var1 = pslottop;
 	while (var1 != 0)
 	{
-		struct task *var2 = (struct task *)var1->twp;
-		struct task *var3 = (struct task *)var1->mwp;
-		struct task *var4 = var3;
+		struct _KIKANSLOT *var2 = var1->pprev;
+		struct _KIKANSLOT *var3 = var1->pnext;
+		struct _KIKANSLOT *var4 = var3;
 		if (var2 == 0)
 		{
-			DAT_060d0ac8 = var3;
+			pslottop = var3;
 		}
 		else
 		{
-			*(struct task **)((char *)var2 + 0x24) = var3;
+			var2->pnext = var3;
 		}
-		var3 = (struct task *)var1->mwp;
+		var3 = var1->pnext;
 		if (var3 != 0)
 		{
-			*(struct task **)((char *)var3 + 0x20) = (struct task *)var1->twp;
+			var3->pprev = var1->pprev;
 		}
 		Free(var1);
 		var1 = var4;
 	}
-	if (DAT_060d0ac4 == tp)
+	if (kikan_tp == tp)
 	{
-		DAT_060d0ac4 = 0;
+		kikan_tp = 0;
 	}
 }
 

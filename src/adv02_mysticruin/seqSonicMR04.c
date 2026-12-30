@@ -6,10 +6,10 @@ void mainSonicMR04(int seqno)
 	switch (seqno)
 	{
 	case 0:
-		FUN_004f5550(0x93);
-		FUN_004f5550(0x9b);
-		FUN_004f5550(0x9c);
-		FUN_004f5550(0xa3);
+		SeqSetFlag(0x93);
+		SeqSetFlag(0x9b);
+		SeqSetFlag(0x9c);
+		SeqSetFlag(0xa3);
 		SeqNext();
 		break;
 	case 1:

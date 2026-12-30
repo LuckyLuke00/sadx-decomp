@@ -4,8 +4,8 @@ struct pathtag;
 struct pathinfo;
 struct pathtbl;
 void CalcPNNPntParam(struct pathtag *tag, struct pathinfo *pi, long pnmb, struct pathtbl *pt);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 
 // FUNCTION: SADX 0x0056fd90
 unsigned long InitPathWork()
@@ -17,7 +17,7 @@ unsigned long InitPathWork()
 	if (local_8g != 0)
 	{
 		local_cg = local_8g->twp;
-		local_cg->timer.w[0] = (DAT_05b9d724 << 8) | DAT_05b9d744;
+		local_cg->timer.w[0] = (ssStageNumber << 8) | ssActNumber;
 		return 1;
 	}
 	return 0;
@@ -35,7 +35,7 @@ void ManagePathWork(struct task *tp)
 		local_8g->mode = 1;
 		break;
 	case 1:
-		local_cg = (DAT_05b9d724 << 8) | DAT_05b9d744;
+		local_cg = (ssStageNumber << 8) | ssActNumber;
 		if (local_8g->timer.w[0] != local_cg)
 		{
 			SetPathWork();

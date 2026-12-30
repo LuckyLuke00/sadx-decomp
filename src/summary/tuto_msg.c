@@ -1,6 +1,6 @@
 #include "decls.h"
 extern void TutorialMsgTask(struct task *tp);
-extern unsigned char DAT_05b367f8;
+extern unsigned char mi_tuto_nowpage;
 
 // FUNCTION: SADX 0x00495270
 void ghDrawPvrSpriteS(short *pvrspr, int flag, float x, float y, float z, float sx, float sy)
@@ -65,7 +65,7 @@ int GetTutoMsgStatus(struct task *tp)
 // FUNCTION: SADX 0x00495460
 unsigned char GetTutoNowPage()
 {
-	return DAT_05b367f8;
+	return mi_tuto_nowpage;
 }
 
 // STUB: SADX 0x00495470

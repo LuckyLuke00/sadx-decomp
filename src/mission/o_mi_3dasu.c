@@ -5,7 +5,7 @@ static struct CCL_INFO cinfo_mannequin[3];
 
 extern struct obj object_mi_3dasu_fat_d[];
 extern struct NJS_TEXLIST texlist_mi_3dasu;
-extern struct obj DAT_05a862dc;
+extern struct obj object_shadow[];
 
 // FUNCTION: SADX 0x0049a770
 static void Disp(struct task *tp)
@@ -25,7 +25,7 @@ static void Disp(struct task *tp)
 		{
 			SetRegularTexture();
 			FUN_0067d830(0, 0.0f, (float)(0.10000000149011612 - var1->value.f), 0.0f);
-			late_DrawShadowObject(&DAT_05a862dc, 1.0f);
+			late_DrawShadowObject(object_shadow, 1.0f);
 		}
 		njPopMatrix(1);
 	}
@@ -35,7 +35,7 @@ static void Disp(struct task *tp)
 static void Destructor(struct task *tp)
 {
 	struct colliwk *var1 = tp->twp->cwp;
-	struct taskwk *var2 = DAT_05baf368[0];
+	struct taskwk *var2 = playertwp[0];
 	if (var2)
 	{
 		for (long var3 = 0; var3 < var1->nbHit; var3++)
@@ -43,8 +43,8 @@ static void Destructor(struct task *tp)
 			if (var1->hit_info[var3].hit_twp == var2)
 			{
 				var2->flag &= ~0x800;
-				DAT_05baf368[0]->mode = 1;
-				*(long *)(*(char **)DAT_05ba3328[0] + 0x68) = 0;
+				playertwp[0]->mode = 1;
+				*(long *)(*(char **)playermwp[0] + 0x68) = 0;
 				return;
 			}
 		}
@@ -103,7 +103,7 @@ static void Exec(struct task *tp)
 			}
 			break;
 		case 2:
-			var1->ang.y = -DAT_05baf368[0]->ang.y;
+			var1->ang.y = -playertwp[0]->ang.y;
 			ObjectMovableSRegularExecute(tp);
 			if (!(var1->flag & 0x1000))
 			{

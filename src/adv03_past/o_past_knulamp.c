@@ -28,7 +28,7 @@ void LampDisplayer(struct task *tp)
 	{
 		njRotateY(NULL, (unsigned short)var1->ang.y);
 	}
-	ds_DrawObjectClip(*(struct obj **)((char *)DAT_060eeaa4 + 0x10), 1.0f);
+	ds_DrawObjectClip(*(struct obj **)((char *)___ADV03_OBJECTS + 0x10), 1.0f);
 	njPopMatrix(1);
 }
 

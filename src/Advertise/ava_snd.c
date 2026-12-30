@@ -4,9 +4,9 @@ void DestroyTask(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
 void *CAlloc(unsigned int num, unsigned int size);
 void adva_serifu_exec(struct task *tp);
-extern int DAT_05b40a48;
-extern struct task *DAT_05cda194;
-extern struct task *DAT_05cda198;
+extern int TldFlg;
+extern struct task *AdvaBgmTp;
+extern struct task *AdvaSerifuTp;
 
 // FUNCTION: SADX 0x0059f630
 void AdvaSndCsrMove()
@@ -30,22 +30,22 @@ void AdvaSndCancel()
 void InitAdvaBGM()
 {
 	SetBankDir(0x2a);
-	DAT_05cda198 = 0;
-	DAT_05cda194 = DAT_05cda198;
+	AdvaSerifuTp = 0;
+	AdvaBgmTp = AdvaSerifuTp;
 }
 
 // FUNCTION: SADX 0x0059f6c0
 void EndAdvaBGM()
 {
-	if (DAT_05cda198 != 0)
+	if (AdvaSerifuTp != 0)
 	{
-		DestroyTask(DAT_05cda198);
-		DAT_05cda198 = 0;
+		DestroyTask(AdvaSerifuTp);
+		AdvaSerifuTp = 0;
 	}
-	if (DAT_05cda194 != 0)
+	if (AdvaBgmTp != 0)
 	{
-		DestroyTask(DAT_05cda194);
-		DAT_05cda194 = 0;
+		DestroyTask(AdvaBgmTp);
+		AdvaBgmTp = 0;
 	}
 	ADX_Close();
 }
@@ -72,11 +72,11 @@ void SetAdvaBGM(int adxnum)
 	ADXTaskInit();
 	if (adxnum >= 0)
 	{
-		if (DAT_05cda194 == 0)
+		if (AdvaBgmTp == 0)
 		{
 			local_8g = CreateElementalTask(0, 4, adva_bgm_exec);
-			DAT_05cda194 = local_8g;
-			if (DAT_05cda194 != 0)
+			AdvaBgmTp = local_8g;
+			if (AdvaBgmTp != 0)
 			{
 				local_cg = (int *)CAlloc(1, 8);
 				local_8g->awp = (struct anywk *)local_cg;
@@ -91,11 +91,11 @@ void SetAdvaBGM(int adxnum)
 void adva_bgm_exec(struct task *tp)
 {
 	struct anywk *local_8 = tp->awp;
-	if ((local_8->work.sl[1]++ > 0) && (DAT_05b40a48 != 0))
+	if ((local_8->work.sl[1]++ > 0) && (TldFlg != 0))
 	{
 		BGM_Play((int)local_8->work.ptr[0]);
 		DestroyTask(tp);
-		DAT_05cda194 = 0;
+		AdvaBgmTp = 0;
 	}
 }
 
@@ -110,11 +110,11 @@ int SetAdvaSerifuNum(int adxnum)
 {
 	struct task *local_8g;
 	int *local_cg;
-	if (DAT_05cda198 == 0)
+	if (AdvaSerifuTp == 0)
 	{
 		local_8g = CreateElementalTask(0, 4, adva_serifu_exec);
-		DAT_05cda198 = local_8g;
-		if (DAT_05cda198 != 0)
+		AdvaSerifuTp = local_8g;
+		if (AdvaSerifuTp != 0)
 		{
 			local_cg = (int *)CAlloc(1, 8);
 			local_8g->awp = (struct anywk *)local_cg;
@@ -130,11 +130,11 @@ int SetAdvaSerifuNum(int adxnum)
 static void adva_serifu_exec(struct task *tp)
 {
 	struct anywk *local_8 = tp->awp;
-	if ((local_8->work.sl[1]++ > 0) && (DAT_05b40a48 != 0))
+	if ((local_8->work.sl[1]++ > 0) && (TldFlg != 0))
 	{
 		Serif_Play((int)local_8->work.ptr[0]);
 		DestroyTask(tp);
-		DAT_05cda198 = 0;
+		AdvaSerifuTp = 0;
 	}
 }
 

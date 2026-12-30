@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_060cc904;
+extern struct task *pFrog;
 
 // STUB: SADX 0x007d7ae0
 void chg_frogshape(signed char shapeNo)
@@ -39,8 +39,8 @@ struct task *set_shapefrog()
 	var1 = CreateElementalTask(2, 5, shapefrog_cons);
 	if (var1 != 0)
 	{
-		DAT_060cc904 = (int)var1;
+		pFrog = var1;
 		return var1;
 	}
-	return (struct task *)DAT_060cc904;
+	return (struct task *)pFrog;
 }

@@ -3,12 +3,12 @@
 // FUNCTION: SADX 0x0050ccd0
 void FUN_0050ccd0()
 {
-	if (DAT_05cd296c & 0x400)
+	if (Big_Fish_Flag & 0x400)
 	{
-		if (((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x300 || ((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x800)
+		if (((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x300 || ((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x800)
 		{
 		}
-		else if (((DAT_05b9d724 << 8 | DAT_05b9d744) & 0xff00) == 0x1200)
+		else if (((ssStageNumber << 8 | ssActNumber) & 0xff00) == 0x1200)
 		{
 			GM_SECall(0x57d);
 		}

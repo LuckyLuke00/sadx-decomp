@@ -2,13 +2,13 @@
 void FUN_00422560(int param_1);
 void ghDrawPvrTextureS(int index, float x, float y, float z, float sx, float sy);
 void FUN_00576a10(int param_1);
-void FUN_00576c10(struct task *param_1);
+void dialog_disp(struct task *tp);
 void FUN_005779c0(signed char param_1);
 void FUN_00576bf0(struct task *param_1);
 void SetDialogNoKeyTime(short time);
 void ghDrawPvrTextureS(int index, float x, float y, float z, float sx, float sy);
 void FUN_00576a60(int param_1);
-extern struct task *DAT_05cd2600;
+extern struct task *DialogTp;
 
 // STUB: SADX 0x00575c00
 void SetDlgCsrStat(unsigned char *alphap, long *ani_angp, float *sclp)
@@ -59,20 +59,20 @@ void DrawShadowWinCenter(float cx, float cy, float z, float w, float h)
 // FUNCTION: SADX 0x005761c0
 void DialogExec()
 {
-	if (DAT_05cd2600 != 0)
+	if (DialogTp != 0)
 	{
-		dialog_exec(DAT_05cd2600);
-		DAT_05cd2600->disp = 0;
+		dialog_exec(DialogTp);
+		DialogTp->disp = 0;
 	}
 }
 
 // FUNCTION: SADX 0x005761f0
-void FUN_005761f0(void)
+void DialogDisplay(void)
 {
-	if (DAT_05cd2600)
+	if (DialogTp)
 	{
 		FUN_00422560(7);
-		FUN_00576c10(DAT_05cd2600);
+		dialog_disp(DialogTp);
 		FUN_00422560(1);
 	}
 }
@@ -96,7 +96,7 @@ void FUN_00576a60(int param_1)
 	struct anywk *local_cg;
 	int local_8g;
 
-	local_cg = DAT_05cd2600->awp;
+	local_cg = DialogTp->awp;
 	local_8g = 0;
 	if (param_1 != 0)
 	{
@@ -130,7 +130,7 @@ long FUN_00576ae0(char *param_1, char param_2)
 		}
 		param_1++;
 	}
-	if (param_2 == *(int *)((char *)DAT_05cd2600->awp + 0x3c))
+	if (param_2 == *(int *)((char *)DialogTp->awp + 0x3c))
 	{
 		local_8 = 0;
 	}
@@ -157,7 +157,7 @@ void FUN_00576bf0(struct task *param_1)
 }
 
 // STUB: SADX 0x00576c10
-void FUN_00576c10(struct task *param_1)
+void dialog_disp(struct task *tp)
 {
 }
 
@@ -179,14 +179,14 @@ struct task *SetDialogTask()
 	void *local_cg;
 
 	local_8g = CreateElementalTask(0, 5, dialog_exec);
-	DAT_05cd2600 = local_8g;
-	if (DAT_05cd2600 != 0)
+	DialogTp = local_8g;
+	if (DialogTp != 0)
 	{
 		local_cg = MAlloc(0x44);
 		local_8g->awp = (struct anywk *)local_cg;
 		SetDialogLocalPrm((struct DialogWk *)local_8g);
 		local_8g->exec = dialog_exec;
-		local_8g->disp = (void (*)(struct task *))FUN_00576c10;
+		local_8g->disp = (void (*)(struct task *))dialog_disp;
 	}
 	return local_8g;
 }
@@ -199,22 +199,22 @@ void SetDialogLocalPrm(struct DialogWk *wkp)
 // FUNCTION: SADX 0x00577930
 void FreeDialogTask()
 {
-	if (DAT_05cd2600 != 0)
+	if (DialogTp != 0)
 	{
-		DestroyTask(DAT_05cd2600);
-		DAT_05cd2600 = 0;
+		DestroyTask(DialogTp);
+		DialogTp = 0;
 	}
 }
 
 // FUNCTION: SADX 0x00577960
 void OpenDialogQuick(struct DialogPrmType *dp, signed char csr, signed char *dis_csr_ptr)
 {
-	DAT_05cd2600->awp->work.ptr[0] = dp;
+	DialogTp->awp->work.ptr[0] = dp;
 	FUN_00576a60((int)dis_csr_ptr);
-	*(int *)((char *)DAT_05cd2600->awp + 0x3c) = 0xffffffff;
+	*(int *)((char *)DialogTp->awp + 0x3c) = 0xffffffff;
 	FUN_005779c0(csr);
 	SetDialogNoKeyTime(0);
-	FUN_00576bf0((struct task *)DAT_05cd2600->awp);
+	FUN_00576bf0((struct task *)DialogTp->awp);
 }
 
 // STUB: SADX 0x005779c0
@@ -225,10 +225,10 @@ void FUN_005779c0(signed char param_1)
 // FUNCTION: SADX 0x00577a40
 void OpenDialogCsrLet(struct DialogPrmType *dp, signed char csr, signed char *dis_csr_ptr)
 {
-	DAT_05cd2600->awp->work.ptr[0] = dp;
-	DAT_05cd2600->awp->work.sl[1] = 1;
+	DialogTp->awp->work.ptr[0] = dp;
+	DialogTp->awp->work.sl[1] = 1;
 	FUN_00576a60((int)dis_csr_ptr);
-	*(int *)((char *)DAT_05cd2600->awp + 0x3c) = 0xffffffff;
+	*(int *)((char *)DialogTp->awp + 0x3c) = 0xffffffff;
 	FUN_005779c0(csr);
 	SetDialogNoKeyTime(0);
 	if (dp->DlgSndPrmPtr != 0)
@@ -247,17 +247,17 @@ void OpenDialog(struct DialogPrmType *param_1, int param_2)
 signed char GetDialogStat()
 {
 	int local_8;
-	if (DAT_05cd2600 == 0)
+	if (DialogTp == 0)
 	{
 		return -1;
 	}
-	if (DAT_05cd2600->awp == 0)
+	if (DialogTp->awp == 0)
 	{
 		return -1;
 	}
-	if ((int)DAT_05cd2600->awp->work.ptr[1] >= 5)
+	if ((int)DialogTp->awp->work.ptr[1] >= 5)
 	{
-		local_8 = *(signed char *)((char *)DAT_05cd2600->awp + 0x28);
+		local_8 = *(signed char *)((char *)DialogTp->awp + 0x28);
 	}
 	else
 	{
@@ -270,7 +270,7 @@ signed char GetDialogStat()
 int CloseDialog()
 {
 	struct anywk *local_8;
-	local_8 = DAT_05cd2600->awp;
+	local_8 = DialogTp->awp;
 	if (local_8->work.sl[1] < 2)
 	{
 		return 0;
@@ -290,7 +290,7 @@ int CloseDialog()
 short GetDialogNoKeyTime()
 {
 	struct anywk *local_8;
-	local_8 = DAT_05cd2600->awp;
+	local_8 = DialogTp->awp;
 	return *(short *)((char *)local_8 + 0x24);
 }
 
@@ -298,6 +298,6 @@ short GetDialogNoKeyTime()
 void SetDialogNoKeyTime(short time)
 {
 	struct anywk *local_8;
-	local_8 = DAT_05cd2600->awp;
+	local_8 = DialogTp->awp;
 	*(short *)((char *)local_8 + 0x24) = time;
 }

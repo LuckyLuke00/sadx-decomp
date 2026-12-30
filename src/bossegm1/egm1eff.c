@@ -1,8 +1,8 @@
 #include "decls.h"
-extern int *DAT_060b99f4;
+extern struct task *ClayTp;
 void SetEgm1AtkSmoke(struct NJS_POINT3 *posp);
 static void egm1ground_smoke_exec(struct task *tp);
-extern struct task *DAT_060b99f8;
+extern struct task *SmokeTp;
 void egm1ground_smoke_exec(struct task *tp);
 
 // FUNCTION: SADX 0x006c4670
@@ -35,7 +35,7 @@ void SetEgm1GroundSmoke(struct NJS_POINT3 *posp)
 	struct Egm1SmokeManWk *var2;
 
 	var1 = CreateElementalTask(0, 3, egm1ground_smoke_exec);
-	DAT_060b99f8 = var1;
+	SmokeTp = var1;
 	if (var1 != NULL)
 	{
 		var2 = (struct Egm1SmokeManWk *)CAlloc(1, 0x10);
@@ -49,7 +49,7 @@ void SetEgm1GroundSmoke(struct NJS_POINT3 *posp)
 // FUNCTION: SADX 0x006c4780
 void ChgEgm1SmokeStat(unsigned char mode)
 {
-	DAT_060b99f8->awp->work.ub[12] = mode;
+	SmokeTp->awp->work.ub[12] = mode;
 }
 
 // FUNCTION: SADX 0x006c4790
@@ -91,7 +91,7 @@ void egm1one_clay_disp(struct task *tp)
 // FUNCTION: SADX 0x006c48b0
 void ChgEgm1ClayStat(unsigned char mode)
 {
-	*(unsigned char *)((char *)((struct task *)DAT_060b99f4)->awp + 0x10) = mode;
+	*(unsigned char *)((char *)((struct task *)ClayTp)->awp + 0x10) = mode;
 }
 
 // FUNCTION: SADX 0x006c48c0
@@ -121,7 +121,7 @@ void SetEgm1GroundClay(struct NJS_POINT3 *posp)
 	struct anywk *var2;
 
 	var1 = CreateElementalTask(0, 3, egm1ground_clay_exec);
-	DAT_060b99f4 = (int *)var1;
+	ClayTp = var1;
 	if (var1 != 0)
 	{
 		var2 = (struct anywk *)CAlloc(1, 0x14);

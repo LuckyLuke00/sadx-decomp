@@ -3,18 +3,15 @@ extern signed char DAT_05b37365;
 extern signed char DAT_05b37368;
 extern signed char DAT_05b37369;
 extern signed char DAT_05b3736a;
-extern unsigned char DAT_05b3733c;
-extern unsigned char DAT_05b3733d;
-extern unsigned char DAT_05b3733e;
-extern unsigned char DAT_05b3733f;
+extern struct stcMissionNumDisplay gMiNumDisp;
 
 // FUNCTION: SADX 0x00499380
 void StartNumDisplay(unsigned char u8ID, unsigned char u8Num)
 {
-	DAT_05b3733c = 2;
-	DAT_05b3733d = u8Num;
-	DAT_05b3733e = 0;
-	DAT_05b3733f = u8ID;
+	gMiNumDisp.u8Mode = 2;
+	gMiNumDisp.u8Num = u8Num;
+	gMiNumDisp.u8Timer = 0;
+	gMiNumDisp.u8ID = u8ID;
 }
 
 // FUNCTION: SADX 0x004993b0

@@ -1,6 +1,9 @@
 #include "decls.h"
 extern char DAT_009e1668[1];
-extern struct TEX_PVMTABLE DAT_060cb8ac[];
+
+// GLOBAL: SADX 0x060cb8ac
+static struct TEX_PVMTABLE evpvm[1];
+
 static void evmain(int code);
 
 // FUNCTION: SADX 0x00758250
@@ -14,4 +17,4 @@ static void evmain(int code)
 }
 
 // GLOBAL: SADX 0x02c29870
-struct EVTABLE2 __ev009c = {evmain, DAT_060cb8ac};
+struct EVTABLE2 __ev009c = {evmain, evpvm};

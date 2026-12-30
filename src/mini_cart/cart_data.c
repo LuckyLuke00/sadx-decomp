@@ -1,16 +1,21 @@
 #include "decls.h"
-extern long DAT_060cd250[4];
+
+// GLOBAL: SADX 0x060cd250
+static long CartDataSubTotalTime_a[3];
+
+// GLOBAL: SADX 0x060cd25c
+static long CartDataLapTime_a[3];
 
 // FUNCTION: SADX 0x007e4b90
 void CartDataSetSubTotalTime(signed char lap, long time)
 {
-	DAT_060cd250[lap] = time;
+	CartDataSubTotalTime_a[lap] = time;
 }
 
 // FUNCTION: SADX 0x007e4bb0
 void CartDataSetLapTime(signed char lap, long time)
 {
-	DAT_060cd250[lap + 3] = time;
+	CartDataLapTime_a[lap] = time;
 }
 
 // FUNCTION: SADX 0x007e4c10

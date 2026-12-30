@@ -3,7 +3,7 @@ void dummytarget_make_crushdata(struct dummy_crushwk **crushwk_pp, struct obj *o
 extern void dummytarget_init(struct task *task_p);
 extern void FUN_007d21b0(...);
 extern long CCL_Init(struct task *tp, struct CCL_INFO *info, long nbInfo, unsigned char id);
-extern int FUN_00551570(int param_1);
+extern long CheckBroken(struct task *pTask);
 extern struct task *CreateChildTask(unsigned short im, void (*exec)(struct task *), struct task *tp);
 extern struct CCL_INFO uptarget_colli_info[1];
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
@@ -157,7 +157,7 @@ void target_init(struct task *task_p)
 	var1 = task_p->twp;
 	var1->smode = 0;
 	var1->btimer = 1;
-	local_8 = FUN_00551570((int)task_p->ptp);
+	local_8 = CheckBroken(task_p->ptp);
 	if (local_8 != 0)
 	{
 		var1->mode = 4;

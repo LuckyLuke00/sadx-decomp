@@ -1,7 +1,6 @@
 #include "decls.h"
-void FUN_004f5550(int param_1);
-extern unsigned char DAT_05bafc2a;
-extern unsigned char DAT_05bafc2b;
+void SeqSetFlag(long no);
+extern unsigned char seqVars[512];
 
 // FUNCTION: SADX 0x006aa660
 void SetPositionK_WhenHeGetCraw(struct task *tp)
@@ -19,9 +18,9 @@ void initSetPositionK_WhenHeGetCraw(struct task *tp)
 // FUNCTION: SADX 0x006aa6a0
 void initKnucklesMR02()
 {
-	FUN_004f5550(0x111);
+	SeqSetFlag(0x111);
 	SeqSetTime(0);
-	if (DAT_05bafc2a == 1 && DAT_05bafc2b == 0)
+	if (seqVars[298] == 1 && seqVars[299] == 0)
 	{
 		CreateElementalTask(0, 2, initSetPositionK_WhenHeGetCraw);
 	}

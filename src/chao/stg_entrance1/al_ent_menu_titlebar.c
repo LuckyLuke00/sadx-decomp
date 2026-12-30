@@ -1,5 +1,5 @@
 #include "decls.h"
-extern void *DAT_05b33018;
+extern struct AL_ENT_MENU_WORK *pEntranceMenuWork;
 
 // FUNCTION: SADX 0x00474df0
 void AL_EntranceMenuLargeTitleBarDisplayerPost(struct task *tp)
@@ -17,13 +17,13 @@ void AL_EntranceMenuLargeTitleBarDisplayer(struct task *tp)
 // FUNCTION: SADX 0x00474e20
 void AL_EntranceMenuLargeTitleBarDestructor(struct task *tp)
 {
-	*(int *)((char *)DAT_05b33018 + 0xf4) = 0;
+	pEntranceMenuWork->pLargeTitleBar = 0;
 }
 
 // FUNCTION: SADX 0x004750e0
 void CreateLargeTitleBar(struct task *tp, unsigned short timer)
 {
-	if (*(struct task **)((char *)DAT_05b33018 + 0xf4) == 0)
+	if (pEntranceMenuWork->pLargeTitleBar == 0)
 	{
 		struct task *var1;
 
@@ -31,20 +31,20 @@ void CreateLargeTitleBar(struct task *tp, unsigned short timer)
 		var1->disp = AL_EntranceMenuLargeTitleBarDisplayer;
 		var1->dest = AL_EntranceMenuLargeTitleBarDestructor;
 		var1->twp->wtimer = timer;
-		*(struct task **)((char *)DAT_05b33018 + 0xf4) = var1;
+		pEntranceMenuWork->pLargeTitleBar = var1;
 	}
 }
 
 // FUNCTION: SADX 0x00475550
 void AL_EntranceMenuSmallTitleBarDestructor(struct task *tp)
 {
-	*(int *)((char *)DAT_05b33018 + 0xf8) = 0;
+	pEntranceMenuWork->pSmallTitleBar = 0;
 }
 
 // FUNCTION: SADX 0x004757d0
 void CreateSmallTitleBar(struct task *tp, unsigned short timer)
 {
-	if (*(struct task **)((char *)DAT_05b33018 + 0xf8) == 0)
+	if (pEntranceMenuWork->pSmallTitleBar == 0)
 	{
 		struct task *var1;
 
@@ -52,6 +52,6 @@ void CreateSmallTitleBar(struct task *tp, unsigned short timer)
 		var1->disp = AL_EntranceMenuSmallTitleBarDisplayer;
 		var1->dest = AL_EntranceMenuSmallTitleBarDestructor;
 		var1->twp->wtimer = timer;
-		*(struct task **)((char *)DAT_05b33018 + 0xf8) = var1;
+		pEntranceMenuWork->pSmallTitleBar = var1;
 	}
 }

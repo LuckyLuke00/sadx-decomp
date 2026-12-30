@@ -3,22 +3,22 @@
 // GLOBAL: SADX 0x02c0eb88
 static struct CRUSHLIGHT_DATA cl_data;
 
-void FUN_0070e240(struct GHPARTICLE *param_1);
-void FUN_0060d560(struct NJS_POINT3 *param_1, float param_2);
-void FUN_0070e240(struct GHPARTICLE *param_1);
-void FUN_0060d560(struct NJS_POINT3 *, float);
+void nozzleListDisp(struct task *pTask);
+void CreateBomb(struct NJS_POINT3 *pos, float scl);
+void nozzleListDisp(struct task *pTask);
+void CreateBomb(struct NJS_POINT3 *, float);
 extern "C" int rand(void);
 static void exec_Lightning(struct task *pTask);
 struct GHPARTICLE_INFO {
 	float fFriction;
 	float fGravity;
 };
-void FUN_0070e240(struct GHPARTICLE *param_1);
-extern struct task *DAT_060c4a9c;
-void FUN_0070e240(struct GHPARTICLE *param_1);
+void nozzleListDisp(struct task *pTask);
+extern struct task *pFlickPartControlTask;
+void nozzleListDisp(struct task *pTask);
 struct GHPARTICLE;
-extern struct task *DAT_060c4aa0;
-extern struct task *DAT_060c4aa4;
+extern struct task *pWaveAccumePartControlTask;
+extern struct task *pTaskNozzleLight;
 
 // STUB: SADX 0x0070dab0
 static void exec_Lightning(struct task *pTask)
@@ -69,7 +69,7 @@ void E101R_Bomb(struct NJS_POINT3 *pPos, float fRadius)
 	pos.z += fRadius * local_18 * 2.0 - fRadius;
 	local_18 = (float)(rand() * 3.0517578125e-05);
 	local_18 = local_18 * 0.4f + 0.3f;
-	FUN_0060d560(&pos, local_18);
+	CreateBomb(&pos, local_18);
 }
 
 // STUB: SADX 0x0070df60
@@ -85,20 +85,20 @@ void E101R_EfWaveAccumeInit()
 	ghSpriteAnimTableInit(&_texlist_e101r, &animtable_waveaccume[0], 0);
 	info.fFriction = 0.03f;
 	info.fGravity = 0.0f;
-	DAT_060c4aa0 = ghParticleControlSet(0x64, &info, &animtable_waveaccume[0], moveWaveAccume);
+	pWaveAccumePartControlTask = ghParticleControlSet(0x64, &info, &animtable_waveaccume[0], moveWaveAccume);
 }
 
 // FUNCTION: SADX 0x0070e040
 void E101R_EfWaveAccumeExit()
 {
-	if (DAT_060c4aa0)
+	if (pWaveAccumePartControlTask)
 	{
-		FreeTask(DAT_060c4aa0);
+		FreeTask(pWaveAccumePartControlTask);
 	}
 }
 
 // STUB: SADX 0x0070e240
-void FUN_0070e240(struct GHPARTICLE *param_1)
+void nozzleListDisp(struct task *pTask)
 {
 }
 
@@ -110,19 +110,19 @@ void nozzleListExec(struct task *pTask)
 // FUNCTION: SADX 0x0070e510
 void E101R_NozzleLightExit()
 {
-	if (DAT_060c4aa4)
+	if (pTaskNozzleLight)
 	{
-		FreeTask(DAT_060c4aa4);
-		DAT_060c4aa4 = 0;
+		FreeTask(pTaskNozzleLight);
+		pTaskNozzleLight = 0;
 	}
 }
 
 // FUNCTION: SADX 0x0070e530
 void E101R_NozzleSetMode(enum NOZZLE_MODE mode)
 {
-	if (DAT_060c4aa4 != NULL)
+	if (pTaskNozzleLight != NULL)
 	{
-		*(int *)((char *)DAT_060c4aa4->awp + 0x10) = mode;
+		*(int *)((char *)pTaskNozzleLight->awp + 0x10) = mode;
 	}
 }
 
@@ -139,14 +139,14 @@ void E101R_EfShotFlickInit()
 	ghSpriteAnimTableInit(&_texlist_e101r, &animtable_flick_part[0], 0);
 	local_c.fFriction = 0.03f;
 	local_c.fGravity = 0.0f;
-	DAT_060c4a9c = ghParticleControlSet(0x14, &local_c, &animtable_flick_part[0], 0);
+	pFlickPartControlTask = ghParticleControlSet(0x14, &local_c, &animtable_flick_part[0], 0);
 }
 
 // FUNCTION: SADX 0x0070e6b0
 void E101R_EfShotFlickExit()
 {
-	if (DAT_060c4a9c)
+	if (pFlickPartControlTask)
 	{
-		FreeTask(DAT_060c4a9c);
+		FreeTask(pFlickPartControlTask);
 	}
 }

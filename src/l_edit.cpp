@@ -1,23 +1,25 @@
 #include "decls.h"
-extern char *DAT_025ddba8[1];
-extern char *DAT_025ddbbc[1];
-extern char *DAT_025ddb80[1];
-extern char *DAT_025ddb94[1];
-extern char *DAT_025ddbd0[5];
-extern char *DAT_025ddbe4[5];
+extern char *JimakuPanel003[5];
+extern char *JimakuPanel004[5];
+extern char *JimakuPanel002[5];
+extern char *JimakuPanel005[5];
+extern char *JimakuPanel006[5];
 void DialogJimakuInit();
 void DialogJimakuPut(char *str);
-extern int DAT_05b3ebbc;
+extern long Language;
 int FUN_00502cd0();
-extern int DAT_05b9d84c;
-extern volatile int DAT_05b9d848;
-extern void *DAT_05b42528;
+extern int loop_count_count;
+extern volatile int gu32loop_count;
+extern struct _LIST_DATA *listData;
 extern void *DAT_05cc3564;
 extern unsigned char DAT_05cc3560;
 extern unsigned char DAT_05cc3568;
 extern int DAT_05cc356c;
 extern unsigned char DAT_05cc3570;
 void FUN_00503160();
+
+// GLOBAL: SADX 0x025ddb80
+static char *JimakuPanel001[5];
 
 // FUNCTION: SADX 0x00502ac0
 void DialogJimakuProcSR(struct DDlgType *ddltype)
@@ -26,10 +28,10 @@ void DialogJimakuProcSR(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_025ddb80[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel001[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_025ddb94[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel002[Language]);
 		break;
 	}
 }
@@ -41,13 +43,13 @@ void DialogJimakuProcSRC(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_025ddb80[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel001[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_025ddb94[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel002[Language]);
 		break;
 	case 2:
-		DialogJimakuPut(DAT_025ddba8[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel003[Language]);
 		break;
 	}
 }
@@ -59,13 +61,13 @@ void DialogJimakuProcSRF(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_025ddb80[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel001[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_025ddb94[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel002[Language]);
 		break;
 	case 2:
-		DialogJimakuPut(DAT_025ddbbc[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel004[Language]);
 		break;
 	}
 }
@@ -77,10 +79,10 @@ void DialogJimakuProcYN(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_025ddbd0[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel005[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_025ddbe4[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel006[Language]);
 		break;
 	}
 }
@@ -92,13 +94,13 @@ void DialogJimakuProcYNS(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_025ddbd0[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel005[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_025ddbe4[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel006[Language]);
 		break;
 	case 2:
-		DialogJimakuPut(DAT_025ddb94[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel002[Language]);
 		break;
 	}
 }
@@ -112,7 +114,7 @@ int dsVMSLoadGame()
 }
 
 // FUNCTION: SADX 0x005030d0
-int FUN_005030d0()
+int dsVMSCheckGame()
 {
 	return 0xf;
 }
@@ -136,9 +138,9 @@ void InitGCMemocaState()
 // FUNCTION: SADX 0x00503120
 void l_edit_Init()
 {
-	DAT_05b9d84c = 0;
-	DAT_05b9d848 = 0;
-	if (DAT_05b42528 != 0)
+	loop_count_count = 0;
+	gu32loop_count = 0;
+	if (listData != 0)
 	{
 		ReleaseLineList();
 	}

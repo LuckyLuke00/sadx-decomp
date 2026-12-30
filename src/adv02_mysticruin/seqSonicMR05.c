@@ -1,5 +1,5 @@
 #include "decls.h"
-void FUN_004f5550(int param_1);
+void SeqSetFlag(long no);
 
 // FUNCTION: SADX 0x006aae80
 void initSonicMR05()
@@ -13,7 +13,7 @@ void mainSonicMR05(int seqno)
 	switch (seqno)
 	{
 		case 0:
-			FUN_004f5550(0x9d);
+			SeqSetFlag(0x9d);
 			SeqNext();
 			return;
 		case 1:

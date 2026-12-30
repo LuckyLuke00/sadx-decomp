@@ -6,7 +6,7 @@ static void EmeraldDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -17,7 +17,7 @@ static void EmeraldDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	late_DrawObjectClipMesh(*(struct obj **)DAT_060eeaa4, 1, 1.0f);
+	late_DrawObjectClipMesh(*(struct obj **)___ADV03_OBJECTS, 1, 1.0f);
 	njPopMatrix(1);
 }
 

@@ -1,11 +1,11 @@
 #include "decls.h"
 static void dispObject(struct task *task_p);
 static void execObject(struct task *task_p);
-static void initObject(struct task *task_p, void *param_p);
+static void initObject(struct task *task_p, const struct ActionParam *param_p);
 int FUN_00717df0();
 
 // GLOBAL: SADX 0x009c8a60
-static struct TaskInfo ObjectTaskInfo = {20, 2, initObject, execObject, dispObject, 0};
+static struct TaskInfo ObjectTaskInfo = {20, 2, (void (__cdecl *)(struct task *, void *))initObject, execObject, dispObject, 0};
 
 // GLOBAL: SADX 0x009c8a78
 static struct ActionParam DAT_009c8a78;
@@ -17,7 +17,7 @@ void ObjectAlrBowChao(struct task *task_p)
 }
 
 // STUB: SADX 0x00717150
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const struct ActionParam *param_p)
 {
 }
 

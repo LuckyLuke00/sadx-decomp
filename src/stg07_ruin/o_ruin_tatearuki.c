@@ -1,13 +1,13 @@
 #include "decls.h"
 extern struct obj object_lwobj_lwswitch_button[1];
 extern struct obj object_lwobj_lwswitch_lwswitch[1];
-extern int DAT_05b9d838;
-extern char DAT_060d131b;
+extern int loop_count;
+extern unsigned char gNInstance;
 
 // FUNCTION: SADX 0x00853ee0
 void SwitchTerm(struct task *tp)
 {
-	DAT_060d131b--;
+	gNInstance--;
 }
 
 // FUNCTION: SADX 0x00853ef0
@@ -17,7 +17,7 @@ void SwitchDraw(struct task *tp)
 
 	object_lwobj_lwswitch_button[0].pos[1] = var1->value.f;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -43,7 +43,7 @@ void PanelTerm(struct task *tp)
 	struct taskwk *var1;
 	int var2;
 
-	DAT_060d131b--;
+	gNInstance--;
 	var1 = tp->twp;
 	var2 = FUN_004c39c0(tp);
 	if (var2 == 0)

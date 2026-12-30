@@ -1,10 +1,10 @@
 #include "decls.h"
 extern int DAT_05b2c9f4;
-extern struct PDS_PERIPHERAL *DAT_05b93264[4];
+extern struct PDS_PERIPHERAL *per[8];
 long AL_GetCurrLandAttr(struct NJS_POINT3 *pPos);
 void AL__EditCancelMode(struct task *tp);
 extern signed char DAT_05b92ea0;
-extern unsigned char DAT_05b92e4c;
+extern unsigned long SWDATAE[4];
 
 // FUNCTION: SADX 0x004443f0
 void AL_EnvEdit(struct task *tp)
@@ -16,11 +16,11 @@ void AL_EnvEdit(struct task *tp)
 	var2 = tp->twp;
 	var1 = ALW_GetTaskCount(0, (unsigned short)var2->ang.x);
 	var3 = *(void **)((char *)var1->twp + 0x6c);
-	if (DAT_05b92e4c & 2)
+	if (SWDATAE[2] & 2)
 	{
 		AL__EditCancelMode(tp);
 	}
-	if (DAT_05b92e4c & 0x40)
+	if (SWDATAE[2] & 0x40)
 	{
 		if (*(unsigned char *)((char *)var3 + 0xda) != 0)
 		{
@@ -31,7 +31,7 @@ void AL_EnvEdit(struct task *tp)
 			*(unsigned char *)((char *)var3 + 0xda) = 0x10;
 		}
 	}
-	if (DAT_05b92e4c & 0x80)
+	if (SWDATAE[2] & 0x80)
 	{
 		if (*(unsigned char *)((char *)var3 + 0xda) < 0x10)
 		{
@@ -63,11 +63,11 @@ void AL_ColorEdit(struct task *tp)
 	var2 = tp->twp;
 	var1 = ALW_GetTaskCount(0, (unsigned short)var2->ang.x);
 	var3 = *(void **)((char *)var1->twp + 0x6c);
-	if (DAT_05b92e4c & 2)
+	if (SWDATAE[2] & 2)
 	{
 		AL__EditCancelMode(tp);
 	}
-	if (DAT_05b92e4c & 0x80)
+	if (SWDATAE[2] & 0x80)
 	{
 		if (*(unsigned char *)((char *)var3 + 0xd8) < 0xd)
 		{
@@ -78,7 +78,7 @@ void AL_ColorEdit(struct task *tp)
 			*(unsigned char *)((char *)var3 + 0xd8) = 0;
 		}
 	}
-	if (DAT_05b92e4c & 0x40)
+	if (SWDATAE[2] & 0x40)
 	{
 		if (*(unsigned char *)((char *)var3 + 0xd8) != 0)
 		{
@@ -99,12 +99,12 @@ void AL_PartsBTLEdit(struct task *tp)
 // FUNCTION: SADX 0x00445e40
 void AL_LandmarkEdit(struct task *tp)
 {
-	if (DAT_05b92e4c & 2)
+	if (SWDATAE[2] & 2)
 	{
 		AL__EditCancelMode(tp);
 	}
 	njPrintC(0x190014, "LANDMARK");
-	njPrintD(0x230014, AL_GetCurrLandAttr(&DAT_05baf368[0]->pos), 2);
+	njPrintD(0x230014, AL_GetCurrLandAttr(&playertwp[0]->pos), 2);
 	njPrintColor(0xffffffff);
 }
 
@@ -119,7 +119,7 @@ void AL_MotionEdit(struct task *tp)
 
 	var2 = tp->twp;
 	var1 = ALW_GetTaskCount(0, (unsigned short)var2->ang.x);
-	if (DAT_05b92e4c & 2)
+	if (SWDATAE[2] & 2)
 	{
 		AL__EditCancelMode(tp);
 	}
@@ -135,7 +135,7 @@ void AL_MotionEdit(struct task *tp)
 		var4 = var4 + 0.05f;
 		AL_SetMotionFrame(var1, var4);
 	}
-	if (DAT_05b92e4c & 0x10)
+	if (SWDATAE[2] & 0x10)
 	{
 		var3 = var3 - 1;
 		if (var3 < 0)
@@ -144,7 +144,7 @@ void AL_MotionEdit(struct task *tp)
 		}
 		AL_SetMotionSkip(var1, var3);
 	}
-	else if (DAT_05b92e4c & 0x20)
+	else if (SWDATAE[2] & 0x20)
 	{
 		var3 = var3 + 1;
 		if (var3 > 0x270)
@@ -184,7 +184,7 @@ void AL_JingleEdit(struct task *tp)
 	unsigned char var3;
 
 	var1 = tp->twp;
-	if (DAT_05b92e4c & 2)
+	if (SWDATAE[2] & 2)
 	{
 		AL__EditCancelMode(tp);
 	}
@@ -198,7 +198,7 @@ void AL_JingleEdit(struct task *tp)
 	{
 		var2 = DAT_05b2c9f4;
 	}
-	var3 = DAT_05b92e4c;
+	var3 = SWDATAE[2];
 	if (var3 & 0x40)
 	{
 		if (var2 > 0)
@@ -223,7 +223,7 @@ void AL_JingleEdit(struct task *tp)
 		}
 		DAT_05b2c9f4 = var2;
 	}
-	if (DAT_05b93264[2]->press & 4)
+	if (per[2]->press & 4)
 	{
 		Jingle_Play(var2 + 0x70);
 	}

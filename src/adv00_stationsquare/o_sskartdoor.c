@@ -5,12 +5,7 @@ static long SeqCheck();
 static struct CCL_INFO ccinfo[5];
 
 static void ObjectMain(struct task *tp);
-extern unsigned char DAT_05bafb8a;
-extern unsigned char DAT_05bafbc8;
-extern unsigned char DAT_05bafc06;
-extern unsigned char DAT_05bafc45;
-extern unsigned char DAT_05bafc84;
-extern unsigned char DAT_05bafcc3;
+extern unsigned char seqVars[512];
 extern struct NJS_ACTION action_sssikake_kartdoor[1];
 
 // FUNCTION: SADX 0x00690830
@@ -20,26 +15,26 @@ static long SeqCheck()
 	switch (var1)
 	{
 		case 0:
-			return DAT_05bafb8a;
+			return seqVars[138];
 		case 2:
-			return DAT_05bafbc8;
+			return seqVars[200];
 		case 3:
-			return DAT_05bafc06;
+			return seqVars[262];
 		case 5:
-			return DAT_05bafc45;
+			return seqVars[325];
 		case 6:
-			return DAT_05bafc84;
+			return seqVars[388];
 		case 7:
-			return DAT_05bafcc3;
+			return seqVars[451];
 		default:
 			return 0;
 	}
 }
 
 // FUNCTION: SADX 0x006908a0
-void FUN_006908a0(struct task *param_1)
+static void ObjectDisplay(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
@@ -89,7 +84,7 @@ void FUN_00690bc0(struct task *param_1)
 			*(int *)((char *)var2 + 0xc4) &= 0xffffffef;
 			EntryColliList(var1);
 		}
-		FUN_006908a0(param_1);
+		ObjectDisplay(param_1);
 	}
 }
 
@@ -107,6 +102,6 @@ void ObjectSSKartdoor(struct task *tp)
 		{
 			tp->exec = FUN_00690bc0;
 		}
-		tp->disp = FUN_006908a0;
+		tp->disp = ObjectDisplay;
 	}
 }

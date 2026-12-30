@@ -142,7 +142,7 @@ To find the groups, sample functions in each address band and read their code. S
   - 64-bit conversions with `__ftol2`, `fild qword` or `fistp qword`
 - Fast floats. Under `/arch:SSE2`, `addss`, `subss`, `mulss` and `divss` mean `/fp:fast` or intrinsics (`/fp:precise` widens to double). `/fp:fast` also inlines `fsqrt`, `fsin` and `fcos` under either setting. No `/fp:precise` test build made them. It calls `__CIsqrt`, `__CIsin`, `__CIcos` or uses `sqrtsd`. SADX: only group B2 shows `/fp:fast`.
 - Older builds. Code from the older Rich builds that `probe` showed gets a `library` row. It is often middleware.
-- `/GL`. A `/GL, C first` or `/GL, C++ first` row in `probe`'s Rich entries means the game's build used `/GL` for some objects. It does not show which. A register-argument call between rows of `data/codegen-groups.csv` shows some of them, when no fold explains it (see [Traps](#traps)). Keep `/GL` off until a function needs it.
+- `/GL`. A `/GL, C first` or `/GL, C++ first` row in `probe`'s Rich entries means the game's build used `/GL` for some objects. It does not show which. A register-argument call between rows of `data/codegen-groups.csv` shows some of them, when no fold explains it (see [Traps](#traps)). Keep `/GL` off until a function needs it. SADX: one function shows it so far, 0x00406210, a template function that takes both arguments in registers.
 - The CRT gets a `library` row too. Step 7 names most of its functions.
 - Compiler-made code. The end of `.text` holds `Unwind@` funclets, `__ehhandler$` stubs, dynamic initializers of globals, and the atexit destructors they register. Ghidra names the funclets. This code gets a `library` row. SADX: it starts at the first `Unwind@` function.
 

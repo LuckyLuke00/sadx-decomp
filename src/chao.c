@@ -1,15 +1,15 @@
 #include "decls.h"
 #include <string.h>
-extern char DAT_05cbef80[121];
+extern struct EXTRA extra_list[];
 void FUN_004ff2a0(void);
 void FUN_004ff280(void);
 void FUN_004ff2a0();
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 void FUN_0049e8b0(struct task *param_1);
-extern unsigned char DAT_05cbeff9;
-extern int DAT_05cbf194;
-extern unsigned char DAT_05cbeffb;
+extern signed char WarpFlag;
+extern struct _al_status *warp_status;
+extern unsigned char nbExtra;
 
 // STUB: SADX 0x004ff1f0
 void ClearExtraDisplay()
@@ -19,8 +19,8 @@ void ClearExtraDisplay()
 // FUNCTION: SADX 0x004ff280
 void FUN_004ff280(void)
 {
-	DAT_05cbeff9 = 0xff;
-	DAT_05cbf194 = 0;
+	WarpFlag = 0xff;
+	warp_status = 0;
 }
 
 // STUB: SADX 0x004ff2a0
@@ -32,7 +32,7 @@ void FUN_004ff2a0()
 void ExtraDisplay(struct task *tp)
 {
 	unsigned short local_8;
-	local_8 = (unsigned short)((((short)DAT_05b9d724 << 8) | (short)DAT_05b9d744) >> 8 & 0xff);
+	local_8 = (unsigned short)((((short)ssStageNumber << 8) | (short)ssActNumber) >> 8 & 0xff);
 	if (local_8 == 0x27 || local_8 == 0x28 || local_8 == 0x29)
 	{
 		tp->exec = FUN_0049e8b0;
@@ -51,13 +51,13 @@ void ExtraDisplayInit()
 }
 
 // FUNCTION: SADX 0x004ff8d0
-int FUN_004ff8d0(void)
+long Extra_Get(long pno)
 {
 	int local_8 = -1;
-	if ((int)DAT_05cbeffb > 0)
+	if ((int)nbExtra > 0)
 	{
-		DAT_05cbeffb--;
-		local_8 = (int)(signed char)DAT_05cbef80[DAT_05cbeffb * 0xc];
+		nbExtra--;
+		local_8 = extra_list[nbExtra].num;
 	}
 	return local_8;
 }
@@ -65,5 +65,5 @@ int FUN_004ff8d0(void)
 // FUNCTION: SADX 0x004ff910
 long GetNumOfExtra()
 {
-	return DAT_05cbeffb;
+	return nbExtra;
 }

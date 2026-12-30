@@ -1,5 +1,5 @@
 #include "decls.h"
-extern void *DAT_05ad9a9c;
+extern void *_nj_material_callback_;
 
 // STUB: SADX 0x0042b7e0
 void _njEndModel(void)
@@ -56,5 +56,5 @@ void _njTransformObject(struct obj *param_1, void (*param_2)(struct NJS_MODEL *)
 // FUNCTION: SADX 0x0042ba90
 void njSetMaterialCallBackFunc(void (*param_1)(void))
 {
-	DAT_05ad9a9c = param_1;
+	_nj_material_callback_ = param_1;
 }

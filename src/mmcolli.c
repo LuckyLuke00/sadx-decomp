@@ -1,14 +1,14 @@
 #include "decls.h"
-extern unsigned long DAT_05cced10;
-extern float DAT_05cced18[64];
+extern unsigned long matctr;
+extern NJS_MATRIX DAT_05cced18[0x80];
 
 // FUNCTION: SADX 0x00571750
-long GetMMMatrix(unsigned long srcnmb, float *ansmat)
+long GetMMMatrix(unsigned long srcnmb, float (*ansmat)[16])
 {
-	if (srcnmb >= DAT_05cced10)
+	if (srcnmb >= matctr)
 	{
 		return 0;
 	}
-	njSetMatrix((NJS_MATRIX *)ansmat, (NJS_MATRIX *)((char *)DAT_05cced18 + srcnmb * 0x40));
+	njSetMatrix((NJS_MATRIX *)ansmat, &DAT_05cced18[srcnmb]);
 	return 1;
 }

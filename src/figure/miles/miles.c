@@ -7,21 +7,21 @@ extern long action_button;
 void FUN_0053e4f0(struct taskwk *param_1, int param_2, int param_3);
 struct task;
 extern struct NJS_TEXLIST texlist_m_sboard_snowboard;
-extern void *DAT_06298ce8;
-extern void *DAT_06298ccc;
-extern void *DAT_06276c34;
+extern struct NJS_MOTION **___MILES_MOTIONS;
+extern struct obj **___MILES_OBJECTS;
+extern struct NJS_MODEL **___MILES_MODELS;
 void FUN_0053ba40(void);
-extern int DAT_05b3e05c;
+extern long ulGlobalMode;
 extern unsigned char DAT_05cd14e1;
-void FUN_00554ca0(int param_1);
-void FUN_0053e5c0(struct task *param_1);
+void AddScore(long add);
+void MilesSEControle(struct task *tp);
 
 // FUNCTION: SADX 0x005360c0
 long Board_AddScore(long score)
 {
-	if (DAT_05b3e05c == 9 && DAT_05cd14e1 == 1)
+	if (ulGlobalMode == 9 && DAT_05cd14e1 == 1)
 	{
-		FUN_00554ca0((int)score);
+		AddScore((int)score);
 		return 1;
 	}
 	return 0;
@@ -69,7 +69,7 @@ void MilesSBoardSlideSECall(struct taskwk *twp, struct playerwk *pwp)
 	if (pwp->spd.x < pwp->p.jog_speed)
 		return;
 	int local_8;
-	if ((((DAT_05b9d724 << 8) | DAT_05b9d744) & 0xff00) == 0x800)
+	if ((((ssStageNumber << 8) | ssActNumber) & 0xff00) == 0x800)
 	{
 		if (pwp->attr == 4)
 		{
@@ -100,10 +100,10 @@ long MilesCheckDamage(struct taskwk *twp, struct playerwk *pwp)
 // FUNCTION: SADX 0x00538480
 int FUN_00538480(void *param_1, void *param_2)
 {
-	if (DAT_05b932e8[*(unsigned char *)((char *)param_1 + 8)].press & action_button)
+	if (perG[*(unsigned char *)((char *)param_1 + 8)].press & action_button)
 	{
 		*(char *)param_1 = 0xa;
-		FUN_004e2f70(0, (int)param_2);
+		PClearSpeed(0, (struct playerwk *)param_2);
 		*(short *)((char *)param_2 + 0x124) = 0x13;
 		*(float *)param_2 = 0.0f;
 		*(short *)((char *)param_1 + 4) &= ~0x500;
@@ -116,7 +116,7 @@ int FUN_00538480(void *param_1, void *param_2)
 }
 
 // STUB: SADX 0x005394e0
-long MilesCheckAutoPilot(struct taskwk *param_1, ...)
+long MilesCheckAutoPilot(struct taskwk *twp)
 {
 	return (long)0;
 }
@@ -324,7 +324,7 @@ int FUN_0053b120(struct task *param_1)
 // FUNCTION: SADX 0x0053b210
 long FUN_0053b210(struct taskwk *param_1, struct playerwk *param_2)
 {
-	if (DAT_05b932e8[param_1->counter.b[0]].press & action_button)
+	if (perG[param_1->counter.b[0]].press & action_button)
 	{
 		param_1->mode = 4;
 		param_2->mj.reqaction = 0xf;
@@ -343,7 +343,7 @@ long MilesCheckStartTAttack(struct taskwk *twp, struct playerwk *pwp)
 {
 	struct PDS_PERIPHERAL *local_8;
 
-	if ((DAT_05b932e8[twp->counter.b[0]].press & action_button) != 0 && (twp->flag & 0x2000) == 0)
+	if ((perG[twp->counter.b[0]].press & action_button) != 0 && (twp->flag & 0x2000) == 0)
 	{
 		twp->mode = 0x14;
 		*(short *)((char *)pwp + 0x124) = 0x2b;
@@ -354,9 +354,9 @@ long MilesCheckStartTAttack(struct taskwk *twp, struct playerwk *pwp)
 		*(float *)((char *)pwp + 0x88) = 0.0f;
 		*(float *)((char *)pwp + 0x8c) = 0.0f;
 		*(float *)((char *)pwp + 0x90) = 0.0f;
-		local_8 = (struct PDS_PERIPHERAL *)*(int *)((char *)DAT_06298ccc + 0x40);
+		local_8 = (struct PDS_PERIPHERAL *)*(int *)((char *)___MILES_OBJECTS + 0x40);
 		local_8->release = 0;
-		local_8 = (struct PDS_PERIPHERAL *)*(int *)((char *)DAT_06298ccc + 0x44);
+		local_8 = (struct PDS_PERIPHERAL *)*(int *)((char *)___MILES_OBJECTS + 0x44);
 		local_8->release = 0;
 		FUN_0053e4f0(twp, 0x305, 0);
 		return 1;
@@ -372,10 +372,10 @@ void MilesReformTailDependOnX()
 // FUNCTION: SADX 0x0053ba40
 void FUN_0053ba40(void)
 {
-	*(int *)((char *)*(void **)((char *)DAT_06298ccc + 0x38) + 0x14) = 0;
-	*(int *)((char *)*(void **)((char *)DAT_06298ccc + 0x3c) + 0x14) = 0;
-	*(int *)((char *)*(void **)((char *)DAT_06298ccc + 0x30) + 4) = *(int *)((char *)DAT_06276c34 + 0x14);
-	*(int *)((char *)*(void **)((char *)DAT_06298ccc + 0x34) + 4) = *(int *)((char *)DAT_06276c34 + 0x18);
+	*(int *)((char *)*(void **)((char *)___MILES_OBJECTS + 0x38) + 0x14) = 0;
+	*(int *)((char *)*(void **)((char *)___MILES_OBJECTS + 0x3c) + 0x14) = 0;
+	*(int *)((char *)*(void **)((char *)___MILES_OBJECTS + 0x30) + 4) = *(int *)((char *)___MILES_MODELS + 0x14);
+	*(int *)((char *)*(void **)((char *)___MILES_OBJECTS + 0x34) + 4) = *(int *)((char *)___MILES_MODELS + 0x18);
 }
 
 // FUNCTION: SADX 0x0053be50
@@ -455,8 +455,8 @@ void MilesFaceMotion(struct task *tp)
 		return;
 	}
 	tp->mwp = local_8;
-	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)DAT_06298ccc + 0x118);
-	local_8->ang_aim.x = *(long *)DAT_06298ce8;
+	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)___MILES_OBJECTS + 0x118);
+	local_8->ang_aim.x = *(long *)___MILES_MOTIONS;
 	tp->dest = PlayerFaceMotionEnd;
 	tp->exec = MilesFaceMotionExec;
 }
@@ -468,7 +468,7 @@ void MilesFaceMotionExec(struct task *tp)
 	struct taskwk *local_8g;
 
 	local_cg = tp->mwp;
-	local_8g = DAT_05baf368[tp->twp->counter.b[0]];
+	local_8g = playertwp[tp->twp->counter.b[0]];
 	if (local_cg == (struct motionwk *)0x0 || local_8g == (struct taskwk *)0x0)
 	{
 		FreeTask(tp);
@@ -476,15 +476,15 @@ void MilesFaceMotionExec(struct task *tp)
 	}
 	if (((local_8g->timer.b[3] & 0x20) == 0) || EV_CheckCansel() == 0)
 	{
-		*(void **)((char *)*(void **)((char *)DAT_06298ccc + 0x110) + 0x30) = *(void **)((char *)DAT_06298ccc + 0x114);
-		*(int *)((char *)local_cg + 0x10) = *(int *)((char *)DAT_06298ccc + 0x108);
-		*(int *)((char *)local_cg + 0x14) = *(int *)((char *)DAT_06298ccc + 0x10c);
+		*(void **)((char *)*(void **)((char *)___MILES_OBJECTS + 0x110) + 0x30) = *(void **)((char *)___MILES_OBJECTS + 0x114);
+		*(int *)((char *)local_cg + 0x10) = *(int *)((char *)___MILES_OBJECTS + 0x108);
+		*(int *)((char *)local_cg + 0x14) = *(int *)((char *)___MILES_OBJECTS + 0x10c);
 	}
 	else
 	{
-		*(void **)((char *)*(void **)((char *)DAT_06298ccc + 0x108) + 0x30) = *(void **)((char *)DAT_06298ccc + 0x10c);
-		*(int *)((char *)local_cg + 0x10) = *(int *)((char *)DAT_06298ccc + 0x110);
-		*(int *)((char *)local_cg + 0x14) = *(int *)((char *)DAT_06298ccc + 0x114);
+		*(void **)((char *)*(void **)((char *)___MILES_OBJECTS + 0x108) + 0x30) = *(void **)((char *)___MILES_OBJECTS + 0x10c);
+		*(int *)((char *)local_cg + 0x10) = *(int *)((char *)___MILES_OBJECTS + 0x110);
+		*(int *)((char *)local_cg + 0x14) = *(int *)((char *)___MILES_OBJECTS + 0x114);
 	}
 	PlayerFaceMotionExec(tp);
 }
@@ -495,7 +495,7 @@ void MilesSnowBoard(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	local_8->timer.ptr = *(void **)((char *)DAT_06298ccc + 0x11c);
+	local_8->timer.ptr = *(void **)((char *)___MILES_OBJECTS + 0x11c);
 	local_8->value.ptr = &texlist_m_sboard_snowboard;
 	tp->mwp->weight = 0.02f;
 	NeonuLoadTexture((struct NJS_TEXLIST *)local_8->value.ptr);
@@ -523,11 +523,11 @@ void FUN_0053e4f0(struct taskwk *param_1, int param_2, int param_3)
 }
 
 // FUNCTION: SADX 0x0053e520
-void FUN_0053e520(struct taskwk *param_1)
+void SetMilesSE_Push(struct taskwk *twp)
 {
-	if (!(1 != param_1->counter.b[0] && PCheckHoldObject(param_1) & 0x400))
+	if (!(1 != twp->counter.b[0] && PCheckHoldObject(twp) & 0x400))
 		return;
-	dsPlay_timer(0xf, (int)param_1, 1, 0, 2);
+	dsPlay_timer(0xf, (int)twp, 1, 0, 2);
 }
 
 // FUNCTION: SADX 0x0053e560
@@ -539,28 +539,28 @@ void FUN_0053e560(struct taskwk *param_1)
 }
 
 // FUNCTION: SADX 0x0053e580
-void MilesSEControle(struct task *tp)
+void FUN_0053e580(int param_1)
 {
 	struct task *local_8;
-	local_8 = CreateElementalTask(8, 1, FUN_0053e5c0);
+	local_8 = CreateElementalTask(8, 1, MilesSEControle);
 	if (local_8)
 	{
-		local_8->awp->work.ul[0] = 6;
-		local_8->awp->work.ul[1] = (long)tp;
+		local_8->awp->work.sl[0] = 6;
+		local_8->awp->work.sl[1] = param_1;
 	}
 }
 
 // FUNCTION: SADX 0x0053e5c0
-void FUN_0053e5c0(struct task *param_1)
+void MilesSEControle(struct task *tp)
 {
 	struct anywk *local_8;
 
-	local_8 = param_1->awp;
+	local_8 = tp->awp;
 	local_8->work.sl[0] = local_8->work.sl[0] - 1;
 	if (local_8->work.sl[0] <= 0)
 	{
 		Serif_Play(local_8->work.sl[1]);
-		DestroyTask(param_1);
+		DestroyTask(tp);
 	}
 }
 

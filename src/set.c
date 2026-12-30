@@ -1,24 +1,24 @@
 #include "decls.h"
-extern struct _OBJ_ITEMTABLE *DAT_05cc8660;
+extern struct _OBJ_ITEMTABLE *pObjItemTable;
 static void InitStatusTable();
 void SetStatusEntry();
 void ProcessStatusTable1P();
 void ProcessStatusTable2P();
-extern int DAT_05cc8664;
-extern char DAT_05cc8669;
+extern struct _OBJ_EDITTABLE *pObjEditTable;
+extern signed char ssItemStage;
 extern long boolCheckRangeIn;
-extern int DAT_05ccc67c;
+extern long boolOneShot;
 void InitStatusTable();
 void SwitchStatusTable(struct taskwk *pTaskWork);
 void DestroyTask(struct task *tp);
-extern short DAT_05cc866c;
+extern short numStatusEntry;
 extern short DAT_05cc867a[256];
 void FUN_00550f60(int param_1);
 void FUN_00550170(char *param_1);
 void FUN_00550280(void);
-extern char DAT_05cc8668;
-extern int DAT_05cd2948[8];
-extern int DAT_05ccc678;
+extern signed char ssItemAct;
+extern struct _OBJ_EDITTABLE *objEditTable[8];
+extern long boolStageAdvanced;
 
 // FUNCTION: SADX 0x005500d0
 void SetObject(struct task *pTask)
@@ -29,14 +29,14 @@ void SetObject(struct task *pTask)
 	switch (local_8g->mode)
 	{
 		case 0:
-			DAT_05cc8664 = 0;
-			DAT_05cc8669 = 0;
-			DAT_05cc8668 = 0;
+			pObjEditTable = 0;
+			ssItemStage = 0;
+			ssItemAct = 0;
 			boolCheckRangeIn = 1;
-			DAT_05ccc678 = 0;
+			boolStageAdvanced = 0;
 			InitStatusTable();
 			local_8g->mode = 1;
-			DAT_05ccc67c = 0;
+			boolOneShot = 0;
 			break;
 		case 1:
 			FUN_00550280();
@@ -51,11 +51,11 @@ void SetObject(struct task *pTask)
 // FUNCTION: SADX 0x00550170
 void FUN_00550170(char *param_1)
 {
-	if (DAT_05ccc678 != 0)
+	if (boolStageAdvanced != 0)
 	{
 		*param_1 = 2;
 		param_1[1] = 0;
-		DAT_05ccc678 = 0;
+		boolStageAdvanced = 0;
 	}
 }
 
@@ -64,26 +64,26 @@ static void InitStatusTable()
 {
 	unsigned short local_8;
 
-	local_8 = (unsigned short)((DAT_05b9d724 << 8) | DAT_05b9d744);
-	DAT_05cc8669 = (char)((local_8 & 0xff00) >> 8);
-	DAT_05cc8668 = (char)(local_8 & 0xff);
+	local_8 = (unsigned short)((ssStageNumber << 8) | ssActNumber);
+	ssItemStage = (char)((local_8 & 0xff00) >> 8);
+	ssItemAct = (char)(local_8 & 0xff);
 	FUN_00550d90();
-	DAT_05cc8660 = objItemTable[DAT_05cc8669][DAT_05cc8668];
-	if (DAT_05cc8660 == 0)
+	pObjItemTable = objItemTable[ssItemStage][ssItemAct];
+	if (pObjItemTable == 0)
 	{
 		___OutputDebugString("\nBad STAGE-ACT Number!\n\n");
-		DAT_05cc8660 = objItemTable[DAT_05cc8669][0];
+		pObjItemTable = objItemTable[ssItemStage][0];
 	}
-	DAT_05cc8664 = DAT_05cd2948[DAT_05cc8668];
-	if (DAT_05cc8664 == 0)
+	pObjEditTable = objEditTable[ssItemAct];
+	if (pObjEditTable == 0)
 	{
-		DAT_05cc8670 = 0;
-		DAT_05cc8674 = 0;
+		pNumEditEntry = 0;
+		___objEditEntry = 0;
 	}
 	else
 	{
-		DAT_05cc8670 = DAT_05cc8664;
-		DAT_05cc8674 = DAT_05cc8664 + 0x20;
+		pNumEditEntry = (unsigned long *)pObjEditTable;
+		___objEditEntry = (struct _OBJ_EDITENTRY *)((char *)pObjEditTable + 0x20);
 	}
 	SetStatusEntry();
 }
@@ -91,7 +91,7 @@ static void InitStatusTable()
 // FUNCTION: SADX 0x00550280
 void FUN_00550280(void)
 {
-	if (DAT_05baf368[1] == 0 || CheckEditMode() != 0 || DAT_05baf368[1]->counter.b[1] == 2)
+	if (playertwp[1] == 0 || CheckEditMode() != 0 || playertwp[1]->counter.b[1] == 2)
 	{
 		ProcessStatusTable1P();
 	}
@@ -99,7 +99,7 @@ void FUN_00550280(void)
 	{
 		ProcessStatusTable2P();
 	}
-	DAT_05ccc67c = 1;
+	boolOneShot = 1;
 }
 
 // STUB: SADX 0x005506a0
@@ -133,7 +133,7 @@ void SetStatusEntry()
 void FUN_00550f60(int param_1)
 {
 	int local_8;
-	for (local_8 = 0; local_8 < DAT_05cc866c; local_8++)
+	for (local_8 = 0; local_8 < numStatusEntry; local_8++)
 	{
 		if ((*(short *)((char *)DAT_05cc867a + local_8 * 16) & 0x4000) == 0)
 		{
@@ -162,8 +162,8 @@ void AddSetStage(short ssGap)
 	if (ChkGameMode() == 0)
 		return;
 	boolCheckRangeIn = 0;
-	DAT_05ccc678 = 1;
-	DAT_05cc8668 += ssGap;
+	boolStageAdvanced = 1;
+	ssItemAct += ssGap;
 }
 
 // FUNCTION: SADX 0x00551240
@@ -217,9 +217,9 @@ long CheckRangeOutWithR(struct task *tp, float fRange)
 }
 
 // FUNCTION: SADX 0x00551530
-void FUN_00551530(int param_1)
+void SetBroken(struct task *pTask)
 {
-	*(short *)(*(int *)(param_1 + 0x1c) + 2) = *(short *)(*(int *)(param_1 + 0x1c) + 2) | 4;
+	pTask->ocp->ssCondition |= 4;
 }
 
 // FUNCTION: SADX 0x00551550
@@ -229,9 +229,9 @@ void SetNoRevive(struct task *pTask)
 }
 
 // FUNCTION: SADX 0x00551570
-int FUN_00551570(int param_1)
+long CheckBroken(struct task *pTask)
 {
-	return *(short *)((char *)*(int *)(param_1 + 0x1c) + 2) & 4;
+	return pTask->ocp->ssCondition & 4;
 }
 
 // FUNCTION: SADX 0x00551590
@@ -277,6 +277,6 @@ signed char GetUserFlag(struct task *tp)
 // FUNCTION: SADX 0x00551670
 void SetObjEditTable(void *pTable)
 {
-	DAT_05cd2948[DAT_05cc8668] = (int)pTable;
-	DAT_05ccc678 = 1;
+	objEditTable[ssItemAct] = (struct _OBJ_EDITTABLE *)pTable;
+	boolStageAdvanced = 1;
 }

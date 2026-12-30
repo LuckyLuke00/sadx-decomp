@@ -1,7 +1,7 @@
 #include "decls.h"
 struct sp_link *SpCreateLinkW(struct sp_info *info, unsigned long wksize);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 
 // FUNCTION: SADX 0x005a6a40
 void SetParticle()
@@ -9,7 +9,7 @@ void SetParticle()
 	unsigned short local_8g;
 	struct particle_entry ** local_cg;
 	EntryParticle((struct particle_entry **)&ListofParticleFixed);
-	local_8g = (unsigned short)((((int)((short)DAT_05b9d724 << 8) | (int)(short)DAT_05b9d744) & 0xff00) >> 8);
+	local_8g = (unsigned short)((((int)((short)ssStageNumber << 8) | (int)(short)ssActNumber) & 0xff00) >> 8);
 	local_cg = ListofListofParticle[local_8g];
 	if (local_cg == 0)
 	{

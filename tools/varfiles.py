@@ -14,6 +14,13 @@ choice on both sides counts: a file with two variables of the name, or two
 annotations of it, stays with reccmp's pass, which pairs the rest by name as
 before.
 
+A static inside a function whose initializer runs at run time is a case of its
+own: the compiler lists it, and the flag $S1 that guards it, outside the
+function, so our side is no static_var and reccmp leaves the annotation alone.
+match_own_files() pairs that annotation the same way, but only with such a
+variable. The flag has no line in the source: `// $S1` under its GLOBAL
+annotation names it.
+
 reccmp (since 0.1.10) marks a static inside a function of our build as
 static_var with its parent_function, and pairs it only with a game entity that
 has the same marks, which a src/library.csv row can't carry. So the runtime
@@ -24,8 +31,15 @@ library.csv global with the one unpaired static of its name, where no other
 unpaired global has that name. A GLOBAL annotation is left out: its file's
 variable or reccmp's pass pairs it.
 
-install() makes each Compare made after it mark what match_own_files() needs,
-run it before reccmp's pass and match_library_statics() after it.
+reccmp finds the function of an annotation by its source file and line. It takes
+a library's source for one of ours where the ends of their paths agree, and the
+runtime library has a crt/src/input.c. So PadReadOffP in SADX's src/input.c got
+no function, as one of the runtime library starts in the same lines. OwnLines
+takes the lines of the project's own files only.
+
+install() makes each Compare made after it use OwnLines, mark what
+match_own_files() needs, run it before reccmp's pass and match_library_statics()
+after it.
 mark_objects() gives each variable of our build the source of its object file,
 from the section contributions and module list of our PDB. mark_files() gives
 each annotation its file.
@@ -33,13 +47,15 @@ each annotation its file.
 Needs reccmp, so it runs in .venv.
 """
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from reccmp.compare import core
+from reccmp.compare.lines import LinesDb
 from reccmp.parser import DecompCodebase
 from reccmp.types import EntityType, ImageId
 
 import pe
+from project import ROOT
 
 CMAKE_FOLDER = "CMakeFiles"  # CMake builds each object in CMakeFiles/<target>.dir, at its source's path
 
@@ -50,6 +66,18 @@ class ModulesCvdump(core.Cvdump):
     def run(self):
         self.modules()
         return super().run()
+
+
+class OwnLines(LinesDb):
+    """reccmp's line table, with the lines of the files in FOLDER only."""
+
+    def __init__(self, folder: Path = ROOT) -> None:
+        super().__init__()
+        self.folder = PureWindowsPath(folder)
+
+    def add_lines(self, foreign_path, lines_iter) -> None:
+        if PureWindowsPath(foreign_path).is_relative_to(self.folder):
+            super().add_lines(foreign_path, lines_iter)
 
 
 def object_source(obj: str) -> str | None:
@@ -66,9 +94,14 @@ def is_variable(entity) -> bool:
     return bool(entity.get("name")) and (not entity.get("type") or entity.get("type") == EntityType.DATA)
 
 
+def is_named_data(entity) -> bool:
+    """Whether ENTITY of the game is a variable with a name."""
+    return entity.get("type") == EntityType.DATA and bool(entity.get("name"))
+
+
 def is_annotation(entity) -> bool:
     """Whether reccmp's variable pass takes ENTITY of the game: a variable with a name, not a function's static."""
-    return entity.get("type") == EntityType.DATA and bool(entity.get("name")) and not entity.get("static_var")
+    return is_named_data(entity) and not entity.get("static_var")
 
 
 def mark_objects(db, parser, image) -> None:
@@ -97,18 +130,21 @@ def mark_files(db, variables) -> None:
 
 def match_own_files(db) -> None:
     """Pair each unmatched GLOBAL annotation in DB with the one unmatched variable of its name whose object file was
-    built from the annotation's file, where no other annotation of that file and name has it."""
+    built from the annotation's file, where no other annotation of that file and name has it. The annotation of a
+    function's static takes no static of another function."""
     sources = {}
     for entity in db.unmatched(ImageId.RECOMP):
         source = entity.get("object_source")
         if source and is_variable(entity):
-            sources.setdefault(entity.get("name"), []).append((source, entity.recomp_addr))
+            sources.setdefault(entity.get("name"), []).append(
+                (source, entity.recomp_addr, bool(entity.get("static_var"))))
     claims = {}
     for entity in db.unmatched(ImageId.ORIG):
         file = entity.get("annotation_file")
-        if not file or not is_annotation(entity):
+        if not file or not is_named_data(entity):
             continue
-        own = [address for source, address in sources.get(entity.get("name"), []) if file.endswith("/" + source)]
+        own = [address for source, address, static in sources.get(entity.get("name"), [])
+               if file.endswith("/" + source) and not (static and entity.get("static_var"))]
         if len(own) == 1:
             claims.setdefault(own[0], []).append(entity.orig_addr)
     with db.batch() as batch:
@@ -162,6 +198,7 @@ def install() -> None:
 
     own_files_then_by_name.varfiles = True
     core.Cvdump = ModulesCvdump
+    core.LinesDb = OwnLines
     core.load_cvdump = then_mark_objects
     core.load_markers = then_mark_files
     core.match_variables = own_files_then_by_name

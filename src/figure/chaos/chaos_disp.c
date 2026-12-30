@@ -1,11 +1,11 @@
 #include "decls.h"
 extern struct obj object_c0_chibiman[];
-extern signed char DAT_060dfd68;
+extern signed char sphere_crash_num;
 extern float DAT_060dfd70[48];
 extern float DAT_060dfe38[16];
-extern short DAT_060dfc80;
+extern short chaos_surface_meshno;
 extern "C" double atan2(double v, double u);
-extern struct task *DAT_060dfe30;
+extern struct task *tp_water;
 extern void CHAOS_SetMeshMode(int sw);
 extern void CHAOS_DrawObject(struct obj *o);
 void ChaosSurfacePatternChange(struct chaoswk *chwp);
@@ -30,7 +30,7 @@ void DisplayChaosCrashSphere(struct taskwk *twp, struct chaoswk *chwp, float par
 {
 	int local_8;
 
-	for (local_8 = 0; local_8 < DAT_060dfd68; local_8++)
+	for (local_8 = 0; local_8 < sphere_crash_num; local_8++)
 	{
 		float local_c;
 		float local_10l;
@@ -81,7 +81,7 @@ void DestDispChaosWater(struct task *tp)
 	struct chaoswk *local_8g;
 	local_cg = tp->twp;
 	local_8g = (struct chaoswk *)tp->awp;
-	*(unsigned long *)((char *)local_8g->texlist->textures + DAT_060dfc80 * 0xc + 8) = local_8g->old_texaddr;
+	*(unsigned long *)((char *)local_8g->texlist->textures + chaos_surface_meshno * 0xc + 8) = local_8g->old_texaddr;
 	local_8g->sp_mode = 3;
 	effectWaterMove(local_cg, local_8g, &object_c0_manju_c0_manju[0]);
 }
@@ -92,8 +92,8 @@ void SetParamDispChaosWater(struct NJS_POINT3 *pos, struct NJS_POINT3 *scale)
 	struct taskwk *local_10;
 	struct anywk *local_ci;
 	long local_8g;
-	local_10 = DAT_060dfe30->twp;
-	local_ci = DAT_060dfe30->awp;
+	local_10 = tp_water->twp;
+	local_ci = tp_water->awp;
 	local_8g = (long)(atan2(pos->z - local_10->pos.z, pos->x - local_10->pos.x) * 65536.0 / 6.283184);
 	local_10->ang.y = AdjustAngle(local_10->ang.y, local_8g, 0x38e);
 	local_10->pos = *pos;

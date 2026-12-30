@@ -1,5 +1,5 @@
 #include "decls.h"
-extern signed char DAT_05b35db8;
+extern signed char EntryToyState;
 
 // STUB: SADX 0x004904d0
 long AlrToyEntryToy(struct task *task_p, void (*func_p)(struct task *, int), signed char kind)
@@ -26,7 +26,7 @@ void execToy(struct task *task_p)
 // FUNCTION: SADX 0x00490650
 void destToy(struct task *task_p)
 {
-	DAT_05b35db8 = 0;
+	EntryToyState = 0;
 }
 
 // STUB: SADX 0x00490660

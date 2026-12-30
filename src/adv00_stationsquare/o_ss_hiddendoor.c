@@ -29,7 +29,7 @@ void ObjectSSHiddendoor(struct task *tp)
 	var1->wtimer = (unsigned short)fabs(var1->scl.x);
 	var2 = fabs(var1->scl.y);
 	var1->value.l = (int)var2;
-	FUN_0058b860(var1->wtimer, 0);
+	SetSwitchOnOff(var1->wtimer, 0);
 	if (FUN_004c39c0(tp) == 0)
 	{
 		CCL_Init(tp, &obj_c_info[0], 4, 4);

@@ -9,7 +9,7 @@ void dispTPMonitor(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = (struct NJS_MODEL *)var1->counter.ptr;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

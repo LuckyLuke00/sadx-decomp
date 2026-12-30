@@ -2,7 +2,7 @@
 extern struct TEX_PVMTABLE DAT_060cb490[];
 static void evmain(int code);
 extern int *DAT_02c21248[1];
-extern int DAT_05b3ebbc;
+extern long Language;
 extern int *DAT_02c21248[];
 
 // FUNCTION: SADX 0x0071e830
@@ -18,15 +18,15 @@ static void evmain(int code)
 		BGM_Play(0x1f);
 		EV_SerifPlay(0x46a);
 		FUN_0056d0b0(FUN_0056b1f0(0), "DD");
-		EV_MsgW(0x3c, (char *)(*(int *)DAT_02c21248[DAT_05b3ebbc]));
+		EV_MsgW(0x3c, (char *)(*(int *)DAT_02c21248[Language]));
 		EV_LookPoint(FUN_0056b1f0(0), -80.0f, -67.0f, 0.0f);
 		EV_SerifPlay(0x46b);
 		FUN_0056d0b0(FUN_0056b1f0(0), "CCDDEDC");
-		EV_MsgW(0x78, (char *)(*(int *)(DAT_02c21248[DAT_05b3ebbc] + 1)));
+		EV_MsgW(0x78, (char *)(*(int *)(DAT_02c21248[Language] + 1)));
 		EV_MsgCls();
 		FUN_0056d110();
 		EV_ClrFace(FUN_0056b1f0(0));
-		FUN_0056b920(FUN_0056b1f0(0));
+		EV_LookFree(FUN_0056b1f0(0));
 		break;
 	}
 	case 2:

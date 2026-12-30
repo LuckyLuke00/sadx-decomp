@@ -1,12 +1,12 @@
 #include "decls.h"
-extern struct taskwk *DAT_05b42a7c;
+extern struct taskwk *camera_twp;
 struct StartBgmParam {
 	int bgmId;
 	int timer;
 };
 extern struct TaskInfo StartBgmTaskInfo;
 struct StartBgmParam;
-extern struct task *DAT_05ccdeb0;
+extern struct task *StartBgmTask_p;
 
 // FUNCTION: SADX 0x0056efd0
 struct task *MirenSoundSetStartBgmTask(int bgmId, int time)
@@ -14,12 +14,12 @@ struct task *MirenSoundSetStartBgmTask(int bgmId, int time)
 	struct StartBgmParam param;
 	struct task *local_8g;
 
-	if (DAT_05ccdeb0 == NULL)
+	if (StartBgmTask_p == NULL)
 	{
 		param.bgmId = bgmId;
 		param.timer = time;
 		local_8g = MirenSetTask((enum tasklevel)0, &StartBgmTaskInfo, &param);
-		DAT_05ccdeb0 = local_8g;
+		StartBgmTask_p = local_8g;
 	}
 	else
 	{
@@ -33,9 +33,9 @@ void MirenSoundInitBgm(int bgmId)
 {
 	ADXTaskInit();
 	MirenSoundStartBgm(bgmId);
-	if (DAT_05ccdeb0 != NULL)
+	if (StartBgmTask_p != NULL)
 	{
-		DestroyTask(DAT_05ccdeb0);
+		DestroyTask(StartBgmTask_p);
 	}
 }
 
@@ -43,9 +43,9 @@ void MirenSoundInitBgm(int bgmId)
 void MirenSoundFinishBgm()
 {
 	ADX_Close();
-	if (DAT_05ccdeb0 != 0)
+	if (StartBgmTask_p != 0)
 	{
-		DestroyTask(DAT_05ccdeb0);
+		DestroyTask(StartBgmTask_p);
 	}
 }
 
@@ -61,13 +61,13 @@ void MirenSoundPlayOneShotSE(int se, const struct NJS_POINT3 *pos_p, const struc
 	struct NJS_POINT3 *local_8g;
 	int local_cg;
 
-	if (DAT_05b42a7c == NULL)
+	if (camera_twp == NULL)
 	{
 		dsPlay_oneshot(se, 0, 0, 0);
 	}
 	else
 	{
-		local_8g = (struct NJS_POINT3 *)((char *)DAT_05b42a7c + 0x20);
+		local_8g = (struct NJS_POINT3 *)((char *)camera_twp + 0x20);
 		local_cg = MirenSoundGetVolumeOffset(pos_p, info_p);
 		dsPlay_oneshot_v(se, 0, 0, local_cg, local_8g->x, local_8g->y, local_8g->z);
 	}
@@ -82,7 +82,7 @@ void MirenSoundPlayLoopSE(int se, const struct task *task_p, const struct NJS_PO
 	if (task_p != NULL)
 	{
 		local_8g = MirenSoundGetVolumeOffset(pos_p, info_p);
-		if (DAT_05b42a7c == NULL)
+		if (camera_twp == NULL)
 		{
 			dsPlay_timer(se, (int)task_p, 1, 0, 2);
 			if (local_8g != 0)
@@ -92,7 +92,7 @@ void MirenSoundPlayLoopSE(int se, const struct task *task_p, const struct NJS_PO
 		}
 		else
 		{
-			local_cg = (struct NJS_POINT3 *)((char *)DAT_05b42a7c + 0x20);
+			local_cg = (struct NJS_POINT3 *)((char *)camera_twp + 0x20);
 			dsPlay_timer_v(se, (int)task_p, 1, local_8g, 2, local_cg->x, local_cg->y, local_cg->z);
 		}
 	}
@@ -135,7 +135,7 @@ void execStartBgm(struct task *task_p)
 	}
 	else
 	{
-		DAT_05ccdeb0 = NULL;
+		StartBgmTask_p = NULL;
 		MirenSoundInitBgm(local_8->bgmId);
 		DestroyTask(task_p);
 	}
@@ -144,5 +144,5 @@ void execStartBgm(struct task *task_p)
 // FUNCTION: SADX 0x0056f440
 void destStartBgm(struct task *task_p)
 {
-	DAT_05ccdeb0 = 0;
+	StartBgmTask_p = 0;
 }

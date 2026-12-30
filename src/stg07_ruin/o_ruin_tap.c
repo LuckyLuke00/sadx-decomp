@@ -2,7 +2,7 @@
 static void Draw(struct task *tp);
 extern struct CCL_INFO tap_c_info[1];
 void FUN_00853a90();
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_MODEL model_lwobj_snake00_snake00[];
 extern struct obj object_lwobj_s_water_s_water[];
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
@@ -11,7 +11,7 @@ void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 static void Draw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

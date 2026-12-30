@@ -1,15 +1,9 @@
 #include "decls.h"
 struct SAVE_DATA *GetSDp();
 extern unsigned char DAT_05cd14ed;
-extern struct SAVE_DATA DAT_05ccca18;
-extern int DAT_05b3ebbc;
+extern struct SAVE_DATA SaveData[3];
 extern const unsigned char DAT_009921b4[7];
 
-struct FUN_0059db20_0
-{
-	const unsigned short *field_0x0;
-	unsigned char field_0x4;
-};
 struct FUN_005a45d0_0
 {
 	unsigned short *field_0x0;
@@ -17,7 +11,7 @@ struct FUN_005a45d0_0
 };
 
 // GLOBAL: SADX 0x00990df4
-struct FUN_0059db20_0 DAT_00990df4[7];
+struct AvaStgActPrmT DAT_00990df4[7];
 
 // GLOBAL: SADX 0x02601108
 struct FUN_005a45d0_0 DAT_02601108[6];
@@ -25,7 +19,7 @@ struct FUN_005a45d0_0 DAT_02601108[6];
 // FUNCTION: SADX 0x005a4170
 struct SAVE_DATA *GetSDp()
 {
-	return &DAT_05ccca18;
+	return SaveData;
 }
 
 // FUNCTION: SADX 0x005a4180
@@ -62,7 +56,7 @@ signed char AvaGetVoiceSettei()
 	switch (local_9)
 	{
 	case 0:
-		return DAT_05b3ebbc != 0 ? 1 : 0;
+		return Language != 0 ? 1 : 0;
 	case 1:
 		return 0;
 	default:
@@ -96,7 +90,7 @@ signed char AvaGetTextSettei()
 	local_9 = (signed char)((local_8g->option >> 4) & 7);
 	if (local_9 == 0 || local_9 > 6)
 	{
-		return (signed char)DAT_05b3ebbc;
+		return (signed char)Language;
 	}
 	else
 	{
@@ -236,7 +230,7 @@ long AvaGetTrialBestScore(enum AvaCharEnum chnum, unsigned char stg)
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		local_10 = DAT_05ccca18.M_bestScore[stg - 1];
+		local_10 = SaveData[0].M_bestScore[stg - 1];
 	}
 	else
 	{
@@ -274,15 +268,15 @@ int FUN_005a4640(int param_1)
 	switch (param_1)
 	{
 	case 4:
-		local_8 += DAT_00990df4[5].field_0x4;
+		local_8 += DAT_00990df4[5].Num;
 	case 5:
-		local_8 += DAT_00990df4[3].field_0x4;
+		local_8 += DAT_00990df4[3].Num;
 	case 3:
-		local_8 += DAT_00990df4[2].field_0x4;
+		local_8 += DAT_00990df4[2].Num;
 	case 2:
-		local_8 += DAT_00990df4[1].field_0x4;
+		local_8 += DAT_00990df4[1].Num;
 	case 1:
-		local_8 += DAT_00990df4[0].field_0x4;
+		local_8 += DAT_00990df4[0].Num;
 	}
 	return local_8;
 }
@@ -308,7 +302,7 @@ void AvaGetTrialBestClearTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, un
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		*ctp = DAT_05ccca18.M_bestTime[stg - 1];
+		*ctp = SaveData[0].M_bestTime[stg - 1];
 	}
 	else
 	{
@@ -328,7 +322,7 @@ short AvaGetTrialBestRing(enum AvaCharEnum chnum, unsigned char stg)
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		local_10 = DAT_05ccca18.M_bestRing[stg - 1];
+		local_10 = SaveData[0].M_bestRing[stg - 1];
 	}
 	else
 	{
@@ -405,7 +399,7 @@ void AvaGetMiniGameCartTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsi
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		*ctp = DAT_05ccca18.M_miniCart.time[rank];
+		*ctp = SaveData[0].M_miniCart.time[rank];
 	}
 	else
 	{
@@ -422,7 +416,7 @@ void AvaGetMiniGameBossTime(struct CLEAR_TIME *ctp, enum AvaCharEnum chnum, unsi
 	local_8g = GetSDp();
 	if (DAT_05cd14ed == 6)
 	{
-		*ctp = DAT_05ccca18.M_bossGame.time[rank];
+		*ctp = SaveData[0].M_bossGame.time[rank];
 	}
 	else
 	{
@@ -443,10 +437,10 @@ long AvaGetMiniGameScore(enum AvaCharEnum chnum, unsigned char stg, int rank)
 		switch (stg)
 		{
 		case 8:
-			sc = DAT_05ccca18.M_miniSnowBoard.score[rank];
+			sc = SaveData[0].M_miniSnowBoard.score[rank];
 			break;
 		case 0x26:
-			sc = DAT_05ccca18.M_miniSandBoard.score[rank];
+			sc = SaveData[0].M_miniSandBoard.score[rank];
 			break;
 		}
 	}

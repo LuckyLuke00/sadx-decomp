@@ -1,18 +1,18 @@
 #include "decls.h"
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_05b3e05c;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern long ulGlobalMode;
 void CameraSetEventCameraFunc(void (*fnCamera)(struct _OBJ_CAMERAPARAM *), unsigned char ucAdjustType, signed char scCameraDirect);
 void CameraStay(struct _OBJ_CAMERAPARAM *pParam);
 void GGMessageMain(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern void FUN_004c3310(int *param_1);
-extern void FUN_004c1c20();
+extern void NH_MSG_Close(struct MSGC *msgc);
+extern void MSG_ReleaseTexture2();
 extern void MSG_Disp(struct MSGC *msgc);
 extern void *DAT_05ccdebc;
-extern int DAT_05ccdec0;
+extern struct MSGC DAT_05ccdec0;
 void GGMessageDest(struct task *tp);
-extern char DAT_05ccdf08;
+extern unsigned char gu8GGFlag;
 
 // STUB: SADX 0x0056f4b0
 long isCheckGGApper_Mission()
@@ -37,7 +37,7 @@ long InitGGMessage()
 {
 	struct task *local_cg;
 	struct taskwk *local_8g;
-	DAT_05ccdf08 = 0;
+	gu8GGFlag = 0;
 	local_cg = CreateElementalTask(2, 8, GGMessageMain);
 	if (local_cg == 0)
 	{
@@ -45,9 +45,9 @@ long InitGGMessage()
 	}
 	local_8g = local_cg->twp;
 	local_8g->mode = 0;
-	DAT_05ccdf08 = 1;
+	gu8GGFlag = 1;
 	local_cg->dest = GGMessageDest;
-	if ((DAT_05b9d724 << 8 | DAT_05b9d744) != 0x902 && DAT_05b3e05c != 0x16)
+	if ((ssStageNumber << 8 | ssActNumber) != 0x902 && ulGlobalMode != 0x16)
 	{
 		CameraSetEventCameraFunc(CameraStay, 0, 0);
 	}
@@ -62,16 +62,16 @@ void GGMessageDest(struct task *tp)
 		syFree(DAT_05ccdebc);
 		DAT_05ccdebc = 0;
 	}
-	FUN_004c3310(&DAT_05ccdec0);
-	FUN_004c1c20();
+	NH_MSG_Close(&DAT_05ccdec0);
+	MSG_ReleaseTexture2();
 	MSG_Disp(0);
-	DAT_05ccdf08 = 0;
+	gu8GGFlag = 0;
 }
 
 // FUNCTION: SADX 0x0056f850
 unsigned char isGGMessageEnable()
 {
-	return DAT_05ccdf08;
+	return gu8GGFlag;
 }
 
 // STUB: SADX 0x0056f860

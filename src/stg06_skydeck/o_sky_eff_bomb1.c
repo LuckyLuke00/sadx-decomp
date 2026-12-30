@@ -53,18 +53,18 @@ void ObjectSkydeck_eff_bomb1_Init(struct task *tp)
 }
 
 // FUNCTION: SADX 0x0084be30
-void FUN_0084be30(struct task *param_1)
+void ObjectSkydeck_eff_smallbomb1(struct task *tp)
 {
 	struct taskwk *var1;
 
-	if (CheckRangeOutWithR(param_1, 2250100.0f) == 0)
+	if (CheckRangeOutWithR(tp, 2250100.0f) == 0)
 	{
-		var1 = param_1->twp;
-		if (FUN_004c39c0(param_1) == 0)
+		var1 = tp->twp;
+		if (FUN_004c39c0(tp) == 0)
 		{
-			CCL_Init(param_1, &object_eff_smallbomb1_info[0], 1, 4);
+			CCL_Init(tp, &object_eff_smallbomb1_info[0], 1, 4);
 		}
-		param_1->exec = ObjectSkydeck_eff_smallbomb1_Exec;
+		tp->exec = ObjectSkydeck_eff_smallbomb1_Exec;
 		var1->value.f = 1.0f;
 		var1->wtimer = 0;
 		var1->counter.f = 0.0f;
@@ -77,7 +77,7 @@ struct task *CreateEffSmallBomb1(struct NJS_POINT3 *pos, float scl)
 {
 	struct task *var1;
 	struct taskwk *var2;
-	var1 = CreateElementalTask(2, 3, (void (__cdecl *)(struct task *))FUN_0084be30);
+	var1 = CreateElementalTask(2, 3, (void (__cdecl *)(struct task *))ObjectSkydeck_eff_smallbomb1);
 	if (var1 != 0)
 	{
 		var2 = var1->twp;

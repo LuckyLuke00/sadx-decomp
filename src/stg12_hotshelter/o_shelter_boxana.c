@@ -1,6 +1,6 @@
 #include "decls.h"
 
-void FUN_0058b860(int param_1, int param_2);
+void SetSwitchOnOff(unsigned int ID, int OnOff);
 
 // FUNCTION: SADX 0x008aed70
 static void FUN_008aed70(struct task *param_1)
@@ -20,7 +20,7 @@ static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -56,7 +56,7 @@ static void FUN_008aee60(struct task *param_1)
 		var1 &= GetBoxSwitchOnOff(3);
 		if (var1)
 		{
-			FUN_0058b860(4, 1);
+			SetSwitchOnOff(4, 1);
 		}
 		break;
 	case 1:
@@ -66,7 +66,7 @@ static void FUN_008aee60(struct task *param_1)
 		var1 &= GetBoxSwitchOnOff(7);
 		if (var1)
 		{
-			FUN_0058b860(17, 1);
+			SetSwitchOnOff(17, 1);
 		}
 		break;
 	}

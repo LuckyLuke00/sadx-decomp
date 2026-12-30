@@ -6,7 +6,7 @@ void dispPin(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);
@@ -37,7 +37,7 @@ void dispDoor(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct NJS_MODEL *var2 = (struct NJS_MODEL *)var1->counter.ptr;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -65,7 +65,7 @@ void dispPanel(struct task *tp)
 	struct NJS_MODEL *var3;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		SaveControl3D();
@@ -103,7 +103,7 @@ void dispPanel(struct task *tp)
 void dispTPBall(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

@@ -1,9 +1,9 @@
 #include "decls.h"
-extern void *DAT_01c76fa0;
-extern void (*DAT_05ada214)(struct obj *);
+extern void *_nj_objmotinfo_ptr_;
+extern void (*_nj_motion_callback_)(struct obj *);
 void njMotionTransformEx(struct obj const *);
 extern void (*DAT_05ada218)(struct cnkobj const *);
-extern int DAT_0629c3b0;
+extern int _nj_motinfo_ptr_;
 
 // FUNCTION: SADX 0x00432a60
 void _njSetMDataCnt(int param_1)
@@ -12,14 +12,14 @@ void _njSetMDataCnt(int param_1)
 	int var2;
 
 	var1 = param_1 * 4;
-	*(int *)((char *)DAT_0629c3b0 + 0x4) = var1;
+	*(int *)((char *)_nj_motinfo_ptr_ + 0x4) = var1;
 	var2 = var1 * 2;
-	*(int *)((char *)DAT_0629c3b0 + 0x8) = var2;
-	var2 = *(int *)((char *)DAT_0629c3b0 + 0x0);
-	*(int *)((char *)DAT_0629c3b0 + 0xc) = var2;
-	var2 = *(int *)((char *)DAT_0629c3b0 + 0x4) + var2;
-	*(int *)((char *)DAT_0629c3b0 + 0x10) = var2;
-	*(int *)((char *)DAT_0629c3b0 + 0x1c) = 0;
+	*(int *)((char *)_nj_motinfo_ptr_ + 0x8) = var2;
+	var2 = *(int *)((char *)_nj_motinfo_ptr_ + 0x0);
+	*(int *)((char *)_nj_motinfo_ptr_ + 0xc) = var2;
+	var2 = *(int *)((char *)_nj_motinfo_ptr_ + 0x4) + var2;
+	*(int *)((char *)_nj_motinfo_ptr_ + 0x10) = var2;
+	*(int *)((char *)_nj_motinfo_ptr_ + 0x1c) = 0;
 }
 
 // FUNCTION: SADX 0x00432ab0
@@ -80,13 +80,13 @@ void _njPushPopMotion(struct obj const *param_1)
 	{
 		njPushMatrixEx();
 		njMotionTransformEx(param_1);
-		if (DAT_05ada214)
+		if (_nj_motion_callback_)
 		{
-			DAT_05ada214((struct obj *)param_1);
+			_nj_motion_callback_((struct obj *)param_1);
 		}
 		if (param_1->model && (param_1->evalflags & 8) == 0)
 		{
-			(*(void (**)(struct NJS_MODEL *))((char *)DAT_01c76fa0 + 0xc))(param_1->model);
+			(*(void (**)(struct NJS_MODEL *))((char *)_nj_objmotinfo_ptr_ + 0xc))(param_1->model);
 		}
 		if (param_1->child)
 		{

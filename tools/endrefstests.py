@@ -1,4 +1,4 @@
-"""Tests of tools/endrefs.py: which operands just past an array's end, or one element before its start, the compare
+"""Tests of tools/endrefs.py: which operands just past an array's end, or whole elements before its start, the compare
 names after the array on both sides.
 
 run() returns the failures as "<case> gives <found>, not <wanted>". Each check builds a small reccmp database by hand,
@@ -19,11 +19,14 @@ import endrefs
 
 ORIG_CODE, RECOMP_CODE = 0x00401000, 0x00501000  # the function on each side
 LIST, OTHER = 0x00600000, 0x00600100  # two int[6] arrays in the game
+PAIRS_AT = 0x00610000  # a game array of three 8-byte elements
 OURS = 0x00700000  # where our build puts the arrays: LIST at OURS, OTHER at OURS + 0x100
 INT6, INT, PAIRS, PAIR = CvdumpTypeKey(0x1000), CvdumpTypeKey(0x74), CvdumpTypeKey(0x1001), CvdumpTypeKey(0x1002)
+INT1, ROWS = CvdumpTypeKey(0x1003), CvdumpTypeKey(0x1004)
 TYPES = {INT6: TypeInfo(INT6, TypeKind.ARRAY, 24, None), INT: TypeInfo(INT, TypeKind.SCALAR, 4, None),
-         PAIRS: TypeInfo(PAIRS, TypeKind.ARRAY, 24, None), PAIR: TypeInfo(PAIR, TypeKind.SCALAR, 8, None)}
-ELEMENTS = {INT6: INT, PAIRS: PAIR}  # PAIRS has three 8-byte elements
+         PAIRS: TypeInfo(PAIRS, TypeKind.ARRAY, 24, None), PAIR: TypeInfo(PAIR, TypeKind.SCALAR, 8, None),
+         INT1: TypeInfo(INT1, TypeKind.ARRAY, 4, None), ROWS: TypeInfo(ROWS, TypeKind.ARRAY, 48, None)}
+ELEMENTS = {INT6: INT, PAIRS: PAIR, INT1: INT, ROWS: INT6}  # PAIRS has three 8-byte elements, ROWS is int[2][6]
 
 
 class FakeTypes:
@@ -142,6 +145,17 @@ def check_real_neighbour() -> list[str]:
     return failures + ([] if lines == ("mov eax, count (DATA)",) * 2 else [f"a real neighbour gives {lines}"])
 
 
+def check_neighbour_and_end() -> list[str]:
+    """A function that uses the global right after the list and also walks the list to its end, which is the same
+    address in the game: the read shows the global, the compare shows the end of the list."""
+    globals_ = arrays()[:1] + [(LIST + 24, OURS + 0x200, "count", {"recomp_size": 4})]
+    result, _ = compared(globals_, load(LIST + 24) + cmp(LIST + 24), load(OURS + 0x200) + cmp(OURS + 24))
+    past, _ = compared(globals_, load(LIST + 24) + cmp(LIST + 24), load(OURS + 24) + cmp(OURS + 24))
+    failures = [] if result.match_ratio == 1.0 else [f"a list and the global after it give {result.match_ratio}, not 1"]
+    return failures + (["a read past the end of the list matches a read of the next global"]
+                       if past.match_ratio == 1.0 else [])
+
+
 def check_other_array() -> list[str]:
     """The end of the list on one side and another address on the other differ: the end of another array, or an
     address next to the end of the list."""
@@ -168,8 +182,60 @@ def check_before_start() -> list[str]:
     for case, orig, recomp in (("a plain read", load(LIST - 4), load(OURS - 4)),
                                ("scale 1", lea(LIST - 4, 1), lea(OURS - 4, 1)),
                                ("scale 2", lea(LIST - 4, 2), lea(OURS - 4, 2)),
-                               ("scale 8 from 8 before", lea(LIST - 8, 8), lea(OURS - 8, 8)),
                                ("our own short", lea(LIST - 4), lea(OURS + 0x300))):
+        renamed = endrefs.renames(compare.db, compare.types, endrefs.operands(orig, ORIG_CODE),
+                                  endrefs.operands(recomp, RECOMP_CODE))
+        if renamed != ({}, {}):
+            failures.append(f"renames gives {renamed} for {case}, not ({{}}, {{}})")
+    return failures
+
+
+def check_inner_element() -> list[str]:
+    """An index of an array of arrays from one innermost element before it, a[row][n - 1], shows the same name on both
+    sides. An index from two such elements before it, no whole row, keeps its names."""
+    globals_ = [(LIST, OURS, "rows", {"recomp_size": 48, "data_type": ROWS}),
+                (LIST - 16, None, "block", {"orig_size": 16})]
+    result, before = compared(globals_, lea(LIST - 4), lea(OURS - 4))
+    found = (before.match_ratio < 1.0, result.match_ratio, first_lines(result)[0])
+    wanted = (True, 1.0, "lea ecx, [eax*4 + rows-4 (OFFSET)]")
+    failures = [] if found == wanted else [f"an index one inner element before the start gives {found}, not {wanted}"]
+    result, _ = compared(globals_, lea(LIST - 8), lea(OURS - 8))
+    if result.match_ratio == 1.0:
+        failures.append(f"an index two inner elements before the start gives {first_lines(result)}")
+    return failures
+
+
+def call_table(address: int) -> bytes:
+    """call dword ptr [eax*8 + ADDRESS]."""
+    return b"\xff\x14\xc5" + struct.pack("<I", address)
+
+
+def check_row_before() -> list[str]:
+    """An index of another scale from whole elements before the list shows the same name on both sides, though other
+    globals hold the address. An index of the element's scale may start further away than the list is long, also in a
+    call through the list. A shorter array in between is not meant. No rename for a part of an element, for more
+    elements than the list has, with another distance or scale in our build, or where the game has a global that
+    starts there."""
+    around = [(PAIRS_AT - 0x40, None, "block", {"orig_size": 0x40}), (None, OURS - 0x20, "ours", {"recomp_size": 0x20})]
+    globals_ = [(PAIRS_AT, OURS, "pairs", {"recomp_size": 24, "data_type": PAIRS})] + around
+    result, before = compared(globals_, lea(PAIRS_AT - 16), lea(OURS - 16))
+    found = (before.match_ratio < 1.0, result.match_ratio, first_lines(result))
+    wanted = (True, 1.0, ("lea ecx, [eax*4 + pairs-16 (OFFSET)]",) * 2)
+    failures = [] if found == wanted else [f"an index two elements before the start gives {found}, not {wanted}"]
+    result, _ = compared(globals_, call_table(PAIRS_AT - 32), call_table(OURS - 32))
+    if (result.match_ratio, first_lines(result)[0]) != (1.0, "call dword ptr [eax*8 + pairs-32 (OFFSET)]"):
+        failures.append(f"a call four elements before the start gives {result.match_ratio}, {first_lines(result)}")
+    short = [(PAIRS_AT - 4, OURS + 0x200, "short", {"recomp_size": 4, "data_type": INT1})]
+    result, _ = compared(globals_ + short, lea(PAIRS_AT - 16, 2), lea(OURS - 16, 2))
+    if (result.match_ratio, first_lines(result)[0]) != (1.0, "lea ecx, [eax*2 + pairs-16 (OFFSET)]"):
+        failures.append(f"a shorter array in between gives {result.match_ratio}, {first_lines(result)}")
+    starts = [(PAIRS_AT - 16, None, "flag", {"orig_size": 4})]
+    for case, extra, orig, recomp in (("a part of an element", [], lea(PAIRS_AT - 12), lea(OURS - 12)),
+                                      ("more than the list", [], lea(PAIRS_AT - 32), lea(OURS - 32)),
+                                      ("another distance", [], lea(PAIRS_AT - 16), lea(OURS - 8)),
+                                      ("another scale", [], lea(PAIRS_AT - 16), lea(OURS - 16, 2)),
+                                      ("a global there", starts, lea(PAIRS_AT - 16), lea(OURS - 16))):
+        compare, _ = comparator(globals_ + extra, b"", b"")
         renamed = endrefs.renames(compare.db, compare.types, endrefs.operands(orig, ORIG_CODE),
                                   endrefs.operands(recomp, RECOMP_CODE))
         if renamed != ({}, {}):
@@ -214,10 +280,11 @@ def check_guards() -> list[str]:
 
 
 def check_worse() -> list[str]:
-    """The names count only when they raise the score. Here our build puts right after the list a global that the
-    function also reads, so the names fix the compare but break both reads."""
+    """The names count only when they raise the score. Here our build puts right after the list a global whose address
+    the function also takes, so the names fix the compare but break both of those."""
     globals_ = arrays()[:1] + [(LIST + 0x80, OURS + 24, "count", {"recomp_size": 4})]
-    result, before = compared(globals_, cmp(LIST + 24) + load(LIST + 0x80) * 2, cmp(OURS + 24) + load(OURS + 24) * 2)
+    result, before = compared(globals_, cmp(LIST + 24) + immediate(LIST + 0x80) * 2,
+                              cmp(OURS + 24) + immediate(OURS + 24) * 2)
     found = (before.match_ratio, result.match_ratio)
     return [] if found == (0.75, 0.75) else [f"names that break more than they fix give {found}, not (0.75, 0.75)"]
 
@@ -239,7 +306,8 @@ def check_perfect() -> list[str]:
 def run() -> list[str]:
     """Every check of the rename rule, in order: the failures of all."""
     failures = []
-    for check in (check_past_end, check_real_neighbour, check_other_array, check_before_start, check_field_walk, check_guards,
+    for check in (check_past_end, check_real_neighbour, check_neighbour_and_end, check_other_array,
+                  check_before_start, check_inner_element, check_row_before, check_field_walk, check_guards,
                   check_worse, check_perfect):
         failures += check()
     return failures

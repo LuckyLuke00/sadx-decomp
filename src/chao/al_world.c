@@ -2,11 +2,13 @@
 void FUN_0043d8a0(int param_1);
 extern const unsigned long nbMaxEntry[11];
 long ALW_CommunicationOff(struct task *tp);
-extern float DAT_05ade380[16];
-extern float DAT_05aea9f0[16];
-extern int DAT_05aeaa34;
-extern unsigned short DAT_05aeaa30;
-extern int DAT_05ade3c0[0x100];
+extern float cam_mat[16];
+extern float inv_cam_mat[16];
+extern long PackFlag;
+extern unsigned short CommuID;
+extern long nbWorldEntry[11];
+extern struct task *WorldMasterTask;
+extern struct al_entry_work WorldEntryList[11][64];
 
 // FUNCTION: SADX 0x0043d8a0
 void FUN_0043d8a0(int param_1)
@@ -39,7 +41,7 @@ struct task *ALW_GetTask(unsigned short category, unsigned short num)
 	{
 		return NULL;
 	}
-	return *(struct task **)((char *)DAT_05ade3c0 + 0x6c + ((category << 6) + num) * 0x48);
+	return WorldEntryList[category][num].tp;
 }
 
 // STUB: SADX 0x0043d980
@@ -57,7 +59,7 @@ struct al_entry_work *ALW_GetEntryCount(unsigned short category, unsigned short 
 // FUNCTION: SADX 0x0043da50
 long ALW_CountEntry(unsigned short category)
 {
-	return DAT_05ade3c0[category];
+	return nbWorldEntry[category];
 }
 
 // FUNCTION: SADX 0x0043da60
@@ -170,11 +172,11 @@ long ALW_AttentionOn(struct task *tp1, struct task *tp2)
 		return 0;
 	}
 	*(void **)((char *)var1 + 0x40) = var2;
-	var1->ang_spd.z = (unsigned int)DAT_05aeaa30;
-	DAT_05aeaa30++;
-	if (DAT_05aeaa30 >= 0x100)
+	var1->ang_spd.z = (unsigned int)CommuID;
+	CommuID++;
+	if (CommuID >= 0x100)
 	{
-		DAT_05aeaa30 = 0;
+		CommuID = 0;
 	}
 	return 1;
 }
@@ -232,12 +234,12 @@ long ALW_CommunicationOn(struct task *tp1, struct task *tp2)
 	}
 	*(void **)((char *)var1 + 0x40) = var2;
 	*(void **)((char *)var2 + 0x40) = var1;
-	var1->ang_spd.z = (unsigned int)DAT_05aeaa30;
-	var2->ang_spd.z = (unsigned int)DAT_05aeaa30;
-	DAT_05aeaa30++;
-	if (DAT_05aeaa30 >= 0x100)
+	var1->ang_spd.z = (unsigned int)CommuID;
+	var2->ang_spd.z = (unsigned int)CommuID;
+	CommuID++;
+	if (CommuID >= 0x100)
 	{
-		DAT_05aeaa30 = 0;
+		CommuID = 0;
 	}
 	return 1;
 }
@@ -346,7 +348,7 @@ long ALW_CancelEntry(struct task *tp)
 		if (*(struct task **)((char *)var1 + 0x3c) == tp)
 		{
 			FUN_0043d8a0((int)var1);
-			DAT_05ade3c0[*(unsigned short *)var1]--;
+			nbWorldEntry[*(unsigned short *)var1]--;
 		}
 		*(struct OBJ_CONDITION **)((char *)tp + 0x28) = 0;
 	}
@@ -371,16 +373,16 @@ void ALW_Control(struct task *tp)
 // FUNCTION: SADX 0x0043def0
 void ALW_Displayer(struct task *tp)
 {
-	njGetMatrix(&DAT_05ade380);
-	njGetMatrix(&DAT_05aea9f0);
-	njInvertMatrix(&DAT_05aea9f0);
-	DAT_05aeaa34 = 0;
+	njGetMatrix(&cam_mat);
+	njGetMatrix(&inv_cam_mat);
+	njInvertMatrix(&inv_cam_mat);
+	PackFlag = 0;
 }
 
 // FUNCTION: SADX 0x0043df20
 void ALW_Destructor(struct task *tp)
 {
-	DAT_05ade3c0[0xb] = 0;
+	WorldMasterTask = NULL;
 	ALW_ClearEntry();
 }
 

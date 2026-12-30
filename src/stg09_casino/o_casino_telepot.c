@@ -3,18 +3,18 @@
 // GLOBAL: SADX 0x0480c088
 static struct TEXUVINFO2 texuv2info[2];
 
-extern int DAT_060dc42c;
+extern struct task *teleporttask;
 
 // FUNCTION: SADX 0x0087af10
 void ObjectCasinoTelepotEnd(struct task *tp)
 {
-	if (tp->twp->mode == 2 && tp->twp->value.w[1] == (DAT_05b9d724 << 8 | DAT_05b9d744))
+	if (tp->twp->mode == 2 && tp->twp->value.w[1] == (ssStageNumber << 8 | ssActNumber))
 	{
 		lig_fillOffsetPalette(2, 0, 1);
 	}
-	if (DAT_060dc42c == (int)tp)
+	if (teleporttask == tp)
 	{
-		DAT_060dc42c = 0;
+		teleporttask = 0;
 	}
 	FUN_007d21b0(texuv2info, 2);
 }
@@ -22,5 +22,5 @@ void ObjectCasinoTelepotEnd(struct task *tp)
 // FUNCTION: SADX 0x0087b370
 long ObjectCasinoGetTelepotStatus()
 {
-	return DAT_060dc42c != 0;
+	return teleporttask != 0;
 }

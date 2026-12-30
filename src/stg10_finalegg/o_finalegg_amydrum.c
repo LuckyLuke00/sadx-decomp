@@ -8,13 +8,13 @@ void FUN_00893670(struct task *param_1);
 // FUNCTION: SADX 0x00893620
 void DrawAmyDrum(struct taskwk *twp)
 {
-	if (!DAT_05b9d838)
+	if (!loop_count)
 	{
 		SetObjectTexture();
 		ResetMaterial();
 		njPushMatrix(0);
 		njTranslateV(0, &twp->pos);
-		ds_DrawObjectClip((struct obj *)&object_dramcan_can_can, 1);
+		ds_DrawObjectClip((struct obj *)&object_dramcan_can_can[0], 1);
 		njPopMatrix(1);
 		ResetMaterial();
 	}

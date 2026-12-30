@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05edc104[10];
+extern struct taskwk *RocketTaskWorkBuff[];
 
 // FUNCTION: SADX 0x008497b0
 void DeadRockets()
@@ -8,7 +8,7 @@ void DeadRockets()
 
 	for (var1 = 0; var1 < 10; var1++)
 	{
-		if (DAT_05edc104[var1])
-			((char *)DAT_05edc104[var1])[3] |= 8;
+		if (RocketTaskWorkBuff[var1])
+			RocketTaskWorkBuff[var1]->btimer |= 8;
 	}
 }

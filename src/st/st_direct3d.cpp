@@ -3,13 +3,13 @@ extern char DAT_05ab4804;
 extern void stVSRelease(struct _sSTVERTEXSTREAM *param_1);
 void FUN_00426740(void);
 void FUN_00426820(void);
-extern int DAT_0629c6c8;
-extern int DAT_05ab6ea0;
+extern unsigned long _nj_control_3d_flag_;
+extern int _st_d3d_flag_;
 struct _sSTVERTEXSTREAM;
 extern char DAT_05ab46c0[64];
-extern int DAT_05ab7c00;
-extern void (*DAT_01c77460[256])(int);
-extern int DAT_05ab45e0;
+extern int _st_d3d_vertexbuff_num_;
+extern void (*DAT_01c774e0[19])(int);
+extern int _st_d3d_quad_color_;
 
 // STUB: SADX 0x0041a6c0
 void stDirect3DInit(void)
@@ -24,7 +24,7 @@ void stFinishVertex(void)
 // FUNCTION: SADX 0x00426570
 void stSetQuadColor(unsigned long param_1)
 {
-	DAT_05ab45e0 = param_1;
+	_st_d3d_quad_color_ = param_1;
 }
 
 // FUNCTION: SADX 0x00426580
@@ -36,9 +36,9 @@ void FUN_00426580(int param_1)
 	{
 		if ((var2 & 0x8000) == 0)
 		{
-			DAT_05ab7c00 = 0;
+			_st_d3d_vertexbuff_num_ = 0;
 		}
-		DAT_01c77460[*(int *)param_1 & 0xff](param_1);
+		DAT_01c774e0[(*(int *)param_1 & 0xff) - 0x20](param_1);
 		param_1 += *(short *)(param_1 + 2) * 4 + 4;
 	}
 }
@@ -121,20 +121,20 @@ void stDrawModel(long *param_1, short *param_2)
 	if (param_1 != 0)
 	{
 		FUN_00426580((int)param_1);
-		int var1 = DAT_0629c6c8;
+		int var1 = _nj_control_3d_flag_;
 		if ((var1 & 0x10) != 0)
 		{
 			FUN_00426740();
-			DAT_05ab6ea0 = DAT_05ab6ea0 | 0x200;
+			_st_d3d_flag_ = _st_d3d_flag_ | 0x200;
 		}
 		else if ((var1 & 0x20) != 0)
 		{
 			FUN_00426820();
-			DAT_05ab6ea0 = DAT_05ab6ea0 | 0x200;
+			_st_d3d_flag_ = _st_d3d_flag_ | 0x200;
 		}
 		else
 		{
-			DAT_05ab6ea0 = DAT_05ab6ea0 & 0xfffffdff;
+			_st_d3d_flag_ = _st_d3d_flag_ & 0xfffffdff;
 		}
 	}
 	if (param_2 != 0)

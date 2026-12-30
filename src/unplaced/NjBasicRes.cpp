@@ -1,32 +1,48 @@
 #include "decls.h"
-extern void (*DAT_01c77460[256])(int);
 extern int DAT_05ada440;
+
+struct FUN_004350b0_1
+{
+	struct FUN_004350b0_1 *field_0x0;
+	struct FUN_004350b0_1 *field_0x4;
+	struct NJS_MESHSET *field_0x8;
+};
+
+struct FUN_004350b0_2
+{
+	struct NJS_MESHSET *field_0x0;
+	struct FUN_004350b0_1 *field_0x4;
+	char field_0x8[0x20];
+};
+
+// GLOBAL: SADX 0x01c77698
+static struct FUN_004350b0_1 DAT_01c77698 = { &DAT_01c77698 };
 
 // FUNCTION: SADX 0x004350b0
 void _njDirectResAdd(struct NJS_MESHSET *param_1)
 {
-	void *var1;
-	void *var2;
-	void *var3;
+	struct FUN_004350b0_1 *var1;
+	struct FUN_004350b0_2 *var2;
+	struct FUN_004350b0_1 *var3;
 
 	if (param_1->ext == 0)
 	{
-		var1 = syCalloc(0xc, 1);
-		var2 = syCalloc(0x28, 1);
+		var1 = (struct FUN_004350b0_1 *)syCalloc(sizeof(struct FUN_004350b0_1), 1);
+		var2 = (struct FUN_004350b0_2 *)syCalloc(sizeof(struct FUN_004350b0_2), 1);
 		if (var2)
 		{
 			if (var1)
 			{
 				DAT_05ada440++;
-				var3 = DAT_01c77460[142];
-				*(void **)var1 = var3;
-				*(void **)((char *)var1 + 4) = 0;
-				*(void **)((char *)var3 + 4) = var1;
-				DAT_01c77460[142] = (void (__cdecl *)(int))var1;
-				*(void **)((char *)var1 + 8) = param_1;
+				var3 = DAT_01c77698.field_0x0;
+				var1->field_0x0 = var3;
+				var1->field_0x4 = 0;
+				var3->field_0x4 = var1;
+				DAT_01c77698.field_0x0 = var1;
+				var1->field_0x8 = param_1;
 				param_1->ext = var2;
-				*(void **)((char *)var2 + 4) = var1;
-				*(void **)var2 = param_1;
+				var2->field_0x4 = var1;
+				var2->field_0x0 = param_1;
 			}
 			else
 			{
@@ -43,16 +59,40 @@ void _njDirectResAdd(struct NJS_MESHSET *param_1)
 	}
 }
 
-// STUB: SADX 0x00435130
+// FUNCTION: SADX 0x00435130
 void _njDirectResDel(struct NJS_MESHSET *param_1)
 {
+	struct FUN_004350b0_2 *var1;
+	struct FUN_004350b0_1 *var2;
+
+	var1 = (struct FUN_004350b0_2 *)param_1->ext;
+	if (var1)
+	{
+		var2 = var1->field_0x4;
+		if (var2->field_0x0)
+		{
+			var2->field_0x0->field_0x4 = var2->field_0x4;
+		}
+		if (var2->field_0x4)
+		{
+			var2->field_0x4->field_0x0 = var2->field_0x0;
+		}
+		else
+		{
+			DAT_01c77698.field_0x0 = var2->field_0x0;
+		}
+		syFree(var1);
+		syFree(var2);
+		DAT_05ada440--;
+		param_1->ext = 0;
+	}
 }
 
 // FUNCTION: SADX 0x00435190
 void _njDirectResDelAll(void)
 {
-	while (DAT_01c77460[143] != 0)
+	while (DAT_01c77698.field_0x4 != 0)
 	{
-		_njDirectReleaseMesh(*(NJS_MESHSET **)((char *)DAT_01c77460[143] + 8));
+		_njDirectReleaseMesh(DAT_01c77698.field_0x4->field_0x8);
 	}
 }

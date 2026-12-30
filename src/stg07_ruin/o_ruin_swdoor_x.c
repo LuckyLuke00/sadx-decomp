@@ -8,7 +8,7 @@ static void Exec(struct task *tp);
 void ___njSetTexture(struct NJS_TEXLIST *texlist);
 extern struct NJS_TEXLIST texlist_sw_panel;
 extern struct obj object_lwobj_lwdoor_lwdoor[];
-extern int DAT_05b9d838;
+extern int loop_count;
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 void ds_DrawObjectClip(struct obj *obj, float clipScl);
 
@@ -17,7 +17,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

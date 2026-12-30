@@ -9,7 +9,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);
@@ -36,8 +36,8 @@ static void Exec(struct task *tp)
 		{
 			var1->counter.f = var2 - var3;
 		}
-		float var4 = DAT_05b42a7c->pos.x - var1->pos.x;
-		float var5 = DAT_05b42a7c->pos.z - var1->pos.z;
+		float var4 = camera_twp->pos.x - var1->pos.x;
+		float var5 = camera_twp->pos.z - var1->pos.z;
 		var1->ang.y = (int)(atan2(var4, var5) * 65536.0f / 6.283184);
 		Disp(tp);
 	}

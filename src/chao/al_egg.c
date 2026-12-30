@@ -16,7 +16,7 @@ void AL_EggDestructor(struct task *tp)
 	{
 		if (tp->twp->cwp != 0)
 		{
-			FUN_004da910((int)tp->twp);
+			FreeColliWork(tp->twp);
 		}
 		syFree(tp->twp);
 		tp->twp = 0;

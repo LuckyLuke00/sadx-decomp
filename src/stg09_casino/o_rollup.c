@@ -2,7 +2,7 @@
 extern struct NJS_MODEL model_casi_tuule01a_tuule01a[1];
 extern struct NJS_MODEL model_casi_tuule02a_tuule02a[1];
 void SetObjectTexture2(long No);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_MODEL model_casi_tuure01a_tuure01a[1];
 extern struct NJS_MODEL model_casi_tuure01b_tuure01b[1];
 extern struct NJS_MODEL model_casi_tuure02a_tuure02a[1];
@@ -15,7 +15,7 @@ void DispUR(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -40,7 +40,7 @@ void DispUL(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -61,7 +61,7 @@ void DispDL(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

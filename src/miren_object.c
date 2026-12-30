@@ -1,11 +1,11 @@
 #include "decls.h"
 void FUN_005720e0(struct obj *param_1, float param_2);
 void FUN_005720e0(struct obj *param_1, float param_2);
-extern int DAT_05b9d838;
+extern int loop_count;
 void FUN_00572100(struct NJS_TEXLIST *param_1);
-void FUN_00573040(int param_1);
-void FUN_008c2030(int param_1);
-void FUN_00571b20(int param_1);
+void FUN_00573040(const struct Angle3 *param_1);
+void FUN_008c2030(const struct Angle3 *param_1);
+void FUN_00571b20(const struct Angle3 *param_1);
 
 // FUNCTION: SADX 0x00571ac0
 void MirenObjInitCharColli(struct task *task_p, const struct ObjectInfo *objInfo_p, const struct ObjCmnInfo *cmnInfo_p)
@@ -14,19 +14,19 @@ void MirenObjInitCharColli(struct task *task_p, const struct ObjectInfo *objInfo
 }
 
 // FUNCTION: SADX 0x00571af0
-void FUN_00571af0(int param_1)
+void MirenObjRotateCharColliObject(const struct Angle3 *ang_p)
 {
-	FUN_00573040(param_1);
-	FUN_008c2030(param_1);
-	FUN_00571b20(param_1);
+	FUN_00573040(ang_p);
+	FUN_008c2030(ang_p);
+	FUN_00571b20(ang_p);
 }
 
 // FUNCTION: SADX 0x00571b20
-void FUN_00571b20(int param_1)
+void FUN_00571b20(const struct Angle3 *param_1)
 {
-	if (*(int *)((char *)param_1 + 4) != 0)
+	if (param_1->y != 0)
 	{
-		njRotateY(0, *(unsigned short *)((char *)param_1 + 4));
+		njRotateY(0, (Uint16)param_1->y);
 	}
 	return;
 }
@@ -34,13 +34,13 @@ void FUN_00571b20(int param_1)
 // FUNCTION: SADX 0x00571b40
 void MirenObjDrawCharColliObjectNoScale(struct obj *obj_p, struct taskwk *taskWk_p, struct NJS_TEXLIST *texList_p)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
 	njPushMatrix(0);
 	njTranslateV(0, &taskWk_p->pos);
-	FUN_00571af0((int)(&taskWk_p->ang));
+	MirenObjRotateCharColliObject(&taskWk_p->ang);
 	FUN_00572100(texList_p);
 	___dsDrawObject(obj_p);
 	njPopMatrix(1);
@@ -71,9 +71,15 @@ void MirenObjSetObjectMatrix(struct obj *obj_p, const struct taskwk *taskWk_p, f
 	FUN_005720e0((struct obj *)obj_p->scl, scale);
 }
 
-// STUB: SADX 0x00571c50
+// FUNCTION: SADX 0x00571c50
 void MirenObjClearForceWork(struct forcewk *forceWk_p)
 {
+	static const struct NJS_POINT3 posSpd = { 0.0f, 0.0f, 0.0f };
+	// GLOBAL: SADX 0x00962c74
+	static const struct Angle3 angSpd = { 0, 0, 0 };
+
+	forceWk_p->ang_spd = angSpd;
+	forceWk_p->pos_spd = posSpd;
 }
 
 // STUB: SADX 0x00571ca0
@@ -101,13 +107,13 @@ long MirenObjCheckCollisionP(struct taskwk *taskWk_p, float dist)
 // FUNCTION: SADX 0x00571da0
 void MirenObjDrawMobileLandObject(struct obj *obj_p, struct taskwk *taskWk_p, float scale, struct NJS_TEXLIST *texList_p)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
 	njPushMatrix(0);
 	njTranslateV(0, &taskWk_p->pos);
-	FUN_008dd760((int)(&taskWk_p->ang));
+	MirenObjRotateMobileLandObject(&taskWk_p->ang);
 	FUN_005723e0(scale);
 	FUN_00572100(texList_p);
 	___dsDrawObject(obj_p);

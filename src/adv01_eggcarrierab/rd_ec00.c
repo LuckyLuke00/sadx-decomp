@@ -1,11 +1,35 @@
 #include "decls.h"
 extern int flg_transform[8];
-extern unsigned char DAT_05bafb00[];
-extern unsigned char DAT_05bafb90;
-extern unsigned char DAT_05bafbcf;
-extern unsigned char DAT_05bafc0b;
-extern unsigned char DAT_05bafc49;
-extern unsigned char DAT_05bafcc8;
+extern unsigned char seqVars[512];
+
+// GLOBAL: SADX 0x060b8258
+static struct task *TaskPointerTable[4];
+
+// FUNCTION: SADX 0x00692b90
+void FUN_00692b90(struct task *param_1)
+{
+	unsigned char local_8 = (unsigned char)ssActNumber;
+	gFog = pFogTable_Adv01AB[local_8][ClipLevel];
+	gClipSky = pClipSky_Adv01AB[local_8][ClipLevel];
+	gClipSky.f32Far -= 1000.0;
+	gClipMap = pClipMap_Adv01AB[local_8][ClipLevel];
+	gSkyScale = pScale_Adv01AB[local_8][ClipLevel];
+}
+
+// FUNCTION: SADX 0x00692c40
+void FUN_00692c40(void)
+{
+	int var1;
+
+	for (var1 = 0; var1 < 4; var1++)
+	{
+		if (TaskPointerTable[var1] != 0)
+		{
+			DestroyTask(TaskPointerTable[var1]);
+			TaskPointerTable[var1] = 0;
+		}
+	}
+}
 
 // FUNCTION: SADX 0x00692ca0
 void ec_bgmcontrol(struct task *tp)
@@ -49,17 +73,17 @@ int lift_active()
 	switch (GetPlayerNumber())
 	{
 		case 0:
-			return DAT_05bafb90;
+			return seqVars[144];
 		case 2:
-			return DAT_05bafbcf;
+			return seqVars[207];
 		case 3:
-			return DAT_05bafc0b;
+			return seqVars[267];
 		case 5:
-			return DAT_05bafc49;
+			return seqVars[329];
 		case 6:
-			return DAT_05bafc87;
+			return seqVars[391];
 		case 7:
-			return DAT_05bafcc8;
+			return seqVars[456];
 	}
 	return 0;
 }
@@ -68,7 +92,7 @@ int lift_active()
 void FUN_00692da0()
 {
 	int var1 = flg_transform[GetPlayerNumber()];
-	DAT_05bafb00[var1] = (DAT_05bafb00[var1] == 0);
+	seqVars[var1] = (seqVars[var1] == 0);
 }
 
 // FUNCTION: SADX 0x00693060

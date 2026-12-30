@@ -5,7 +5,7 @@ static struct TaskInfo CactusTaskInfo;
 
 extern struct CCL_INFO DAT_0353af70[];
 extern struct CCL_INFO DAT_0353af30;
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_sunabo_sb_sabos_sb_sabos[1];
 
 // FUNCTION: SADX 0x007e7e00
@@ -23,7 +23,7 @@ void ObjectSmallCactusB(struct task *task_p)
 // FUNCTION: SADX 0x007e80d0
 void dispPiece(struct task *task_p)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		struct taskwk *var1;
 		struct motionwk *var2;

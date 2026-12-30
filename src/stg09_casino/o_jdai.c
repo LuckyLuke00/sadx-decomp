@@ -1,6 +1,6 @@
 #include "decls.h"
-extern int DAT_060dbcb0;
-extern unsigned char DAT_060dbca7;
+extern unsigned long PinballFlag;
+extern unsigned char PinballCameraMode;
 
 // FUNCTION: SADX 0x00885010
 void cCameraReturn(struct task *ctp)
@@ -8,14 +8,14 @@ void cCameraReturn(struct task *ctp)
 	struct taskwk *var1 = ctp->twp;
 	if (--var1->btimer == 0)
 	{
-		DAT_060dbca7 = 0x80;
+		PinballCameraMode = 0x80;
 		if (var1->smode != 0)
 		{
-			DAT_060dbcb0 |= 2;
+			PinballFlag |= 2;
 		}
 		else
 		{
-			DAT_060dbcb0 |= 4;
+			PinballFlag |= 4;
 		}
 		ctp->ptp->twp->flag &= 0xfeff;
 		FreeTask(ctp);

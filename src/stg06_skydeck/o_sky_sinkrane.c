@@ -4,7 +4,7 @@
 void dispSkySinkRane(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);

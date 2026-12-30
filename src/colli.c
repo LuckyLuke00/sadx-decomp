@@ -1,20 +1,20 @@
 #include "decls.h"
-extern int DAT_05cb5628;
+extern struct CL_PolyInfo *ds_link_c_free;
 struct CL_PolyInfo *FUN_004fbd10(struct CL_ObjInfo *param_1, struct FUN_004fbd10_0 *param_2);
 struct CL_ObjInfo;
 struct FUN_004fbd10_0;
 struct CL_PolyInfo;
 extern "C" double atan2(double v, double u);
-extern void *DAT_05bb5620;
-extern void *DAT_05bb00d8;
+extern struct CL_PolyInfo cl_pilistr[];
+extern struct CL_ObjInfo cl_oblist[256];
 extern void FUN_004f6ef0(void);
 extern void FUN_004f8070(void *param_1);
-void FUN_004f76a0(void *param_1);
-extern int DAT_05cb5620;
-extern int DAT_05cb5624;
-extern int DAT_05cb562c;
-void FUN_004f6f20(void *param_1, int param_2);
-void FUN_004f6f70(void *param_1, int param_2);
+void FUN_004f76a0(struct CL_ObjInfo *param_1);
+extern struct CL_ObjInfo *ds_link_b_class_0;
+extern struct CL_ObjInfo *ds_link_b_free;
+extern long allobjflg;
+void FUN_004f6f20(struct CL_PolyInfo *param_1, int param_2);
+void FUN_004f6f70(struct CL_ObjInfo *param_1, int param_2);
 
 // STUB: SADX 0x004f6e40
 long CL_ColPolListInit()
@@ -25,66 +25,66 @@ long CL_ColPolListInit()
 // FUNCTION: SADX 0x004f6ef0
 void FUN_004f6ef0(void)
 {
-	FUN_004f6f20(&DAT_05bb5620, 0x4000);
-	FUN_004f6f70(&DAT_05bb00d8, 0x100);
+	FUN_004f6f20(cl_pilistr, 0x4000);
+	FUN_004f6f70(cl_oblist, 0x100);
 }
 
 // FUNCTION: SADX 0x004f6f20
-void FUN_004f6f20(void *param_1, int param_2)
+void FUN_004f6f20(struct CL_PolyInfo *param_1, int param_2)
 {
-	int *local_8;
+	struct CL_PolyInfo *local_8;
 
-	DAT_05cb5628 = (int)param_1;
-	local_8 = (int *)param_1 + 0x10;
-	for (; param_2 > 1; param_2 = param_2 - 1, local_8 = local_8 + 0x10, param_1 = (void *)((int)param_1 + 0x40))
+	ds_link_c_free = param_1;
+	local_8 = param_1 + 1;
+	for (; param_2 > 1; param_2--, local_8++, param_1++)
 	{
-		*(int *)param_1 = (int)local_8;
+		param_1->next = local_8;
 	}
-	*(int *)param_1 = 0;
+	param_1->next = 0;
 }
 
 // FUNCTION: SADX 0x004f6f70
-void FUN_004f6f70(void *param_1, int param_2)
+void FUN_004f6f70(struct CL_ObjInfo *param_1, int param_2)
 {
-	int *local_8;
+	struct CL_ObjInfo *local_8;
 
-	DAT_05cb5624 = (int)param_1;
-	local_8 = (int *)param_1 + 0x10;
-	for (; param_2 > 1; param_2 = param_2 - 1, param_1 = (void *)((int)param_1 + 0x40), local_8 = local_8 + 0x10)
+	ds_link_b_free = param_1;
+	local_8 = param_1 + 1;
+	for (; param_2 > 1; param_2--, param_1++, local_8++)
 	{
-		*(int *)param_1 = (int)local_8;
+		param_1->next = local_8;
 	}
-	*(int *)param_1 = 0;
-	DAT_05cb5620 = 0;
+	param_1->next = 0;
+	ds_link_b_class_0 = 0;
 }
 
 // FUNCTION: SADX 0x004f6fd0
 void CL_ColPolListUpModeSetAll()
 {
-	DAT_05cb562c = 1;
+	allobjflg = 1;
 }
 
 // FUNCTION: SADX 0x004f75d0
-int * FUN_004f75d0(void)
+struct CL_ObjInfo *FUN_004f75d0(void)
 {
-	int *local_8g;
-	int *local_cg;
+	struct CL_ObjInfo *local_8g;
+	struct CL_ObjInfo *local_cg;
 
-	local_8g = (int *)DAT_05cb5624;
-	local_cg = (int *)*local_8g;
+	local_8g = ds_link_b_free;
+	local_cg = local_8g->next;
 	if (local_cg == 0)
 	{
 		return 0;
 	}
-	DAT_05cb5624 = (int)local_cg;
-	local_cg = (int *)DAT_05cb5620;
-	*local_8g = (int)local_cg;
-	if (*local_8g != 0)
+	ds_link_b_free = local_cg;
+	local_cg = ds_link_b_class_0;
+	local_8g->next = local_cg;
+	if (local_8g->next != 0)
 	{
-		local_cg[1] = (int)local_8g;
+		local_cg->before = local_8g;
 	}
-	DAT_05cb5620 = (int)local_8g;
-	local_8g[1] = ~(int)&DAT_05cb5620;
+	ds_link_b_class_0 = local_8g;
+	local_8g->before = (struct CL_ObjInfo *)~(int)&ds_link_b_class_0;
 	return local_8g;
 }
 
@@ -94,29 +94,29 @@ void FUN_004f7640(void *param_1)
 }
 
 // FUNCTION: SADX 0x004f76a0
-void FUN_004f76a0(void *param_1)
+void FUN_004f76a0(struct CL_ObjInfo *param_1)
 {
-	int iVar1;
-	int iVar2;
-	int iVar3;
+	struct CL_ObjInfo *iVar1;
+	struct CL_ObjInfo *iVar2;
+	struct CL_ObjInfo **iVar3;
 
-	iVar1 = *(int *)param_1;
-	iVar2 = *(int *)((char *)param_1 + 4);
+	iVar1 = param_1->next;
+	iVar2 = param_1->before;
 	if (iVar1 != 0)
 	{
-		*(int *)((char *)iVar1 + 4) = iVar2;
+		iVar1->before = iVar2;
 	}
-	if ((iVar2 & 1) != 0)
+	if (((int)iVar2 & 1) != 0)
 	{
-		iVar3 = ~iVar2;
-		*(int *)iVar3 = iVar1;
+		iVar3 = (struct CL_ObjInfo **)~(int)iVar2;
+		*iVar3 = iVar1;
 	}
 	else
 	{
-		*(int *)iVar2 = iVar1;
+		iVar2->next = iVar1;
 	}
-	*(int *)param_1 = DAT_05cb5624;
-	DAT_05cb5624 = (int)param_1;
+	param_1->next = ds_link_b_free;
+	ds_link_b_free = param_1;
 }
 
 // STUB: SADX 0x004f7700

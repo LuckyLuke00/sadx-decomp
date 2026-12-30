@@ -1,9 +1,9 @@
 #include "decls.h"
-extern void *DAT_060eea60;
+extern struct obj **___SONIC_OBJECTS;
 struct NJS_TEXLIST;
 int FUN_006fccc0(struct taskwk *param_1);
 void FUN_006fd310(struct task *param_1);
-extern unsigned char DAT_060c35f0;
+extern signed char se_flag;
 
 // FUNCTION: SADX 0x006fbae0
 void EffectAuraDestruct(struct task *tp)
@@ -33,7 +33,7 @@ void EffectSSStartHomingDisplay(struct task *tp)
 	njPushMatrix(0);
 	FUN_0067d830(0, var1->pos.x, var1->pos.y, var1->pos.z);
 	FUN_0067d2d0(0, var1->scl.x, var1->scl.x, var1->scl.x);
-	late_DrawObject(*(struct obj **)((char *)DAT_060eea60 + 0xe0), 4);
+	late_DrawObject(*(struct obj **)((char *)___SONIC_OBJECTS + 0xe0), 4);
 	njPopMatrix(1);
 	ResetMaterial();
 	LoadConstantAttr();
@@ -56,7 +56,7 @@ void EffectSuperSonicAura(struct task *tp)
 	tp->disp = EffectAuraDisplay;
 	tp->dest = EffectAuraDestruct;
 	EffectAuraDisplay(tp);
-	DAT_060c35f0 = 0;
+	se_flag = 0;
 }
 
 // FUNCTION: SADX 0x006fd3e0

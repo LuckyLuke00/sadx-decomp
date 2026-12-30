@@ -7,7 +7,7 @@ void FDisp(struct task *tp)
 {
 	struct anywk *var1;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

@@ -8,13 +8,14 @@ extern struct NJS_MODEL model_rhino_catarpr[];
 extern union NJS_COLOR vuvS_0_rhino_catarpl[];
 extern union NJS_COLOR vuvS_0_rhino_catarpr[];
 extern struct NJS_ACTION action_rhino_attack[];
+// GLOBAL: SADX 0x04c6a3ac
 static struct NJS_POINT3 jet_pos[3];
 void SaiJetDraw(struct taskwk *twp, struct enemywk *ewp);
 void FUN_008d8580(int param_1, char *param_2);
 void FUN_008d76c0(int *param_1, int *param_2);
 void FUN_008d7730(struct taskwk *param_1);
 void FUN_008d8710(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_008d8800(int param_1, int param_2, int param_3);
+void FUN_008d8800(struct task *param_1, struct taskwk *param_2, struct enemywk *param_3);
 void CalcAimAngle(struct taskwk *twp, struct enemywk *ewp);
 void SaiSearch(struct taskwk *twp, struct enemywk *ewp, struct taskwk *ptwp);
 void SaiScramble(struct taskwk *twp, struct taskwk *ptwp, struct enemywk *ewp);
@@ -30,7 +31,7 @@ void CreateFlash2(float x, float y, float z, float scl);
 void CreateExpParts(struct taskwk *twp, struct NJS_MODEL **model, struct NJS_TEXLIST *tex);
 void CreateExpSpring(struct taskwk *twp, unsigned char num);
 extern struct NJS_TEXLIST texlist_e_sai;
-extern struct NJS_MODEL *sai_model;
+extern struct NJS_MODEL *sai_model[];
 void FUN_008d75f0(struct taskwk *param_1, struct enemywk *param_2);
 extern struct NJS_ACTION action_rhino[];
 extern struct obj object_rhino_jet[1];
@@ -51,7 +52,7 @@ void CalcAimAngle(struct taskwk *twp, struct enemywk *ewp)
 	struct taskwk *local_cj;
 	struct colliwk *local_8g;
 
-	local_cj = DAT_05baf368[0];
+	local_cj = playertwp[0];
 	local_14 = local_cj->flag;
 	local_10 = twp->cwp;
 	local_8g = twp->cwp->hit_cwp;
@@ -104,7 +105,7 @@ void FUN_008d76c0(int *param_1, int *param_2)
 void FUN_008d7730(struct taskwk *param_1)
 {
 	CreateFlash2(param_1->pos.x, param_1->pos.y + 5.0, param_1->pos.z, 1.4f);
-	CreateExpParts(param_1, &sai_model, &texlist_e_sai);
+	CreateExpParts(param_1, sai_model, &texlist_e_sai);
 	CreateExpSpring(param_1, 8);
 }
 
@@ -407,15 +408,15 @@ void SaiEditMode(struct taskwk *twp)
 }
 
 // FUNCTION: SADX 0x008d8800
-void FUN_008d8800(int param_1, int param_2, int param_3)
+void FUN_008d8800(struct task *param_1, struct taskwk *param_2, struct enemywk *param_3)
 {
-	if (*(int *)(param_2 + 0xc) != 0)
+	if (param_2->timer.ptr != 0)
 	{
-		Free(*(void **)(param_2 + 0xc));
+		Free(param_2->timer.ptr);
 	}
-	if (*(int *)(param_2 + 0x10) != 0)
+	if (param_2->value.ptr != 0)
 	{
-		Free(*(void **)(param_2 + 0x10));
+		Free(param_2->value.ptr);
 	}
 	FUN_005b5aa0(param_1, param_2, param_3);
 }
@@ -431,14 +432,14 @@ void SaiNormal(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // FUNCTION: SADX 0x008d88f0
-void FUN_008d88f0(struct task *param_1, struct taskwk *param_2, int param_3)
+void SaiRangeOut(struct task *tp, struct taskwk *twp, struct enemywk *ewp)
 {
-	if (CheckRangeOut(param_1) != 0)
+	if (CheckRangeOut(tp) != 0)
 	{
-		FUN_008d8800((int)param_1, (int)param_2, param_3);
+		FUN_008d8800(tp, twp, ewp);
 	}
 	else
 	{
-		EntryColliList(param_2);
+		EntryColliList(twp);
 	}
 }

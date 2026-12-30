@@ -3,60 +3,56 @@ long CheckRangeOut(struct task *pTask);
 static void dispTrackBeam(struct task *pTask);
 void init();
 void FUN_006dfc40();
-extern int DAT_060bd030;
-extern int DAT_060bd034;
 extern int DAT_060bd114;
 extern float DAT_060bd118;
 extern int DAT_060bcfe0;
-extern int DAT_060bcff0[16];
-extern int DAT_060bd12c;
-extern int DAT_060bd110;
-extern int DAT_060bd128;
+extern union NJS_COLOR zanzo_c[18];
+extern int nBeamStart;
+extern int nAfterImage;
+extern int flagLockOn;
 long chkColli();
-extern int DAT_060bd148;
-extern int DAT_060bcfdc;
+extern enum ROBO_BEAM_MODE nBeamMode;
+extern struct NJS_POINT3 *pPosOrigin;
 
 // FUNCTION: SADX 0x006df690
 void RoboBeam_Init(struct NJS_POINT3 *pPos, struct NJS_POINT3 *pVec, long *pAng)
 {
 	int var1;
 	DAT_060bd118 = 0.0f;
-	DAT_060bd148 = 0;
-	DAT_060bd12c = 0;
-	DAT_060bd110 = 0;
-	DAT_060bcfdc = (int)pPos;
+	nBeamMode = (enum ROBO_BEAM_MODE)0;
+	nBeamStart = 0;
+	nAfterImage = 0;
+	pPosOrigin = pPos;
 	DAT_060bd114 = (int)pVec;
 	DAT_060bcfe0 = (int)pAng;
-	for (var1 = 0; var1 < 16; var1++)
-		DAT_060bcff0[var1] = 0xc0c000;
-	DAT_060bd030 = 0xc0c000;
-	DAT_060bd034 = 0xc0c000;
+	for (var1 = 0; var1 < 18; var1++)
+		zanzo_c[var1].color = 0xc0c000;
 }
 
 // FUNCTION: SADX 0x006df730
 void RoboBeam_Exit()
 {
-	DAT_060bcfdc = 0;
+	pPosOrigin = 0;
 }
 
 // FUNCTION: SADX 0x006df740
 void RoboBeam_SetMode(enum ROBO_BEAM_MODE nMode)
 {
-	DAT_060bd148 = nMode;
+	nBeamMode = nMode;
 }
 
 // FUNCTION: SADX 0x006df8d0
 long RoboBeam_ChkLockOn()
 {
-	if ((DAT_060bd128 & 1) != 0)
+	if ((flagLockOn & 1) != 0)
 	{
 		return 1;
 	}
-	if ((DAT_060bd128 & 2) == 0)
+	if ((flagLockOn & 2) == 0)
 	{
 		if (chkColli() != 0)
 		{
-			DAT_060bd128 |= 1;
+			flagLockOn |= 1;
 			return 1;
 		}
 	}
@@ -71,15 +67,15 @@ void init()
 // FUNCTION: SADX 0x006dfc40
 void FUN_006dfc40()
 {
-	DAT_060bd12c++;
-	if (DAT_060bd12c >= 9)
+	nBeamStart++;
+	if (nBeamStart >= 9)
 	{
-		DAT_060bd12c = 0;
+		nBeamStart = 0;
 	}
-	DAT_060bd110++;
-	if (DAT_060bd110 >= 8)
+	nAfterImage++;
+	if (nAfterImage >= 8)
 	{
-		DAT_060bd110 = 8;
+		nAfterImage = 8;
 	}
 }
 

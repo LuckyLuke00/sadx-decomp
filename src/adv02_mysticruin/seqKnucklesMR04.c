@@ -1,6 +1,6 @@
 #include "decls.h"
-extern unsigned char DAT_05bafb4a;
-extern int DAT_05cda154;
+extern unsigned char seqVars[512];
+extern long movie_num;
 
 // FUNCTION: SADX 0x006aa4e0
 void mainKnucklesMR04(int seqno)
@@ -16,7 +16,7 @@ void mainKnucklesMR04(int seqno)
 		}
 		break;
 	case 1:
-		DAT_05cda154 = (DAT_05bafb4a != 0) - 1 & 3;
+		movie_num = (seqVars[74] != 0) - 1 & 3;
 		ChangeStageWithFadeOut(0x21, 1);
 		SetChangeGameMode(1);
 		SeqEndSection();

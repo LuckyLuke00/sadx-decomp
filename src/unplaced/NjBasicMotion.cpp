@@ -1,5 +1,5 @@
 #include "decls.h"
-extern void *DAT_01c76fa0;
+extern void *_nj_objmotinfo_ptr_;
 
 // FUNCTION: SADX 0x0067e380
 void njActionOld(struct NJS_ACTION const *param_1, float param_2)
@@ -10,7 +10,7 @@ void njActionOld(struct NJS_ACTION const *param_1, float param_2)
 	var1 = param_1->object;
 	var2 = param_1->motion;
 	njStartMotionObj(var2, param_2);
-	*(void **)((char *)DAT_01c76fa0 + 0xc) = _njDrawModel;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0xc) = _njDrawModel;
 	_njBeginModel();
 	_njPushPopMotion(var1);
 	_njEndModel();
@@ -19,9 +19,9 @@ void njActionOld(struct NJS_ACTION const *param_1, float param_2)
 // FUNCTION: SADX 0x0067e3c0
 void njGetDrawMotion(struct obj const *param_1, struct NJS_MOTION const *param_2, struct NJS_MOTION_DATA *param_3, float param_4)
 {
-	*(void **)((char *)DAT_01c76fa0 + 0x0) = param_3->pos;
-	*(void **)((char *)DAT_01c76fa0 + 0x8) = param_3->ang;
-	*(void **)((char *)DAT_01c76fa0 + 0x4) = param_3->scl;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x0) = param_3->pos;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x8) = param_3->ang;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x4) = param_3->scl;
 	njStartMotionObj(param_2, param_4);
 	_njPushPopGetMotionDataArray(param_1);
 }
@@ -34,9 +34,9 @@ void njGetAction(struct NJS_ACTION const *param_1, struct NJS_MOTION_DATA *param
 
 	var1 = param_1->object;
 	var2 = param_1->motion;
-	*(void **)((char *)DAT_01c76fa0 + 0x0) = param_2->pos;
-	*(void **)((char *)DAT_01c76fa0 + 0x8) = param_2->ang;
-	*(void **)((char *)DAT_01c76fa0 + 0x4) = param_2->scl;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x0) = param_2->pos;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x8) = param_2->ang;
+	*(void **)((char *)_nj_objmotinfo_ptr_ + 0x4) = param_2->scl;
 	njStartMotionObj(var2, param_3);
 	_njPushPopGetMotionDataArray(var1);
 }

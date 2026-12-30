@@ -3,14 +3,14 @@ extern struct NJS_ACTION action_reon2_walk2_reon2[];
 void LeonWalk(struct taskwk *twp, struct enemywk *ewp);
 void LeonTurnHead(struct taskwk *twp, struct enemywk *ewp);
 void LeonDecideAim(struct taskwk *twp, struct enemywk *ewp);
-void FUN_005c0440(struct task *param_1, struct enemywk *param_2);
-void FUN_005c0a60(struct taskwk *param_1, struct enemywk *param_2);
+void LeonCollision(struct taskwk *twp, struct enemywk *ewp);
+void LeonMove(struct taskwk *twp, struct enemywk *ewp);
 void FUN_008d8710(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_005c0b80(struct taskwk *param_1, struct enemywk *param_2);
+void LeonActionControl(struct taskwk *twp, struct enemywk *ewp);
 void LeonDraw(struct taskwk *twp, struct enemywk *ewp);
 void FUN_005c09e0(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_005c0a60(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_005c0b80(struct taskwk *param_1, struct enemywk *param_2);
+void LeonMove(struct taskwk *twp, struct enemywk *ewp);
+void LeonActionControl(struct taskwk *twp, struct enemywk *ewp);
 
 // STUB: SADX 0x005bfe40
 void EnemyLeon(struct task *tp)
@@ -18,7 +18,7 @@ void EnemyLeon(struct task *tp)
 }
 
 // STUB: SADX 0x005c0440
-void FUN_005c0440(struct task *param_1, struct enemywk *param_2)
+void LeonCollision(struct taskwk *twp, struct enemywk *ewp)
 {
 }
 
@@ -59,8 +59,8 @@ void FUN_005c0950(struct taskwk *param_1, int param_2)
 // FUNCTION: SADX 0x005c09e0
 void FUN_005c09e0(struct taskwk *param_1, struct enemywk *param_2)
 {
-	FUN_005c0b80(param_1, param_2);
-	FUN_005c0a60(param_1, param_2);
+	LeonActionControl(param_1, param_2);
+	LeonMove(param_1, param_2);
 	FUN_008d8710(param_1, param_2);
 	LeonDraw(param_1, param_2);
 	if (EnemyDist2FromPlayer(param_1, 0) < 90000.0f)
@@ -72,32 +72,32 @@ void FUN_005c09e0(struct taskwk *param_1, struct enemywk *param_2)
 }
 
 // FUNCTION: SADX 0x005c0a60
-void FUN_005c0a60(struct taskwk *param_1, struct enemywk *param_2)
+void LeonMove(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct taskwk *local_8g;
 
-	local_8g = DAT_05baf368[0];
-	if (EnemyDist2FromAim(param_1, param_2) > 1600.0)
+	local_8g = playertwp[0];
+	if (EnemyDist2FromAim(twp, ewp) > 1600.0)
 	{
-		param_2->velo.x = njCos(param_1->ang.y) * 0.5;
-		param_2->velo.y += -0.18000000715255737;
-		param_2->velo.z = njSin(-param_1->ang.y) * 0.5;
-		param_2->force.x = 2.5;
+		ewp->velo.x = njCos(twp->ang.y) * 0.5;
+		ewp->velo.y += -0.18000000715255737;
+		ewp->velo.z = njSin(-twp->ang.y) * 0.5;
+		ewp->force.x = 2.5;
 	}
 	else
 	{
-		param_2->velo.x = njCos(param_1->ang.y) * 0.4000000059604645;
-		param_2->velo.y += -0.18000000715255737;
-		param_2->velo.z = njSin(-param_1->ang.y) * 0.4000000059604645;
-		param_2->force.x = 1.100000023841858;
+		ewp->velo.x = njCos(twp->ang.y) * 0.4000000059604645;
+		ewp->velo.y += -0.18000000715255737;
+		ewp->velo.z = njSin(-twp->ang.y) * 0.4000000059604645;
+		ewp->force.x = 1.100000023841858;
 	}
-	param_1->pos.x += param_2->velo.x;
-	param_1->pos.y += param_2->velo.y;
-	param_1->pos.z += param_2->velo.z;
+	twp->pos.x += ewp->velo.x;
+	twp->pos.y += ewp->velo.y;
+	twp->pos.z += ewp->velo.z;
 }
 
 // STUB: SADX 0x005c0b80
-void FUN_005c0b80(struct taskwk *param_1, struct enemywk *param_2)
+void LeonActionControl(struct taskwk *twp, struct enemywk *ewp)
 {
 }
 
@@ -124,16 +124,16 @@ void LeonWalk(struct taskwk *twp, struct enemywk *ewp)
 	FUN_005c1c80(twp, ewp);
 	LeonTurnHead(twp, ewp);
 	FUN_005c1ca0((int)twp, (int)ewp);
-	FUN_005c0a60(twp, ewp);
+	LeonMove(twp, ewp);
 	FUN_008d8710(twp, ewp);
 	switch (twp->smode)
 	{
 	case 0:
-		FUN_005c0b80(twp, ewp);
+		LeonActionControl(twp, ewp);
 		LeonDrawLink(twp, ewp);
 		break;
 	case 1:
-		FUN_005c0b80(twp, ewp);
+		LeonActionControl(twp, ewp);
 		if (ewp->argb.a > -0.9900000095367432)
 		{
 			LeonDraw(twp, ewp);
@@ -181,7 +181,7 @@ void LeonDecideAim(struct taskwk *twp, struct enemywk *ewp)
 	}
 	if (twp->flag & 0x2000)
 	{
-		ewp->aim = DAT_05baf368[0]->pos;
+		ewp->aim = playertwp[0]->pos;
 	}
 	else
 	{
@@ -198,7 +198,7 @@ void LeonDecideAim(struct taskwk *twp, struct enemywk *ewp)
 // FUNCTION: SADX 0x005c2970
 void LeonAttack(struct taskwk *twp, struct enemywk *ewp)
 {
-	ewp->aim = DAT_05baf368[0]->pos;
+	ewp->aim = playertwp[0]->pos;
 	LeonTurnHead(twp, ewp);
 	FUN_008d8710(twp, ewp);
 	switch (twp->smode)
@@ -207,7 +207,7 @@ void LeonAttack(struct taskwk *twp, struct enemywk *ewp)
 		LeonDrawLink(twp, ewp);
 		break;
 	case 1:
-		FUN_005c0b80(twp, ewp);
+		LeonActionControl(twp, ewp);
 		LeonDraw(twp, ewp);
 		if (twp->btimer > 2 || (twp->flag & 0x200) == 0)
 		{

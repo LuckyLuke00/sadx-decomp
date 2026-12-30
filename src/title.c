@@ -1,26 +1,27 @@
 #include "decls.h"
-extern char DAT_05cda0c6;
+extern signed char scSelectedSequence;
 extern char character_name[6][10];
+// GLOBAL: SADX 0x02609790
 static unsigned char stageact_tbl[76][2];
-extern float DAT_05cda0f0[6];
+extern float csel_rate[6];
 extern struct NJS_TEXANIM anim_hint2[6];
 extern struct NJS_TEXLIST *hinttexlist[6];
 extern struct NJS_TEXANIM anim_hint1[6];
-extern float DAT_05cda0e0;
+extern float sfTitleContrast;
 
 // GLOBAL: SADX 0x026093e8
 static struct NJS_TEXANIM anim_title[6];
 
 
-extern int DAT_05cd14d4;
-extern int DAT_05cda0d8;
-extern int DAT_05cda0dc;
+extern int pause_flg;
+extern int read_already;
+extern struct task *prstp;
 extern int DAT_05cda0e8;
-extern int DAT_05cda108;
+extern int entry_first;
 extern int DAT_05cda10c;
-extern int DAT_05cda110;
-extern int DAT_05cda170;
-extern unsigned char DAT_05cda0c5;
+extern int flg_white;
+extern long DemoPause;
+extern signed char scSelectedStage;
 extern unsigned char DAT_05cda0c7;
 extern float _nj_unit_matrix_[16];
 extern struct NJS_TEXLIST texlist_title;
@@ -34,12 +35,12 @@ void ___njSetBackColor(unsigned long c0, unsigned long c1, unsigned long c2);
 void texLoadTexturePvmFile(char *fname, struct NJS_TEXLIST *ptlo);
 void dsLoadStageSound();
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
-extern int DAT_05b92eb8;
+extern unsigned long swdatae[4];
 extern int DAT_05cda0ec;
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
-extern unsigned char DAT_05cda0c4;
-extern int DAT_05cda0c8;
-extern int DAT_05cda0e4;
+extern signed char scSelectedCharacter;
+extern long slArrowTimer;
+extern int tlFade;
 
 // FUNCTION: SADX 0x00599aa0
 void InitTitle()
@@ -48,23 +49,23 @@ void InitTitle()
 
 	dsInitTitle();
 	DAT_05cda10c = 0;
-	DAT_05cd14d4 = 1;
+	pause_flg = 1;
 	DAT_05cda0e8 = 1;
 	InitMemory();
 	InitTask();
 	ADX_Close();
-	DAT_05cda0dc = 0;
-	DAT_05cda110 = 0;
-	DAT_05cda108 = 1;
-	DAT_05cda0d8 = 0;
+	prstp = 0;
+	flg_white = 0;
+	entry_first = 1;
+	read_already = 0;
 	dsSetFade(0);
 	___njSetBackColor(0xff000000, 0xff000000, 0xff000000);
 	texLoadTexturePvmFile("TITLE", &texlist_title);
-	DAT_05cda0c5 = 0;
-	DAT_05cda0c4 = 0;
+	scSelectedStage = 0;
+	scSelectedCharacter = 0;
 	DAT_05cda0c7 = 0;
 	DAT_05cda0ec = 0;
-	DAT_05cda170 = 0;
+	DemoPause = 0;
 	dsLoadStageSound();
 	u.x = -6613.86f;
 	u.y = -10572.42f;
@@ -115,16 +116,16 @@ void DisplaySelectingCharacter()
 	___njColorBlendingMode(1, 6);
 	for (local_cg = 0; local_cg < 6; local_cg = local_cg + 1)
 	{
-		if ((char)DAT_05cda0c4 == local_cg)
+		if ((char)scSelectedCharacter == local_cg)
 		{
-			DAT_05cda0f0[local_cg] = 1.0f;
+			csel_rate[local_cg] = 1.0f;
 		}
 		else
 		{
-			DAT_05cda0f0[local_cg] = DAT_05cda0f0[local_cg] - 0.2f;
-			if (DAT_05cda0f0[local_cg] < 0.0f)
+			csel_rate[local_cg] = csel_rate[local_cg] - 0.2f;
+			if (csel_rate[local_cg] < 0.0f)
 			{
-				DAT_05cda0f0[local_cg] = 0.0f;
+				csel_rate[local_cg] = 0.0f;
 			}
 		}
 		if (local_cg == 0 || local_cg == 1 || local_cg == 5)
@@ -137,14 +138,14 @@ void DisplaySelectingCharacter()
 		}
 		Sprite.tanim = anim_c_select;
 		___njSetTexture(Sprite.tlist);
-		SetMaterial(DAT_05cda0f0[local_cg], 1.0f, 1.0f, 1.0f);
+		SetMaterial(csel_rate[local_cg], 1.0f, 1.0f, 1.0f);
 		for (local_8g = 0; local_8g < 4; local_8g = local_8g + 1)
 		{
 			Sprite.sx = 1.25f;
 			Sprite.sy = 1.0f;
 			Sprite.p.x = 320.0f;
 			Sprite.p.y = 0.0f;
-			local_34t = -10.0f - DAT_05cda0f0[local_cg];
+			local_34t = -10.0f - csel_rate[local_cg];
 			if (local_34t >= -3.0f && local_34t < 12048.0f)
 			{
 				local_34t = local_34t + 22048.0f;
@@ -160,7 +161,7 @@ void DisplayHint1()
 {
 	struct NJS_SPRITE Sprite;
 	int local_8g;
-	Sprite.tlist = hinttexlist[(int)(char)DAT_05cda0c4];
+	Sprite.tlist = hinttexlist[(int)(char)scSelectedCharacter];
 	Sprite.tanim = (struct NJS_TEXANIM *)&anim_hint1;
 	___njSetTexture(Sprite.tlist);
 	Sprite.sx = 1.0;
@@ -187,7 +188,7 @@ void DisplayHint2()
 {
 	struct NJS_SPRITE Sprite;
 	int local_8g;
-	Sprite.tlist = hinttexlist[(int)(char)DAT_05cda0c4];
+	Sprite.tlist = hinttexlist[(int)(char)scSelectedCharacter];
 	Sprite.tanim = anim_hint2;
 	___njSetTexture(Sprite.tlist);
 	Sprite.sx = 1.0;
@@ -221,26 +222,26 @@ void dsChrCursorMove()
 	int local_8;
 
 	local_8 = 0;
-	if ((DAT_05b92eb8 & 0x20040) != 0)
+	if ((swdatae[0] & 0x20040) != 0)
 	{
 		local_8 = -1;
 		dsPlay_oneshot(1, 0, 0, 0);
 		DAT_05cda0ec = 0;
 	}
-	if ((DAT_05b92eb8 & 0x10080) != 0)
+	if ((swdatae[0] & 0x10080) != 0)
 	{
 		local_8 = 1;
 		dsPlay_oneshot(1, 0, 0, 0);
 		DAT_05cda0ec = 0;
 	}
-	DAT_05cda0c4 = (unsigned char)((char)DAT_05cda0c4 + local_8);
-	if ((char)DAT_05cda0c4 >= 6)
+	scSelectedCharacter = (unsigned char)((char)scSelectedCharacter + local_8);
+	if ((char)scSelectedCharacter >= 6)
 	{
-		DAT_05cda0c4 = 0;
+		scSelectedCharacter = 0;
 	}
-	else if ((char)DAT_05cda0c4 < 0)
+	else if ((char)scSelectedCharacter < 0)
 	{
-		DAT_05cda0c4 = 5;
+		scSelectedCharacter = 5;
 	}
 }
 
@@ -250,27 +251,27 @@ void TitleSetStageNumber()
 	unsigned char local_5i;
 	unsigned char local_6g;
 
-	if ((char)DAT_05cda0c4 == 4)
+	if ((char)scSelectedCharacter == 4)
 	{
 		local_6g = 1;
 		local_5i = 2;
 	}
-	else if ((char)DAT_05cda0c4 == 2)
+	else if ((char)scSelectedCharacter == 2)
 	{
 		local_6g = 0xc;
 		local_5i = 0;
 	}
-	else if ((char)DAT_05cda0c4 == 3)
+	else if ((char)scSelectedCharacter == 3)
 	{
 		local_6g = 2;
 		local_5i = 0;
 	}
-	else if ((char)DAT_05cda0c4 == 5)
+	else if ((char)scSelectedCharacter == 5)
 	{
 		local_6g = 5;
 		local_5i = 2;
 	}
-	else if ((char)DAT_05cda0c4 == 1)
+	else if ((char)scSelectedCharacter == 1)
 	{
 		local_6g = 8;
 		local_5i = 2;
@@ -281,16 +282,16 @@ void TitleSetStageNumber()
 		local_5i = 0;
 	}
 	SetStageNumber(local_6g, local_5i);
-	if ((DAT_05b93264[0]->on & 4) != 0)
+	if ((per[0]->on & 4) != 0)
 	{
-		DAT_05cda170 = 2;
+		DemoPause = 2;
 	}
-	if ((DAT_05b93264[0]->on & 2) != 0)
+	if ((per[0]->on & 2) != 0)
 	{
-		DAT_05cda170 = 1;
+		DemoPause = 1;
 	}
-	DAT_05cd0f28 = -1;
-	DAT_05cd0f24 = 1;
+	GB_demoevent = -1;
+	GB_demomode = 1;
 	InitScore();
 	SeqInit();
 	FUN_00573740();
@@ -304,7 +305,7 @@ void DisplayTitle_ss()
 	float local_8g;
 	float local_34t;
 
-	local_8g = DAT_05cda0e0;
+	local_8g = sfTitleContrast;
 	Sprite.tlist = &texlist_title;
 	Sprite.tanim = anim_title;
 	___njSetTexture(Sprite.tlist);
@@ -353,12 +354,12 @@ void DisplaySelectingStage_ss()
 	}
 	njPrintColor((unsigned long)local_20);
 	njPrintC(0x100008, "STAGE SELECT");
-	local_10m = (char)DAT_05cda0c5 + 0x47;
+	local_10m = (char)scSelectedStage + 0x47;
 	local_8g = 0xa;
 	for (local_cj = 0; local_cj < 0xd; local_cj = local_cj + 1)
 	{
 		local_10m = local_10m % 0x4c;
-		if (local_10m == (char)DAT_05cda0c5)
+		if (local_10m == (char)scSelectedStage)
 		{
 			njPrintColor((unsigned long)local_1ci);
 		}
@@ -398,7 +399,7 @@ void DisplaySelectingSequence()
 	local_8g = 0xa;
 	for (local_cj = 0; local_cj < 6; local_cj = local_cj + 1)
 	{
-		if (local_cj == (char)DAT_05cda0c6)
+		if (local_cj == (char)scSelectedSequence)
 		{
 			njPrintColor((unsigned long)local_10);
 		}
@@ -416,7 +417,7 @@ void DisplaySelectingSequence()
 // FUNCTION: SADX 0x0059b630
 void FUN_0059b630(void)
 {
-	if ((DAT_05cda0c8 & 0x10) == 0)
+	if ((slArrowTimer & 0x10) == 0)
 	{
 		njPrintColor(0xffff0000);
 		njPrintC(0x20010, "<<");
@@ -427,7 +428,7 @@ void FUN_0059b630(void)
 // FUNCTION: SADX 0x0059b670
 void FUN_0059b670(void)
 {
-	if ((DAT_05cda0c8 & 0x10) == 0)
+	if ((slArrowTimer & 0x10) == 0)
 	{
 		njPrintColor(0xffff0000);
 		njPrintC(0x220010, ">>");
@@ -438,27 +439,27 @@ void FUN_0059b670(void)
 // FUNCTION: SADX 0x0059b6b0
 void dsSetFade(int fade_lev)
 {
-	DAT_05cda0e4 = fade_lev;
+	tlFade = fade_lev;
 }
 
 // FUNCTION: SADX 0x0059b6c0
 int FUN_0059b6c0(int param_1)
 {
-	DAT_05cda0e4 += param_1;
+	tlFade += param_1;
 
 	if (param_1 < 0)
 	{
-		if (DAT_05cda0e4 < 1)
+		if (tlFade < 1)
 		{
-			DAT_05cda0e4 = 1;
+			tlFade = 1;
 			return -1;
 		}
 	}
 	else
 	{
-		if (DAT_05cda0e4 >= 0xff)
+		if (tlFade >= 0xff)
 		{
-			DAT_05cda0e4 = 0xff;
+			tlFade = 0xff;
 			return 1;
 		}
 	}
@@ -472,7 +473,7 @@ void dsDispFadeBlack()
 	int local_8g;
 	float local_10;
 	float local_cj;
-	local_8g = DAT_05cda0e4;
+	local_8g = tlFade;
 	if (local_8g < 0)
 		local_8g = 0;
 	if (local_8g > 0xff)

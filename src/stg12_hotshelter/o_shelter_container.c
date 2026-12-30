@@ -6,7 +6,7 @@ void HahenDisp(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct NJS_MODEL *var2;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

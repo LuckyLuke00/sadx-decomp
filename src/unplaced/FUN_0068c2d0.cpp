@@ -5,7 +5,7 @@ void FUN_0068c2d0(struct task *param_1)
 {
 	struct taskwk *var1 = param_1->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -21,17 +21,17 @@ void FUN_0068c2d0(struct task *param_1)
 }
 
 // FUNCTION: SADX 0x0068c340
-void FUN_0068c340(struct task *param_1)
+void FUN_0068c340(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
-	if (CheckRangeOut(param_1))
+	if (CheckRangeOut(tp))
 	{
 		return;
 	}
-	if (!FUN_004c39c0(param_1))
+	if (!FUN_004c39c0(tp))
 	{
 		EntryColliList(var1);
 	}
-	FUN_0068c2d0(param_1);
+	FUN_0068c2d0(tp);
 }

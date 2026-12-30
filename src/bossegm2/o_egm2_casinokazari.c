@@ -4,8 +4,8 @@ static void BuilGExec(struct task *tp);
 static void BuilGDisp(struct task *tp);
 static void Exec(struct task *tp);
 static void Disp(struct task *tp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 extern struct obj object_casinoobj_builg_builg[1];
 
 // GLOBAL: SADX 0x027a25e0
@@ -182,7 +182,7 @@ void ObjectEgm2Casinokazari(struct task *tp)
 	var1->ang.y = 0;
 	var1->ang.z = 0;
 	var1->mode = 1;
-	var1->wtimer = (short)(DAT_05b9d724 << 8 | DAT_05b9d744);
+	var1->wtimer = (short)(ssStageNumber << 8 | ssActNumber);
 	var1->smode = 0;
 	var1->timer.l = 0;
 	CreateChildTask(2, BuilGInit, tp);

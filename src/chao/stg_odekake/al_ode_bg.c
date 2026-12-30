@@ -1,6 +1,6 @@
 #include "decls.h"
-extern void *DAT_05b330e4;
-extern int DAT_05b3e350;
+extern struct ODE_MENU_MASTER_WORK *pMaster;
+extern int FlagHiresoWaku;
 
 // FUNCTION: SADX 0x0047ddb0
 void BGExecutor(struct task *tp)
@@ -11,7 +11,7 @@ void BGExecutor(struct task *tp)
 	void (*var4)(struct task *);
 
 	var1 = tp->awp;
-	if (DAT_05b330e4 == 0)
+	if (pMaster == 0)
 	{
 		FreeTask(tp);
 		return;
@@ -24,7 +24,7 @@ void BGExecutor(struct task *tp)
 		var1->work.f[0] = var2 + 210.0;
 	if (var3 >= 0.0)
 		var1->work.f[1] = var3 - 210.0;
-	if (*(int *)((char *)DAT_05b330e4 + 4) == 0)
+	if (pMaster->CurrStage == 0)
 	{
 		var2 = var1->work.f[2] + 0.05000000074505806;
 		var1->work.f[2] = var2;
@@ -50,7 +50,7 @@ void BGDisplayer(struct task *tp)
 // FUNCTION: SADX 0x0047e070
 void BGDestructor(struct task *tp)
 {
-	DAT_05b3e350 = 0;
+	FlagHiresoWaku = 0;
 }
 
 // FUNCTION: SADX 0x0047e080

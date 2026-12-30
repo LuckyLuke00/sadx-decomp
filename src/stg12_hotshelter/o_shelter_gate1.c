@@ -13,7 +13,7 @@ static void DispATask(struct task *tp)
 	float var2;
 
 	var2 = var1->counter.f;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

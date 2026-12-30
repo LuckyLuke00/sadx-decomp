@@ -2,20 +2,19 @@
 extern int DAT_00990ecc[7];
 extern unsigned char DAT_05cd14ea;
 int AvaCheckMetalSonic();
-extern unsigned char DAT_05cd14e0;
-extern int DAT_05cc3574;
-extern unsigned char DAT_05cc3631;
+extern struct ADVERTISE_WORK AdvertiseWork;
+extern int GB_vmsdisable;
+extern unsigned char SaveReady;
 void CreateSaveData();
 int AvaGetEndingEnable(enum AvaCharEnum chnum);
 unsigned char FUN_0059db20(int param_1);
-extern unsigned char DAT_05cda190;
-extern unsigned char DAT_05cda191;
+extern struct AvaCmnPrmT AvaCmnPrm;
 
 // FUNCTION: SADX 0x0059db00
 void InitAvaCmnPrm()
 {
-	DAT_05cda190 = 0;
-	DAT_05cda191 = 0;
+	AvaCmnPrm.StgAct.Stg = 0;
+	AvaCmnPrm.StgAct.Act = 0;
 }
 
 // STUB: SADX 0x0059db20
@@ -68,7 +67,7 @@ void GetMiniGameNowAvaStgActPrm(struct AvaStgActPrmT *stgactprmptr)
 long GetEachCharEnable(enum AvaCharEnum chnum)
 {
 	long rt;
-	if (DAT_05cd14e0)
+	if (AdvertiseWork.flags[0])
 	{
 		return 1;
 	}
@@ -115,7 +114,7 @@ char FUN_0059e040(int param_1)
 // FUNCTION: SADX 0x0059e0d0
 int AvaGetEndingEnable(enum AvaCharEnum chnum)
 {
-	if (DAT_05cd14e0 != 0)
+	if (AdvertiseWork.flags[0] != 0)
 	{
 		return 1;
 	}
@@ -159,9 +158,9 @@ void AvaInitFiles()
 // FUNCTION: SADX 0x0059e3e0
 int AvaSaveFiles()
 {
-	if (DAT_05cc3574 == 0)
+	if (GB_vmsdisable == 0)
 	{
-		DAT_05cc3631 = 1;
+		SaveReady = 1;
 	}
 	else
 	{
@@ -179,7 +178,7 @@ int AvaLoadFiles()
 // FUNCTION: SADX 0x0059e410
 int AvaCheckFiles()
 {
-	return FUN_005030d0();
+	return dsVMSCheckGame();
 }
 
 // FUNCTION: SADX 0x0059e420

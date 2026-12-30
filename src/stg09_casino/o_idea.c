@@ -25,8 +25,8 @@ static void Normal(struct task *tp)
 void ObjectIdea(struct task *tp)
 {
 	tp->twp->counter.f = 0.0f;
-	DAT_060dbcb0 &= 0xffffdfff;
-	DAT_048093da = 1;
+	PinballFlag &= 0xffffdfff;
+	IdeaNum = 1;
 	tp->exec = Normal;
 	tp->disp = Disp;
 	tp->dest = (void (*)(struct task *))FUN_007d21b0;

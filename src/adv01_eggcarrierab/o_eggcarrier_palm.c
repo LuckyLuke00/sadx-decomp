@@ -4,7 +4,7 @@ static void DrawGiantPalm(struct taskwk *twp);
 // FUNCTION: SADX 0x00695510
 static void DrawGiantPalm(struct taskwk *twp)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);
@@ -13,7 +13,7 @@ static void DrawGiantPalm(struct taskwk *twp)
 		{
 			njRotateY(0, (unsigned short)twp->ang.y);
 		}
-		late_DrawObjectClipEx(DAT_060eea88[0x2d], 1, 1.0f);
+		late_DrawObjectClipEx(___ADV01_OBJECTS[0x2d], 1, 1.0f);
 		njPopMatrix(1);
 	}
 }

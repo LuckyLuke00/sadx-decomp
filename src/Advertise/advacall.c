@@ -1,15 +1,15 @@
 #include "decls.h"
-extern int DAT_05cd14d4;
-extern struct task *DAT_05cda18c;
+extern int pause_flg;
+extern struct task *SeqTp;
 void FUN_0049f780();
 void FUN_007d21b0(...);
 int FUN_004c39c0(...);
 
-extern unsigned char DAT_05ad95e1;
+extern bool gbLoadTexByThread;
 extern unsigned char DAT_05cd14e2;
 extern unsigned char DAT_05cd14eb;
-extern volatile int DAT_05b9d848;
-extern struct NJS_CAMERA DAT_06298c48;
+extern volatile int gu32loop_count;
+extern struct NJS_CAMERA View;
 
 void FUN_004bac60();
 void FUN_004a0520(float param_1, float param_2);
@@ -21,14 +21,14 @@ long Title2Init(void *Param)
 	unsigned char *local_8g;
 	long local_cg;
 
-	DAT_05ad95e1 = 1;
+	gbLoadTexByThread = 1;
 	FUN_004bac60();
 	SetViewAngle(0x31c7);
 	FUN_004a0520(-1.0f, -65535.0f);
-	njSetCamera(&DAT_06298c48);
+	njSetCamera(&View);
 	LoadTextureForEachGameMode(0);
 	LoadPlayerMotionData(0);
-	DAT_05cda18c = 0;
+	SeqTp = 0;
 	local_8g = (unsigned char *)Param;
 	switch (*local_8g)
 	{
@@ -45,7 +45,7 @@ long Title2Init(void *Param)
 		DAT_05cd14e2 = 0;
 		DAT_05cd14eb = 0;
 		local_cg = 0;
-		DAT_05b9d848 = 0;
+		gu32loop_count = 0;
 		break;
 	}
 	SetAdvaSequenceTask((struct SeqPrmType *)&local_cg);
@@ -53,7 +53,7 @@ long Title2Init(void *Param)
 	{
 		FUN_005b5aa0();
 	}
-	DAT_05ad95e1 = 0;
+	gbLoadTexByThread = 0;
 	return 0;
 }
 
@@ -77,13 +77,13 @@ long Title2Loop(void *Param)
 	local_8 = FUN_004bad70();
 	if (local_8 == 0)
 	{
-		if (*(int *)((char *)DAT_05cda18c + 0x2c) == 0)
+		if ((int)SeqTp->awp == 0)
 		{
 			local_8 = -2;
 		}
 		else
 		{
-			local_8 = *(int *)(*(int *)((char *)DAT_05cda18c + 0x2c) + 0x14);
+			local_8 = *(int *)((int)SeqTp->awp + 0x14);
 		}
 	}
 	FUN_005b5aa0();
@@ -102,10 +102,10 @@ int FUN_004bad70()
 	FUN_007d21b0((void *)1);
 	___njFogDisable();
 	DisplayTask();
-	DAT_05cd14d4 = 0;
+	pause_flg = 0;
 	if (FUN_004c39c0(0))
 	{
-		local_8 = *(int *)(*(int *)((char *)DAT_05cda18c + 0x2c) + 0xc) == 5 ? 0x6c : -2;
+		local_8 = *(int *)((int)SeqTp->awp + 0xc) == 5 ? 0x6c : -2;
 		GenocideTask();
 		return local_8;
 	}

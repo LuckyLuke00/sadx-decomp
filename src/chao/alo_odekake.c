@@ -1,12 +1,13 @@
 #include "decls.h"
+// GLOBAL: SADX 0x02c18838
 static struct CCL_INFO colli_info[9];
-extern int DAT_060cae28;
-extern int DAT_060cae24;
+extern long OdekakeMenuFlag;
+extern struct task *pOdekakeMachineTask;
 
 // FUNCTION: SADX 0x007149a0
 void ALO_OdekakeMachineDestructor(struct task *tp)
 {
-	DAT_060cae24 = 0;
+	pOdekakeMachineTask = 0;
 
 	if (tp->awp != 0)
 	{
@@ -25,8 +26,8 @@ void ALO_OdekakeMachine(struct task *tp)
 	tp->exec = ALO_OdekakeMachineExecutor;
 	tp->dest = ALO_OdekakeMachineDestructor;
 	tp->disp = ALO_OdekakeMachineDisplayerNeut;
-	DAT_060cae24 = (int)tp;
-	DAT_060cae28 = 0;
+	pOdekakeMachineTask = tp;
+	OdekakeMenuFlag = 0;
 	var1 = tp->awp;
 	var1->work.f[3] = -0.49f;
 	var1->work.ul[0] = 1;

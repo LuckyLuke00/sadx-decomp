@@ -5,43 +5,41 @@ static struct NJS_POINT3COL locursor[1];
 
 static void disp(struct task *pTask);
 static void _exec(struct task *pTask);
-extern struct taskwk *DAT_05baf368[8];
-extern int DAT_05b9d838;
-extern int DAT_060bd1ac;
-extern float DAT_060bd1a0;
-extern float DAT_060bd1a4;
-extern float DAT_060bd1a8;
+extern struct taskwk *playertwp[8];
+extern int loop_count;
+extern int nGlobalMode;
+extern struct NJS_POINT3 posCursor;
 
 // FUNCTION: SADX 0x006e1790
 void RoboLockOnCursor_GetPos(struct NJS_POINT3 *pPos)
 {
-	pPos->x = DAT_060bd1a0;
-	pPos->y = DAT_060bd1a4;
-	pPos->z = DAT_060bd1a8;
+	pPos->x = posCursor.x;
+	pPos->y = posCursor.y;
+	pPos->z = posCursor.z;
 }
 
 // FUNCTION: SADX 0x006e17b0
-void FUN_006e17b0()
+void RoboLockOnCursor_OnShot()
 {
-	DAT_060bd1ac = 2;
+	nGlobalMode = 2;
 }
 
 // FUNCTION: SADX 0x006e17c0
 void RoboLockOnCursor_Off()
 {
-	DAT_060bd1ac = 1;
+	nGlobalMode = 1;
 }
 
 // FUNCTION: SADX 0x006e17d0
 static void disp(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);
 		njPushMatrix(NULL);
-		njTranslateV(NULL, (struct NJS_POINT3 *)&DAT_060bd1a0);
+		njTranslateV(NULL, (struct NJS_POINT3 *)&posCursor.x);
 		if (var1->ang.x != 0)
 		{
 			njRotateX(NULL, (unsigned short)var1->ang.x);
@@ -67,11 +65,11 @@ void RoboLockOnCursor()
 	struct task *var1 = CreateElementalTask(2, 4, _exec);
 	if (var1 != 0)
 	{
-		struct taskwk *var2 = DAT_05baf368[0];
-		DAT_060bd1a0 = var2->pos.x;
-		DAT_060bd1ac = 0;
-		DAT_060bd1a4 = var2->pos.y;
-		DAT_060bd1a8 = var2->pos.z;
+		struct taskwk *var2 = playertwp[0];
+		posCursor.x = var2->pos.x;
+		nGlobalMode = 0;
+		posCursor.y = var2->pos.y;
+		posCursor.z = var2->pos.z;
 		var1->disp = disp;
 	}
 }

@@ -1,12 +1,12 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 
 // FUNCTION: SADX 0x00851c80
 void DrawHasira(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);
@@ -33,7 +33,7 @@ void DrawHasira(struct task *tp)
 void DrawNormHasira(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

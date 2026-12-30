@@ -1,12 +1,12 @@
 #include "decls.h"
-extern struct NJS_MODEL DAT_05a7b20c;
+extern struct NJS_MODEL model_obj_ring_ring[];
 
 // FUNCTION: SADX 0x00813e10
 void dispTPRing(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -26,7 +26,7 @@ void dispTPRing(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	ds_DrawModelClip(&DAT_05a7b20c, 1.0f);
+	ds_DrawModelClip(model_obj_ring_ring, 1.0f);
 	njPopMatrix(1);
 	LoadConstantAttr();
 }

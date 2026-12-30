@@ -7,7 +7,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -42,7 +42,7 @@ static void Normal(struct task *tp)
 	struct taskwk *var1;
 	float var2;
 	var1 = tp->twp;
-	var2 = njSqrt((DAT_05b42a7c->pos.x - var1->pos.x) * (DAT_05b42a7c->pos.x - var1->pos.x) + (DAT_05b42a7c->pos.y - var1->pos.y) * (DAT_05b42a7c->pos.y - var1->pos.y) + (DAT_05b42a7c->pos.z - var1->pos.z) * (DAT_05b42a7c->pos.z - var1->pos.z));
+	var2 = njSqrt((camera_twp->pos.x - var1->pos.x) * (camera_twp->pos.x - var1->pos.x) + (camera_twp->pos.y - var1->pos.y) * (camera_twp->pos.y - var1->pos.y) + (camera_twp->pos.z - var1->pos.z) * (camera_twp->pos.z - var1->pos.z));
 	if (var2 < 3000.0f)
 	{
 		var1->ang.y += (long)var1->counter.l;

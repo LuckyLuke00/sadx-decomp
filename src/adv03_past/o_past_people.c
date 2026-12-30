@@ -1,5 +1,5 @@
 #include "decls.h"
-extern unsigned char DAT_05bafce4;
+extern unsigned char seqVars[512];
 
 // STUB: SADX 0x006be240
 long pastp_control_walk(struct task *task_p)
@@ -21,7 +21,7 @@ void pastp_exec_eveidle(struct task *task_p)
 void ObjectPASTPeopleWait(struct task *task_p)
 {
 	struct taskwk *var1 = task_p->twp;
-	if (var1->scl.z < (float)*DAT_05b3e0d8)
+	if (var1->scl.z < (float)*(int *)mesdatareserve)
 	{
 		if (pastp_new(task_p, (enum pastpmotion_type)0) != 0)
 		{
@@ -32,7 +32,7 @@ void ObjectPASTPeopleWait(struct task *task_p)
 			return;
 		}
 	}
-	if (DAT_05ccde90 != 0)
+	if (ssEditorStatus != 0)
 	{
 		pastp_debug_draw(task_p);
 	}
@@ -46,7 +46,7 @@ void pastp_walk_man_eveidle(struct task *task_p)
 		pastp_walk_man_1st(task_p);
 		task_p->exec = pastp_walk_man;
 	}
-	else if (DAT_05bafce4 != 0)
+	else if (seqVars[484] != 0)
 	{
 		LoopTaskC(task_p);
 	}

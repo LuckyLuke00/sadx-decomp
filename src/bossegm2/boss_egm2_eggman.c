@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_egm2_common;
 extern struct obj object_egman_body_body[1];
 extern struct NJS_POINT3 DAT_009bfd58;
@@ -7,7 +7,7 @@ extern struct NJS_POINT3 DAT_009bfd58;
 // FUNCTION: SADX 0x006c9eb0
 void Egm2EggmanDisp(struct task *tp)
 {
-	if (!DAT_05b9d838)
+	if (!loop_count)
 	{
 		___njSetTexture(&texlist_egm2_common);
 		njPushMatrix(0);

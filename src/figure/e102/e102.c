@@ -1,12 +1,12 @@
 #include "decls.h"
-extern unsigned char DAT_05cc44b8;
-extern void *DAT_05cc43a4;
-extern void *DAT_06276b18;
+extern signed char timeover_flag;
+extern struct E102WK *e102_work_ptr;
+extern struct obj **___E102_OBJECTS;
 struct taskwk;
 struct E102WK;
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
-extern char DAT_05cc43a0;
-extern signed char e102_laser_enable_table[256];
+extern signed char e102_se_flag;
+extern signed char e102_laser_enable_table[61];
 
 // FUNCTION: SADX 0x005125a0
 void FUN_005125a0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
@@ -36,7 +36,7 @@ long E102CheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *p
 // FUNCTION: SADX 0x00513ad0
 int FUN_00513ad0(struct taskwk *param_1, int param_2, struct motionwk2 *param_3)
 {
-	if (DAT_05b932e8[param_1->counter.b[0]].press & jump_button)
+	if (perG[param_1->counter.b[0]].press & jump_button)
 	{
 		*(float *)((char *)param_3 + 0x40) = 0.0f;
 		param_3->frict = 0.0f;
@@ -136,35 +136,35 @@ long FUN_005147e0(struct taskwk *param_1, struct motionwk2 *param_2, struct play
 }
 
 // FUNCTION: SADX 0x005149c0
-long FUN_005149c0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
+long E102CheckPickObject(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
 	long local_8;
 
-	PAdjustHoldingPosition(param_1, param_2, param_3);
-	if (param_3->mj.nframe >= 12.0f)
+	PAdjustHoldingPosition(twp, mwp, pwp);
+	if (pwp->mj.nframe >= 12.0f)
 	{
-		local_8 = PCheckHoldObject(param_1);
+		local_8 = PCheckHoldObject(twp);
 		if (local_8)
 		{
-			switch (PCheckColliAngle(param_1, param_2))
+			switch (PCheckColliAngle(twp, mwp))
 			{
 			case 4:
 				if ((local_8 & 0x200) != 0)
 				{
-					param_1->mode = 0x11;
-					if (DAT_05cc43a0 != 0)
+					twp->mode = 0x11;
+					if (e102_se_flag != 0)
 					{
 						dsPlay_oneshot(0x513, 0, 0, 0);
 					}
-					param_3->htp = param_1->cwp->hit_cwp->mytask;
-					param_3->htp->twp->flag = param_3->htp->twp->flag | 0x1000;
-					param_1->flag = param_1->flag | 0x800;
-					param_1->flag = param_1->flag & ~0x8;
+					pwp->htp = twp->cwp->hit_cwp->mytask;
+					pwp->htp->twp->flag = pwp->htp->twp->flag | 0x1000;
+					twp->flag = twp->flag | 0x800;
+					twp->flag = twp->flag & ~0x8;
 					return 1;
 				}
 				break;
 			}
-			FUN_005125a0(param_1, param_2, param_3);
+			FUN_005125a0(twp, mwp, pwp);
 		}
 	}
 	return 0;
@@ -256,16 +256,16 @@ void FUN_00515c60(struct taskwk *param_1, struct motionwk2 *param_2, struct play
 // FUNCTION: SADX 0x00515c90
 void E102MotionCallback(struct obj *obj)
 {
-	if (obj == *(struct obj **)((char *)DAT_06276b18 + 0x30))
+	if (obj == *(struct obj **)((char *)___E102_OBJECTS + 0x30))
 	{
-		if (*(int *)((char *)DAT_05cc43a4 + 0x8c) != 0)
+		if (e102_work_ptr->head_ang != 0)
 		{
-			njRotateY(0, *(unsigned short *)((char *)DAT_05cc43a4 + 0x8c));
+			njRotateY(0, *(unsigned short *)((char *)e102_work_ptr + 0x8c));
 		}
 	}
-	else if (obj == *(struct obj **)((char *)DAT_06276b18 + 0x70))
+	else if (obj == *(struct obj **)((char *)___E102_OBJECTS + 0x70))
 	{
-		FUN_0067d830(0, 0.0f, *(float *)((char *)DAT_05cc43a4 + 0x90) * 2.0f, 0.0f);
+		FUN_0067d830(0, 0.0f, e102_work_ptr->shot_shock * 2.0f, 0.0f);
 	}
 }
 
@@ -275,7 +275,7 @@ int ChkTimeOverDead(struct taskwk *twp, struct playerwk *pwp)
 	struct taskwk *local_8;
 
 	local_8 = (struct taskwk *)pwp->free.ptr[0];
-	if ((char)DAT_05cc43a1 == 0)
+	if ((char)e102_timeover_check_flag == 0)
 	{
 		return 0;
 	}
@@ -283,7 +283,7 @@ int ChkTimeOverDead(struct taskwk *twp, struct playerwk *pwp)
 	{
 		return 0;
 	}
-	if ((char)DAT_05cc44b8 == 0)
+	if ((char)timeover_flag == 0)
 	{
 		return 0;
 	}
@@ -318,7 +318,7 @@ int ChkTimeOverDead(struct taskwk *twp, struct playerwk *pwp)
 	twp->mode = 0x31;
 	KillHimP(twp->counter.b[0]);
 	dsStop_id((int)twp);
-	if (DAT_05cc43a0 != 0)
+	if (e102_se_flag != 0)
 	{
 		dsPlay_oneshot(0x5a1, 0, 0, 0);
 	}
@@ -340,7 +340,7 @@ void SE_RDASH_ON(struct taskwk *twp, struct E102WK *ewk)
 {
 	if (((*(short *)((char *)ewk + 0x16) & 1) == 0))
 	{
-		if (DAT_05cc43a0 != 0)
+		if (e102_se_flag != 0)
 		{
 			dsPlay_oneshot(0x33f, 0, 0, 0);
 		}
@@ -354,7 +354,7 @@ void SE_RDASH_OFF(struct taskwk *twp, struct E102WK *ewk)
 	if ((*(short *)((char *)ewk + 0x16) & 1) != 0)
 	{
 		dsStop_num(0x33f);
-		if (DAT_05cc43a0 != 0)
+		if (e102_se_flag != 0)
 		{
 			dsPlay_oneshot(0x33d, 0, 0, 0);
 		}

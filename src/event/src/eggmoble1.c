@@ -1,14 +1,14 @@
 #include "decls.h"
 void FUN_0067d830(float *, float, float, float);
-extern struct task *DAT_060ccdc4;
+extern struct task *p_Eggmoble1Task;
 
 // FUNCTION: SADX 0x007ddaa0
 void DeleteEggmoble1()
 {
-	if (DAT_060ccdc4)
+	if (p_Eggmoble1Task)
 	{
-		FreeTask(DAT_060ccdc4);
-		DAT_060ccdc4 = 0;
+		FreeTask(p_Eggmoble1Task);
+		p_Eggmoble1Task = 0;
 	}
 }
 
@@ -22,7 +22,7 @@ void SetEggmoble1(float pos_x, float pos_y, float pos_z, long ang_x, long ang_y,
 {
 	struct taskwk *var1;
 
-	var1 = DAT_060ccdc4->twp;
+	var1 = p_Eggmoble1Task->twp;
 	var1->pos.x = pos_x;
 	var1->pos.y = pos_y;
 	var1->ang.x = ang_x;
@@ -58,7 +58,7 @@ void JetMaxEggmoble1()
 // FUNCTION: SADX 0x007ddb90
 void ChangeSpeedEggmoble1(float speed)
 {
-	*(float *)((char *)DAT_060ccdc4->twp->value.ptr + 0x50) = speed;
+	*(float *)((char *)p_Eggmoble1Task->twp->value.ptr + 0x50) = speed;
 }
 
 // STUB: SADX 0x007ddcd0

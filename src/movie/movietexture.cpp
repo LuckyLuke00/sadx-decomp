@@ -1,13 +1,13 @@
 #include "decls.h"
-extern unsigned int DAT_01c6e428;
-extern unsigned int DAT_01c6e42c;
-extern int DAT_05edf7e0;
-extern int DAT_05edf7e4;
+extern unsigned int _st_d3d_width_;
+extern unsigned int _st_d3d_height_;
+extern class Magic::RenderCore::Texture *g_pMovieTexture;
+extern class Magic::MEDIA::MC_MovieSystem *g_pMovieSystem;
 
 // FUNCTION: SADX 0x0061fb10
-int G_GetMovieSystem()
+class Magic::MEDIA::MC_MovieSystem *G_GetMovieSystem()
 {
-	return DAT_05edf7e4;
+	return g_pMovieSystem;
 }
 
 // STUB: SADX 0x0061fb20
@@ -31,8 +31,8 @@ int GetNJTexture()
 // FUNCTION: SADX 0x0061fc20
 void DrawMovieTex(int max_width, int max_height)
 {
-	if (DAT_05edf7e0 != 0)
+	if (g_pMovieTexture != 0)
 	{
-		RenderTexture(0, 0, DAT_01c6e428, DAT_01c6e42c, 0.9f, (Magic::RenderCore::Texture *)DAT_05edf7e0, 0.0f, 0.0f, 1.0f, 1.0f, -1);
+		RenderTexture(0, 0, _st_d3d_width_, _st_d3d_height_, 0.9f, g_pMovieTexture, 0.0f, 0.0f, 1.0f, 1.0f, -1);
 	}
 }

@@ -3,26 +3,27 @@
 #include "../advertise.h"
 
 // FUNCTION: SADX 0x009225a0
-Magic::RenderCore::Texture* Magic::RenderCore::LockedSurface::FUN_009225a0()
+Magic::RenderCore::Texture* Magic::RenderCore::LockedSurface::GetLockedTexture() const
 {
-	return field_0x8;
+	return m_pLockedTexture;
 }
 
 // FUNCTION: SADX 0x009225b0
-int Magic::RenderCore::LockedSurface::FUN_009225b0()
+int Magic::RenderCore::LockedSurface::GetPitch() const
 {
-	return field_0x4;
+	return m_Pitch;
 }
 
 // FUNCTION: SADX 0x009225c0
-int __fastcall FUN_009225c0(int param_1)
+void* Magic::RenderCore::LockedSurface::GetBaseAddr() const
 {
-	return *(int *)param_1;
+	return m_pBaseAddr;
 }
 
 // STUB: SADX 0x009225d0
-void __stdcall FUN_009225d0(int param_1, int param_2)
+int Magic::RenderCore::LockedSurface::GetTexelOffset(int param_1, int param_2) const
 {
+	return (int)0;
 }
 
 // FUNCTION: SADX 0x00922640
@@ -33,15 +34,15 @@ Magic::RenderCore::LockedSurface::~LockedSurface()
 // FUNCTION: SADX 0x00922650
 Magic::RenderCore::LockedSurface::LockedSurface()
 {
-	field_0x0 = 0;
-	field_0x4 = 0;
-	field_0x8 = 0;
+	m_pBaseAddr = 0;
+	m_Pitch = 0;
+	m_pLockedTexture = 0;
 }
 
 // FUNCTION: SADX 0x00922660
 void Magic::RenderCore::Texture::Unlock()
 {
-	if (((bool (__thiscall *)(Texture*))(*(void***)this)[2])(this))
+	if (IsLoaded())
 	{
 		((void (__thiscall *)(void*, Texture*))(*(void***)DAT_062992fc)[0x144 / 4])((void*)DAT_062992fc, this);
 		m_IsLocked = false;
@@ -51,90 +52,96 @@ void Magic::RenderCore::Texture::Unlock()
 // FUNCTION: SADX 0x00922690
 bool Magic::RenderCore::Texture::Lock(int param_1, LockedSurface* param_2, GRect_t* param_3, int param_4)
 {
-	if (!((bool (__thiscall *)(Texture*))(*(void***)this)[2])(this) || param_2 == 0)
+	if (!IsLoaded() || param_2 == 0)
 	{
 		return false;
 	}
-	int local_8 = 0;
+	void* local_8 = 0;
 	int local_c = 0;
-	m_IsLocked = ((bool (__thiscall *)(void*, Texture*, int, int*, int*, GRect_t*, int))
+	m_IsLocked = ((bool (__thiscall *)(void*, Texture*, int, void**, int*, GRect_t*, int))
 		(*(void***)DAT_062992fc)[0x140 / 4])((void*)DAT_062992fc, this, param_1, &local_8, &local_c, param_3, param_4);
-	param_2->field_0xc = param_1;
-	param_2->field_0x8 = this;
-	param_2->field_0x0 = local_8;
-	param_2->field_0x4 = local_c;
+	param_2->m_MipmapLevel = param_1;
+	param_2->m_pLockedTexture = this;
+	param_2->m_pBaseAddr = local_8;
+	param_2->m_Pitch = local_c;
 	return m_IsLocked;
 }
 
 // STUB: SADX 0x00922710
-char __fastcall FUN_00922710(void *param_1)
+bool Magic::RenderCore::Texture::IsLocked() const
 {
-	return (char)0;
+	return false;
 }
 
 // STUB: SADX 0x00922720
-int __fastcall FUN_00922720(int param_1, int param_2)
+bool Magic::RenderCore::Texture::CopyFromTexture(Texture* param_1)
 {
-	return (int)0;
+	return false;
 }
 
 // STUB: SADX 0x00922750
-void Magic::RenderCore::Texture::FUN_00922750()
+void Magic::RenderCore::Texture::Unload()
 {
+}
+
+// FUNCTION: SADX 0x009227a0
+bool Magic::RenderCore::Texture::IsLoaded() const
+{
+	return m_pUserData != 0;
 }
 
 // FUNCTION: SADX 0x009227b0
-int __fastcall FUN_009227b0(int param_1)
+int Magic::RenderCore::Texture::GetSize()
 {
-	return *(int *)(param_1 + 0x50);
+	return m_TexSize;
 }
 
 // FUNCTION: SADX 0x009227d0
-int __fastcall FUN_009227d0(int param_1)
+int Magic::RenderCore::Texture::GetMipmapLevelCount() const
 {
-	return *(int *)(param_1 + 0x6c);
+	return m_MipmapLevelCount;
 }
 
 // FUNCTION: SADX 0x009227f0
-int Magic::RenderCore::Texture::FUN_009227f0()
+int Magic::RenderCore::Texture::GetFormat() const
 {
 	return m_Format;
 }
 
 // STUB: SADX 0x00922810
-void __fastcall FUN_00922810(int param_1, int param_2)
+void Magic::RenderCore::Texture::SetTexFlags(int param_1)
 {
 }
 
 // FUNCTION: SADX 0x00922820
-int __fastcall FUN_00922820(int param_1)
+int Magic::RenderCore::Texture::GetTexFlags() const
 {
-	return *(int *)(param_1 + 0x54);
+	return m_TexFlags;
 }
 
 // STUB: SADX 0x00922830
-void __fastcall FUN_00922830(int param_1)
+void Magic::RenderCore::Texture::SetDepth(int param_1)
 {
 }
 
 // STUB: SADX 0x00922840
-void __fastcall FUN_00922840(int param_1)
+void Magic::RenderCore::Texture::SetHeight(int param_1)
 {
 }
 
 // FUNCTION: SADX 0x00922850
-int Magic::RenderCore::Texture::FUN_00922850()
+int Magic::RenderCore::Texture::GetHeight() const
 {
 	return m_Height;
 }
 
 // STUB: SADX 0x00922860
-void __fastcall FUN_00922860(int param_1)
+void Magic::RenderCore::Texture::SetWidth(int param_1)
 {
 }
 
 // FUNCTION: SADX 0x00922870
-int Magic::RenderCore::Texture::FUN_00922870()
+int Magic::RenderCore::Texture::GetWidth() const
 {
 	return m_Width;
 }
@@ -143,7 +150,7 @@ int Magic::RenderCore::Texture::FUN_00922870()
 // FUNCTION: SADX 0x00922900
 bool Magic::RenderCore::Texture::Load(void* param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
-	if (((bool (__thiscall *)(Texture*))(*(void***)this)[2])(this))
+	if (IsLoaded())
 	{
 		return false;
 	}
@@ -189,7 +196,7 @@ bool Magic::RenderCore::Texture::Load(void* param_1, int param_2, int param_3, i
 			m_ResPool = 1;
 			m_TexFlags = local_1c;
 		}
-		return ((bool (__thiscall *)(Texture*))(*(void***)this)[2])(this);
+		return IsLoaded();
 	}
 	return false;
 }

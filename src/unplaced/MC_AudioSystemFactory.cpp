@@ -11,7 +11,7 @@ void Magic::MEDIA::MC_AudioSystemFactory::Destroy(Magic::MEDIA::MC_AudioSystem* 
 }
 
 // STUB: SADX 0x009247e0
-Magic::MEDIA::MC_AudioSystem* Magic::MEDIA::MC_AudioSystemFactory::FUN_009247e0(int* param_1, int param_2)
+Magic::MEDIA::MC_AudioSystem* Magic::MEDIA::MC_AudioSystemFactory::Create(AudioSystemType param_1, const AudioSystemParam* param_2)
 {
 	return 0;
 }

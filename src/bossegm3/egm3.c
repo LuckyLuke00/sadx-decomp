@@ -1,35 +1,47 @@
 #include "decls.h"
-extern int DAT_060bb1d0;
+extern long adx_narasitaka;
 extern long adx_table[10];
 void Serif_Play(int no);
-extern void *DAT_060bb218;
-extern struct LE_LIGHT_ENV DAT_05b39bf0[4];
+extern struct LE_LIGHT_ENV *egm3_le;
+extern struct LE_LIGHT_ENV le_env[4];
 extern struct obj *egm3_object_list[];
-extern int DAT_060ba04c;
+extern long egm3DispFlag;
 extern struct NJS_TEXLIST texlist_egm3mdl;
 extern struct NJS_TEXLIST *egm3_effect_texlist_list[];
 extern struct obj *egm3_effect_objectlist[];
-extern int DAT_05b9d838;
+extern int loop_count;
 static void TikalTaskExit(struct task *tp);
-extern int DAT_060bb24c;
-extern int DAT_060bb290;
-extern struct anywk *DAT_060ba008;
+extern long bakuflag;
+extern struct task *egm3_taskptr;
 void Egm3_bakucolorExit(struct task *tp);
 void addColorR(int r);
-extern union NJS_COLOR DAT_060bb188[12];
+extern union NJS_COLOR kemuri_uv_backup[12];
 void Egm3_kogeDraw(struct task *tp);
 void FreeTask(struct task *tp);
-extern unsigned char DAT_060bb21c;
+extern char egm3_energyBall_flag;
+
+// GLOBAL: SADX 0x060bb24c
+static long tikal_now;
+
+// FUNCTION: SADX 0x006cdd40
+void __fastcall FUN_006cdd40(int param_1)
+{
+	if (tikal_now == 0)
+	{
+		adx_narasitaka |= 1 << param_1;
+		Serif_Play(adx_table[param_1]);
+	}
+}
 
 // FUNCTION: SADX 0x006cdd70
 void __fastcall FUN_006cdd70(int param_1)
 {
-	if (DAT_060bb24c == 0)
+	if (tikal_now == 0)
 	{
 		int var1 = 1 << param_1;
-		if ((DAT_060bb1d0 & var1) == 0)
+		if ((adx_narasitaka & var1) == 0)
 		{
-			DAT_060bb1d0 = DAT_060bb1d0 | var1;
+			adx_narasitaka = adx_narasitaka | var1;
 			Serif_Play(adx_table[param_1]);
 		}
 	}
@@ -38,7 +50,7 @@ void __fastcall FUN_006cdd70(int param_1)
 // FUNCTION: SADX 0x006cdda0
 static void TikalTaskExit(struct task *tp)
 {
-	DAT_060bb24c = 0;
+	tikal_now = 0;
 }
 
 // STUB: SADX 0x006ce190
@@ -65,7 +77,7 @@ void Egm3_laser1Draw(struct task *tp)
 
 	var1 = tp->twp;
 	var2 = tp->awp;
-	switch (DAT_05b9d838)
+	switch (loop_count)
 	{
 	case 0:
 		SaveConstantAttr();
@@ -102,7 +114,7 @@ void Egm3_laser1ponDraw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct anywk *var2 = tp->awp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SaveConstantAttr();
 		njSetConstantAttr(0xffffffff, 0x100000);
@@ -127,7 +139,7 @@ void Egm3_laser1ponDraw(struct task *tp)
 // FUNCTION: SADX 0x006ce670
 void Egm3_energyballExit(struct task *tp)
 {
-	DAT_060bb21c = 0;
+	egm3_energyBall_flag = 0;
 }
 
 // FUNCTION: SADX 0x006ce8d0
@@ -136,11 +148,11 @@ void EggmanEnergyDraw(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct anywk *var2 = tp->awp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
-	if (DAT_060ba04c == 0)
+	if (egm3DispFlag == 0)
 	{
 		return;
 	}
@@ -171,9 +183,9 @@ void EggmanBoomerangDraw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 	struct anywk *var2 = tp->awp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
-		if (DAT_060ba04c != 0)
+		if (egm3DispFlag != 0)
 		{
 			SaveConstantAttr();
 			___njSetTexture(&texlist_egm3mdl);
@@ -209,18 +221,18 @@ void Egm3_iroiroExit(struct task *tp)
 {
 	int var1;
 	for (var1 = 0; var1 < 12; var1++)
-		vuvS_0_kemuri_boss_boss[var1] = DAT_060bb188[var1];
+		vuvS_0_kemuri_boss_boss[var1] = kemuri_uv_backup[var1];
 }
 
 // FUNCTION: SADX 0x006ced40
 void Egm3_bakucolorExit(struct task *tp)
 {
-	DAT_060bb290 = 0;
-	if (DAT_060bb218 != NULL)
+	bakuflag = 0;
+	if (egm3_le != NULL)
 	{
-		*(struct LE_LIGHT_ENV *)DAT_05b39bf0 = *(struct LE_LIGHT_ENV *)DAT_060bb218;
+		*(struct LE_LIGHT_ENV *)le_env = *(struct LE_LIGHT_ENV *)egm3_le;
 	}
-	DAT_05b39bf0[1].flgs = 0;
+	le_env[1].flgs = 0;
 }
 
 // STUB: SADX 0x006cf670
@@ -252,7 +264,7 @@ void TikalTask(struct task *tp)
 		tp->dest = TikalTaskExit;
 		tp->disp = 0;
 		var1->mode = var1->mode + 1;
-		DAT_060bb24c = 1;
+		tikal_now = 1;
 	}
 	var1->counter.l = var1->counter.l - 1;
 	if (var1->counter.l == 0)
@@ -327,7 +339,7 @@ void SousaFunou(struct task *tp)
 void addColorR(int r)
 {
 	addColorRGB((float)r / 255.0, 0.0, 0.0);
-	DAT_060bb21c = 0;
+	egm3_energyBall_flag = 0;
 }
 
 // STUB: SADX 0x006d25b0
@@ -373,14 +385,14 @@ void Egm3_bakucolor(struct task *tp)
 	case 0:
 		tp->dest = Egm3_bakucolorExit;
 		tp->disp = 0;
-		if (DAT_060bb290 != 0)
+		if (bakuflag != 0)
 		{
 			tp->dest = 0;
 			FreeTask(tp);
 			return;
 		}
 		var1->value.l = 0x107;
-		DAT_060bb290 = 1;
+		bakuflag = 1;
 		break;
 	case 1:
 		var1->value.l = var1->value.l - 8;
@@ -389,12 +401,12 @@ void Egm3_bakucolor(struct task *tp)
 			var1->value.l = 0;
 		}
 		addColorRGB((float)var1->value.l / 255.0f, 0.0f, 0.0f);
-		DAT_060bb21c = 0;
+		egm3_energyBall_flag = 0;
 		if (var1->value.l == 0)
 		{
 			break;
 		}
-		if (((*(int **)((char *)DAT_060ba008 + 0x2c))[0x64 / 4] & 0x100000) == 0)
+		if ((((int *)egm3_taskptr->awp)[0x64 / 4] & 0x100000) == 0)
 		{
 			return;
 		}
@@ -420,10 +432,10 @@ void Egm3_bakucolor2(struct task *tp)
 		var1->value.l = 0x107;
 		break;
 	case 1:
-		if (DAT_060bb290 == 0)
+		if (bakuflag == 0)
 		{
 			var1->mode++;
-			DAT_060bb290 = 1;
+			bakuflag = 1;
 		}
 		break;
 	case 2:
@@ -437,7 +449,7 @@ void Egm3_bakucolor2(struct task *tp)
 		{
 			var1->value.l = 0x107;
 		}
-		if (*(int *)((char *)((struct task *)DAT_060ba008)->awp + 0x64) & 0x200000)
+		if (*(int *)((char *)((struct task *)egm3_taskptr)->awp + 0x64) & 0x200000)
 		{
 			var1->mode++;
 			var1->value.l = 0xc0;

@@ -7,7 +7,7 @@ void ShidaDisplayer(struct task *tp)
 
 	if (dsCheckViewV(&var1->pos, 30.0f))
 	{
-		struct NJS_ACTION *var2 = *(struct NJS_ACTION **)((char *)DAT_060eea54 + 0x2c);
+		struct NJS_ACTION *var2 = *(struct NJS_ACTION **)((char *)___ADV03_ACTIONS + 0x2c);
 		SetObjectTexture();
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);
@@ -20,7 +20,7 @@ void ShidaDisplayer(struct task *tp)
 		{
 			late_DrawObjectClipEx(var2->object, 0, 1.0f);
 		}
-		late_DrawShadowObject(*(struct obj **)((char *)DAT_060eeaa4 + 0x3c), 1.0f);
+		late_DrawShadowObject(*(struct obj **)((char *)___ADV03_OBJECTS + 0x3c), 1.0f);
 		njPopMatrix(1);
 	}
 }
@@ -36,7 +36,7 @@ void SotetsuDisplayer(struct task *tp)
 
 	if (dsCheckViewV(&var1->pos, 30.0f))
 	{
-		var2 = *(struct NJS_ACTION **)((char *)DAT_060eea54 + 0x30);
+		var2 = *(struct NJS_ACTION **)((char *)___ADV03_ACTIONS + 0x30);
 		SetObjectTexture();
 		njPushMatrix(0);
 		njTranslateV(0, &var1->pos);
@@ -50,7 +50,7 @@ void SotetsuDisplayer(struct task *tp)
 			var3 = var2->object;
 			late_DrawObjectClipEx(var3, 1, 1.0f);
 		}
-		late_DrawShadowObject(*(struct obj **)((char *)DAT_060eeaa4 + 0x3c), 1.0f);
+		late_DrawShadowObject(*(struct obj **)((char *)___ADV03_OBJECTS + 0x3c), 1.0f);
 		njPopMatrix(1);
 	}
 }

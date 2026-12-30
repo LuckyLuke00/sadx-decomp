@@ -1,11 +1,11 @@
 #include "decls.h"
-void FUN_00501770(struct taskwk *param_1);
+void ObjectGCollisionDisplay___Mesh(struct task *tp);
 void FUN_00422560(int param_1);
 void FUN_005015e0(void *param_1);
-void FUN_00501300(struct task *param_1, struct task *param_2);
-extern int DAT_05b9d838;
-extern struct task *DAT_05cc25a4;
-extern int DAT_05cc25a8;
+void FUN_00501300(struct task *param_1, struct obj *param_2);
+extern int loop_count;
+extern struct obj *pObjectForDrawing;
+extern struct obj *pNewObjectForDrawing;
 
 // FUNCTION: SADX 0x004ff920
 void ObjectCCollision_setWZ(struct task *tp)
@@ -118,22 +118,22 @@ void OConvertVector_O2G(struct taskwk *twp, struct NJS_POINT3 *vp)
 // FUNCTION: SADX 0x00500460
 void InitObjects()
 {
-	struct task *local_8g;
+	struct obj *local_8g;
 	struct task *local_cg;
 
-	DAT_05cc25a4 = NULL;
-	DAT_05cc25a8 = 0;
-	local_8g = (struct task *)CAlloc(1, 0x34);
+	pObjectForDrawing = NULL;
+	pNewObjectForDrawing = 0;
+	local_8g = (struct obj *)CAlloc(1, 0x34);
 	if (local_8g == NULL)
 	{
 		return;
 	}
-	DAT_05cc25a4 = local_8g;
-	DAT_05cc25a8 = (int)local_8g;
-	local_8g->next = (struct task *)0x1f;
-	local_8g->awp = NULL;
-	local_8g->thp = NULL;
-	local_8g->last = NULL;
+	pObjectForDrawing = local_8g;
+	pNewObjectForDrawing = local_8g;
+	local_8g->evalflags = 0x1f;
+	local_8g->child = NULL;
+	local_8g->sibling = NULL;
+	local_8g->model = NULL;
 	local_cg = CreateElementalTask(0, 3, DrawObjects);
 	if (local_cg != NULL)
 	{
@@ -152,20 +152,20 @@ void InitObjects()
 // FUNCTION: SADX 0x00500530
 void EndDrawObjects(struct task *tp)
 {
-	struct task *local_8;
+	struct obj *local_8;
 
-	DAT_05cc25a8 = 0;
-	while (DAT_05cc25a4 != NULL)
+	pNewObjectForDrawing = 0;
+	while (pObjectForDrawing != NULL)
 	{
-		local_8 = (struct task *)DAT_05cc25a4->awp;
+		local_8 = pObjectForDrawing->child;
 		if (local_8 != NULL)
 		{
-			DAT_05cc25a4->awp = (struct anywk *)local_8->thp;
+			pObjectForDrawing->child = local_8->sibling;
 		}
 		else
 		{
-			local_8 = DAT_05cc25a4;
-			DAT_05cc25a4 = NULL;
+			local_8 = pObjectForDrawing;
+			pObjectForDrawing = NULL;
 		}
 		Free(local_8);
 	}
@@ -177,10 +177,10 @@ void DrawObjects(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838)
+	if (loop_count)
 		return;
 	SetObjectTexture();
-	occ_DrawObject(local_8, (struct obj *)DAT_05cc25a4, 1.0f);
+	occ_DrawObject(local_8, pObjectForDrawing, 1.0f);
 }
 
 // FUNCTION: SADX 0x005005d0
@@ -302,7 +302,7 @@ void ObjectNormalDisplay(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -343,7 +343,7 @@ void ObjectNormalDisplay_LE(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -577,35 +577,35 @@ void ObjectScaleCCollisionExecute(struct task *tp)
 // FUNCTION: SADX 0x005012a0
 int FUN_005012a0(struct task *param_1)
 {
-	struct task *local_8;
-	if (DAT_05cc25a4 == 0)
+	struct obj *local_8;
+	if (pObjectForDrawing == 0)
 	{
 		return 0;
 	}
-	local_8 = (struct task *)MAlloc(0x34);
+	local_8 = (struct obj *)MAlloc(0x34);
 	if (local_8 == 0)
 	{
 		return 0;
 	}
-	*local_8 = *param_1->ptp;
+	*local_8 = *(struct obj *)param_1->ptp;
 	FUN_00501300(param_1, local_8);
 	return 1;
 }
 
 // FUNCTION: SADX 0x00501300
-void FUN_00501300(struct task *param_1, struct task *param_2)
+void FUN_00501300(struct task *param_1, struct obj *param_2)
 {
-	if (DAT_05cc25a4->awp == 0)
+	if (pObjectForDrawing->child == 0)
 	{
-		DAT_05cc25a4->awp = (struct anywk *)param_2;
-		DAT_05cc25a4->next = (struct task *)((long)DAT_05cc25a4->next & 0xffffffef);
+		pObjectForDrawing->child = param_2;
+		pObjectForDrawing->evalflags &= 0xffffffef;
 	}
 	else
 	{
-		((struct task *)DAT_05cc25a8)->thp = param_2;
+		pNewObjectForDrawing->sibling = param_2;
 	}
-	param_1->ctp = param_2;
-	DAT_05cc25a8 = (int)param_2;
+	param_1->ctp = (struct task *)param_2;
+	pNewObjectForDrawing = param_2;
 }
 
 // FUNCTION: SADX 0x00501350
@@ -649,7 +649,7 @@ void ObjectGCollisionDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -739,15 +739,15 @@ void ObjectGCollisionExecute___Mesh(struct task *tp)
 	}
 	if (tp->dest == ObjectGCollisionExit)
 	{
-		FUN_00501770((struct taskwk *)tp);
+		ObjectGCollisionDisplay___Mesh(tp);
 	}
 }
 
 // FUNCTION: SADX 0x00501770
-void FUN_00501770(struct taskwk *param_1)
+void ObjectGCollisionDisplay___Mesh(struct task *tp)
 {
-	struct taskwk *local_8 = *(struct taskwk **)((char *)param_1 + 0x20);
-	if (DAT_05b9d838 != 0)
+	struct taskwk *local_8 = *(struct taskwk **)((char *)tp + 0x20);
+	if (loop_count != 0)
 		return;
 	if (0 == SetObjectTexture())
 	{

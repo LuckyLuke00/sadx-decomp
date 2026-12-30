@@ -7,7 +7,7 @@ extern struct particle_info robo_smoke1;
 float EnemyDist2FromPlayer(struct taskwk *twp, int num);
 long AdjustAngle(long ang0, long ang1, long dang);
 void RoboBumpSide(struct taskwk *twp, struct enemywk *ewp);
-void FUN_005536c0(struct particle_info *param_1);
+void CreateSmoke2(struct particle_info *effect);
 void FUN_005be2d0(struct taskwk *, struct enemywk *);
 void EnemyCheckGroundCollision(struct taskwk *twp, struct enemywk *ewp);
 long EnemyCalcPlayerAngle(struct taskwk *twp, struct enemywk *ewp, unsigned char pnum);
@@ -32,9 +32,8 @@ void LoadControl3D();
 extern struct NJS_TEXLIST texlist_e_robo;
 extern struct NJS_MODEL model_sorsar_karada_1_atama1[];
 extern void RoboHeadDisplayer(struct task *tp);
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 void FUN_005be280(int param_1, int param_2);
-void FUN_005be2d0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_005bf2c0(struct taskwk *param_1, void *param_2);
 void FUN_005bf0d0(void *param_1, void *param_2);
 void FUN_005bf870(int param_1, int param_2);
@@ -163,7 +162,7 @@ void RoboHeadSmokeSide(struct taskwk *twp, struct enemywk *ewp)
 		UNKNOWN_ROTATE_Y_MACRO(0, local_8g << 0xd);
 		njCalcVector(0, &local_24g, &local_18);
 		njCalcPoint(0, &local_30g, &local_3c);
-		FUN_005536c0(&robo_smoke1);
+		CreateSmoke2(&robo_smoke1);
 		robo_smoke1.velo = local_18;
 		robo_smoke1.pos = local_3c;
 		njPopMatrix(1);
@@ -192,7 +191,7 @@ void RoboHeadSmokeUnder(struct taskwk *twp, struct enemywk *ewp)
 	njPopMatrix(1);
 	robo_smoke2.velo = velo;
 	robo_smoke2.pos = pos;
-	FUN_005536c0(&robo_smoke2);
+	CreateSmoke2(&robo_smoke2);
 }
 
 // FUNCTION: SADX 0x005bc780
@@ -201,9 +200,9 @@ void RoboHeadChase(struct task *tp, struct enemywk *ewp)
 	struct taskwk *local_cg;
 	struct taskwk *local_8g;
 	local_cg = tp->twp;
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	ewp->aim = local_8g->pos;
-	FUN_005e3d10(local_cg, ewp);
+	EnemyTurnToAim(local_cg, ewp);
 	ewp->acc.x = njCos(local_cg->ang.y) * ewp->force.x;
 	ewp->acc.z = njSin(-local_cg->ang.y) * ewp->force.x;
 	RoboHeadUp(local_cg, ewp);
@@ -318,7 +317,7 @@ void RoboHeadUp(struct taskwk *twp, struct enemywk *ewp)
 {
 	float local_8;
 	local_8 = ewp->shadow.hit[2].onpos;
-	if (EnemyDist2FromPlayer(twp, 0) < 900.0f && (DAT_05baf368[0]->flag & 0x8000) == 0)
+	if (EnemyDist2FromPlayer(twp, 0) < 900.0f && (playertwp[0]->flag & 0x8000) == 0)
 	{
 		twp->pos.y += 1.2f;
 		if (twp->pos.y > ewp->force.y + 20.0f)
@@ -343,7 +342,7 @@ void RoboHeadWait(struct task *tp, struct enemywk *ewp)
 	struct taskwk *local_8g;
 
 	local_cg = tp->twp;
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	local_cg->ang.y -= 0x400;
 	ewp->acc.x -= ewp->velo.x * 0.05f;
 	ewp->acc.z -= ewp->velo.z * 0.05f;
@@ -372,7 +371,7 @@ void RoboHeadReturn(struct task *tp, struct enemywk *ewp)
 		+ (ewp->aim.z - local_cg->pos.z) * (ewp->aim.z - local_cg->pos.z);
 	ewp->aim = tp->ptp->twp->pos;
 	RoboHeadUp(local_cg, ewp);
-	FUN_005e3d10(local_cg, ewp);
+	EnemyTurnToAim(local_cg, ewp);
 	FUN_005bc940(local_cg, ewp);
 	EnemyCheckGroundCollision(local_cg, ewp);
 	RoboHeadDraw(local_cg, ewp);
@@ -472,7 +471,7 @@ void FUN_005bdc30(struct taskwk *param_1, struct enemywk *param_2)
 	struct colliwk *local_10;
 	struct colliwk *local_8g;
 
-	local_ci = DAT_05baf368[0];
+	local_ci = playertwp[0];
 	local_18 = (unsigned short)local_ci->flag;
 	local_14 = (unsigned short)param_1->cwp->hit_num;
 	local_10 = param_1->cwp;
@@ -489,7 +488,7 @@ void FUN_005bdc30(struct taskwk *param_1, struct enemywk *param_2)
 // FUNCTION: SADX 0x005bdcb0
 void RoboEditMode(struct taskwk *twp)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -550,7 +549,7 @@ void RoboSwing(struct taskwk *twp, struct enemywk *ewp)
 
 	local_cg = EnemyDist2FromPlayer(twp, 0);
 	local_8g = twp->cwp;
-	ewp->aim = DAT_05baf368[0]->pos;
+	ewp->aim = playertwp[0]->pos;
 	EnemyCalcAimAngle(twp, ewp);
 	twp->ang.y = AdjustAngle(twp->ang.y, ewp->aim_angle, 0x900);
 	if ((local_8g->flag & 1) && local_8g->my_num == 1 && local_8g->hit_cwp->id == 0)
@@ -653,8 +652,8 @@ long RoboHearSound(struct taskwk *twp, struct enemywk *ewp)
 {
 	struct taskwk *local_8g;
 	struct playerwk *local_cg;
-	local_8g = DAT_05baf368[0];
-	local_cg = (struct playerwk *)((struct motionwk *)DAT_05ba3328[0])->work.ptr;
+	local_8g = playertwp[0];
+	local_cg = (struct playerwk *)((struct motionwk *)playermwp[0])->work.ptr;
 	if (EnemyDist2FromPlayer(twp, 0) < 22500.0f)
 	{
 		if (PCheckJump(local_8g, local_cg) || local_cg->spd.x >= local_cg->p.jog_speed * 1.8f)
@@ -732,9 +731,9 @@ void RoboSmokeSide(struct taskwk *twp, struct enemywk *ewp)
 	njPopMatrix(1);
 	robo_smoke3.velo = velo;
 	robo_smoke3.pos = lpos;
-	FUN_005536c0(&robo_smoke3);
+	CreateSmoke2(&robo_smoke3);
 	robo_smoke3.pos = rpos;
-	FUN_005536c0(&robo_smoke3);
+	CreateSmoke2(&robo_smoke3);
 }
 
 // FUNCTION: SADX 0x005beca0
@@ -758,7 +757,7 @@ void RoboSmokeUnder(struct taskwk *twp, struct enemywk *ewp)
 	njPopMatrix(1);
 	robo_smoke5.velo = velo;
 	robo_smoke5.pos = pos;
-	FUN_005536c0(&robo_smoke5);
+	CreateSmoke2(&robo_smoke5);
 }
 
 // FUNCTION: SADX 0x005bed80

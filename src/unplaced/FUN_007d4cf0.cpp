@@ -11,7 +11,7 @@ void FUN_007d4cf0(int param_1, float param_2, float param_3, float param_4)
 }
 
 // FUNCTION: SADX 0x007d4d10
-void FUN_007d4d10(struct task *param_1, float param_2)
+void COverlaySetPriority(struct task *_this, float p)
 {
-	param_1->twp->scl.z = param_2;
+	_this->twp->scl.z = p;
 }

@@ -15,7 +15,7 @@ static void DesertATask(struct task *tp)
 static void BrokenPieceDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_HotShelter0);
 		njPushMatrix(0);
@@ -141,7 +141,7 @@ static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -161,7 +161,7 @@ static void Disp2Task(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -180,7 +180,7 @@ static void Disp2Task(struct task *tp)
 static void ShutterPartsDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_HotShelter0);
 		njPushMatrix(0);

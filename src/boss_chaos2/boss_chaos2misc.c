@@ -2,8 +2,8 @@
 extern struct NJS_SPRITE sprite_c2_ball;
 extern struct NJS_ARGB DAT_0286f1d8;
 extern struct NJS_ARGB DAT_0286f1c8;
-extern struct taskwk *DAT_05b42a7c;
-extern int DAT_05b9d838;
+extern struct taskwk *camera_twp;
+extern int loop_count;
 
 // FUNCTION: SADX 0x006e7820
 void Chaos2BallExplodeDisplay(struct task *tp)
@@ -12,20 +12,20 @@ void Chaos2BallExplodeDisplay(struct task *tp)
 	static struct NJS_ARGB var2;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 0xa);
 		___njColorBlendingMode(1, 0xa);
 		___njSetConstantMaterial(&DAT_0286f1c8);
 		njPushMatrix(NULL);
 		njTranslateV(NULL, &var1->pos);
-		if (DAT_05b42a7c->ang.y != 0)
+		if (camera_twp->ang.y != 0)
 		{
-			njRotateY(NULL, (unsigned short)DAT_05b42a7c->ang.y);
+			njRotateY(NULL, (unsigned short)camera_twp->ang.y);
 		}
-		if (DAT_05b42a7c->ang.x != 0)
+		if (camera_twp->ang.x != 0)
 		{
-			njRotateX(NULL, (unsigned short)DAT_05b42a7c->ang.x);
+			njRotateX(NULL, (unsigned short)camera_twp->ang.x);
 		}
 		late_DrawSprite3D(&sprite_c2_flash, (int)var1->counter.f, 0x30, 4);
 		njPopMatrix(1);
@@ -65,13 +65,13 @@ void dispMiniBallSprite(struct taskwk *twp)
 	___njColorBlendingMode(1, 0xa);
 	___njSetConstantMaterial(&DAT_0286f1d8);
 	njPushMatrix(NULL);
-	if (DAT_05b42a7c->ang.y != 0)
+	if (camera_twp->ang.y != 0)
 	{
-		njRotateY(NULL, (unsigned short)DAT_05b42a7c->ang.y);
+		njRotateY(NULL, (unsigned short)camera_twp->ang.y);
 	}
-	if (DAT_05b42a7c->ang.x != 0)
+	if (camera_twp->ang.x != 0)
 	{
-		njRotateX(NULL, (unsigned short)DAT_05b42a7c->ang.x);
+		njRotateX(NULL, (unsigned short)camera_twp->ang.x);
 	}
 	late_DrawSprite3D(&sprite_c2_ball, (int)twp->counter.f, 0x30, 4);
 	njPopMatrix(1);
@@ -83,7 +83,7 @@ void dispMiniBallSprite(struct taskwk *twp)
 // FUNCTION: SADX 0x006e7c60
 void Chaos2ColumnMain(struct task *tp)
 {
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		Chaos2ColumnDispay(tp);
 	}

@@ -1,10 +1,10 @@
 #include "decls.h"
-extern int DAT_05ada118;
+extern int _sg_pdms_button_;
 
 // FUNCTION: SADX 0x00432430
 int *pdMouseGetButton(int port)
 {
-	return &DAT_05ada118 + port * 6;
+	return &_sg_pdms_button_ + port * 6;
 }
 
 // STUB: SADX 0x00432450

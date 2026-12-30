@@ -7,15 +7,15 @@ static struct CCL_INFO c_info_a[1];
 
 static void Exec(struct task *tp);
 static void Disp(struct task *tp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 
 // FUNCTION: SADX 0x008b47c0
 static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -37,7 +37,7 @@ void ObjShelterUkidoor(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 
 	var1->mode = GetPlayerCharacterName(0) == 7;
-	var1->wtimer = (DAT_05b9d724 << 8) | DAT_05b9d744;
+	var1->wtimer = (ssStageNumber << 8) | ssActNumber;
 	CCL_Init(tp, c_info_a, 1, 4);
 	SET_COLLI_RANGE(var1->cwp, 50.0f);
 	tp->exec = Exec;

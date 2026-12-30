@@ -4,6 +4,7 @@ declaration when the build output flags a name, and the readers of that output.
 run() returns the failures as "<helper> gives <found> for <input>, not <wanted>".
 """
 
+import declgen
 import llm
 import names
 import stubpairs
@@ -600,6 +601,35 @@ def check_error_count() -> list[str]:
             for text, wanted in cases if (found := llm.error_count(text, known)) != wanted]
 
 
+def check_own_types() -> list[str]:
+    """own_types reads the types that a file defines at file scope: not one it only declares or uses, nor one in a
+    comment or inside a function."""
+    text = ("struct Work\n{\n\tint x;\n};\nunion U { int i; };\nenum MODE : int { A };\nclass Ctrl\n{\n};\n"
+            "struct Other;\n"
+            "// struct Note {\nstruct Used *Foo(struct Used *p)\n{\n\tstruct Inner { int y; } a;\n}\n")
+    found, wanted = declgen.own_types(text), {"Work", "U", "MODE", "Ctrl"}
+    return [] if found == wanted else [f"own_types gives {sorted(found)}, not {sorted(wanted)}"]
+
+
+def check_static_variables() -> list[str]:
+    """static_variables reads the static variables of a file at file scope: not a static function, a static local, an
+    extern variable or a name in a comment."""
+    text = ("static long GameLoop;\nstatic struct Work *Works[4][2];\nstatic const int Table[] = {1, 2};\n"
+            "extern int Far;\n"
+            "// static int Note;\nstatic void Foo(int a);\nstatic int Bar(void)\n{\n"
+            "\tstatic int count;\n\treturn count;\n}\n")
+    found, wanted = names.static_variables(text), {"GameLoop", "Works", "Table"}
+    return [] if found == wanted else [f"static_variables gives {sorted(found)}, not {sorted(wanted)}"]
+
+
+def check_name_line() -> list[str]:
+    """Only a pointer to an array needs its name in a comment for reccmp."""
+    cases = {"struct Point (*Lines)[20][2]": ["// Lines"], "struct Point Lines[20][2]": [], "void (*Hook)(int)": [],
+             "int (*Hooks[4])(int)": []}
+    return [f"name_line gives {found} for {definition!r}, not {wanted}"
+            for definition, wanted in cases.items() if (found := declgen.name_line(definition)) != wanted]
+
+
 def check_names_only() -> list[str]:
     """A diff whose changed lines differ only in reccmp's names is names only. A moved line is not, though both
     sides hold it, and neither is a diff with no changed lines."""
@@ -617,11 +647,12 @@ def check_names_only() -> list[str]:
 def run() -> list[str]:
     """Every check of this module, in order."""
     checks = [check_signature_index, check_without_static, check_kept_alive, check_wrapped_stubs,
-              check_definition_block, check_stub_functions_wrap, check_stub_functions_keeps_globals,
+              check_definition_block, check_name_line, check_stub_functions_wrap, check_stub_functions_keeps_globals,
               check_stub_functions_whole_structs,
               check_cast_calls, check_one_edit_apart,
               check_short_globals, check_ftol_casts, check_with_renames_names, check_with_renames_order,
               check_with_renames_ftol, check_cast_globals, check_runtime_line, check_undeclared, check_with_runtime,
               check_with_earlier, check_without_declarations, check_tool_lines, check_about_reply, check_build_errors,
-              check_error_count, check_names_only]
+              check_error_count, check_own_types, check_static_variables,
+              check_names_only]
     return [failure for check in checks for failure in check()]

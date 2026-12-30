@@ -79,7 +79,7 @@ from reccmp.compare import core, functions
 from reccmp.compare.csv import csv_parse
 from reccmp.formats import detect_image
 from reccmp.tools import asmcmp
-from reccmp.types import ImageId
+from reccmp.types import EntityType, ImageId
 
 import endrefs
 import immediates
@@ -219,9 +219,12 @@ def inside(address: int, ranges: list[range]) -> bool:
 
 
 def free_rows(db, image_id, rows: list) -> Iterator[tuple[int, dict]]:
-    """The rows whose address no entity of reccmp's database covers yet."""
+    """The rows whose address no entity of reccmp's database covers yet. A float may lie in what reccmp takes for the
+    end of a vtable: reccmp guesses the size of a vtable in our build, and the guess can include padding."""
     for address, values in rows:
-        if not db.intersects(image_id, address):
+        if not db.intersects(image_id, address) or (
+                values.get("type") == EntityType.FLOAT and not db.exists(image_id, address)
+                and db.get(image_id, address, exact=False).entity_type == EntityType.VTABLE):
             yield address, values
 
 

@@ -1,7 +1,7 @@
 #include "decls.h"
 float FUN_00500c70(float param_1, float param_2, float param_3);
 void egm2_leg_hide_set();
-extern unsigned char DAT_060b9b44;
+extern unsigned char leg_mode;
 
 // FUNCTION: SADX 0x006c8580
 void egm2_leg_model_get(struct LegModel *legmodel, struct obj *obj, long root)
@@ -96,7 +96,7 @@ void egm2_obj_eval_hide_set(struct obj *obj, long root, long hide)
 // FUNCTION: SADX 0x006c8dc0
 long Egm2LegHokanCheck()
 {
-	return DAT_060b9b44 == 3;
+	return leg_mode == 3;
 }
 
 // STUB: SADX 0x006c8f50

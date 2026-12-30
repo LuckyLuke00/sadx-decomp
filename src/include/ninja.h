@@ -131,8 +131,15 @@ struct NJS_QUATERNION {
     float im[3];
 };
 
+struct NJS_SCREEN {
+    Float dist;
+    Float w;
+    Float h;
+    Float cx;
+    Float cy;
+};
+
 // ninjastr.h: no file needs these layouts yet. NJS_SPHERE holds an NJS_POINT3, which types.h lays out after this file.
-struct NJS_SCREEN;
 struct NJS_SPHERE;
 struct NJS_SPLINE;
 struct NJS_VERTEX_BUF;

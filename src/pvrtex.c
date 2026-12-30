@@ -1,16 +1,15 @@
 #include "decls.h"
 void ghSetPvrTexUV(int flipflag);
-extern int DAT_05cd25fc;
-extern float DAT_05cd259c;
-extern float DAT_05cd25a0;
+extern long PvrInitFlag;
+extern struct NJS_TEXTURE_VTX ghPvrVertex[4];
 extern float DAT_05cd258c;
-extern int DAT_0629c724;
+extern struct NJS_TEXLIST *_nj_current_texlist;
 unsigned long FUN_005750b0(float *param_1);
 unsigned long FUN_004951c0(unsigned long param_1, unsigned long param_2);
-extern unsigned long DAT_05cd25f4;
-extern long DAT_05cd25a4[20];
-extern int DAT_05cd2588;
-extern long DAT_05cd25f8;
+extern unsigned long FadeColor;
+extern int PvrAlphaFlag;
+extern int FadeFlag;
+extern unsigned long PvrBaseColor;
 
 // FUNCTION: SADX 0x00573e60
 void ghInitPvrTexture()
@@ -18,28 +17,28 @@ void ghInitPvrTexture()
 	int local_8;
 	for (local_8 = 0; local_8 < 4; local_8++)
 	{
-		*(int *)((char *)DAT_05cd25a4 + local_8 * 0x18) = 0xffffffff;
+		ghPvrVertex[local_8].col = 0xffffffff;
 	}
-	DAT_05cd259c = 0.0f;
-	DAT_05cd25a0 = 0.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x10) = 0.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x14) = 1.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x28) = 1.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x2c) = 0.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x40) = 1.0f;
-	*(float *)((char *)DAT_05cd25a4 + 0x44) = 1.0f;
-	DAT_05cd25f8 = 0xffffffff;
-	DAT_05cd25a4[19] = 0;
-	DAT_05cd25fc = 1;
-	DAT_05cd25f4 = 0;
+	ghPvrVertex[0].u = 0.0f;
+	ghPvrVertex[0].v = 0.0f;
+	ghPvrVertex[1].u = 0.0f;
+	ghPvrVertex[1].v = 1.0f;
+	ghPvrVertex[2].u = 1.0f;
+	ghPvrVertex[2].v = 0.0f;
+	ghPvrVertex[3].u = 1.0f;
+	ghPvrVertex[3].v = 1.0f;
+	PvrBaseColor = 0xffffffff;
+	PvrAlphaFlag = 0;
+	PvrInitFlag = 1;
+	FadeColor = 0;
 	DAT_05cd258c = 1.0f;
-	DAT_05cd2588 = 0;
+	FadeFlag = 0;
 }
 
 // FUNCTION: SADX 0x00573f10
 long FUN_00573f10()
 {
-	return DAT_05cd25f8;
+	return PvrBaseColor;
 }
 
 // FUNCTION: SADX 0x00573f20
@@ -48,39 +47,39 @@ void ghSetPvrTexMaterial(unsigned long color)
 	unsigned long local_cg;
 	int local_8g;
 
-	local_cg = FUN_004951c0(color, DAT_05cd25f8);
+	local_cg = FUN_004951c0(color, PvrBaseColor);
 	for (local_8g = 0; local_8g < 4; local_8g++)
 	{
-		*(long *)((char *)DAT_05cd25a4 + local_8g * 0x18) = local_cg;
+		ghPvrVertex[local_8g].col = local_cg;
 	}
 	if ((local_cg & 0xff000000) == 0xff000000)
 	{
-		DAT_05cd25a4[19] = 0;
+		PvrAlphaFlag = 0;
 	}
 	else
 	{
-		DAT_05cd25a4[19] = 1;
+		PvrAlphaFlag = 1;
 	}
 }
 
 // FUNCTION: SADX 0x00573f90
 void ghSetPvrTexVertexColor(unsigned long c0, unsigned long c1, unsigned long c2, unsigned long c3)
 {
-	c0 = FUN_004951c0(c0, DAT_05cd25f8);
-	c1 = FUN_004951c0(c1, DAT_05cd25f8);
-	c2 = FUN_004951c0(c2, DAT_05cd25f8);
-	c3 = FUN_004951c0(c3, DAT_05cd25f8);
-	DAT_05cd25a4[0] = c0;
-	DAT_05cd25a4[6] = c1;
-	DAT_05cd25a4[12] = c2;
-	DAT_05cd25a4[18] = c3;
+	c0 = FUN_004951c0(c0, PvrBaseColor);
+	c1 = FUN_004951c0(c1, PvrBaseColor);
+	c2 = FUN_004951c0(c2, PvrBaseColor);
+	c3 = FUN_004951c0(c3, PvrBaseColor);
+	ghPvrVertex[0].col = c0;
+	ghPvrVertex[1].col = c1;
+	ghPvrVertex[2].col = c2;
+	ghPvrVertex[3].col = c3;
 	if ((c0 & c1 & c2 & c3 & 0xff000000) == 0xff000000)
 	{
-		DAT_05cd25a4[19] = 0;
+		PvrAlphaFlag = 0;
 	}
 	else
 	{
-		DAT_05cd25a4[19] = 1;
+		PvrAlphaFlag = 1;
 	}
 }
 
@@ -90,15 +89,15 @@ long FUN_00574040(long *param_1)
 	long local_8;
 	if (param_1 != 0)
 	{
-		param_1[0] = DAT_05cd25a4[0];
-		local_8 = DAT_05cd25a4[0];
-		param_1[1] = DAT_05cd25a4[6];
-		param_1[2] = DAT_05cd25a4[12];
-		param_1[3] = DAT_05cd25a4[18];
+		param_1[0] = ghPvrVertex[0].col;
+		local_8 = ghPvrVertex[0].col;
+		param_1[1] = ghPvrVertex[1].col;
+		param_1[2] = ghPvrVertex[2].col;
+		param_1[3] = ghPvrVertex[3].col;
 	}
 	else
 	{
-		local_8 = DAT_05cd25a4[0];
+		local_8 = ghPvrVertex[0].col;
 	}
 	return local_8;
 }
@@ -109,20 +108,20 @@ void ghSetPvrTexBaseColor(unsigned long color)
 	int local_8g;
 	unsigned long local_cg;
 
-	DAT_05cd25f8 = color;
+	PvrBaseColor = color;
 	local_cg = 0xff000000;
 	for (local_8g = 0; local_8g < 4; local_8g++)
 	{
-		*(long *)((char *)DAT_05cd25a4 + local_8g * 0x18) = FUN_004951c0(*(long *)((char *)DAT_05cd25a4 + local_8g * 0x18), color);
-		local_cg &= *(long *)((char *)DAT_05cd25a4 + local_8g * 0x18);
+		ghPvrVertex[local_8g].col = FUN_004951c0(ghPvrVertex[local_8g].col, color);
+		local_cg &= ghPvrVertex[local_8g].col;
 	}
 	if ((local_cg & 0xff000000) == 0xff000000)
 	{
-		DAT_05cd25a4[19] = 0;
+		PvrAlphaFlag = 0;
 	}
 	else
 	{
-		DAT_05cd25a4[19] = 1;
+		PvrAlphaFlag = 1;
 	}
 }
 
@@ -175,7 +174,7 @@ void ghGetPvrTextureSize(struct NJS_TEXLIST *texlist, int index, int *w, int *h)
 	int local_cg;
 	if (texlist == 0)
 	{
-		texlist = (struct NJS_TEXLIST *)DAT_0629c724;
+		texlist = _nj_current_texlist;
 	}
 	local_8g = texlist->textures[index].texaddr;
 	local_cg = local_8g + 0x18;
@@ -198,13 +197,13 @@ unsigned long ghGetPvrTexGlobalIndex(struct NJS_TEXLIST *texlist, int index)
 // FUNCTION: SADX 0x005751e0
 void ghSetFadeColor(unsigned long color)
 {
-	DAT_05cd25f4 = color | 0xff000000;
+	FadeColor = color | 0xff000000;
 }
 
 // FUNCTION: SADX 0x00575200
 void ghSetFadeFlag(int flag)
 {
-	DAT_05cd2588 = flag;
+	FadeFlag = flag;
 }
 
 // STUB: SADX 0x00575210
@@ -237,14 +236,14 @@ void ghAdvertiseCamera(struct task *tp)
 	}
 	njCalcVector(0, &local_14m, &local_20g);
 	njPopMatrix(1);
-	DAT_06298c48.roll = -local_24->ang.z;
-	DAT_06298c48.px = local_24->pos.x;
-	DAT_06298c48.py = local_24->pos.y;
-	DAT_06298c48.pz = local_24->pos.z;
-	DAT_06298c48.vx = local_20g.x;
-	DAT_06298c48.vy = local_20g.y;
-	DAT_06298c48.vz = local_20g.z;
-	njSetCamera(&DAT_06298c48);
+	View.roll = -local_24->ang.z;
+	View.px = local_24->pos.x;
+	View.py = local_24->pos.y;
+	View.pz = local_24->pos.z;
+	View.vx = local_20g.x;
+	View.vy = local_20g.y;
+	View.vz = local_20g.z;
+	njSetCamera(&View);
 	FUN_005b5aa0();
 }
 

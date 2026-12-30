@@ -1,16 +1,14 @@
 #include "decls.h"
-extern int DAT_060b89b0;
-extern int DAT_060b89a4;
-extern int DAT_060b89a8;
-extern int DAT_060b89ac;
+extern long mrpc_num;
+extern struct task *mrpc_tasks[3];
 
 // FUNCTION: SADX 0x006a9470
 void MRPcInitInit()
 {
-	DAT_060b89b0 = 0;
-	DAT_060b89a4 = 0;
-	DAT_060b89a8 = 0;
-	DAT_060b89ac = 0;
+	mrpc_num = 0;
+	mrpc_tasks[0] = 0;
+	mrpc_tasks[1] = 0;
+	mrpc_tasks[2] = 0;
 }
 
 // STUB: SADX 0x006a9490

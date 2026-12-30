@@ -4,7 +4,7 @@
 void KazariDisp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (CheckRangeOutWithR(tp, 62510.0f) == 0 && DAT_05b9d838 == 0)
+	if (CheckRangeOutWithR(tp, 62510.0f) == 0 && loop_count == 0)
 	{
 		SetObjectTexture2(0xc);
 		njPushMatrix(0);

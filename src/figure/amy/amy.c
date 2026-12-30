@@ -1,16 +1,16 @@
 #include "decls.h"
 extern void AmyZanzoBody(struct task *tp);
-extern int DAT_05cc4f38;
-extern unsigned short DAT_05cc54ae;
+extern unsigned long hammer_count;
+extern struct PL_ACTION amy_action[];
 struct amyhndlstr *AmyHndlGetInfoStrP();
-extern struct PDS_PERIPHERAL DAT_05b932e8[8];
+extern struct PDS_PERIPHERAL perG[8];
 extern long action_button;
-extern struct task **DAT_060eeab8;
-extern struct obj *DAT_060eea50;
+extern struct NJS_MOTION **___AMY_MOTIONS;
+extern struct obj **___AMY_OBJECTS;
 long GetAmyMovableYButton(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 void FUN_0051b800(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 
 // STUB: SADX 0x0051aeb0
@@ -63,11 +63,11 @@ void FUN_0051b7b0(int param_1)
 {
 	if (*(short *)(param_1 + 4) & 0x80)
 	{
-		*(int *)(*(int *)((char *)DAT_060eea50 + 0x90) + 0x30) = *(int *)((char *)DAT_060eea50 + 0x98);
+		*(int *)(*(int *)((char *)___AMY_OBJECTS + 0x90) + 0x30) = *(int *)((char *)___AMY_OBJECTS + 0x98);
 	}
 	else
 	{
-		*(int *)(*(int *)((char *)DAT_060eea50 + 0x90) + 0x30) = *(int *)((char *)DAT_060eea50 + 0x94);
+		*(int *)(*(int *)((char *)___AMY_OBJECTS + 0x90) + 0x30) = *(int *)((char *)___AMY_OBJECTS + 0x94);
 	}
 }
 
@@ -97,7 +97,7 @@ long AmyCheckDamage(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 		{
 			ADC_PutDrumCan(&twp->pos);
 		}
-		if (DAT_05b9d724 == 3 && DAT_05b9d744 == 1 && twp->mode == 0xd && *(unsigned short *)((char *)pwp + 0x124) == 0x20)
+		if (ssStageNumber == 3 && ssActNumber == 1 && twp->mode == 0xd && *(unsigned short *)((char *)pwp + 0x124) == 0x20)
 		{
 			return 0;
 		}
@@ -120,7 +120,7 @@ long AmyCheckDamage(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 // FUNCTION: SADX 0x0051c960
 long AmyCheckFlyingHammer(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if ((DAT_05b932e8[twp->counter.b[0]].press & action_button) != 0)
+	if ((perG[twp->counter.b[0]].press & action_button) != 0)
 	{
 		*(char *)((char *)pwp + 0x83) = 0;
 		twp->mode = 0x16;
@@ -139,7 +139,7 @@ long AmyCheckFlyingHammer(struct taskwk *twp, struct motionwk2 *mwp, struct play
 long AmyCheckStartHandle(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
 	struct amyhndlstr *local_8;
-	if ((((DAT_05b932e8[twp->counter.b[0]].press & action_button) != 0) && ((pwp->free.sb[6] & 1) != 0)))
+	if ((((perG[twp->counter.b[0]].press & action_button) != 0) && ((pwp->free.sb[6] & 1) != 0)))
 	{
 		local_8 = AmyHndlGetInfoStrP();
 		if (local_8 != 0)
@@ -161,7 +161,7 @@ long AmyCheckStartHandle(struct taskwk *twp, struct motionwk2 *mwp, struct playe
 // FUNCTION: SADX 0x0051ca90
 long FUN_0051ca90(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
 {
-	if (((param_3->free.sb[6] & 1) == 0) || (DAT_05b932e8[param_1->counter.b[0]].press & (jump_button | action_button)) != 0)
+	if (((param_3->free.sb[6] & 1) == 0) || (perG[param_1->counter.b[0]].press & (jump_button | action_button)) != 0)
 	{
 		FUN_0051b800(param_1, param_2, param_3);
 		return 1;
@@ -327,7 +327,7 @@ long AmyCheckStop(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pw
 // FUNCTION: SADX 0x0051f1f0
 long FUN_0051f1f0(struct taskwk *param_1, int param_2, int param_3)
 {
-	if ((DAT_05b932e8[param_1->counter.b[0]].press & action_button) != 0)
+	if ((perG[param_1->counter.b[0]].press & action_button) != 0)
 	{
 		param_1->mode = 0x15;
 		*(short *)((char *)param_3 + 0x124) = 0x5d;
@@ -343,13 +343,13 @@ long FUN_0051f1f0(struct taskwk *param_1, int param_2, int param_3)
 // FUNCTION: SADX 0x0051f240
 long AmyCheckStartHammer(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (DAT_05b932e8[twp->counter.b[0]].press & action_button)
+	if (perG[twp->counter.b[0]].press & action_button)
 	{
-		DAT_05cc54ae = 0x58;
+		amy_action[86].next = 0x58;
 		pwp->spd.x = 0.0f;
 		pwp->spd.z = 0.0f;
 		*(char *)((char *)pwp + 0x7d) = 0;
-		DAT_05cc4f38 = 0;
+		hammer_count = 0;
 		twp->mode = 0x13;
 		*(short *)((char *)pwp + 0x124) = 0x55;
 		dsPlay_oneshot(0x508, 0, 0, 0);
@@ -434,10 +434,10 @@ void AmyFaceMotion(struct task *tp)
 		return;
 	}
 	tp->mwp = local_8;
-	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)DAT_060eea50 + 0x78);
-	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)DAT_060eea50 + 0x7c);
-	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)DAT_060eea50 + 0x80);
-	local_8->ang_aim.x = *(long *)DAT_060eeab8;
+	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)___AMY_OBJECTS + 0x78);
+	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)___AMY_OBJECTS + 0x7c);
+	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)___AMY_OBJECTS + 0x80);
+	local_8->ang_aim.x = *(long *)___AMY_MOTIONS;
 	tp->dest = PlayerFaceMotionEnd;
 	tp->exec = PlayerFaceMotionExec;
 }
@@ -460,7 +460,7 @@ void AmyERobByenaraChecker(struct task *tp)
 	struct taskwk *local_8g;
 	struct taskwk *local_cg;
 
-	local_8g = DAT_05baf368[0];
+	local_8g = playertwp[0];
 	if (local_8g == 0)
 	{
 		FreeTask(tp);
@@ -484,7 +484,7 @@ void AmyERobApperChecker(struct task *tp)
 // FUNCTION: SADX 0x005210f0
 void FUN_005210f0(void)
 {
-	if (((DAT_05b9d724 << 8) | DAT_05b9d744) == 0xc00)
+	if (((ssStageNumber << 8) | ssActNumber) == 0xc00)
 		CreateElementalTask(2, 3, AmyBalanceGameStartChecker);
 }
 

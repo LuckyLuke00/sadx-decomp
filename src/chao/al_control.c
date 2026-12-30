@@ -1,22 +1,22 @@
 #include "decls.h"
-extern int DAT_05aeb68c;
+extern long alCtrlMove;
 
 // FUNCTION: SADX 0x0043ec80
 void AL_EnableMove()
 {
-	DAT_05aeb68c = 1;
+	alCtrlMove = 1;
 }
 
 // FUNCTION: SADX 0x0043ec90
 void AL_DisableMove()
 {
-	DAT_05aeb68c = 0;
+	alCtrlMove = 0;
 }
 
 // FUNCTION: SADX 0x0043eca0
 long AL_IsMovable()
 {
-	return DAT_05aeb68c;
+	return alCtrlMove;
 }
 
 // FUNCTION: SADX 0x0043ecb0

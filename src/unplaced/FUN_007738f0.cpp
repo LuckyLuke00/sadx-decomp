@@ -1,5 +1,7 @@
 #include "decls.h"
-extern struct task *DAT_060cba34;
+
+// GLOBAL: SADX 0x060cba34
+static struct task *task_gattai;
 
 // STUB: SADX 0x007738f0
 void FUN_007738f0(struct task *param_1)
@@ -14,9 +16,9 @@ void FUN_00773960()
 // FUNCTION: SADX 0x007739c0
 void FUN_007739c0()
 {
-	if (DAT_060cba34)
+	if (task_gattai)
 	{
-		FreeTask(DAT_060cba34);
-		DAT_060cba34 = 0;
+		FreeTask(task_gattai);
+		task_gattai = 0;
 	}
 }

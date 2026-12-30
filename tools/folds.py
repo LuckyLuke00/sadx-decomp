@@ -1,4 +1,4 @@
-"""The copies of a function that the game's link folded, for reccmp.
+"""The copies of a function or a constant that the game's link folded, for reccmp.
 
 Two source files can each define the same static function. The game's link kept
 one copy and sent the other file's calls to it, where its objects were compiled
@@ -31,6 +31,13 @@ that the game's link kept, and `evidence`, the game code that calls the kept
 function where the source calls the copy. A listed copy folds into that
 function alone, and only when it is the same code. A name has one row, so the
 static copies of one name can fold into one function only.
+The kept function can be a stub, as when the link kept the copy of a library that is not decompiled. Our stub's code
+says nothing then, so the copy must be the same code as the game's own function.
+
+/OPT:ICF folds identical read-only data too. The compiler gives a constant such as static const T a = { 0, 0, 0 } a
+COMDAT of its own, so two constants with the same bytes share one address in the game, also when their types differ.
+A row of data/folds.csv lists such a copy as it does a function: `kept` is then the game address of the constant that
+the game's link kept. The copy folds only when both are read-only and hold the same bytes.
 
 install() makes each Compare made after it run alias_folds() on our image at
 the end of reccmp's analysis, with the rows of data/folds.csv.
@@ -40,6 +47,7 @@ Needs reccmp, so it runs in .venv.
 
 import csv
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from reccmp.compare import core
@@ -51,8 +59,8 @@ LISTED_FOLDS = Path("data") / "folds.csv"  # under the tree's root
 
 
 def listed_folds(root: Path) -> dict[str, int]:
-    """{copy_key() of our copy: game address of the kept function} for each row of ROOT's data/folds.csv. A tree
-    without the file has none. A row with no evidence or a copy with two rows stops the run."""
+    """{copy_key() of our copy: game address of the kept function or constant} for each row of ROOT's data/folds.csv. A
+    tree without the file has none. A row with no evidence or a copy with two rows stops the run."""
     path = root / LISTED_FOLDS
     if not path.exists():
         return {}
@@ -69,15 +77,15 @@ def listed_folds(root: Path) -> dict[str, int]:
 
 
 def copy_key(entity) -> str | None:
-    """How data/folds.csv names the function ENTITY: its decorated name, or its name when it has none, as a static
-    function has none."""
+    """How data/folds.csv names the function or constant ENTITY: its decorated name, or its name when it has none, as
+    a static one has none."""
     symbol = entity.get("symbol")
     return entity.name if symbol is None else symbol
 
 
-def alias_folds(db, image, listed: dict[str, int] | None = None) -> dict[int, int]:
-    """Name each fold copy in our IMAGE after the copy the game kept. LISTED: listed_folds(). Returns
-    {copy: kept copy}, our addresses."""
+def alias_folds(db, image, listed: dict[str, int] | None = None, original=None) -> dict[int, int]:
+    """Name each fold copy in our IMAGE after the copy the game kept. LISTED: listed_folds(). ORIGINAL: the game's
+    image, for a listed copy whose kept function is a stub. Returns {copy: kept copy}, our addresses."""
     listed = listed or {}
     functions = [entity for entity in db.all(ImageId.RECOMP)
                  if entity.entity_type == EntityType.FUNCTION and entity.name and entity.size(ImageId.RECOMP)]
@@ -99,7 +107,16 @@ def alias_folds(db, image, listed: dict[str, int] | None = None) -> dict[int, in
             named = matched_templates.get(template(entity.name), [])
         else:
             named = []
-        return [kept for kept in named if kept.size(ImageId.RECOMP) == entity.size(ImageId.RECOMP)]
+        return [kept for kept in named
+                if from_game(kept) or kept.size(ImageId.RECOMP) == entity.size(ImageId.RECOMP)]
+
+    def from_game(kept) -> bool:
+        return original is not None and bool(kept.get("stub"))
+
+    def kept_code(kept, size: int) -> list[str]:
+        if from_game(kept):
+            return code(original, kept.orig_addr, size, lambda value: our_address(db, value))
+        return our_code(image, kept, folds)
 
     copies = [(entity, candidates(entity)) for entity in functions if not entity.matched]
     folds, kept_copies = {}, {}
@@ -109,8 +126,8 @@ def alias_folds(db, image, listed: dict[str, int] | None = None) -> dict[int, in
         for copy, candidates in copies:
             if copy.recomp_addr in folds or not candidates:
                 continue
-            mine = code(image, copy, folds)
-            same = [kept for kept in candidates if code(image, kept, folds) == mine]
+            mine = our_code(image, copy, folds)
+            same = [kept for kept in candidates if kept_code(kept, copy.size(ImageId.RECOMP)) == mine]
             if len(same) == 1:
                 folds[copy.recomp_addr] = same[0].recomp_addr
                 kept_copies[copy.recomp_addr] = same[0]
@@ -121,11 +138,35 @@ def alias_folds(db, image, listed: dict[str, int] | None = None) -> dict[int, in
     return folds
 
 
+def alias_constants(db, image, listed: dict[str, int]) -> dict[int, int]:
+    """Name each LISTED constant in our IMAGE that the game has no copy of after the constant the game kept. LISTED:
+    listed_folds(). Returns {copy: kept constant}, our addresses."""
+    read_only = [region.range for region in image.get_const_regions()]
+    constants = [entity for entity in db.all(ImageId.RECOMP)
+                 if entity.entity_type == EntityType.DATA and entity.name and entity.size(ImageId.RECOMP)
+                 and any(entity.recomp_addr in region for region in read_only)]
+    matched_at = {entity.orig_addr: entity for entity in constants if entity.matched}
+
+    def content(entity) -> bytes:
+        return image.read(entity.recomp_addr, entity.size(ImageId.RECOMP))
+
+    kept_copies = {}
+    for copy in constants:
+        kept = matched_at.get(listed.get(copy_key(copy)))
+        if kept is not None and not copy.matched and content(copy) == content(kept):
+            kept_copies[copy.recomp_addr] = kept
+    with db.batch() as batch:
+        for address, kept in kept_copies.items():
+            batch.set(ImageId.RECOMP, address, computed_name=kept.best_name())
+    return {address: kept.recomp_addr for address, kept in kept_copies.items()}
+
+
 def not_folded(db, listed: dict[str, int], folds: dict[int, int]) -> list[str]:
-    """The copies of LISTED, by copy_key(), that a function in our image is and that FOLDS (alias_folds) lacks: rows
-    that name the wrong function or a copy with other code. A row whose copy our image does not hold is left out."""
+    """The copies of LISTED, by copy_key(), that a function or constant in our image is and that FOLDS (alias_folds and
+    alias_constants) lacks: rows that name the wrong one or a copy with other code or bytes. A row whose copy our image
+    does not hold is left out."""
     return [copy_key(entity) for entity in db.all(ImageId.RECOMP)
-            if entity.entity_type == EntityType.FUNCTION and copy_key(entity) in listed
+            if entity.entity_type in (EntityType.FUNCTION, EntityType.DATA) and copy_key(entity) in listed
             and not entity.matched and entity.recomp_addr not in folds]
 
 
@@ -142,36 +183,48 @@ def template(name: str) -> str:
     return "".join(kept)
 
 
-def code(image, function, folds: dict[int, int]) -> list[str]:
-    """FUNCTION's instructions as reccmp shows them, with each address written the same way in every copy: an
-    address inside FUNCTION as its offset from the start, a fold copy as the copy it folds into, any other address as
-    itself."""
-    start = function.recomp_addr
-    size = function.size(ImageId.RECOMP)
+def our_code(image, function, folds: dict[int, int]) -> list[str]:
+    """code() of FUNCTION in our IMAGE, with a fold copy as the copy it folds into."""
+    return code(image, function.recomp_addr, function.size(ImageId.RECOMP), lambda value: folds.get(value, value))
+
+
+def our_address(db, value: int) -> int | None:
+    """Our address of what the game has at VALUE, or None."""
+    entity = db.get(ImageId.ORIG, value)
+    return None if entity is None else entity.recomp_addr
+
+
+def code(image, start: int, size: int, target: Callable[[int], int | None]) -> list[str]:
+    """The instructions of the function at START as reccmp shows them, with each address written the same way in every
+    copy: an address inside the function as its offset from the start, any other as TARGET gives it."""
 
     def address(value: int, exact: bool = False, indirect: bool = False) -> str:
         if start <= value < start + size:
             return f"<start+{value - start:#x}>"
-        return hex(folds.get(value, value))
+        ours = target(value)
+        return f"<game {value:#x}>" if ours is None else hex(ours)
 
     parser = ParseAsm(addr_test=lambda value, operand: True, name_lookup=address)
     return [text for _, text in parser.parse_asm(image.read(start, size), start)]
 
 
 def install() -> None:
-    """Run alias_folds() on our image after reccmp's last step of analysis, in each Compare made from now on.
-    Installing it again changes nothing."""
+    """Run alias_folds() and alias_constants() on our image after reccmp's last step of analysis, in each Compare made
+    from now on. Installing it again changes nothing."""
     last_step = core.complete_partial_strings
     if getattr(last_step, "folds", False):
         return
+    images = {}
 
     def then_alias_folds(db, image_id, binfile, encoding):
         last_step(db, image_id, binfile, encoding)
+        images[image_id] = binfile  # the game's comes first
         if image_id == ImageId.RECOMP:
             listed = listed_folds(Path(__file__).resolve().parent.parent)
-            for copy in not_folded(db, listed, alias_folds(db, binfile, listed)):
+            folded = alias_folds(db, binfile, listed, images[ImageId.ORIG]) | alias_constants(db, binfile, listed)
+            for copy in not_folded(db, listed, folded):
                 print(f"[WARNING] {LISTED_FOLDS.as_posix()}: {copy} does not fold into 0x{listed[copy]:08x}: "
-                      "no matched function is there, or its code differs", file=sys.stderr)
+                      "no matched function or constant is there, or its code or bytes differ", file=sys.stderr)
 
     then_alias_folds.folds = True
     core.complete_partial_strings = then_alias_folds

@@ -1,5 +1,7 @@
 #include "decls.h"
-extern int DAT_05b33100;
+
+// GLOBAL: SADX 0x05b33100
+static struct task *pChaoParamWindowTask;
 
 // FUNCTION: SADX 0x0047fb20
 void ChaoParamWindowDestructor(struct task *tp)
@@ -12,13 +14,13 @@ void ChaoParamWindowDestructor(struct task *tp)
 		FreeTask(*(struct task **)((char *)var1 + 0x24));
 		*(struct task **)((char *)var1 + 0x24) = 0;
 	}
-	DAT_05b33100 = 0;
+	pChaoParamWindowTask = 0;
 }
 
 // FUNCTION: SADX 0x0047fb50
 void ChaoParamWindowSetDecidedFlag()
 {
-	*(char *)((char *)*(int *)((char *)DAT_05b33100 + 0x20) + 3) = 1;
+	*(char *)((char *)*(int *)((char *)pChaoParamWindowTask + 0x20) + 3) = 1;
 }
 
 // STUB: SADX 0x0047fb60

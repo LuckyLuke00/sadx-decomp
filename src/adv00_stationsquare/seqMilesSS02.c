@@ -6,16 +6,16 @@ void mainMilesSS02(int seqno)
 	switch (seqno)
 	{
 	case 0:
-		FUN_004f5550(0xc0);
-		FUN_004f5550(0xc2);
-		FUN_004f5550(0xcb);
+		SeqSetFlag(0xc0);
+		SeqSetFlag(0xc2);
+		SeqSetFlag(0xcb);
 		SeqSave();
 		SeqNext();
 		return;
 	case 2:
 		if (SeqCheckStage(0x1a, 1) && SeqCheckClearAction(9))
 		{
-			FUN_004f5550(0xc4);
+			SeqSetFlag(0xc4);
 			SeqEvent(0x177);
 			SeqNext();
 			return;

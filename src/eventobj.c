@@ -1,6 +1,6 @@
 #include "decls.h"
 int FUN_005b3270(struct taskwk *param_1);
-extern struct FACETBL *faceTbl[2];
+extern struct FACETBL *faceTbl[];
 extern "C" int rand(void);
 int FUN_005b3270(struct taskwk *param_1);
 struct facewk;
@@ -22,14 +22,14 @@ void SetEventWork(struct taskwk *twp)
 }
 
 // FUNCTION: SADX 0x005b2480
-void FUN_005b2480(int param_1)
+void FreeEventWork(struct taskwk *twp)
 {
-	if (*(struct eventwk **)(param_1 + 0x3c) != 0)
+	if (twp->ewp != 0)
 	{
-		FreeEventAction((struct taskwk *)param_1);
-		FreeEventPath((struct taskwk *)param_1);
-		Free(*(void **)(param_1 + 0x3c));
-		*(void **)(param_1 + 0x3c) = 0;
+		FreeEventAction(twp);
+		FreeEventPath(twp);
+		Free(twp->ewp);
+		twp->ewp = 0;
 	}
 }
 

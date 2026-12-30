@@ -6,10 +6,10 @@ static struct NJS_POINT3COL hamon[1];
 void AmyEffectFallHeartDisplayer(struct task *tp);
 extern void AmyEffectFallHeart(struct task *tp);
 extern struct NJS_TEXLIST texlist_amy_eff;
-extern struct obj *DAT_060eea50;
-extern struct taskwk *DAT_05baf368[8];
+extern struct obj **___AMY_OBJECTS;
+extern struct taskwk *playertwp[8];
 extern struct NJS_SPRITE sprite_amy_piyo;
-extern int DAT_05b9d838;
+extern int loop_count;
 void FreeTask(struct task *tp);
 
 // STUB: SADX 0x005d5f50
@@ -23,7 +23,7 @@ void AmyEffectFallHeartDisplayer(struct task *tp)
 	struct taskwk *local_8g;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_amy_eff);
 		SetMaterial(1.0f - local_8g->counter.f, 1.0f, 1.0f, 1.0f);
@@ -90,7 +90,7 @@ void AmyEffectSpdDwnHeartDisplayer(struct task *tp)
 	float local_cg;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_amy_eff);
 		local_cg = local_8g->counter.f - 0.5;
@@ -120,7 +120,7 @@ void AmyEffectPiyoPiyo(struct task *tp)
 	float local_cg;
 
 	local_8g = tp->twp;
-	if (DAT_05baf368[0] == 0)
+	if (playertwp[0] == 0)
 	{
 		FreeTask(tp);
 	}
@@ -149,7 +149,7 @@ void AmyEffectPiyoPiyoEnd(struct task *tp)
 {
 	struct taskwk *local_8;
 	local_8 = tp->twp;
-	if (DAT_05baf368[0] == 0)
+	if (playertwp[0] == 0)
 	{
 		FreeTask(tp);
 		return;
@@ -179,7 +179,7 @@ void AmyEffectHammerWaveDisplayer(struct task *tp)
 	int local_cg;
 
 	local_8g = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -247,7 +247,7 @@ void AmyEffectHammerWaveColorDisplayer(struct task *tp)
 	struct taskwk *local_8g;
 	struct obj *local_cg;
 	local_8g = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_amy_eff);
 		ResetMaterial();
@@ -262,7 +262,7 @@ void AmyEffectHammerWaveColorDisplayer(struct task *tp)
 			njRotateX(0, (Uint16)local_8g->ang.x);
 		}
 		njScaleV(0, &local_8g->scl);
-		local_cg = *(struct obj **)((char *)DAT_060eea50 + 0x74);
+		local_cg = *(struct obj **)((char *)___AMY_OBJECTS + 0x74);
 		late_DrawObject(local_cg, 4);
 		njPopMatrix(1);
 	}

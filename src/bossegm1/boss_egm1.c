@@ -3,14 +3,16 @@ static void TaskBossExec(struct task *tp);
 static void TikalTaskExit(struct task *tp);
 static void TaskBossEnd(struct task *tp);
 void FUN_006c1b20(struct task *param_1);
-extern int DAT_05b3ebbc;
+extern long Language;
 extern const struct HintMessageString *tikal_mes_egm1[5];
-extern int DAT_060b990c;
+
+// GLOBAL: SADX 0x060b990c
+static long tikal_now;
 
 // FUNCTION: SADX 0x006c1530
 void egm1serifu(int adx_num)
 {
-	if (DAT_060b990c == 0)
+	if (tikal_now == 0)
 	{
 		Serif_Play(adx_num);
 	}
@@ -28,20 +30,20 @@ void TikalTaskExec(struct task *tp)
 // FUNCTION: SADX 0x006c1560
 static void TikalTaskExit(struct task *tp)
 {
-	DAT_060b990c = 0;
+	tikal_now = 0;
 }
 
 // FUNCTION: SADX 0x006c1570
-void ChkEgm1Tikal(struct task *tp, struct taskwk *twp, struct bossextwk *bxwp)
+void FUN_006c1570()
 {
 	struct task *var1;
 	var1 = CreateElementalTask(2, 1, TikalTaskExec);
 	if (var1 != 0)
 	{
 		var1->dest = TikalTaskExit;
-		var1->twp->counter.l = tikal_mes_egm1[DAT_05b3ebbc]->wait;
-		DAT_060b990c = 1;
-		ObjectTikalBoss(tikal_mes_egm1[DAT_05b3ebbc], 0x629);
+		var1->twp->counter.l = tikal_mes_egm1[Language]->wait;
+		tikal_now = 1;
+		ObjectTikalBoss(tikal_mes_egm1[Language], 0x629);
 	}
 }
 
@@ -57,7 +59,7 @@ void SetEgm1DispMatrix(struct task *tp)
 	}
 	else
 	{
-		ZRotateYXZ((float *)((float (*)[16])0), &var1->ang);
+		ZRotateYXZ(0, &var1->ang);
 	}
 	if (*(int *)((char *)var2 + 0xa0) != 0)
 	{

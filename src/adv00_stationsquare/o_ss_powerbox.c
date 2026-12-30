@@ -8,7 +8,7 @@ void FUN_006868b0(struct task *param_1)
 {
 	struct taskwk *var1 = param_1->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -24,19 +24,19 @@ void FUN_006868b0(struct task *param_1)
 }
 
 // FUNCTION: SADX 0x00686920
-void FUN_00686920(struct task *param_1)
+static void Exec(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
-	if (CheckRangeOut(param_1))
+	if (CheckRangeOut(tp))
 	{
 		return;
 	}
-	if (!FUN_004c39c0(param_1))
+	if (!FUN_004c39c0(tp))
 	{
 		EntryColliList(var1);
 	}
-	FUN_006868b0(param_1);
+	FUN_006868b0(tp);
 }
 
 // FUNCTION: SADX 0x00686960
@@ -49,6 +49,6 @@ void ObjectSSPowerbox(struct task *tp)
 	{
 		CCL_Init(tp, object_c_info, 1, 4);
 	}
-	tp->exec = FUN_00686920;
+	tp->exec = Exec;
 	tp->disp = FUN_006868b0;
 }

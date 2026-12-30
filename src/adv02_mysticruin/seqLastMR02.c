@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05cda154;
+extern long movie_num;
 
 // FUNCTION: SADX 0x006a9c80
 void mainLastMR02(int seqno)
@@ -19,7 +19,7 @@ void mainLastMR02(int seqno)
 		}
 		break;
 	case 2:
-		DAT_05cda154 = 1;
+		movie_num = 1;
 		SeqChangeStage(0x13, 0);
 		SeqNext();
 		return;

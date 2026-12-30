@@ -1,14 +1,16 @@
 #include "decls.h"
 static void FExec(struct task *tp);
-extern struct task *DAT_05edd778;
-extern int DAT_060ce75c;
+extern long InGameGear;
 void FUN_007f2150(void);
+
+// GLOBAL: SADX 0x05edd778
+static struct task *gpTask;
 
 // FUNCTION: SADX 0x005e8510
 struct task *SetAdvaPutiTask(struct ModeSelPrmType *prmp)
 {
-	DAT_05edd778 = CreateElementalTask(0, 4, FExec);
-	return DAT_05edd778;
+	gpTask = CreateElementalTask(0, 4, FExec);
+	return gpTask;
 }
 
 // STUB: SADX 0x005e8530
@@ -41,7 +43,7 @@ void FDest(struct task *tp)
 	}
 	Free(local_8);
 	tp->awp = 0;
-	if (DAT_060ce75c != 0)
+	if (InGameGear != 0)
 	{
 		FUN_007f2150();
 	}
@@ -51,5 +53,5 @@ void FDest(struct task *tp)
 // FUNCTION: SADX 0x005e8760
 void FreeAdvaPutiTask()
 {
-	FreeTask(DAT_05edd778);
+	FreeTask(gpTask);
 }

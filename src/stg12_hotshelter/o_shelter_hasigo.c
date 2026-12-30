@@ -1,13 +1,13 @@
 #include "decls.h"
 extern struct obj object_hasigo_hasigo_hotsh_hasigo_hotsh[1];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008a5ee0
 void Hasigo_Display(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

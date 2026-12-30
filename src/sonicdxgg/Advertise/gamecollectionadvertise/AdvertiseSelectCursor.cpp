@@ -1,8 +1,14 @@
 #include "decls.h"
 extern int DAT_00a57ba4;
 void FUN_00907d40(void);
-int FUN_007f2180();
-int FUN_007f2190();
+long GetGG_EmblemNum();
+long GetGG_MissionNum();
+
+class TAdvertiseSelectCursor
+{
+public:
+	long GetSelectNum();
+};
 
 // FUNCTION: SADX 0x00906d90
 void __fastcall FUN_00906d90(void *param_1)
@@ -12,14 +18,14 @@ void __fastcall FUN_00906d90(void *param_1)
 }
 
 // FUNCTION: SADX 0x00906db0
-int FUN_00906db0()
+long TAdvertiseSelectCursor::GetSelectNum()
 {
 	int var1;
 	int var2;
 	int var3;
 	int var4;
 
-	var1 = FUN_007f2180();
+	var1 = GetGG_EmblemNum();
 	if (var1 <= 0x64)
 	{
 		var3 = var1 / 20;
@@ -28,7 +34,7 @@ int FUN_00906db0()
 	{
 		var3 = (var1 - 100) / 10 + 5;
 	}
-	var2 = FUN_007f2190();
+	var2 = GetGG_MissionNum();
 	var4 = var2 / 20;
 	var3 = var3 + var4;
 	if (var1 == 0x82 && var2 == 0x3c)

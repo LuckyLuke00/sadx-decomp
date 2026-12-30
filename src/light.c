@@ -3,16 +3,15 @@
 static struct LE_PALIGHT_ENV *le_find_paenv(int stg, int act, int chr);
 static struct LE_PALIGHT_ENV *le_find_paenv(int, int, int);
 
-extern float DAT_05b39d10;
-extern class SOCRender *DAT_05ab39ac;
-extern struct LE_LIGHT_ENV DAT_05b39bf0[4];
-extern struct LE_LIGHT_ENV DAT_05b39cb0;
-extern struct LE_PALIGHT_ENV DAT_05b39ce0;
-extern char DAT_05b39da8[4];
-extern unsigned char DAT_05b39db1;
-extern int DAT_05b39be8;
-extern int DAT_05b39bec;
-extern int DAT_05b39dac;
+extern class SOCRender *g_pSOCRender;
+extern struct LE_LIGHT_ENV le_env[4];
+extern struct LE_LIGHT_ENV le_ctrl;
+extern struct LE_PALIGHT_ENV le_paenv;
+extern char le_env_typ[4];
+extern char le_load_flg;
+extern long c_roty;
+extern int le_mode;
+extern long c_rotz;
 
 int __fastcall FUN_004199f0(void *param_1, float param_2);
 void FUN_007d21b0(...);
@@ -26,7 +25,7 @@ static void cnv_stg_act(int *, int *);
 // FUNCTION: SADX 0x0049f2c0
 void ChangePowerMaterial()
 {
-	FUN_004199f0(DAT_05ab39ac, DAT_05b39d10);
+	FUN_004199f0(g_pSOCRender, le_paenv.spow);
 }
 
 // FUNCTION: SADX 0x0049f2e0
@@ -109,7 +108,7 @@ void FUN_0049f4a0(struct task *param_1)
 	case 0:
 	{
 		struct LightInfo *local_c = (struct LightInfo *)local_8->timer.ptr;
-		local_8->wtimer = ((short)DAT_05b9d724 << 8) | (short)DAT_05b9d744;
+		local_8->wtimer = ((short)ssStageNumber << 8) | (short)ssActNumber;
 		le_CreateLight(3, local_c->lsrc);
 		le_SetLightIntensity(3, local_c->spc, local_c->dif, local_c->amb);
 		le_SetLightColor(3, local_c->argb.r, local_c->argb.g, local_c->argb.b);
@@ -122,7 +121,7 @@ void FUN_0049f4a0(struct task *param_1)
 		break;
 	}
 	case 1:
-		if (local_8->wtimer != (((short)DAT_05b9d724 << 8) | (short)DAT_05b9d744))
+		if (local_8->wtimer != (((short)ssStageNumber << 8) | (short)ssActNumber))
 		{
 			local_8->mode = 2;
 		}
@@ -147,7 +146,7 @@ void get_stg_act(int *a_stg, int *a_act)
 {
 	int act;
 	int stg;
-	act = ((short)DAT_05b9d724 << 8) | (short)DAT_05b9d744;
+	act = ((short)ssStageNumber << 8) | (short)ssActNumber;
 	stg = act >> 8;
 	act = (unsigned char)act;
 	if (stg == 0x1a || stg == 0x21 || stg == 0x1d)
@@ -216,8 +215,8 @@ static void cnv_stg_act(int *a_stg, int *a_act)
 // FUNCTION: SADX 0x0049f750
 void le_titleLightInit()
 {
-	DAT_05b9d724 = 0;
-	DAT_05b9d744 = 1;
+	ssStageNumber = 0;
+	ssActNumber = 1;
 	le_load_stagelight();
 	le_lightInit(0, 0);
 }
@@ -252,7 +251,7 @@ void le_loadLight(int stg, int act)
 	cnv_stg_act(&stg, &act);
 	FUN_005b5aa0();
 	le_set_env(stg, act);
-	DAT_05b39cb0 = le_ctrl_dflt;
+	le_ctrl = le_ctrl_dflt;
 	dsGDLoadPalette(stg, act);
 	FUN_005b5aa0();
 }
@@ -270,12 +269,12 @@ void le_lightInit(int stg, int act)
 	}
 	local_8g = local_cg;
 	cnv_stg_act(&stg, &act);
-	DAT_05b39bec = 0;
-	DAT_05b39be8 = 0;
-	DAT_05b39dac = 0;
+	le_mode = 0;
+	c_roty = 0;
+	c_rotz = 0;
 	FUN_005b5aa0();
 	le_set_env(stg, act);
-	DAT_05b39cb0 = le_ctrl_dflt;
+	le_ctrl = le_ctrl_dflt;
 	dsGDLoadPalette(stg, act);
 	FUN_005b5aa0();
 }
@@ -285,10 +284,10 @@ void le_CreateLight(int no, int typ)
 {
 	if (no)
 	{
-		DAT_05b39da8[no & 3] = typ;
+		le_env_typ[no & 3] = typ;
 		if (typ & 2)
 		{
-			DAT_05b39bf0[no & 3].flgs |= 1;
+			le_env[no & 3].flgs |= 1;
 		}
 	}
 }
@@ -298,8 +297,8 @@ void le_DeleteLight(int no)
 {
 	if (no)
 	{
-		DAT_05b39da8[no & 3] = 0;
-		DAT_05b39bf0[no & 3].flgs &= ~1;
+		le_env_typ[no & 3] = 0;
+		le_env[no & 3].flgs &= ~1;
 	}
 }
 
@@ -310,12 +309,12 @@ void le_SetLightIntensity(int no, float spe, float dif, float amb)
 	struct LE_LIGHT_ENV *local_cg;
 	if (no)
 	{
-		local_cg = &DAT_05b39cb0;
+		local_cg = &le_ctrl;
 		local_8g = -1;
 		if (no)
 		{
-			local_cg = &DAT_05b39bf0[no & 3];
-			local_8g = DAT_05b39da8[no & 3];
+			local_cg = &le_env[no & 3];
+			local_8g = le_env_typ[no & 3];
 		}
 		local_cg->dif = dif;
 		if (local_8g & 0x10)
@@ -337,10 +336,10 @@ void le_SetLightColor(int no, float r, float g, float b)
 	struct LE_LIGHT_ENV *local_8;
 	if (no)
 	{
-		local_8 = &DAT_05b39cb0;
+		local_8 = &le_ctrl;
 		if (no)
 		{
-			local_8 = &DAT_05b39bf0[no & 3];
+			local_8 = &le_env[no & 3];
 		}
 		local_8->r = r;
 		local_8->g = g;
@@ -354,10 +353,10 @@ void le_SetLightDirection(int no, float x, float y, float z)
 	struct LE_LIGHT_ENV *local_8;
 	if (no)
 	{
-		local_8 = &DAT_05b39cb0;
+		local_8 = &le_ctrl;
 		if (no)
 		{
-			local_8 = &DAT_05b39bf0[no & 3];
+			local_8 = &le_env[no & 3];
 		}
 		local_8->vec.x = x;
 		local_8->vec.y = y;
@@ -368,7 +367,7 @@ void le_SetLightDirection(int no, float x, float y, float z)
 // FUNCTION: SADX 0x0049fd70
 int le_load_stagelight()
 {
-	DAT_05b39db1 = 1;
+	le_load_flg = 1;
 	if (le_stg[0].stgNo == 0)
 	{
 		le_env_dflt = le_stg[0];
@@ -405,8 +404,8 @@ void le_set_env(int stg, int act)
 	struct LE_LIGHT_ENV *local_ci;
 	int local_8g;
 	local_ci = le_stg;
-	local_10 = DAT_05b39bf0;
-	memset(DAT_05b39bf0, 0, sizeof(DAT_05b39bf0));
+	local_10 = le_env;
+	memset(le_env, 0, sizeof(le_env));
 	*local_10 = le_env_dflt;
 	local_10->flgs = 1;
 	local_10->stgNo = stg;
@@ -420,7 +419,7 @@ void le_set_env(int stg, int act)
 		if (local_ci->stgNo == stg && (local_ci->actNo == act || local_ci->actNo == 0))
 		{
 			local_14 = local_ci->ligNo & 3;
-			local_10 = &DAT_05b39bf0[local_14];
+			local_10 = &le_env[local_14];
 			*local_10 = *local_ci;
 			local_10->stgNo = stg;
 			local_10->actNo = act;
@@ -433,7 +432,7 @@ void le_set_env(int stg, int act)
 void le_set_paenv(int stg, int act, int chr)
 {
 	struct LE_PALIGHT_ENV *local_8;
-	memset(&DAT_05b39ce0, 0, sizeof(DAT_05b39ce0));
+	memset(&le_paenv, 0, sizeof(le_paenv));
 	local_8 = le_find_paenv(stg, act, chr);
 	if (local_8 == 0)
 	{
@@ -445,20 +444,20 @@ void le_set_paenv(int stg, int act, int chr)
 	}
 	if (local_8)
 	{
-		DAT_05b39ce0 = *local_8;
+		le_paenv = *local_8;
 		chr = chr < 0 ? -chr : chr;
 		if (chr == 6)
 		{
-			DAT_05b39ce0.chrNo = 6;
+			le_paenv.chrNo = 6;
 		}
 		else if (chr == 8)
 		{
-			DAT_05b39ce0.chrNo = 8;
+			le_paenv.chrNo = 8;
 		}
 	}
-	if (!(DAT_05b39ce0.flgs & 2))
+	if (!(le_paenv.flgs & 2))
 	{
-		DAT_05b39ce0.vec = DAT_05b39bf0[0].vec;
+		le_paenv.vec = le_env[0].vec;
 	}
 }
 
@@ -493,8 +492,41 @@ static struct LE_PALIGHT_ENV *le_find_paenv(int stg, int act, int chr)
 	return local_14;
 }
 
-// STUB: SADX 0x004a0100
+// FUNCTION: SADX 0x004a0100
 int dsGDLoadPalette(unsigned short stg, unsigned short act)
 {
-	return (int)0;
+	struct LE_PALIGHT_ENV *local_8;
+	local_8 = le_find_paenv(stg, act, 0);
+	if (local_8 != 0 && (local_8->flgs & 1) != 0)
+	{
+	}
+	else
+	{
+		act = 0;
+		local_8 = le_find_paenv(stg, act, 0);
+		if (local_8 == 0)
+		{
+			stg = 0;
+		}
+	}
+	local_8 = le_find_paenv(stg, act, -8);
+	if (local_8 != 0 && (local_8->flgs & 1) != 0)
+	{
+		le_set_paenv(stg, act, -8);
+	}
+	else
+	{
+		le_set_paenv(stg, act, 0);
+	}
+	local_8 = le_find_paenv(stg, act, -6);
+	if (local_8 != 0 && (local_8->flgs & 1) != 0)
+	{
+		le_set_paenv(stg, act, -6);
+	}
+	else
+	{
+		le_set_paenv(stg, act, 0);
+	}
+	le_set_paenv(stg, act, 0);
+	return 1;
 }

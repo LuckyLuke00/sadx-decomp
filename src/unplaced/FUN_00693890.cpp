@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct NJS_MODEL DAT_05a862b0;
+extern struct NJS_MODEL model_shadow[];
 struct task;
 struct NJS_MODEL;
 
@@ -18,6 +18,6 @@ void FUN_00693890(struct task *param_1, float param_2)
 	var1 = param_2 * 0.25;
 	FUN_0067d830(0, var3->pos.x, local_18, var3->pos.z);
 	FUN_0067d2d0(0, var1, var1, var1 * 0.800000011920929);
-	___dsDrawModel(&DAT_05a862b0);
+	___dsDrawModel(model_shadow);
 	njPopMatrix(1);
 }

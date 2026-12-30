@@ -126,11 +126,11 @@ long EnemyCalcAimAngle(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // FUNCTION: SADX 0x005e3d10
-long FUN_005e3d10(struct taskwk *param_1, struct enemywk *param_2)
+long EnemyTurnToAim(struct taskwk *twp, struct enemywk *ewp)
 {
 	long local_8;
-	local_8 = EnemyCalcAimAngle(param_1, param_2);
-	param_1->ang.y = AdjustAngle(param_1->ang.y, param_2->aim_angle, param_2->angy_spd);
+	local_8 = EnemyCalcAimAngle(twp, ewp);
+	twp->ang.y = AdjustAngle(twp->ang.y, ewp->aim_angle, ewp->angy_spd);
 	return local_8;
 }
 
@@ -182,7 +182,7 @@ float EnemyDist2FromPlayer(struct taskwk *twp, int num)
 	struct taskwk *local_8g;
 	float local_cg;
 
-	local_8g = DAT_05baf368[num];
+	local_8g = playertwp[num];
 	if (local_8g == 0)
 	{
 		___OutputDebugString("%s %d:playertwp=0\n", "..\\..\\src\\enemy.c", 0x316);
@@ -225,12 +225,12 @@ void EnemyAimAroundPlayer(struct taskwk *twp, struct enemywk *ewp, int pnum, int
 {
 	struct NJS_POINT3 aim_pos;
 	struct taskwk *local_8g;
-	local_8g = DAT_05baf368[pnum];
+	local_8g = playertwp[pnum];
 	njPushMatrix(0);
 	njUnitMatrix(0);
-	if (DAT_05b42a7c->ang.y != 0)
+	if (camera_twp->ang.y != 0)
 	{
-		njRotateY(0, (unsigned short)(DAT_05b42a7c->ang.y));
+		njRotateY(0, (unsigned short)(camera_twp->ang.y));
 	}
 	njCalcPoint(0, &DAT_026791b4[aim_num], &aim_pos);
 	njPopMatrix(1);

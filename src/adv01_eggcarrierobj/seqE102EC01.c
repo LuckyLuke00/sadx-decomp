@@ -17,7 +17,7 @@ void mainE102EC01(int seqno)
 		}
 		break;
 	case 2:
-		FUN_004f5550(0x180);
+		SeqSetFlag(0x180);
 		SeqChangeStage(0x1a, 3);
 		SeqEndSection();
 		SeqNext();

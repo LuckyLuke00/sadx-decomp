@@ -19,9 +19,9 @@ static long SeqCheck()
 #pragma optimize("", on)
 
 // FUNCTION: SADX 0x0068fa50
-void FUN_0068fa50(struct task *param_1)
+static void ObjectDisplay(struct task *tp)
 {
-	struct taskwk *var1 = param_1->twp;
+	struct taskwk *var1 = tp->twp;
 
 	SetObjectTexture();
 	njPushMatrix(0);
@@ -48,7 +48,7 @@ void ObjectWait(struct task *tp)
 	{
 		return;
 	}
-	FUN_0068fa50(tp);
+	ObjectDisplay(tp);
 	if (!var1->btimer)
 	{
 		if (CheckCollisionP(&var1->pos, 15.0f))
@@ -77,12 +77,12 @@ static void ObjectMain(struct task *tp)
 
 	if (FUN_004c39c0(tp) != 0)
 	{
-		FUN_0068fa50(tp);
+		ObjectDisplay(tp);
 		return;
 	}
 	if (CheckRangeOut(tp) == 0)
 	{
-		FUN_0068fa50(tp);
+		ObjectDisplay(tp);
 		if (CheckCollisionP(&var1->pos, 15.0f))
 		{
 			tp->exec = ObjectOpen;
@@ -112,6 +112,6 @@ void ObjectSSTwindoor(struct task *tp)
 		{
 			tp->exec = FUN_0068fd70;
 		}
-		tp->disp = FUN_0068fa50;
+		tp->disp = ObjectDisplay;
 	}
 }

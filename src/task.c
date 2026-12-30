@@ -1,21 +1,23 @@
 #include "decls.h"
 extern struct task *DAT_05baf518;
-extern void *DAT_05baf520;
+extern void *pExecute;
 extern void ___OutputDebugString(char *str, ...);
 struct task;
-struct task *FUN_004f3870(long level, void (*exec)(struct task *));
-extern void *DAT_05baf4f4;
+struct task *GetTask(long level, void (*exec)(struct task *));
+extern struct mhead *fmp;
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 void ExecTask(long level);
 void ___OutputDebugString(char *str, ...);
-extern void *DAT_05baf524;
-extern void *DAT_05baf51c;
-void FUN_004da910(int param_1);
-void FUN_005b2480(int param_1);
+extern void *makethread;
+void FreeColliWork(struct taskwk *twp);
+void FreeEventWork(struct taskwk *twp);
 void FreeTask(struct task *tp);
 void FUN_004f3d40(void *param_1);
-extern int DAT_05baf4d0[8];
-extern int DAT_05baf4f8[8];
+extern struct task *btp[8];
+extern struct task *btp_Pre[8];
+
+// GLOBAL: SADX 0x05baf51c
+static struct mhead *memory;
 
 // FUNCTION: SADX 0x004f34a0
 void setBtpToBtp_Pre()
@@ -23,7 +25,7 @@ void setBtpToBtp_Pre()
 	int local_8;
 	for (local_8 = 0; local_8 < 8; local_8++)
 	{
-		DAT_05baf4f8[local_8] = DAT_05baf4d0[local_8];
+		btp_Pre[local_8] = btp[local_8];
 	}
 }
 
@@ -34,7 +36,7 @@ void setBtp_PreToBtp()
 
 	for (local_8 = 0; local_8 < 8; local_8 = local_8 + 1)
 	{
-		DAT_05baf4d0[local_8] = DAT_05baf4f8[local_8];
+		btp[local_8] = btp_Pre[local_8];
 	}
 }
 
@@ -67,7 +69,7 @@ long checkdestroytask(struct task *tp)
 
 	for (local_8g = 0; local_8g < 8; local_8g++)
 	{
-		local_cg = (struct task *)DAT_05baf4d0[local_8g];
+		local_cg = btp[local_8g];
 		while (local_cg != 0)
 		{
 			if (local_cg == tp)
@@ -102,7 +104,7 @@ struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(str
 	struct forcewk *local_14;
 	struct anywk *local_10;
 
-	local_18 = FUN_004f3870(level, exec);
+	local_18 = GetTask(level, exec);
 	if (local_18 == 0)
 	{
 		return 0;
@@ -147,19 +149,19 @@ struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(str
 		}
 		local_18->awp = local_10;
 	}
-	if (DAT_05baf524 != 0)
+	if (makethread != 0)
 	{
-		local_18->thp = DAT_05baf524;
+		local_18->thp = makethread;
 	}
 	else
 	{
-		local_18->thp = DAT_05eda1d8;
+		local_18->thp = cThread;
 	}
 	return local_18;
 }
 
 // FUNCTION: SADX 0x004f3870
-struct task *FUN_004f3870(long param_1, void (*param_2)(struct task *))
+struct task *GetTask(long level, void (*exec)(struct task *))
 {
 	struct task *local_cg;
 	struct task *local_8g;
@@ -167,7 +169,7 @@ struct task *FUN_004f3870(long param_1, void (*param_2)(struct task *))
 	{
 		return 0;
 	}
-	if (param_1 < 0 || param_1 >= 9)
+	if (level < 0 || level >= 9)
 	{
 		return 0;
 	}
@@ -178,33 +180,33 @@ struct task *FUN_004f3870(long param_1, void (*param_2)(struct task *))
 		local_8g->last = 0;
 	}
 	DAT_05baf518 = local_8g;
-	if (param_2 != 0)
+	if (exec != 0)
 	{
-		local_cg->exec = param_2;
+		local_cg->exec = exec;
 	}
 	else
 	{
 		local_cg->exec = (void (__cdecl *)(struct task *))FUN_005b5aa0;
 	}
-	if (param_1 != 7)
+	if (level != 7)
 	{
-		if (param_1 == 8)
+		if (level == 8)
 		{
-			param_1 = 7;
+			level = 7;
 		}
-		if (DAT_05baf4d0[param_1] == 0)
+		if (btp[level] == 0)
 		{
-			DAT_05baf4d0[param_1] = (int)local_cg;
+			btp[level] = local_cg;
 			local_cg->next = 0;
 			local_cg->last = 0;
 		}
 		else
 		{
-			local_8g = (struct task *)DAT_05baf4d0[param_1];
+			local_8g = btp[level];
 			local_cg->last = 0;
 			local_cg->next = local_8g;
 			local_8g->last = local_cg;
-			DAT_05baf4d0[param_1] = (int)local_cg;
+			btp[level] = local_cg;
 		}
 	}
 	local_cg->ocp = 0;
@@ -269,9 +271,9 @@ void DestroyTask(struct task *tp)
 		}
 		for (local_8g = 0; local_8g < 8; local_8g++)
 		{
-			if (tp == (struct task *)DAT_05baf4d0[local_8g])
+			if (tp == btp[local_8g])
 			{
-				DAT_05baf4d0[local_8g] = (int)local_10;
+				btp[local_8g] = local_10;
 				break;
 			}
 		}
@@ -337,7 +339,7 @@ void ExecTask(long level)
 	{
 		level = 7;
 	}
-	local_10 = (struct task *)DAT_05baf4d0[level];
+	local_10 = btp[level];
 	if (local_10 == 0)
 	{
 		return;
@@ -350,14 +352,14 @@ void ExecTask(long level)
 		{
 			___OutputDebugString("???????????????[?[?[?[?[?[!!!");
 		}
-		DAT_05baf520 = local_8g;
+		pExecute = local_8g;
 		if (local_8g != 0)
 		{
-			DAT_05baf524 = local_10->thp;
+			makethread = local_10->thp;
 			local_8g(local_10);
-			DAT_05baf524 = 0;
+			makethread = 0;
 		}
-		DAT_05baf520 = 0;
+		pExecute = 0;
 		local_10 = local_cj;
 		if (local_10 == 0)
 		{
@@ -377,7 +379,7 @@ void FUN_004f3cc0(int param_1)
 	{
 		param_1 = 7;
 	}
-	local_10 = (struct task *)DAT_05baf4d0[param_1];
+	local_10 = btp[param_1];
 	if (local_10 == 0)
 	{
 		return;
@@ -445,7 +447,7 @@ void FUN_004f3db0(int param_1)
 	{
 		param_1 = 7;
 	}
-	local_10 = (struct task *)DAT_05baf4d0[param_1];
+	local_10 = btp[param_1];
 	if (local_10 == 0)
 	{
 		return;
@@ -519,7 +521,7 @@ void FUN_004f3f60(void *param_1)
 		{
 			local_8g = 7;
 		}
-		local_14 = (struct task *)DAT_05baf4d0[local_8g];
+		local_14 = btp[local_8g];
 		while (local_14 != 0)
 		{
 			local_cj = (struct task *)local_14->exec;
@@ -555,18 +557,18 @@ void *FUN_004f4020()
 }
 
 // FUNCTION: SADX 0x004f4040
-void FUN_004f4040(void *param_1)
+void FUN_004f4040(struct task *param_1)
 {
-	if (*(int *)((char *)*(void **)((char *)param_1 + 0x20) + 0x38) != 0)
+	if (param_1->twp->cwp != 0)
 	{
-		FUN_004da910(*(int *)((char *)param_1 + 0x20));
+		FreeColliWork(param_1->twp);
 	}
-	if (*(int *)((char *)*(void **)((char *)param_1 + 0x20) + 0x3c) != 0)
+	if (param_1->twp->ewp != 0)
 	{
-		FUN_005b2480(*(int *)((char *)param_1 + 0x20));
+		FreeEventWork(param_1->twp);
 	}
-	Free(*(void **)((char *)param_1 + 0x20));
-	*(void **)((char *)param_1 + 0x20) = 0;
+	Free(param_1->twp);
+	param_1->twp = 0;
 }
 
 // FUNCTION: SADX 0x004f40a0
@@ -593,7 +595,7 @@ void FUN_004f40e0(void *param_1)
 // FUNCTION: SADX 0x004f4100
 bool IsSafeTask(void *ptask)
 {
-	if (ptask < DAT_05baf51c || (void *)((char *)DAT_05baf51c + 0x10000200) <= ptask)
+	if (ptask < memory || (void *)((char *)memory + 0x10000200) <= ptask)
 		return false;
 	return true;
 }
@@ -601,24 +603,24 @@ bool IsSafeTask(void *ptask)
 // FUNCTION: SADX 0x004f4130
 void InitMemory()
 {
-	void *local_8;
+	struct mhead *local_8;
 
 	EventSeInitInit();
-	if (DAT_05baf51c == 0)
+	if (memory == 0)
 	{
-		DAT_05baf51c = _SOCMalloc(0x1000020, "..\\..\\src\\task.c", 0x3b1);
-		memset(DAT_05baf51c, 0, 0x1000020);
+		memory = (struct mhead *)_SOCMalloc(0x1000020, "..\\..\\src\\task.c", 0x3b1);
+		memset(memory, 0, 0x1000020);
 	}
-	DAT_05baf4f4 = DAT_05baf51c;
-	local_8 = (char *)DAT_05baf51c + 0x1000000;
-	*(void **)DAT_05baf4f4 = local_8;
-	*(void **)((char *)DAT_05baf4f4 + 4) = 0;
-	*(void **)((char *)DAT_05baf4f4 + 8) = local_8;
-	*(void **)((char *)DAT_05baf4f4 + 0xc) = 0;
-	*(void **)local_8 = 0;
-	*(void **)((char *)local_8 + 4) = DAT_05baf4f4;
-	*(void **)((char *)local_8 + 8) = 0;
-	*(void **)((char *)local_8 + 0xc) = DAT_05baf4f4;
+	fmp = memory;
+	local_8 = (struct mhead *)((char *)memory + 0x1000000);
+	fmp->next_free = local_8;
+	fmp->last_free = 0;
+	fmp->next_block = local_8;
+	fmp->last_block = 0;
+	local_8->next_free = 0;
+	local_8->last_free = fmp;
+	local_8->next_block = 0;
+	local_8->last_block = fmp;
 }
 
 // STUB: SADX 0x004f41f0
@@ -681,9 +683,9 @@ void LoopTaskC(struct task *tp)
 	{
 		local_8g = local_cg->next;
 
-		DAT_05baf524 = local_cg->thp;
+		makethread = local_cg->thp;
 		local_cg->exec(local_cg);
-		DAT_05baf524 = 0;
+		makethread = 0;
 		local_cg = local_8g;
 	}
 }

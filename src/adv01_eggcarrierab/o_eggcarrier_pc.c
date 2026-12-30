@@ -4,21 +4,19 @@
 static const struct HintMessageTable *ECHintTablePointer[5];
 
 static void ecp_actman(struct task *task_p);
-extern short DAT_05b9d744;
+extern short ssActNumber;
 void ECPcSet();
 void ECPcDelete();
-extern int DAT_060b8320;
-extern int DAT_060b8324;
-extern int DAT_060b8328;
-extern int DAT_060b832c;
+extern struct task *ecpc_tasks[3];
+extern long ecpc_num;
 
 // FUNCTION: SADX 0x00693830
 void ECPcInitInit()
 {
-	DAT_060b832c = 0;
-	DAT_060b8320 = 0;
-	DAT_060b8324 = 0;
-	DAT_060b8328 = 0;
+	ecpc_num = 0;
+	ecpc_tasks[0] = 0;
+	ecpc_tasks[1] = 0;
+	ecpc_tasks[2] = 0;
 }
 
 #pragma optimize("", off)
@@ -43,12 +41,12 @@ static void ecp_actman(struct task *task_p)
 	var1 = task_p->awp;
 	if (var1->work.ul[0] == 0)
 	{
-		var2 = DAT_05b9d744 & 0xff;
+		var2 = ssActNumber & 0xff;
 		ECPcSet();
 		var1->work.ul[1] = var2;
 		var1->work.ul[0] = 1;
 	}
-	else if (var1->work.ul[1] != (DAT_05b9d744 & 0xff))
+	else if (var1->work.ul[1] != (ssActNumber & 0xff))
 	{
 		ECPcDelete();
 		var1->work.ul[0] = 0;
@@ -62,10 +60,10 @@ void ECPeopleInitialize()
 	void *local_4;
 	int local_0;
 
-	DAT_060b8320 = 0;
-	DAT_060b8324 = 0;
-	DAT_060b8328 = 0;
-	HintMessageDataInit(ECHintTablePointer[DAT_05b3ebbc]);
+	ecpc_tasks[0] = 0;
+	ecpc_tasks[1] = 0;
+	ecpc_tasks[2] = 0;
+	HintMessageDataInit(ECHintTablePointer[Language]);
 	local_8 = CreateElementalTask(0, 1, ecp_actman);
 	if (local_8 != 0)
 	{
@@ -75,14 +73,14 @@ void ECPeopleInitialize()
 			local_8->awp = (struct anywk *)local_4;
 			if (*(int *)local_4 == 0)
 			{
-				local_0 = (short)DAT_05b9d744 & 0xff;
+				local_0 = (short)ssActNumber & 0xff;
 				ECPcSet();
 				*(int *)((char *)local_4 + 4) = local_0;
 				*(int *)local_4 = 1;
 			}
 			else
 			{
-				local_0 = (short)DAT_05b9d744 & 0xff;
+				local_0 = (short)ssActNumber & 0xff;
 				if (*(int *)((char *)local_4 + 4) != local_0)
 				{
 					ECPcDelete();

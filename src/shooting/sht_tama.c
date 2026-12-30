@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_stef_s_pshot_s_pshot[1];
 
 // FUNCTION: SADX 0x007ef700
@@ -11,7 +11,7 @@ void TamaDraw2(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

@@ -3,16 +3,16 @@
 // GLOBAL: SADX 0x02bc0a18
 struct NJS_POINT3 *pScale_E101[1];
 // GLOBAL: SADX 0x02bc0a1c
-struct NJS_POINT2 *pClipSky_E101[1];
+struct ___stcClip *pClipSky_E101[1];
 // GLOBAL: SADX 0x02bc0a20
-struct NJS_POINT2 *pClipMap_E101[1];
+struct ___stcClip *pClipMap_E101[1];
 // GLOBAL: SADX 0x02bc0a24
-struct NJS_ARGB *pFogTable_E101[1];
-extern struct NJS_ARGB DAT_05b3e040;
-extern struct NJS_POINT2 DAT_05b3e050;
-extern struct NJS_POINT3 DAT_05b3e074;
-extern struct NJS_POINT2 DAT_05b3e080;
-extern int DAT_05b3e0d0;
+struct ___stcFog *pFogTable_E101[1];
+extern struct ___stcFog gFog;
+extern struct ___stcClip gClipMap;
+extern struct NJS_POINT3 gSkyScale;
+extern struct ___stcClip gClipSky;
+extern int ClipLevel;
 void SetFreeCameraMode(long sw);
 void SetE101(void);
 struct task *ADXTaskInit(void);
@@ -26,14 +26,14 @@ static void RdBossEnd(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00705160
-static void RdBossInit(struct task *tp)
+void FUN_00705160()
 {
-	unsigned int local_8 = (unsigned char)DAT_05b9d744 * 4;
-	DAT_05b3e040 = (*(struct NJS_ARGB **)((char *)pFogTable_E101 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080 = (*(struct NJS_POINT2 **)((char *)pClipSky_E101 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e080.y -= 1000.0;
-	DAT_05b3e050 = (*(struct NJS_POINT2 **)((char *)pClipMap_E101 + local_8))[DAT_05b3e0d0];
-	DAT_05b3e074 = (*(struct NJS_POINT3 **)((char *)pScale_E101 + local_8))[DAT_05b3e0d0];
+	unsigned char local_8 = (unsigned char)ssActNumber;
+	gFog = pFogTable_E101[local_8][ClipLevel];
+	gClipSky = pClipSky_E101[local_8][ClipLevel];
+	gClipSky.f32Far -= 1000.0;
+	gClipMap = pClipMap_E101[local_8][ClipLevel];
+	gSkyScale = pScale_E101[local_8][ClipLevel];
 }
 
 // FUNCTION: SADX 0x00705210
@@ -51,7 +51,7 @@ void Rd_E101(struct task *tp)
 			++local_8->mode;
 		break;
 	case 2:
-		RdBossInit(tp);
+		FUN_00705160();
 		SetE101();
 		ADXTaskInit();
 		BGM_Play(11);

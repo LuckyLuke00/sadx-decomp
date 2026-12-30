@@ -17,7 +17,7 @@ void AirCollision(struct taskwk *twp, struct enemywk *ewp);
 void AirDraw(struct taskwk *twp, struct enemywk *ewp);
 long EntryColliList(struct taskwk *twp);
 long AdjustAngle(long ang0, long ang1, long dang);
-extern struct obj object_sky_obj_lift_a_obj_lift_a;
+extern struct obj object_sky_obj_lift_a_obj_lift_a[];
 
 // FUNCTION: SADX 0x005c2b70
 void EnemyAirLift(struct task *tp)
@@ -53,12 +53,12 @@ static void AirLiftDraw(struct task *tp)
 	UNKNOWN_ROTATE_Y_MACRO(0, local_8->ang.y);
 	njPushMatrix(0);
 	FUN_0067d830(0, 0.0f, 0.0f, -local_8->scl.x);
-	___dsDrawObject(&object_sky_obj_lift_a_obj_lift_a);
+	___dsDrawObject(object_sky_obj_lift_a_obj_lift_a);
 	njPopMatrix(1);
 	njPushMatrix(0);
 	FUN_0067d830(0, 0.0f, 0.0f, local_8->scl.x);
 	UNKNOWN_ROTATE_Y_MACRO(0, 0x8000);
-	___dsDrawObject(&object_sky_obj_lift_a_obj_lift_a);
+	___dsDrawObject(object_sky_obj_lift_a_obj_lift_a);
 	njPopMatrix(1);
 	njPushMatrix(0);
 	FUN_0067d830(0, 0.0f, local_8->scl.y + local_8->timer.f, 0.0f);
@@ -75,7 +75,7 @@ static void AirLiftDraw(struct task *tp)
 // FUNCTION: SADX 0x005c2e00
 void AirLiftDestructor(struct task *tp)
 {
-	WithdrawCollisionEntry(tp, &object_sky_obj_lift_a_obj_lift_a);
+	WithdrawCollisionEntry(tp, object_sky_obj_lift_a_obj_lift_a);
 	FreeTaskC(tp);
 }
 
@@ -89,7 +89,7 @@ void AirLiftExecutor(struct task *tp)
 	char *local_18;
 
 	local_10l = tp->twp;
-	local_ci = DAT_05baf368[0];
+	local_ci = playertwp[0];
 	local_8g = local_10l->cwp;
 	local_14h = local_ci->flag;
 	if (CheckEditMode())
@@ -176,7 +176,7 @@ void EnemyAir(struct task *tp)
 	*(int *)((char *)local_ci + 0x1c) = 0;
 	EnemyPreserveHomePosition(local_ci, local_8g);
 	tp->dest = (void (__cdecl *)(struct task *))FUN_005c34a0;
-	tp->exec = FUN_005c40f0;
+	tp->exec = AirExecutor;
 	local_ci->flag |= 0x100;
 	local_ci->flag &= ~0x600;
 	local_10 = CreateChildTask(2, AirMissle, tp);
@@ -321,14 +321,14 @@ void MissleBombDraw(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // STUB: SADX 0x005c40f0
-void FUN_005c40f0(struct task *param_1)
+void AirExecutor(struct task *tp)
 {
 }
 
 // FUNCTION: SADX 0x005c42c0
 void FUN_005c42c0(struct taskwk *param_1)
 {
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -349,7 +349,7 @@ void FUN_005c4350(struct task *param_1, int param_2, int param_3)
 }
 
 // STUB: SADX 0x005c4380
-void AirExecutor(struct task *tp)
+void FUN_005c4380(struct taskwk *param_1)
 {
 }
 
@@ -383,7 +383,7 @@ void AirCollision(struct taskwk *twp, struct enemywk *ewp)
 void AirWingLightDraw(struct taskwk *twp)
 {
 	float local_8;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -597,9 +597,9 @@ void FUN_005c5540(struct task *param_1)
 // FUNCTION: SADX 0x005c55d0
 void FUN_005c55d0(struct taskwk *param_1, struct enemywk *param_2)
 {
-	param_2->aim = DAT_05baf368[0]->pos;
+	param_2->aim = playertwp[0]->pos;
 	int local_8;
-	local_8 = FUN_005e3d10(param_1, param_2);
+	local_8 = EnemyTurnToAim(param_1, param_2);
 	param_2->sub_angle[1] = AdjustAngle(param_2->sub_angle[1], 0xfe00, 0x10);
 	if (param_2->acc.x < 6.0f)
 	{

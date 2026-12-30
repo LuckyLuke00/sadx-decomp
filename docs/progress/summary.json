@@ -35,7 +35,7 @@
   },
   {
    "address": "0x00402440",
-   "name": "FUN_00402440",
+   "name": "LoadAdv02models",
    "accuracy": 0.007722007722007722,
    "effective": false,
    "stub": true,
@@ -213,6 +213,14 @@
    "address": "0x00404f50",
    "name": "FUN_00404f50",
    "accuracy": 0.09090909090909091,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00404fa0",
+   "name": "___SAnjDrawPolygon2D",
+   "accuracy": 0.006578947368421052,
    "effective": false,
    "stub": true,
    "library": false
@@ -907,16 +915,16 @@
   },
   {
    "address": "0x0040afa0",
-   "name": "FUN_0040afa0",
-   "accuracy": 0.08163265306122448,
+   "name": "IsEqualGUID",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
-   "library": false
+   "stub": false,
+   "library": true
   },
   {
    "address": "0x0040b010",
    "name": "==",
-   "accuracy": 0.3333333333333333,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": true
@@ -979,7 +987,7 @@
   },
   {
    "address": "0x0040b8a0",
-   "name": "SOCFileStream::FUN_0040b8a0",
+   "name": "SOCFileStream::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1149,6 +1157,14 @@
    "address": "0x0040ed80",
    "name": "FUN_0040ed80",
    "accuracy": 0.06896551724137931,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0040edc0",
+   "name": "FUN_0040edc0_2::FUN_0040edc0",
+   "accuracy": 0.010582010582010581,
    "effective": false,
    "stub": true,
    "library": false
@@ -1675,7 +1691,7 @@
   },
   {
    "address": "0x00419cf0",
-   "name": "SOCRender::FUN_00419cf0",
+   "name": "SOCRender::SetSkipPresent",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1683,7 +1699,7 @@
   },
   {
    "address": "0x00419d00",
-   "name": "SOCRender::FUN_00419d00",
+   "name": "SOCRender::SetDrawLoadingCount",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -1730,12 +1746,28 @@
    "library": false
   },
   {
+   "address": "0x0041a370",
+   "name": "SOCRender::FUN_0041a370",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x0041a400",
    "name": "Magic::Base::Singleton<SOCTimer>::GetSubject",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": true
+  },
+  {
+   "address": "0x0041a620",
+   "name": "SOCRender::SetWorldMatrix",
+   "accuracy": 0.09090909090909091,
+   "effective": false,
+   "stub": true,
+   "library": false
   },
   {
    "address": "0x0041a6c0",
@@ -1875,7 +1907,7 @@
   },
   {
    "address": "0x0041c2d0",
-   "name": "FUN_0041c2d0",
+   "name": "PopDrawTexture",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2019,7 +2051,7 @@
   },
   {
    "address": "0x004208c0",
-   "name": "FUN_004208c0",
+   "name": "DrawStringWZ",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2723,7 +2755,7 @@
   },
   {
    "address": "0x00424910",
-   "name": "SOCInput::FUN_00424910",
+   "name": "SOCInput::WhoPress",
    "accuracy": 0.058823529411764705,
    "effective": false,
    "stub": true,
@@ -2731,7 +2763,7 @@
   },
   {
    "address": "0x00424950",
-   "name": "SOCInput::FUN_00424950",
+   "name": "SOCInput::SetActiveIndex",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2739,7 +2771,7 @@
   },
   {
    "address": "0x00424960",
-   "name": "SOCFileStream::FUN_00424960",
+   "name": "SOCFileStream::GetBuffer",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2755,7 +2787,7 @@
   },
   {
    "address": "0x00424a70",
-   "name": "SOCInput::FUN_00424a70",
+   "name": "SOCInput::GetEnterButtonAssign",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2787,7 +2819,7 @@
   },
   {
    "address": "0x00424b40",
-   "name": "SOCInput::FUN_00424b40",
+   "name": "SOCInput::GetActiveController",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -2795,10 +2827,18 @@
   },
   {
    "address": "0x00424b90",
-   "name": "FUN_00424b90",
-   "accuracy": 0.0,
+   "name": "SOCInput::GetController",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00424be0",
+   "name": "SOCInput::Update",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -3019,7 +3059,7 @@
   },
   {
    "address": "0x00425ac0",
-   "name": "SOCAudioSystem::FUN_00425ac0",
+   "name": "SOCAudioSystem::IsInited",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3027,7 +3067,7 @@
   },
   {
    "address": "0x00425ad0",
-   "name": "SOCAudioSystem::FUN_00425ad0",
+   "name": "SOCAudioSystem::PlayPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3083,7 +3123,7 @@
   },
   {
    "address": "0x00425cb0",
-   "name": "SOCAudioSystem::FUN_00425cb0",
+   "name": "SOCAudioSystem::SetFreqencyPCM",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -3556,7 +3596,7 @@
   {
    "address": "0x0042b570",
    "name": "stSetMatrixLocalToCamera",
-   "accuracy": 0.25,
+   "accuracy": 0.4,
    "effective": false,
    "stub": true,
    "library": false
@@ -3564,9 +3604,9 @@
   {
    "address": "0x0042b590",
    "name": "stResetMatrix",
-   "accuracy": 0.25,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -4075,7 +4115,7 @@
   },
   {
    "address": "0x00431c60",
-   "name": "SOCController::FUN_00431c60",
+   "name": "SOCController::IsPress",
    "accuracy": 0.10126582278481013,
    "effective": false,
    "stub": true,
@@ -4083,7 +4123,7 @@
   },
   {
    "address": "0x00431d10",
-   "name": "SOCController::FUN_00431d10",
+   "name": "SOCController::IsDown",
    "accuracy": 0.06201550387596899,
    "effective": false,
    "stub": true,
@@ -4091,7 +4131,7 @@
   },
   {
    "address": "0x00431e50",
-   "name": "SOCController::FUN_00431e50",
+   "name": "SOCController::GetValue",
    "accuracy": 0.2702702702702703,
    "effective": false,
    "stub": true,
@@ -4099,7 +4139,7 @@
   },
   {
    "address": "0x00431e90",
-   "name": "SOCController::FUN_00431e90",
+   "name": "SOCController::VibStop",
    "accuracy": 0.0975609756097561,
    "effective": false,
    "stub": true,
@@ -4107,7 +4147,7 @@
   },
   {
    "address": "0x00431ee0",
-   "name": "SOCController::FUN_00431ee0",
+   "name": "SOCController::IsValid",
    "accuracy": 0.0,
    "effective": false,
    "stub": true,
@@ -4116,7 +4156,7 @@
   {
    "address": "0x00431f00",
    "name": "SOCController::FUN_00431f00",
-   "accuracy": 0.12307692307692308,
+   "accuracy": 0.09411764705882353,
    "effective": false,
    "stub": true,
    "library": false
@@ -4124,14 +4164,14 @@
   {
    "address": "0x00431fa0",
    "name": "SOCController::FUN_00431fa0",
-   "accuracy": 0.16326530612244897,
+   "accuracy": 0.11594202898550725,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00432010",
-   "name": "SOCController::FUN_00432010",
+   "name": "SOCController::VibStart",
    "accuracy": 0.14736842105263157,
    "effective": false,
    "stub": true,
@@ -4139,7 +4179,7 @@
   },
   {
    "address": "0x00432100",
-   "name": "SOCController::FUN_00432100",
+   "name": "SOCController::Vib",
    "accuracy": 0.13186813186813187,
    "effective": false,
    "stub": true,
@@ -4147,7 +4187,7 @@
   },
   {
    "address": "0x004321e0",
-   "name": "SOCController::FUN_004321e0",
+   "name": "SOCController::Update",
    "accuracy": 0.13953488372093023,
    "effective": false,
    "stub": true,
@@ -4155,7 +4195,7 @@
   },
   {
    "address": "0x004322d0",
-   "name": "SOCControllerAll::FUN_00431c60",
+   "name": "SOCControllerAll::IsPress",
    "accuracy": 0.14285714285714285,
    "effective": false,
    "stub": true,
@@ -4163,7 +4203,7 @@
   },
   {
    "address": "0x00432380",
-   "name": "SOCControllerAll::FUN_00431d10",
+   "name": "SOCControllerAll::IsDown",
    "accuracy": 0.14285714285714285,
    "effective": false,
    "stub": true,
@@ -4396,9 +4436,9 @@
   {
    "address": "0x00435130",
    "name": "_njDirectResDel",
-   "accuracy": 0.058823529411764705,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -5788,9 +5828,9 @@
   {
    "address": "0x0043e060",
    "name": "AL_CheckEggHold",
-   "accuracy": 0.03125,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -6019,7 +6059,7 @@
   },
   {
    "address": "0x0043ed90",
-   "name": "FUN_0043ed90",
+   "name": "AL_GetCurrGardenInfo",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6035,7 +6075,7 @@
   },
   {
    "address": "0x0043edd0",
-   "name": "FUN_0043edd0",
+   "name": "AL_GetGardenInfo2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6051,7 +6091,7 @@
   },
   {
    "address": "0x0043ee00",
-   "name": "FUN_0043ee00",
+   "name": "AL_InitTreeSaveInfo",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6123,7 +6163,7 @@
   },
   {
    "address": "0x0043f100",
-   "name": "FUN_0043f100",
+   "name": "AL_PackageSaveDataCrc",
    "accuracy": 0.021739130434782608,
    "effective": false,
    "stub": true,
@@ -6147,7 +6187,7 @@
   },
   {
    "address": "0x0043f310",
-   "name": "FUN_0043f310",
+   "name": "AL_GetRaceSaveInfo",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6155,7 +6195,7 @@
   },
   {
    "address": "0x0043f320",
-   "name": "FUN_0043f320",
+   "name": "AL_GetGardenID",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6163,7 +6203,7 @@
   },
   {
    "address": "0x0043f330",
-   "name": "FUN_0043f330",
+   "name": "AL_GetMaxChao",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6171,7 +6211,7 @@
   },
   {
    "address": "0x0043f340",
-   "name": "FUN_0043f340",
+   "name": "AL_OnGardenFlag",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6195,7 +6235,7 @@
   },
   {
    "address": "0x0043f390",
-   "name": "FUN_0043f390",
+   "name": "AL_GetHoldingItemCategory",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6211,7 +6251,7 @@
   },
   {
    "address": "0x0043f3b0",
-   "name": "FUN_0043f3b0",
+   "name": "AL_GetHoldingItemKind",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6227,7 +6267,7 @@
   },
   {
    "address": "0x0043f510",
-   "name": "FUN_0043f510",
+   "name": "AL_GetMaxItemNum",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6259,7 +6299,7 @@
   },
   {
    "address": "0x0043f5a0",
-   "name": "FUN_0043f5a0",
+   "name": "AL_ClearItemSaveInfoList",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6291,7 +6331,7 @@
   },
   {
    "address": "0x0043fae0",
-   "name": "FUN_0043fae0",
+   "name": "AL_SetObjectOnTheGarden",
    "accuracy": 0.05,
    "effective": false,
    "stub": true,
@@ -6299,7 +6339,7 @@
   },
   {
    "address": "0x0043fb50",
-   "name": "FUN_0043fb50",
+   "name": "AL_PackageAllSaveInfo",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -6307,7 +6347,7 @@
   },
   {
    "address": "0x0043fb80",
-   "name": "FUN_0043fb80",
+   "name": "AL_CreateGardenInfo",
    "accuracy": 0.1111111111111111,
    "effective": false,
    "stub": true,
@@ -6755,7 +6795,7 @@
   },
   {
    "address": "0x00442c50",
-   "name": "AL_ConfirmSaveStart",
+   "name": "FUN_00442c50",
    "accuracy": 0.14285714285714285,
    "effective": false,
    "stub": true,
@@ -6763,7 +6803,7 @@
   },
   {
    "address": "0x00442c90",
-   "name": "FUN_00442c90",
+   "name": "AL_ConfirmSaveStart",
    "accuracy": 0.0,
    "effective": false,
    "stub": true,
@@ -7042,8 +7082,16 @@
    "library": false
   },
   {
+   "address": "0x00446e40",
+   "name": "AlItemGetInfo",
+   "accuracy": 0.18181818181818182,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x00446e70",
-   "name": "FUN_00446e70",
+   "name": "AL_Crc32",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -7435,7 +7483,7 @@
   },
   {
    "address": "0x0044caf0",
-   "name": "AlMsgFontInit",
+   "name": "FUN_0044caf0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -7443,7 +7491,7 @@
   },
   {
    "address": "0x0044cb60",
-   "name": "AlMsgFontExit",
+   "name": "FUN_0044cb60",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -7547,7 +7595,7 @@
   },
   {
    "address": "0x0044daf0",
-   "name": "FUN_0044daf0",
+   "name": "AlMsgFontInit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -7555,7 +7603,7 @@
   },
   {
    "address": "0x0044db20",
-   "name": "FUN_0044db20",
+   "name": "AlMsgFontExit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -7650,6 +7698,14 @@
    "library": false
   },
   {
+   "address": "0x0044e3c0",
+   "name": "AlMsgWinOpen",
+   "accuracy": 0.2222222222222222,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x0044e3d0",
    "name": "AlMsgWinClear",
    "accuracy": 0.2222222222222222,
@@ -7693,6 +7749,22 @@
    "address": "0x0044e460",
    "name": "FUN_0044e460",
    "accuracy": 0.06060606060606061,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0044e4c0",
+   "name": "FUN_0044e4c0",
+   "accuracy": 0.06741573033707865,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0044e5c0",
+   "name": "AlMsgWinExec",
+   "accuracy": 0.037383177570093455,
    "effective": false,
    "stub": true,
    "library": false
@@ -8043,7 +8115,7 @@
   },
   {
    "address": "0x00450cb0",
-   "name": "AL_ClearItemAllSub",
+   "name": "FUN_00450cb0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -8051,7 +8123,7 @@
   },
   {
    "address": "0x00450ce0",
-   "name": "FUN_00450ce0",
+   "name": "AL_ClearItemAllSub",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -9876,9 +9948,17 @@
   {
    "address": "0x0046e600",
    "name": "FUN_0046e600",
-   "accuracy": 0.5,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e610",
+   "name": "FUN_0046e610",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -9890,8 +9970,176 @@
    "library": false
   },
   {
+   "address": "0x0046e780",
+   "name": "FUN_0046e780",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e790",
+   "name": "FUN_0046e790",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7a0",
+   "name": "FUN_0046e7a0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7b0",
+   "name": "FUN_0046e7b0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7c0",
+   "name": "FUN_0046e7c0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7d0",
+   "name": "FUN_0046e7d0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7e0",
+   "name": "FUN_0046e7e0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e7f0",
+   "name": "FUN_0046e7f0",
+   "accuracy": 0.9473684210526315,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e810",
+   "name": "FUN_0046e810",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e820",
+   "name": "FUN_0046e820",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e8d0",
+   "name": "FUN_0046e8d0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e910",
+   "name": "FUN_0046e910",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e920",
+   "name": "FUN_0046e920",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e970",
+   "name": "FUN_0046e970",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e990",
+   "name": "FUN_0046e990",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e9a0",
+   "name": "FUN_0046e9a0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e9b0",
+   "name": "FUN_0046e9b0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e9c0",
+   "name": "FUN_0046e9c0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046e9e0",
+   "name": "FUN_0046e9e0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x0046ea30",
    "name": "FUN_0046ea30",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046ea40",
+   "name": "FUN_0046ea40",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046ea50",
+   "name": "FUN_0046ea50",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -9908,9 +10156,73 @@
   {
    "address": "0x0046ea70",
    "name": "FUN_0046ea70",
-   "accuracy": 0.4,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046ea80",
+   "name": "FRingExec",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eae0",
+   "name": "FUN_0046eae0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eb00",
+   "name": "FUN_0046eb00",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eb20",
+   "name": "FUN_0046eb20",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eb30",
+   "name": "FItemDescStop",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eb50",
+   "name": "FUN_0046eb50",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046eb60",
+   "name": "FItemDescSet",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046f5b0",
+   "name": "FItemDescExec",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -9938,16 +10250,112 @@
    "library": false
   },
   {
-   "address": "0x0046ffb0",
-   "name": "FUN_0046ffb0",
-   "accuracy": 0.18181818181818182,
+   "address": "0x0046fa40",
+   "name": "FBuyListUpdate",
+   "accuracy": 0.017543859649122806,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
+   "address": "0x0046ff30",
+   "name": "FBuyListSetItemDesc",
+   "accuracy": 0.5882352941176471,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046ff70",
+   "name": "FUN_0046ff70",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0046ffb0",
+   "name": "FUN_0046ffb0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x0046ffd0",
    "name": "FUN_0046ffd0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004706d0",
+   "name": "FBuyListExec",
+   "accuracy": 0.017142857142857144,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00470bc0",
+   "name": "FUN_00470bc0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00470bd0",
+   "name": "FSellListStart",
+   "accuracy": 0.7017543859649122,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00470c30",
+   "name": "FSellListStop",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00470c70",
+   "name": "FUN_00470c70",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00470e10",
+   "name": "FSellListExec",
+   "accuracy": 0.9708029197080292,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00471020",
+   "name": "FUN_00471020",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004710b0",
+   "name": "FExec(struct SWork *)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00471630",
+   "name": "AlgKinderBlDest",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -10059,7 +10467,7 @@
   },
   {
    "address": "0x00472090",
-   "name": "FUN_00472090",
+   "name": "ALO_EntDoorCreate",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -10091,7 +10499,7 @@
   },
   {
    "address": "0x00472160",
-   "name": "FUN_00472160",
+   "name": "ALO_EntSpotlightCreate",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -10107,7 +10515,7 @@
   },
   {
    "address": "0x00472240",
-   "name": "FExec(3)",
+   "name": "FExec(4)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -10115,7 +10523,7 @@
   },
   {
    "address": "0x00472270",
-   "name": "FUN_00472270",
+   "name": "ALO_EntProjectorCreate",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -10596,57 +11004,105 @@
   {
    "address": "0x00477c40",
    "name": "FUN_00477c40",
-   "accuracy": 0.2,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00477c60",
    "name": "FUN_00477c60",
-   "accuracy": 0.034482758620689655,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00477cf0",
    "name": "FUN_00477cf0",
-   "accuracy": 0.05128205128205128,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00477d70",
+   "name": "hintbox_test_range(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00477e70",
+   "name": "hintbox_turn(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00477ef0",
    "name": "FUN_00477ef0",
-   "accuracy": 0.0425531914893617,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00477f70",
+   "name": "hintbox_draw",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00478180",
-   "name": "FUN_00478180",
-   "accuracy": 0.0,
+   "name": "hintbox_end(1)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004781b0",
+   "name": "hintbox_monitor_exec(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00478270",
+   "name": "hintbox_monitor_set(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00478350",
    "name": "FUN_00478350",
-   "accuracy": 0.0,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00478360",
    "name": "FUN_00478360",
-   "accuracy": 0.0,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00478370",
+   "name": "hintbox_camera_set",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -10658,19 +11114,67 @@
    "library": false
   },
   {
-   "address": "0x004785b0",
-   "name": "FUN_004785b0",
-   "accuracy": 0.14285714285714285,
+   "address": "0x004784c0",
+   "name": "hintbox_getwork(1)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00478530",
+   "name": "hintbox_exec_wait(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004785b0",
+   "name": "hintbox_exec_turn_back(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004785e0",
+   "name": "hintbox_exec_turn(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00478650",
+   "name": "hintbox_exec_turn_wait(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004786d0",
+   "name": "hintbox_exec_message(1)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00478750",
    "name": "hintbox_exec",
-   "accuracy": 0.030303030303030304,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00478820",
+   "name": "AloG00Hintbox2",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -10739,10 +11243,18 @@
   },
   {
    "address": "0x00479910",
-   "name": "FUN_00479910",
+   "name": "AlgKinderPrDest",
    "accuracy": 0.6666666666666666,
    "effective": false,
    "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004799f0",
+   "name": "AloG00Hintmenu",
+   "accuracy": 0.03773584905660377,
+   "effective": false,
+   "stub": true,
    "library": false
   },
   {
@@ -10875,7 +11387,7 @@
   },
   {
    "address": "0x0047a710",
-   "name": "FExec(5)",
+   "name": "FExec(6)",
    "accuracy": 0.13333333333333333,
    "effective": false,
    "stub": true,
@@ -11403,7 +11915,7 @@
   },
   {
    "address": "0x004822c0",
-   "name": "FUN_004822c0",
+   "name": "AlrReal_Constructor",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -11451,7 +11963,7 @@
   },
   {
    "address": "0x004825a0",
-   "name": "FUN_004825a0",
+   "name": "AlrReal_ini",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -11468,9 +11980,9 @@
   {
    "address": "0x004826f0",
    "name": "AlrReal_controlMode",
-   "accuracy": 0.012232415902140673,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11484,9 +11996,9 @@
   {
    "address": "0x00483140",
    "name": "AlrReal_changeAct_for_Entrance",
-   "accuracy": 0.1,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11500,9 +12012,9 @@
   {
    "address": "0x00483270",
    "name": "AlrReal_createChaoALR",
-   "accuracy": 0.09900990099009901,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11516,9 +12028,9 @@
   {
    "address": "0x00483410",
    "name": "AlrReal_setRanking",
-   "accuracy": 0.18181818181818182,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11532,33 +12044,33 @@
   {
    "address": "0x00483500",
    "name": "AlrReal_checkGoal",
-   "accuracy": 0.025078369905956112,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00483930",
    "name": "AlrReal_raceEndAlr",
-   "accuracy": 0.12698412698412698,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00483a00",
    "name": "AlrReal_SetCameraMode",
-   "accuracy": 0.34782608695652173,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00483a40",
    "name": "AlrReal_controlCamera",
-   "accuracy": 0.024242424242424242,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11580,9 +12092,9 @@
   {
    "address": "0x00483fa0",
    "name": "AlrReal_dspHead",
-   "accuracy": 0.13114754098360656,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -11615,6 +12127,14 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00484170",
+   "name": "AlrFanFan_exe",
+   "accuracy": 0.01436265709156194,
+   "effective": false,
+   "stub": true,
    "library": false
   },
   {
@@ -11859,7 +12379,7 @@
   },
   {
    "address": "0x00486bb0",
-   "name": "FUN_00486bb0",
+   "name": "Alr_GetRank",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -11907,7 +12427,7 @@
   },
   {
    "address": "0x00486e50",
-   "name": "FUN_00486e50",
+   "name": "Alr_GetUsePath",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -11967,6 +12487,14 @@
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00487440",
+   "name": "Alr_DisconnectObj",
+   "accuracy": 0.07142857142857142,
+   "effective": false,
+   "stub": true,
    "library": false
   },
   {
@@ -12114,6 +12642,14 @@
    "library": false
   },
   {
+   "address": "0x00488330",
+   "name": "AlrRank_CalcRank",
+   "accuracy": 0.021739130434782608,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x00488680",
    "name": "AlrRank_GetId",
    "accuracy": 1.0,
@@ -12125,6 +12661,14 @@
    "address": "0x004886a0",
    "name": "AlrRank_Dsp",
    "accuracy": 0.028708133971291867,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x00488980",
+   "name": "AlrRank_DspHeadYa",
+   "accuracy": 0.011560693641618497,
    "effective": false,
    "stub": true,
    "library": false
@@ -12411,8 +12955,16 @@
   },
   {
    "address": "0x0048a4d0",
-   "name": "FUN_0048a4d0",
+   "name": "AlrConfetti_Set",
    "accuracy": 0.023809523809523808,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x0048a690",
+   "name": "AlrConfetti_Init",
+   "accuracy": 0.025,
    "effective": false,
    "stub": true,
    "library": false
@@ -14106,6 +14658,14 @@
    "library": false
   },
   {
+   "address": "0x0049e390",
+   "name": "GetEmblemofStageClear",
+   "accuracy": 0.10666666666666667,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x0049e470",
    "name": "ObjectEmblem",
    "accuracy": 1.0,
@@ -14172,9 +14732,9 @@
   {
    "address": "0x0049ee00",
    "name": "dispGetEmblem",
-   "accuracy": 0.025236593059936908,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -14380,9 +14940,9 @@
   {
    "address": "0x004a0100",
    "name": "dsGDLoadPalette",
-   "accuracy": 0.07547169811320754,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -14484,7 +15044,7 @@
   {
    "address": "0x004a0690",
    "name": "late_ReleaseTexture",
-   "accuracy": 0.9411764705882353,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14604,17 +15164,17 @@
   {
    "address": "0x004a0ae0",
    "name": "___dsDrawModel",
-   "accuracy": 0.0963855421686747,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004a0c10",
    "name": "___dsDrawObject",
-   "accuracy": 0.11594202898550725,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -14628,15 +15188,23 @@
   {
    "address": "0x004a1290",
    "name": "ds_DrawModelClip",
-   "accuracy": 0.06956521739130435,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004a1420",
    "name": "ds_DrawObjectClip",
-   "accuracy": 0.10666666666666667,
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x004a1530",
+   "name": "DrawObjectClip",
+   "accuracy": 0.010230179028132993,
    "effective": false,
    "stub": true,
    "library": false
@@ -14660,9 +15228,9 @@
   {
    "address": "0x004a1fb0",
    "name": "dsOpenDraw_S",
-   "accuracy": 0.5333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -14676,7 +15244,7 @@
   {
    "address": "0x004a2010",
    "name": "___njDrawLine3D",
-   "accuracy": 0.9714285714285714,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14684,7 +15252,7 @@
   {
    "address": "0x004a2080",
    "name": "___njDrawTriangle3D",
-   "accuracy": 0.9714285714285714,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14692,15 +15260,15 @@
   {
    "address": "0x004a20f0",
    "name": "___njDrawPolygon2D",
-   "accuracy": 0.14545454545454545,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004a2180",
    "name": "___njDrawPolygon3D",
-   "accuracy": 0.9714285714285714,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14708,17 +15276,17 @@
   {
    "address": "0x004a21f0",
    "name": "dsDrawSprite2D",
-   "accuracy": 0.09195402298850575,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004a2320",
    "name": "dsDrawSprite3D",
-   "accuracy": 0.09876543209876543,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -14948,7 +15516,7 @@
   {
    "address": "0x004a44b0",
    "name": "late_DrawSprite2D",
-   "accuracy": 0.92,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14956,7 +15524,7 @@
   {
    "address": "0x004a45e0",
    "name": "late_DrawSprite3D",
-   "accuracy": 0.9693877551020408,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14972,7 +15540,7 @@
   {
    "address": "0x004a47d0",
    "name": "late_DrawObjectClip",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -14980,7 +15548,7 @@
   {
    "address": "0x004a4820",
    "name": "late_DrawObject",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15004,7 +15572,7 @@
   {
    "address": "0x004a5080",
    "name": "late_DrawModel",
-   "accuracy": 0.9423076923076923,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15020,7 +15588,7 @@
   {
    "address": "0x004a51f0",
    "name": "late_DrawObjectClipEx",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15028,7 +15596,7 @@
   {
    "address": "0x004a5240",
    "name": "late_DrawObjectEx",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15068,7 +15636,7 @@
   {
    "address": "0x004a5c80",
    "name": "FUN_004a5c80",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15076,7 +15644,7 @@
   {
    "address": "0x004a5cd0",
    "name": "late_DrawObjectClipMS",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15124,7 +15692,7 @@
   {
    "address": "0x004a6940",
    "name": "late_DrawObjectMesh",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15132,7 +15700,7 @@
   {
    "address": "0x004a6990",
    "name": "late_DrawObjectClipMesh",
-   "accuracy": 0.96,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15284,7 +15852,7 @@
   {
    "address": "0x004a7d20",
    "name": "DrawMotion",
-   "accuracy": 0.9772727272727273,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15428,7 +15996,7 @@
   {
    "address": "0x004a88c0",
    "name": "FUN_004a88c0",
-   "accuracy": 0.9411764705882353,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15436,15 +16004,15 @@
   {
    "address": "0x004a88f0",
    "name": "DrawAction",
-   "accuracy": 0.125,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004a89c0",
    "name": "ds_ActionClip",
-   "accuracy": 0.9411764705882353,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15452,7 +16020,7 @@
   {
    "address": "0x004a89f0",
    "name": "late_Action",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15460,7 +16028,7 @@
   {
    "address": "0x004a8a20",
    "name": "late_ActionClip",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15468,7 +16036,7 @@
   {
    "address": "0x004a8a50",
    "name": "late_ActionEx",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15476,7 +16044,7 @@
   {
    "address": "0x004a8a80",
    "name": "late_ActionClipEx",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15484,7 +16052,7 @@
   {
    "address": "0x004a8ab0",
    "name": "late_ActionMS",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15492,7 +16060,7 @@
   {
    "address": "0x004a8ae0",
    "name": "late_ActionClipMS",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15500,7 +16068,7 @@
   {
    "address": "0x004a8b10",
    "name": "late_ActionMesh",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15508,7 +16076,7 @@
   {
    "address": "0x004a8b40",
    "name": "late_ActionClipMesh",
-   "accuracy": 0.9444444444444444,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -15979,7 +16547,7 @@
   },
   {
    "address": "0x004abe00",
-   "name": "FUN_004abe00",
+   "name": "wmastat2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -16084,9 +16652,9 @@
   {
    "address": "0x004adea0",
    "name": "dsLoadStageSound",
-   "accuracy": 0.017857142857142856,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -16315,7 +16883,7 @@
   },
   {
    "address": "0x004af7e0",
-   "name": "FUN_004af7e0",
+   "name": "dsSoundServer",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -16388,9 +16956,9 @@
   {
    "address": "0x004b0150",
    "name": "TempEraseSound",
-   "accuracy": 0.6666666666666666,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -16676,7 +17244,7 @@
   {
    "address": "0x004b5ad0",
    "name": "FUN_004b5ad0",
-   "accuracy": 0.97165991902834,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -16796,9 +17364,9 @@
   {
    "address": "0x004b6b50",
    "name": "DrawFileDelDlgSub",
-   "accuracy": 0.0963855421686747,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -16811,7 +17379,7 @@
   },
   {
    "address": "0x004b6ca0",
-   "name": "FUN_004b6ca0",
+   "name": "DestroyFilenameString",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -16963,7 +17531,7 @@
   },
   {
    "address": "0x004b9c10",
-   "name": "FUN_004b9c10",
+   "name": "ChooseFileSelBg",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17139,7 +17707,7 @@
   },
   {
    "address": "0x004bb340",
-   "name": "FUN_004bb340",
+   "name": "InitCameraParam",
    "accuracy": 0.07207207207207207,
    "effective": false,
    "stub": true,
@@ -17163,15 +17731,15 @@
   },
   {
    "address": "0x004bb800",
-   "name": "CameraCollisionShpere",
-   "accuracy": 0.08080808080808081,
+   "name": "CameraSetCameraMi",
+   "accuracy": 0.08163265306122448,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x004bb9a0",
-   "name": "CameraSetCameraMi",
+   "name": "FUN_004bb9a0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17291,7 +17859,7 @@
   },
   {
    "address": "0x004bd800",
-   "name": "CameraCollisionCube",
+   "name": "CameraCollisionShpere",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17299,7 +17867,7 @@
   },
   {
    "address": "0x004bd880",
-   "name": "FUN_004bd880",
+   "name": "CameraCollisionPlane",
    "accuracy": 0.0411522633744856,
    "effective": false,
    "stub": true,
@@ -17307,7 +17875,7 @@
   },
   {
    "address": "0x004bdbb0",
-   "name": "CameraCollisionPlane",
+   "name": "CameraCollisionCube",
    "accuracy": 0.05263157894736842,
    "effective": false,
    "stub": true,
@@ -17660,17 +18228,17 @@
   {
    "address": "0x004c04e0",
    "name": "FUN_004c04e0",
-   "accuracy": 0.12121212121212122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004c05b0",
    "name": "FUN_004c05b0",
-   "accuracy": 0.12121212121212122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -17691,7 +18259,7 @@
   },
   {
    "address": "0x004c08b0",
-   "name": "FUN_004c08b0",
+   "name": "TitleMenuWakeProcedure(1)",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -17707,7 +18275,7 @@
   },
   {
    "address": "0x004c0db0",
-   "name": "FUN_004c0db0",
+   "name": "title_menu_disp(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17723,7 +18291,7 @@
   },
   {
    "address": "0x004c12c0",
-   "name": "title_menu_disp(1)",
+   "name": "FUN_004c12c0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17803,7 +18371,7 @@
   },
   {
    "address": "0x004c1b70",
-   "name": "FUN_004c1b70",
+   "name": "MSG_CloseRequest",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -17819,7 +18387,7 @@
   },
   {
    "address": "0x004c1c20",
-   "name": "FUN_004c1c20",
+   "name": "MSG_ReleaseTexture2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18027,7 +18595,7 @@
   },
   {
    "address": "0x004c3310",
-   "name": "FUN_004c3310",
+   "name": "NH_MSG_Close",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18051,7 +18619,7 @@
   },
   {
    "address": "0x004c3560",
-   "name": "FUN_004c3560",
+   "name": "drawmouseshot",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18075,7 +18643,7 @@
   },
   {
    "address": "0x004c38b0",
-   "name": "FUN_004c38b0",
+   "name": "KeyGetOn",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18083,7 +18651,7 @@
   },
   {
    "address": "0x004c38d0",
-   "name": "FUN_004c38d0",
+   "name": "KeyCtrlGetOn",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18563,7 +19131,7 @@
   },
   {
    "address": "0x004c9100",
-   "name": "FUN_004c9100",
+   "name": "SetRoundMaster",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18571,7 +19139,7 @@
   },
   {
    "address": "0x004c9170",
-   "name": "FUN_004c9170",
+   "name": "SetScrollTask",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18667,7 +19235,7 @@
   },
   {
    "address": "0x004c9430",
-   "name": "FUN_004c9430",
+   "name": "GetStageNumber",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18819,7 +19387,7 @@
   },
   {
    "address": "0x004caf80",
-   "name": "SOCTimer::FUN_004caf80",
+   "name": "SOCTimer::TimeGetTime",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -18988,9 +19556,9 @@
   {
    "address": "0x004cb9b0",
    "name": "dsVSyncServer",
-   "accuracy": 0.8,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -19524,7 +20092,7 @@
   {
    "address": "0x004d0a20",
    "name": "FUN_004d0a20",
-   "accuracy": 0.9824561403508771,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -19619,7 +20187,7 @@
   },
   {
    "address": "0x004d28b0",
-   "name": "FUN_004d28b0",
+   "name": "ColliPushOutFromRectangle",
    "accuracy": 0.05714285714285714,
    "effective": false,
    "stub": true,
@@ -19643,7 +20211,7 @@
   },
   {
    "address": "0x004d3180",
-   "name": "FUN_004d3180",
+   "name": "CCL_CalcColliVectorC",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -19739,7 +20307,7 @@
   },
   {
    "address": "0x004d8050",
-   "name": "FUN_004d8050",
+   "name": "CCL_SelectColliFunctionPONormal",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -19755,15 +20323,15 @@
   },
   {
    "address": "0x004d8330",
-   "name": "FUN_004d8330",
-   "accuracy": 0.02572347266881029,
+   "name": "CCL_ColliPlayer2PlaneWall",
+   "accuracy": 0.03205128205128205,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x004d86d0",
-   "name": "FUN_004d86d0",
+   "name": "CCL_ColliPlayer2CircleWall",
    "accuracy": 0.05925925925925926,
    "effective": false,
    "stub": true,
@@ -19940,15 +20508,15 @@
   {
    "address": "0x004d9b00",
    "name": "FUN_004d9b00",
-   "accuracy": 0.43478260869565216,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x004d9b30",
    "name": "FUN_004d9b30",
-   "accuracy": 0.12307692307692308,
+   "accuracy": 0.15151515151515152,
    "effective": false,
    "stub": true,
    "library": false
@@ -20059,7 +20627,7 @@
   },
   {
    "address": "0x004da260",
-   "name": "FUN_004da260",
+   "name": "CCL_GetNearestKindDir",
    "accuracy": 0.05970149253731343,
    "effective": false,
    "stub": true,
@@ -20147,7 +20715,7 @@
   },
   {
    "address": "0x004da910",
-   "name": "FUN_004da910",
+   "name": "FreeColliWork",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -20355,7 +20923,7 @@
   },
   {
    "address": "0x004df580",
-   "name": "FUN_004df580",
+   "name": "PGetPowerOfClimbing",
    "accuracy": 0.1111111111111111,
    "effective": false,
    "stub": true,
@@ -20475,7 +21043,7 @@
   },
   {
    "address": "0x004e2cb0",
-   "name": "FUN_004e2cb0",
+   "name": "PLimitMaxSpeed",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -20483,7 +21051,7 @@
   },
   {
    "address": "0x004e2ec0",
-   "name": "FUN_004e2ec0",
+   "name": "PLimitMinSpeed",
    "accuracy": 0.13114754098360656,
    "effective": false,
    "stub": true,
@@ -20491,7 +21059,7 @@
   },
   {
    "address": "0x004e2f70",
-   "name": "FUN_004e2f70",
+   "name": "PClearSpeed",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -20939,7 +21507,7 @@
   },
   {
    "address": "0x004f0860",
-   "name": "FUN_004f0860",
+   "name": "SetAutoPilotForXZPositionP",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -21035,7 +21603,7 @@
   },
   {
    "address": "0x004f0c90",
-   "name": "FUN_004f0c90",
+   "name": "HoldOnPillarP",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -21043,7 +21611,7 @@
   },
   {
    "address": "0x004f0ce0",
-   "name": "FUN_004f0ce0",
+   "name": "HoldOnIcicleP",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -21443,7 +22011,7 @@
   },
   {
    "address": "0x004f2dc0",
-   "name": "FUN_004f2dc0",
+   "name": "PPutHeldObject",
    "accuracy": 0.053691275167785234,
    "effective": false,
    "stub": true,
@@ -21499,7 +22067,7 @@
   },
   {
    "address": "0x004f3470",
-   "name": "FUN_004f3470",
+   "name": "clearBTP",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -21555,7 +22123,7 @@
   },
   {
    "address": "0x004f3870",
-   "name": "FUN_004f3870",
+   "name": "GetTask",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -21923,7 +22491,7 @@
   },
   {
    "address": "0x004f5550",
-   "name": "FUN_004f5550",
+   "name": "SeqSetFlag",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -22155,7 +22723,7 @@
   },
   {
    "address": "0x004f6400",
-   "name": "FUN_004f6400",
+   "name": "Serif_Status",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -22723,7 +23291,7 @@
   },
   {
    "address": "0x004ff8d0",
-   "name": "FUN_004ff8d0",
+   "name": "Extra_Get",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -23035,7 +23603,7 @@
   },
   {
    "address": "0x00501770",
-   "name": "FUN_00501770",
+   "name": "ObjectGCollisionDisplay___Mesh",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -23243,7 +23811,7 @@
   },
   {
    "address": "0x005030d0",
-   "name": "FUN_005030d0",
+   "name": "dsVMSCheckGame",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -23683,7 +24251,7 @@
   },
   {
    "address": "0x005149c0",
-   "name": "FUN_005149c0",
+   "name": "E102CheckPickObject",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -24875,7 +25443,7 @@
   },
   {
    "address": "0x0053e520",
-   "name": "FUN_0053e520",
+   "name": "SetMilesSE_Push",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -24891,7 +25459,7 @@
   },
   {
    "address": "0x0053e580",
-   "name": "MilesSEControle",
+   "name": "FUN_0053e580",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -24899,7 +25467,7 @@
   },
   {
    "address": "0x0053e5c0",
-   "name": "FUN_0053e5c0",
+   "name": "MilesSEControle",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -24971,7 +25539,7 @@
   },
   {
    "address": "0x00547a80",
-   "name": "FUN_00547a80",
+   "name": "SonicChangeRunningMotionS",
    "accuracy": 0.13559322033898305,
    "effective": false,
    "stub": true,
@@ -25419,7 +25987,7 @@
   },
   {
    "address": "0x0054f8d0",
-   "name": "CreateBlurManagerForMetalSonic",
+   "name": "FUN_0054f8d0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25427,7 +25995,7 @@
   },
   {
    "address": "0x0054f910",
-   "name": "FUN_0054f910",
+   "name": "EnableMetalSonic",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25435,7 +26003,7 @@
   },
   {
    "address": "0x0054f920",
-   "name": "FUN_0054f920",
+   "name": "CreateBlurManagerForMetalSonic",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25443,7 +26011,7 @@
   },
   {
    "address": "0x0054f960",
-   "name": "FUN_0054f960",
+   "name": "BlurManagerForMetalSonic",
    "accuracy": 0.09195402298850575,
    "effective": false,
    "stub": true,
@@ -25451,7 +26019,7 @@
   },
   {
    "address": "0x0054fa60",
-   "name": "FUN_0054fa60",
+   "name": "BlurOfMetalSonic",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25691,7 +26259,7 @@
   },
   {
    "address": "0x00551530",
-   "name": "FUN_00551530",
+   "name": "SetBroken",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25707,7 +26275,7 @@
   },
   {
    "address": "0x00551570",
-   "name": "FUN_00551570",
+   "name": "CheckBroken",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25819,7 +26387,7 @@
   },
   {
    "address": "0x005536c0",
-   "name": "FUN_005536c0",
+   "name": "CreateSmoke2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25987,7 +26555,7 @@
   },
   {
    "address": "0x00554a20",
-   "name": "FUN_00554a20",
+   "name": "InitActionScore",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -25995,7 +26563,7 @@
   },
   {
    "address": "0x00554a40",
-   "name": "InitActionScore",
+   "name": "FUN_00554a40",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26091,7 +26659,7 @@
   },
   {
    "address": "0x00554ca0",
-   "name": "FUN_00554ca0",
+   "name": "AddScore",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26307,7 +26875,7 @@
   },
   {
    "address": "0x00559b60",
-   "name": "FUN_00559b60",
+   "name": "checkClearMiniGame",
    "accuracy": 0.1111111111111111,
    "effective": false,
    "stub": true,
@@ -26363,7 +26931,7 @@
   },
   {
    "address": "0x0055af30",
-   "name": "FUN_0055af30",
+   "name": "CalcScoreByTime",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26595,7 +27163,7 @@
   },
   {
    "address": "0x0055e470",
-   "name": "hintbox_getwork",
+   "name": "hintbox_getwork(struct task *)",
    "accuracy": 0.18181818181818182,
    "effective": false,
    "stub": true,
@@ -26619,7 +27187,7 @@
   },
   {
    "address": "0x0055e820",
-   "name": "hintbox_exec_wait",
+   "name": "hintbox_exec_wait(2)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26627,7 +27195,7 @@
   },
   {
    "address": "0x0055e8c0",
-   "name": "hintbox_test_range",
+   "name": "hintbox_test_range(2)",
    "accuracy": 0.08064516129032258,
    "effective": false,
    "stub": true,
@@ -26643,7 +27211,7 @@
   },
   {
    "address": "0x0055eab0",
-   "name": "hintbox_exec_turn_back",
+   "name": "hintbox_exec_turn_back(struct task *)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26659,7 +27227,7 @@
   },
   {
    "address": "0x0055ebc0",
-   "name": "hintbox_exec_turn",
+   "name": "hintbox_exec_turn(struct task *)",
    "accuracy": 0.13114754098360656,
    "effective": false,
    "stub": true,
@@ -26667,7 +27235,7 @@
   },
   {
    "address": "0x0055ec70",
-   "name": "hintbox_turn",
+   "name": "hintbox_turn(2)",
    "accuracy": 0.11267605633802817,
    "effective": false,
    "stub": true,
@@ -26675,7 +27243,7 @@
   },
   {
    "address": "0x0055ed40",
-   "name": "hintbox_exec_turn_wait",
+   "name": "hintbox_exec_turn_wait(struct task *)",
    "accuracy": 0.11940298507462686,
    "effective": false,
    "stub": true,
@@ -26683,7 +27251,7 @@
   },
   {
    "address": "0x0055ee00",
-   "name": "hintbox_exec_message",
+   "name": "hintbox_exec_message(struct task *)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26691,7 +27259,7 @@
   },
   {
    "address": "0x0055f0c0",
-   "name": "hintbox_end",
+   "name": "hintbox_end(struct task *)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -26707,7 +27275,7 @@
   },
   {
    "address": "0x0055f130",
-   "name": "hintbox_monitor_set",
+   "name": "hintbox_monitor_set(2)",
    "accuracy": 0.09009009009009009,
    "effective": false,
    "stub": true,
@@ -26715,7 +27283,7 @@
   },
   {
    "address": "0x0055f280",
-   "name": "hintbox_monitor_exec",
+   "name": "hintbox_monitor_exec(struct task *)",
    "accuracy": 0.09523809523809523,
    "effective": false,
    "stub": true,
@@ -26795,10 +27363,10 @@
   },
   {
    "address": "0x0055f9e0",
-   "name": "FUN_0055f9e0",
-   "accuracy": 0.8888888888888888,
+   "name": "inputhook_end",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -26811,10 +27379,10 @@
   },
   {
    "address": "0x0055fa50",
-   "name": "inputhook_end",
-   "accuracy": 0.32,
+   "name": "FUN_0055fa50",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -27267,7 +27835,7 @@
   },
   {
    "address": "0x005675f0",
-   "name": "FUN_005675f0",
+   "name": "sonicCameraCalcTargetPosition",
    "accuracy": 0.11594202898550725,
    "effective": false,
    "stub": true,
@@ -27371,7 +27939,7 @@
   },
   {
    "address": "0x00569670",
-   "name": "FUN_00569670",
+   "name": "AdjustThreePoint",
    "accuracy": 0.06015037593984962,
    "effective": false,
    "stub": true,
@@ -27419,7 +27987,7 @@
   },
   {
    "address": "0x00569d70",
-   "name": "AdjustThreePoint",
+   "name": "FUN_00569d70",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27531,7 +28099,7 @@
   },
   {
    "address": "0x0056a970",
-   "name": "FUN_0056a970",
+   "name": "EV_ReleasePvm",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27540,14 +28108,14 @@
   {
    "address": "0x0056a980",
    "name": "EV_Load2",
-   "accuracy": 0.13333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056aa50",
-   "name": "FUN_0056aa50",
+   "name": "EV_LoadPvm",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27579,7 +28147,7 @@
   },
   {
    "address": "0x0056ab80",
-   "name": "FUN_0056ab80",
+   "name": "EV_Create",
    "accuracy": 0.12903225806451613,
    "effective": false,
    "stub": true,
@@ -27787,7 +28355,7 @@
   },
   {
    "address": "0x0056b690",
-   "name": "FUN_0056b690",
+   "name": "EV_SetMotion",
    "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
@@ -27803,7 +28371,7 @@
   },
   {
    "address": "0x0056b6f0",
-   "name": "FUN_0056b6f0",
+   "name": "EV_WaitAction",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27835,7 +28403,7 @@
   },
   {
    "address": "0x0056b7a0",
-   "name": "FUN_0056b7a0",
+   "name": "EV_PlayPad",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27859,7 +28427,7 @@
   },
   {
    "address": "0x0056b920",
-   "name": "FUN_0056b920",
+   "name": "EV_LookFree",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27899,7 +28467,7 @@
   },
   {
    "address": "0x0056ba50",
-   "name": "FUN_0056ba50",
+   "name": "EV_MovePoint",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -28003,15 +28571,15 @@
   },
   {
    "address": "0x0056cab0",
-   "name": "CalcAng",
-   "accuracy": 0.1702127659574468,
+   "name": "FUN_0056cab0",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0056cb30",
-   "name": "FUN_0056cb30",
+   "name": "CalcAng",
    "accuracy": 0.13114754098360656,
    "effective": false,
    "stub": true,
@@ -28067,7 +28635,7 @@
   },
   {
    "address": "0x0056ce00",
-   "name": "FUN_0056ce00",
+   "name": "EV_CameraTargetPos",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -28147,7 +28715,7 @@
   },
   {
    "address": "0x0056d160",
-   "name": "FUN_0056d160",
+   "name": "EV_SerifStop",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -28899,7 +29467,7 @@
   },
   {
    "address": "0x00571af0",
-   "name": "FUN_00571af0",
+   "name": "MirenObjRotateCharColliObject",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -28940,9 +29508,9 @@
   {
    "address": "0x00571c50",
    "name": "MirenObjClearForceWork",
-   "accuracy": 0.3333333333333333,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -29571,7 +30139,7 @@
   },
   {
    "address": "0x005761f0",
-   "name": "FUN_005761f0",
+   "name": "DialogDisplay",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -29635,7 +30203,7 @@
   },
   {
    "address": "0x00576c10",
-   "name": "FUN_00576c10",
+   "name": "dialog_disp",
    "accuracy": 0.08695652173913043,
    "effective": false,
    "stub": true,
@@ -29755,7 +30323,7 @@
   },
   {
    "address": "0x00579960",
-   "name": "FUN_00579960",
+   "name": "FinalizeStaff2",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -29923,7 +30491,7 @@
   },
   {
    "address": "0x0057cd40",
-   "name": "FUN_0057cd40",
+   "name": "DisplayMap",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -30547,7 +31115,7 @@
   },
   {
    "address": "0x0058b860",
-   "name": "FUN_0058b860",
+   "name": "SetSwitchOnOff",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -30611,7 +31179,7 @@
   },
   {
    "address": "0x0058c220",
-   "name": "FUN_0058c220",
+   "name": "chkCursorLimit",
    "accuracy": 0.08403361344537816,
    "effective": false,
    "stub": true,
@@ -30931,7 +31499,7 @@
   },
   {
    "address": "0x00592520",
-   "name": "FUN_00592520",
+   "name": "dispHitTexturePause",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31027,7 +31595,7 @@
   },
   {
    "address": "0x00592bc0",
-   "name": "FUN_00592bc0",
+   "name": "GetReelLength",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31179,7 +31747,7 @@
   },
   {
    "address": "0x005944b0",
-   "name": "FUN_005944b0",
+   "name": "SpinnaNormalA",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31203,7 +31771,7 @@
   },
   {
    "address": "0x00594630",
-   "name": "SpinnaNormalA",
+   "name": "FUN_00594630",
    "accuracy": 0.1568627450980392,
    "effective": false,
    "stub": true,
@@ -31267,7 +31835,7 @@
   },
   {
    "address": "0x005951a0",
-   "name": "FUN_005951a0",
+   "name": "SpinnaNormalB",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31275,7 +31843,7 @@
   },
   {
    "address": "0x00595260",
-   "name": "SpinnaNormalB",
+   "name": "FUN_00595260",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31524,9 +32092,9 @@
   {
    "address": "0x00598890",
    "name": "lig_flashPalette",
-   "accuracy": 0.2222222222222222,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -31548,7 +32116,7 @@
   {
    "address": "0x005989a0",
    "name": "lig_cpyPalette",
-   "accuracy": 0.95,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -31579,7 +32147,7 @@
   },
   {
    "address": "0x00598b90",
-   "name": "FUN_00598b90",
+   "name": "gc_draw_start",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31587,7 +32155,7 @@
   },
   {
    "address": "0x00598ba0",
-   "name": "FUN_00598ba0",
+   "name": "gc_draw_end",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -31635,7 +32203,7 @@
   },
   {
    "address": "0x00598e20",
-   "name": "FUN_00598e20",
+   "name": "DisplayLoading(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -32523,7 +33091,7 @@
   },
   {
    "address": "0x0059fdb0",
-   "name": "FUN_0059fdb0",
+   "name": "title_new_sub_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -32531,7 +33099,7 @@
   },
   {
    "address": "0x005a0070",
-   "name": "FUN_005a0070",
+   "name": "title_new_disp",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -32539,7 +33107,7 @@
   },
   {
    "address": "0x005a00d0",
-   "name": "title_new_disp",
+   "name": "FUN_005a00d0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -32883,7 +33451,7 @@
   },
   {
    "address": "0x005a4d70",
-   "name": "FUN_005a4d70",
+   "name": "TH_Wait",
    "accuracy": 0.125,
    "effective": false,
    "stub": true,
@@ -32939,7 +33507,7 @@
   },
   {
    "address": "0x005a4f80",
-   "name": "FUN_005a4f80",
+   "name": "TH_SetStack",
    "accuracy": 0.47058823529411764,
    "effective": false,
    "stub": true,
@@ -33003,7 +33571,7 @@
   },
   {
    "address": "0x005a5190",
-   "name": "FUN_005a5190",
+   "name": "TH_GetStatus",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33027,7 +33595,7 @@
   },
   {
    "address": "0x005a51f0",
-   "name": "FUN_005a51f0",
+   "name": "initBg(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33035,7 +33603,7 @@
   },
   {
    "address": "0x005a5260",
-   "name": "FUN_005a5260",
+   "name": "execBg(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33043,7 +33611,7 @@
   },
   {
    "address": "0x005a5360",
-   "name": "FUN_005a5360",
+   "name": "dispBg(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33051,7 +33619,7 @@
   },
   {
    "address": "0x005a5450",
-   "name": "FUN_005a5450",
+   "name": "destBg(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33371,7 +33939,7 @@
   },
   {
    "address": "0x005a88c0",
-   "name": "FUN_005a88c0",
+   "name": "Windy_Init",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33787,7 +34355,7 @@
   },
   {
    "address": "0x005abe10",
-   "name": "FUN_005abe10",
+   "name": "relbox_end",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -33811,8 +34379,8 @@
   },
   {
    "address": "0x005ac000",
-   "name": "FUN_005ac000",
-   "accuracy": 0.10526315789473684,
+   "name": "relbox_switch_test_riding",
+   "accuracy": 0.1038961038961039,
    "effective": false,
    "stub": true,
    "library": false
@@ -34075,7 +34643,7 @@
   },
   {
    "address": "0x005ae4d0",
-   "name": "FUN_005ae4d0",
+   "name": "ObjectMizuiki",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -34083,7 +34651,7 @@
   },
   {
    "address": "0x005ae4f0",
-   "name": "ObjectMizuiki",
+   "name": "FUN_005ae4f0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -34251,7 +34819,7 @@
   },
   {
    "address": "0x005b05b0",
-   "name": "FUN_005b05b0",
+   "name": "ObjectDashInit",
    "accuracy": 0.07142857142857142,
    "effective": false,
    "stub": true,
@@ -34283,7 +34851,7 @@
   },
   {
    "address": "0x005b0e20",
-   "name": "FUN_005b0e20",
+   "name": "EffectDashEnd",
    "accuracy": 0.2,
    "effective": false,
    "stub": true,
@@ -34419,7 +34987,7 @@
   },
   {
    "address": "0x005b2480",
-   "name": "FUN_005b2480",
+   "name": "FreeEventWork",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -34587,7 +35155,7 @@
   },
   {
    "address": "0x005b3c80",
-   "name": "FUN_005b3c80",
+   "name": "CheckWhichJumpPanelKicked",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -34771,7 +35339,7 @@
   },
   {
    "address": "0x005b4db0",
-   "name": "FUN_005b4db0",
+   "name": "EffBarrierPosSet",
    "accuracy": 0.09195402298850575,
    "effective": false,
    "stub": true,
@@ -35019,7 +35587,7 @@
   },
   {
    "address": "0x005b67b0",
-   "name": "FUN_005b67b0",
+   "name": "itemBoxManager",
    "accuracy": 0.1951219512195122,
    "effective": false,
    "stub": true,
@@ -35051,7 +35619,7 @@
   },
   {
    "address": "0x005b6a60",
-   "name": "itemBoxManager",
+   "name": "FUN_005b6a60",
    "accuracy": 0.20512820512820512,
    "effective": false,
    "stub": true,
@@ -35219,7 +35787,7 @@
   },
   {
    "address": "0x005b8450",
-   "name": "FUN_005b8450",
+   "name": "ObjectRocket_Wait",
    "accuracy": 0.09876543209876543,
    "effective": false,
    "stub": true,
@@ -35227,7 +35795,7 @@
   },
   {
    "address": "0x005b8520",
-   "name": "ObjectRocket_Wait",
+   "name": "FUN_005b8520",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -35339,7 +35907,7 @@
   },
   {
    "address": "0x005b93c0",
-   "name": "FUN_005b93c0",
+   "name": "DrawRocket",
    "accuracy": 0.1038961038961039,
    "effective": false,
    "stub": true,
@@ -35347,7 +35915,7 @@
   },
   {
    "address": "0x005b9490",
-   "name": "FUN_005b9490",
+   "name": "DstrRocket",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -35379,7 +35947,7 @@
   },
   {
    "address": "0x005b98e0",
-   "name": "FUN_005b98e0",
+   "name": "E102Hit_Init",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -35395,7 +35963,7 @@
   },
   {
    "address": "0x005b9950",
-   "name": "FUN_005b9950",
+   "name": "E102Hit_Exit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -35403,7 +35971,7 @@
   },
   {
    "address": "0x005b9960",
-   "name": "E102Hit_Exit",
+   "name": "FUN_005b9960",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -35564,9 +36132,9 @@
   {
    "address": "0x005bb190",
    "name": "TikalGotoTarget",
-   "accuracy": 0.18181818181818182,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36059,7 +36627,7 @@
   },
   {
    "address": "0x005c0440",
-   "name": "FUN_005c0440",
+   "name": "LeonCollision",
    "accuracy": 0.16666666666666666,
    "effective": false,
    "stub": true,
@@ -36099,7 +36667,7 @@
   },
   {
    "address": "0x005c0a60",
-   "name": "FUN_005c0a60",
+   "name": "LeonMove",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -36107,7 +36675,7 @@
   },
   {
    "address": "0x005c0b80",
-   "name": "FUN_005c0b80",
+   "name": "LeonActionControl",
    "accuracy": 0.06779661016949153,
    "effective": false,
    "stub": true,
@@ -36363,7 +36931,7 @@
   },
   {
    "address": "0x005c40f0",
-   "name": "FUN_005c40f0",
+   "name": "AirExecutor",
    "accuracy": 0.05063291139240506,
    "effective": false,
    "stub": true,
@@ -36387,7 +36955,7 @@
   },
   {
    "address": "0x005c4380",
-   "name": "AirExecutor",
+   "name": "FUN_005c4380",
    "accuracy": 0.13559322033898305,
    "effective": false,
    "stub": true,
@@ -36627,7 +37195,7 @@
   },
   {
    "address": "0x005c7050",
-   "name": "FUN_005c7050",
+   "name": "SaruJump",
    "accuracy": 0.07547169811320754,
    "effective": false,
    "stub": true,
@@ -36691,7 +37259,7 @@
   },
   {
    "address": "0x005c8300",
-   "name": "FUN_005c8300",
+   "name": "SaruGrad",
    "accuracy": 0.06153846153846154,
    "effective": false,
    "stub": true,
@@ -36899,7 +37467,7 @@
   },
   {
    "address": "0x005caab0",
-   "name": "FUN_005caab0",
+   "name": "UniCollision",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -36931,7 +37499,7 @@
   },
   {
    "address": "0x005cae50",
-   "name": "FUN_005cae50",
+   "name": "UniAWait",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -36979,7 +37547,7 @@
   },
   {
    "address": "0x005cb190",
-   "name": "FUN_005cb190",
+   "name": "UniRectifyPosition",
    "accuracy": 0.10256410256410256,
    "effective": false,
    "stub": true,
@@ -37067,7 +37635,7 @@
   },
   {
    "address": "0x005cc030",
-   "name": "FUN_005cc030",
+   "name": "UniBWait",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -37107,7 +37675,7 @@
   },
   {
    "address": "0x005cc6c0",
-   "name": "FUN_005cc6c0",
+   "name": "UniTogeCExecutor",
    "accuracy": 0.07407407407407407,
    "effective": false,
    "stub": true,
@@ -37155,7 +37723,7 @@
   },
   {
    "address": "0x005cd2c0",
-   "name": "FUN_005cd2c0",
+   "name": "UniTogeCBound",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -37547,7 +38115,7 @@
   },
   {
    "address": "0x005d3b00",
-   "name": "FUN_005d3b00",
+   "name": "E102BeamFlash",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -37923,7 +38491,7 @@
   },
   {
    "address": "0x005d7140",
-   "name": "FUN_005d7140",
+   "name": "SetEffectSpray",
    "accuracy": 0.10666666666666667,
    "effective": false,
    "stub": true,
@@ -37931,7 +38499,7 @@
   },
   {
    "address": "0x005d7240",
-   "name": "FUN_005d7240",
+   "name": "EffectSpray",
    "accuracy": 0.05063291139240506,
    "effective": false,
    "stub": true,
@@ -38388,9 +38956,9 @@
   {
    "address": "0x005de1f0",
    "name": "ef_speed",
-   "accuracy": 0.21052631578947367,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -38811,7 +39379,7 @@
   },
   {
    "address": "0x005e3d10",
-   "name": "FUN_005e3d10",
+   "name": "EnemyTurnToAim",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -39043,7 +39611,7 @@
   },
   {
    "address": "0x005e5770",
-   "name": "FUN_005e5770",
+   "name": "E102KillCursor",
    "accuracy": 0.11594202898550725,
    "effective": false,
    "stub": true,
@@ -39131,7 +39699,7 @@
   },
   {
    "address": "0x005e6990",
-   "name": "FUN_005e6990",
+   "name": "displayItem",
    "accuracy": 0.0851063829787234,
    "effective": false,
    "stub": true,
@@ -39283,7 +39851,7 @@
   },
   {
    "address": "0x005e8530",
-   "name": "FExec(6)",
+   "name": "FExec(7)",
    "accuracy": 0.06349206349206349,
    "effective": false,
    "stub": true,
@@ -39339,7 +39907,7 @@
   },
   {
    "address": "0x005e89b0",
-   "name": "FUN_005e89b0",
+   "name": "TitleMenuWakeProcedure(2)",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -39419,7 +39987,7 @@
   },
   {
    "address": "0x005e9570",
-   "name": "FUN_005e9570",
+   "name": "TitleMenuWakeProcedure(3)",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -39435,7 +40003,7 @@
   },
   {
    "address": "0x005eaa00",
-   "name": "FUN_005eaa00",
+   "name": "title_menu_disp(3)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -39451,7 +40019,7 @@
   },
   {
    "address": "0x005eae90",
-   "name": "title_menu_disp(3)",
+   "name": "FUN_005eae90",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -39643,7 +40211,7 @@
   },
   {
    "address": "0x005f1260",
-   "name": "FUN_005f1260",
+   "name": "TitleMenuWakeProcedure(4)",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -39915,7 +40483,7 @@
   },
   {
    "address": "0x005fa060",
-   "name": "FUN_005fa060",
+   "name": "DestroyLB",
    "accuracy": 0.10526315789473684,
    "effective": false,
    "stub": true,
@@ -39939,7 +40507,7 @@
   },
   {
    "address": "0x005fa3a0",
-   "name": "FUN_005fa3a0",
+   "name": "TitleMenuWakeProcedure(5)",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -40067,7 +40635,7 @@
   },
   {
    "address": "0x005fbd80",
-   "name": "TitleMenuWakeProcedure",
+   "name": "TitleMenuWakeProcedure(6)",
    "accuracy": 0.12307692307692308,
    "effective": false,
    "stub": true,
@@ -40163,7 +40731,7 @@
   },
   {
    "address": "0x005fd320",
-   "name": "FUN_005fd320",
+   "name": "TvSetting_view_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -40187,7 +40755,7 @@
   },
   {
    "address": "0x005fd510",
-   "name": "FUN_005fd510",
+   "name": "ChangeTvMode",
    "accuracy": 0.14285714285714285,
    "effective": false,
    "stub": true,
@@ -40603,7 +41171,7 @@
   },
   {
    "address": "0x00602430",
-   "name": "FUN_00602430",
+   "name": "explain_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -40627,7 +41195,7 @@
   },
   {
    "address": "0x00602600",
-   "name": "explain_exec",
+   "name": "FUN_00602600",
    "accuracy": 0.14545454545454545,
    "effective": false,
    "stub": true,
@@ -40635,7 +41203,7 @@
   },
   {
    "address": "0x006026b0",
-   "name": "FUN_006026b0",
+   "name": "explain_disp",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -40643,7 +41211,7 @@
   },
   {
    "address": "0x006026f0",
-   "name": "explain_disp",
+   "name": "FUN_006026f0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -40763,7 +41331,7 @@
   },
   {
    "address": "0x00603150",
-   "name": "FUN_00603150",
+   "name": "option_sel_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -41299,7 +41867,7 @@
   },
   {
    "address": "0x00609d20",
-   "name": "FUN_00609d20",
+   "name": "snowmanWakeup",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -41427,7 +41995,7 @@
   },
   {
    "address": "0x0060b190",
-   "name": "FUN_0060b190",
+   "name": "SnowfaceRegular",
    "accuracy": 0.06557377049180328,
    "effective": false,
    "stub": true,
@@ -41475,7 +42043,7 @@
   },
   {
    "address": "0x0060bb60",
-   "name": "SnowfaceRegular",
+   "name": "FUN_0060bb60",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -41643,7 +42211,7 @@
   },
   {
    "address": "0x0060d560",
-   "name": "FUN_0060d560",
+   "name": "CreateBomb",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -41675,7 +42243,7 @@
   },
   {
    "address": "0x0060e020",
-   "name": "FUN_0060e020",
+   "name": "CameraSmooth",
    "accuracy": 0.05333333333333334,
    "effective": false,
    "stub": true,
@@ -42043,7 +42611,7 @@
   },
   {
    "address": "0x00612c20",
-   "name": "FUN_00612c20",
+   "name": "Eggrob_CheckColli",
    "accuracy": 0.04878048780487805,
    "effective": false,
    "stub": true,
@@ -42139,7 +42707,7 @@
   },
   {
    "address": "0x00615a00",
-   "name": "FUN_00615a00",
+   "name": "Eggrob_RPunchCollision",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42203,7 +42771,7 @@
   },
   {
    "address": "0x00616650",
-   "name": "FUN_00616650",
+   "name": "EggrobForEvent0_RP_Set",
    "accuracy": 0.37037037037037035,
    "effective": false,
    "stub": true,
@@ -42235,7 +42803,7 @@
   },
   {
    "address": "0x00616f90",
-   "name": "FUN_00616f90",
+   "name": "EggrobForEvent0_RP_0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42411,7 +42979,7 @@
   },
   {
    "address": "0x00617e60",
-   "name": "FUN_00617e60",
+   "name": "Flicky_executor",
    "accuracy": 0.13793103448275862,
    "effective": false,
    "stub": true,
@@ -42419,7 +42987,7 @@
   },
   {
    "address": "0x00617f00",
-   "name": "Flicky_executor",
+   "name": "Flicky_executor_chao",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42459,7 +43027,7 @@
   },
   {
    "address": "0x00618530",
-   "name": "FUN_00618530",
+   "name": "Flicky_checkGet",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42467,7 +43035,7 @@
   },
   {
    "address": "0x00618630",
-   "name": "Flicky_transformBaloon",
+   "name": "FUN_00618630",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42507,7 +43075,7 @@
   },
   {
    "address": "0x0061a180",
-   "name": "FUN_0061a180",
+   "name": "Flicky_exe_chao",
    "accuracy": 0.08695652173913043,
    "effective": false,
    "stub": true,
@@ -42539,7 +43107,7 @@
   },
   {
    "address": "0x0061a590",
-   "name": "FUN_0061a590",
+   "name": "Flicky_dsp",
    "accuracy": 0.18604651162790697,
    "effective": false,
    "stub": true,
@@ -42555,7 +43123,7 @@
   },
   {
    "address": "0x0061a6d0",
-   "name": "Flicky_dsp",
+   "name": "FUN_0061a6d0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42571,7 +43139,7 @@
   },
   {
    "address": "0x0061a820",
-   "name": "FUN_0061a820",
+   "name": "Flicky_transformBaloon",
    "accuracy": 0.04419889502762431,
    "effective": false,
    "stub": true,
@@ -42755,7 +43323,7 @@
   },
   {
    "address": "0x0061e200",
-   "name": "FUN_0061e200",
+   "name": "charmdl_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -42763,7 +43331,7 @@
   },
   {
    "address": "0x0061e250",
-   "name": "charmdl_exec",
+   "name": "FUN_0061e250",
    "accuracy": 0.2222222222222222,
    "effective": false,
    "stub": true,
@@ -42972,7 +43540,7 @@
   {
    "address": "0x006411b0",
    "name": "FUN_006411b0",
-   "accuracy": 0.3333333333333333,
+   "accuracy": 0.5714285714285714,
    "effective": false,
    "stub": true,
    "library": false
@@ -43283,7 +43851,7 @@
   },
   {
    "address": "0x0067edf0",
-   "name": "SOCIniFile::FUN_0067edf0",
+   "name": "SOCIniFile::OpenFile",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -43923,7 +44491,7 @@
   },
   {
    "address": "0x00686920",
-   "name": "FUN_00686920",
+   "name": "Exec(14)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44043,7 +44611,7 @@
   },
   {
    "address": "0x00687ca0",
-   "name": "Exec(14)",
+   "name": "Exec(15)",
    "accuracy": 0.004640371229698376,
    "effective": false,
    "stub": true,
@@ -44083,7 +44651,7 @@
   },
   {
    "address": "0x00688470",
-   "name": "Exec(15)",
+   "name": "Exec(16)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44123,7 +44691,7 @@
   },
   {
    "address": "0x00688c20",
-   "name": "Exec(16)",
+   "name": "Exec(17)",
    "accuracy": 0.016666666666666666,
    "effective": false,
    "stub": true,
@@ -44187,7 +44755,7 @@
   },
   {
    "address": "0x006895f0",
-   "name": "Exec(17)",
+   "name": "Exec(18)",
    "accuracy": 0.009302325581395349,
    "effective": false,
    "stub": true,
@@ -44195,7 +44763,7 @@
   },
   {
    "address": "0x006898a0",
-   "name": "FUN_006898a0",
+   "name": "ExecClosed",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44243,7 +44811,7 @@
   },
   {
    "address": "0x00689de0",
-   "name": "Exec(18)",
+   "name": "Exec(19)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44539,7 +45107,7 @@
   },
   {
    "address": "0x0068c4a0",
-   "name": "Exec(19)",
+   "name": "Exec(20)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44859,7 +45427,7 @@
   },
   {
    "address": "0x0068fa50",
-   "name": "FUN_0068fa50",
+   "name": "ObjectDisplay(9)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44915,7 +45483,7 @@
   },
   {
    "address": "0x006903c0",
-   "name": "ObjectDisplay(9)",
+   "name": "ObjectDisplay(10)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44947,7 +45515,7 @@
   },
   {
    "address": "0x006908a0",
-   "name": "FUN_006908a0",
+   "name": "ObjectDisplay(11)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -44995,7 +45563,7 @@
   },
   {
    "address": "0x00690c80",
-   "name": "ObjectDisplay(10)",
+   "name": "ObjectDisplay(12)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -45251,7 +45819,7 @@
   },
   {
    "address": "0x00694920",
-   "name": "Exec(20)",
+   "name": "Exec(21)",
    "accuracy": 0.02702702702702703,
    "effective": false,
    "stub": true,
@@ -45443,7 +46011,7 @@
   },
   {
    "address": "0x00698440",
-   "name": "FUN_00698440",
+   "name": "SeatDisplayer",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -45587,7 +46155,7 @@
   },
   {
    "address": "0x0069da90",
-   "name": "BgActInit",
+   "name": "FUN_0069da90",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -45603,7 +46171,7 @@
   },
   {
    "address": "0x0069dbe0",
-   "name": "FUN_0069dbe0",
+   "name": "BgActInit",
    "accuracy": 0.10526315789473684,
    "effective": false,
    "stub": true,
@@ -46508,9 +47076,9 @@
   {
    "address": "0x006ac0f0",
    "name": "CheckOpenState",
-   "accuracy": 0.15384615384615385,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -47123,7 +47691,7 @@
   },
   {
    "address": "0x006bc860",
-   "name": "FUN_006bc860",
+   "name": "InitBgAct",
    "accuracy": 0.038461538461538464,
    "effective": false,
    "stub": true,
@@ -47611,7 +48179,7 @@
   },
   {
    "address": "0x006c14e0",
-   "name": "FUN_006c14e0",
+   "name": "Bg_Bossegm1",
    "accuracy": 0.0625,
    "effective": false,
    "stub": true,
@@ -47643,7 +48211,7 @@
   },
   {
    "address": "0x006c1570",
-   "name": "ChkEgm1Tikal",
+   "name": "FUN_006c1570",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -48115,7 +48683,7 @@
   },
   {
    "address": "0x006c55e0",
-   "name": "Bg_Bossegm2",
+   "name": "FUN_006c55e0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -48267,7 +48835,7 @@
   },
   {
    "address": "0x006c7340",
-   "name": "Exec(21)",
+   "name": "Exec(22)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -48587,7 +49155,7 @@
   },
   {
    "address": "0x006cc9a0",
-   "name": "FUN_006cc9a0",
+   "name": "Bg_Bossegm3",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -49147,7 +49715,7 @@
   },
   {
    "address": "0x006dcd30",
-   "name": "FUN_006dcd30",
+   "name": "exec_Emission",
    "accuracy": 0.02702702702702703,
    "effective": false,
    "stub": true,
@@ -49155,7 +49723,7 @@
   },
   {
    "address": "0x006dce00",
-   "name": "exec_Emission",
+   "name": "FUN_006dce00",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -49331,7 +49899,7 @@
   },
   {
    "address": "0x006df170",
-   "name": "RoboPunch_Init",
+   "name": "FUN_006df170",
    "accuracy": 0.043478260869565216,
    "effective": false,
    "stub": true,
@@ -49339,7 +49907,7 @@
   },
   {
    "address": "0x006df1f0",
-   "name": "FUN_006df1f0",
+   "name": "RoboPunch_Init",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -49523,7 +50091,7 @@
   },
   {
    "address": "0x006e17b0",
-   "name": "FUN_006e17b0",
+   "name": "RoboLockOnCursor_OnShot",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -49675,7 +50243,7 @@
   },
   {
    "address": "0x006e5c60",
-   "name": "ObjectDisplay(11)",
+   "name": "ObjectDisplay(13)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -49779,7 +50347,7 @@
   },
   {
    "address": "0x006e7500",
-   "name": "RdChaos2Init",
+   "name": "FUN_006e7500",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -50083,7 +50651,7 @@
   },
   {
    "address": "0x006eee50",
-   "name": "Tmit_SpriteSetBase",
+   "name": "Exe_tmit_sprite",
    "accuracy": 0.034482758620689655,
    "effective": false,
    "stub": true,
@@ -50419,7 +50987,7 @@
   },
   {
    "address": "0x006f4b60",
-   "name": "RdChaos6Init",
+   "name": "FUN_006f4b60",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -51411,7 +51979,7 @@
   },
   {
    "address": "0x00705160",
-   "name": "RdBossInit",
+   "name": "FUN_00705160",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -51620,7 +52188,7 @@
   {
    "address": "0x00706a20",
    "name": "chkDamage(2)",
-   "accuracy": 0.7577639751552795,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -51652,8 +52220,8 @@
   {
    "address": "0x00706de0",
    "name": "_exec(2)",
-   "accuracy": 0.9583333333333334,
-   "effective": false,
+   "accuracy": 0.9791666666666666,
+   "effective": true,
    "stub": false,
    "library": false
   },
@@ -51987,7 +52555,7 @@
   },
   {
    "address": "0x0070e240",
-   "name": "FUN_0070e240",
+   "name": "nozzleListDisp",
    "accuracy": 0.027777777777777776,
    "effective": false,
    "stub": true,
@@ -52227,7 +52795,7 @@
   },
   {
    "address": "0x00711100",
-   "name": "ALO_RingWinAdd",
+   "name": "FUN_00711100",
    "accuracy": 0.08333333333333333,
    "effective": false,
    "stub": true,
@@ -52235,7 +52803,7 @@
   },
   {
    "address": "0x00711140",
-   "name": "FUN_00711140",
+   "name": "ALO_RingWinAdd",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -52299,7 +52867,7 @@
   },
   {
    "address": "0x00711c20",
-   "name": "FUN_00711c20",
+   "name": "AL_JoyInputStart",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -52307,7 +52875,7 @@
   },
   {
    "address": "0x00711c50",
-   "name": "FUN_00711c50",
+   "name": "AL_SetChaoMenuTexInfo",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -52931,7 +53499,7 @@
   },
   {
    "address": "0x00718050",
-   "name": "FUN_00718050",
+   "name": "EventSe_Stop",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -52939,7 +53507,7 @@
   },
   {
    "address": "0x00718120",
-   "name": "FUN_00718120",
+   "name": "EventSe_Oneshot",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53259,7 +53827,7 @@
   },
   {
    "address": "0x0078da40",
-   "name": "gattai_exec",
+   "name": "FUN_0078da40",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53267,7 +53835,7 @@
   },
   {
    "address": "0x0078da80",
-   "name": "FUN_0078da80",
+   "name": "gattai_exec",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53515,7 +54083,7 @@
   },
   {
    "address": "0x007d0bf0",
-   "name": "FUN_007d0bf0",
+   "name": "stopObject",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53571,7 +54139,7 @@
   },
   {
    "address": "0x007d1c90",
-   "name": "FUN_007d1c90",
+   "name": "playModel",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53579,7 +54147,7 @@
   },
   {
    "address": "0x007d1ce0",
-   "name": "FUN_007d1ce0",
+   "name": "getobjModel",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53587,7 +54155,7 @@
   },
   {
    "address": "0x007d1cf0",
-   "name": "FUN_007d1cf0",
+   "name": "deleteModel",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53627,7 +54195,7 @@
   },
   {
    "address": "0x007d1ff0",
-   "name": "FUN_007d1ff0",
+   "name": "initModelTask",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -53643,7 +54211,7 @@
   },
   {
    "address": "0x007d2030",
-   "name": "FUN_007d2030",
+   "name": "createModel",
    "accuracy": 0.03225806451612903,
    "effective": false,
    "stub": true,
@@ -53651,7 +54219,7 @@
   },
   {
    "address": "0x007d20f0",
-   "name": "FUN_007d20f0",
+   "name": "createModelEC",
    "accuracy": 0.03389830508474576,
    "effective": false,
    "stub": true,
@@ -53803,7 +54371,7 @@
   },
   {
    "address": "0x007d2d60",
-   "name": "FUN_007d2d60",
+   "name": "DeleteChaos0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54107,7 +54675,7 @@
   },
   {
    "address": "0x007d4c80",
-   "name": "FUN_007d4c80",
+   "name": "COverlayCreate",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54115,7 +54683,7 @@
   },
   {
    "address": "0x007d4cd0",
-   "name": "FUN_007d4cd0",
+   "name": "COverlaySetSpeed",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54139,7 +54707,7 @@
   },
   {
    "address": "0x007d4d10",
-   "name": "FUN_007d4d10",
+   "name": "COverlaySetPriority",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54259,7 +54827,7 @@
   },
   {
    "address": "0x007d52f0",
-   "name": "Last1AHigh_Create",
+   "name": "FUN_007d52f0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54267,7 +54835,7 @@
   },
   {
    "address": "0x007d5320",
-   "name": "FUN_007d5320",
+   "name": "Last1AHigh_Create",
    "accuracy": 0.3333333333333333,
    "effective": false,
    "stub": true,
@@ -54331,7 +54899,7 @@
   },
   {
    "address": "0x007d5620",
-   "name": "FUN_007d5620",
+   "name": "StgChaos7CtrlOff",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54491,7 +55059,7 @@
   },
   {
    "address": "0x007d6340",
-   "name": "FUN_007d6340",
+   "name": "eggmoble_move_normal",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -54539,7 +55107,7 @@
   },
   {
    "address": "0x007d65f0",
-   "name": "FUN_007d65f0",
+   "name": "EV_SphereBombExec",
    "accuracy": 0.03571428571428571,
    "effective": false,
    "stub": true,
@@ -54699,7 +55267,7 @@
   },
   {
    "address": "0x007d7040",
-   "name": "FUN_007d7040",
+   "name": "WaterPillarOn",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -55331,8 +55899,8 @@
   },
   {
    "address": "0x007da410",
-   "name": "FUN_007da410",
-   "accuracy": 0.125,
+   "name": "light_create",
+   "accuracy": 0.11764705882352941,
    "effective": false,
    "stub": true,
    "library": false
@@ -55363,7 +55931,7 @@
   },
   {
    "address": "0x007da560",
-   "name": "FUN_007da560",
+   "name": "frog_create",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -55403,7 +55971,7 @@
   },
   {
    "address": "0x007da6b0",
-   "name": "FUN_007da6b0",
+   "name": "dark_off",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -55779,7 +56347,7 @@
   },
   {
    "address": "0x007dd9b0",
-   "name": "FUN_007dd9b0",
+   "name": "mghand_init",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -56291,7 +56859,7 @@
   },
   {
    "address": "0x007e4160",
-   "name": "dispBg",
+   "name": "dispBg(2)",
    "accuracy": 0.03278688524590164,
    "effective": false,
    "stub": true,
@@ -56299,7 +56867,7 @@
   },
   {
    "address": "0x007e4230",
-   "name": "destBg",
+   "name": "destBg(2)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -56315,7 +56883,7 @@
   },
   {
    "address": "0x007e42c0",
-   "name": "execBg",
+   "name": "execBg(2)",
    "accuracy": 0.037037037037037035,
    "effective": false,
    "stub": true,
@@ -56323,7 +56891,7 @@
   },
   {
    "address": "0x007e4360",
-   "name": "FUN_007e4360",
+   "name": "initBg(2)",
    "accuracy": 0.09090909090909091,
    "effective": false,
    "stub": true,
@@ -56492,7 +57060,7 @@
   {
    "address": "0x007e5020",
    "name": "CartRacePrepareRace",
-   "accuracy": 0.15384615384615385,
+   "accuracy": 0.2857142857142857,
    "effective": false,
    "stub": true,
    "library": false
@@ -56754,8 +57322,32 @@
    "library": false
   },
   {
+   "address": "0x007e6be0",
+   "name": "dispBg(3)",
+   "accuracy": 0.031746031746031744,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x007e6cc0",
+   "name": "destBg(3)",
+   "accuracy": 0.15384615384615385,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
+   "address": "0x007e6cf0",
+   "name": "execBg(3)",
+   "accuracy": 0.023809523809523808,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x007e6e00",
-   "name": "initBg",
+   "name": "initBg(3)",
    "accuracy": 0.1,
    "effective": false,
    "stub": true,
@@ -57379,7 +57971,7 @@
   },
   {
    "address": "0x007ecd30",
-   "name": "FUN_007ecd30",
+   "name": "ZakoTama",
    "accuracy": 0.03333333333333333,
    "effective": false,
    "stub": true,
@@ -57779,7 +58371,7 @@
   },
   {
    "address": "0x007f2180",
-   "name": "FUN_007f2180",
+   "name": "GetGG_EmblemNum",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -57787,7 +58379,7 @@
   },
   {
    "address": "0x007f2190",
-   "name": "FUN_007f2190",
+   "name": "GetGG_MissionNum",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -57819,7 +58411,7 @@
   },
   {
    "address": "0x007f2240",
-   "name": "FUN_007f2240",
+   "name": "MainBGM_Play",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -57939,7 +58531,7 @@
   },
   {
    "address": "0x007f4490",
-   "name": "DisplayLoading",
+   "name": "DisplayLoading(void)",
    "accuracy": 0.03773584905660377,
    "effective": false,
    "stub": true,
@@ -58123,7 +58715,7 @@
   },
   {
    "address": "0x007f92e0",
-   "name": "Exec(22)",
+   "name": "Exec(23)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -58147,7 +58739,7 @@
   },
   {
    "address": "0x007f9400",
-   "name": "Exec(23)",
+   "name": "Exec(24)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -58243,7 +58835,7 @@
   },
   {
    "address": "0x007f9e70",
-   "name": "Exec(24)",
+   "name": "Exec(25)",
    "accuracy": 0.046511627906976744,
    "effective": false,
    "stub": true,
@@ -58275,7 +58867,7 @@
   },
   {
    "address": "0x007fa0c0",
-   "name": "Exec(25)",
+   "name": "Exec(26)",
    "accuracy": 0.030303030303030304,
    "effective": false,
    "stub": true,
@@ -58539,7 +59131,7 @@
   },
   {
    "address": "0x00803bf0",
-   "name": "Exec(26)",
+   "name": "Exec(27)",
    "accuracy": 0.014285714285714285,
    "effective": false,
    "stub": true,
@@ -58835,7 +59427,7 @@
   },
   {
    "address": "0x00808400",
-   "name": "Exec(27)",
+   "name": "Exec(28)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -59043,7 +59635,7 @@
   },
   {
    "address": "0x00809c30",
-   "name": "Exec(28)",
+   "name": "Exec(29)",
    "accuracy": 0.01694915254237288,
    "effective": false,
    "stub": true,
@@ -59155,7 +59747,7 @@
   },
   {
    "address": "0x0080dfc0",
-   "name": "Exec(29)",
+   "name": "Exec(30)",
    "accuracy": 0.012738853503184714,
    "effective": false,
    "stub": true,
@@ -59236,7 +59828,7 @@
   {
    "address": "0x00810080",
    "name": "chkDamage(3)",
-   "accuracy": 0.5901639344262295,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
@@ -59284,14 +59876,14 @@
   {
    "address": "0x008105a0",
    "name": "_exec(3)",
-   "accuracy": 0.9565217391304348,
-   "effective": false,
+   "accuracy": 0.9782608695652174,
+   "effective": true,
    "stub": false,
    "library": false
   },
   {
    "address": "0x00810760",
-   "name": "FUN_00810760",
+   "name": "EnemyWindyTgtMissile",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -59347,7 +59939,7 @@
   },
   {
    "address": "0x008117a0",
-   "name": "FUN_008117a0",
+   "name": "checkCamera",
    "accuracy": 0.043478260869565216,
    "effective": false,
    "stub": true,
@@ -59827,7 +60419,7 @@
   },
   {
    "address": "0x0081cc10",
-   "name": "Exec(30)",
+   "name": "Exec(31)",
    "accuracy": 0.005714285714285714,
    "effective": false,
    "stub": true,
@@ -59995,7 +60587,7 @@
   },
   {
    "address": "0x0081e510",
-   "name": "Exec(31)",
+   "name": "Exec(32)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -60019,7 +60611,7 @@
   },
   {
    "address": "0x0081e5b0",
-   "name": "Exec(32)",
+   "name": "Exec(33)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -60467,7 +61059,7 @@
   },
   {
    "address": "0x00821d00",
-   "name": "FUN_00821d00",
+   "name": "dispJammer",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -60875,7 +61467,7 @@
   },
   {
    "address": "0x0082a6b0",
-   "name": "FUN_0082a6b0",
+   "name": "GC_ZakoB",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -61843,7 +62435,7 @@
   },
   {
    "address": "0x0083bdd0",
-   "name": "FUN_0083bdd0",
+   "name": "SkydeckBGMStart",
    "accuracy": 0.0,
    "effective": false,
    "stub": true,
@@ -62803,7 +63395,7 @@
   },
   {
    "address": "0x0084be30",
-   "name": "FUN_0084be30",
+   "name": "ObjectSkydeck_eff_smallbomb1",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -63179,7 +63771,7 @@
   },
   {
    "address": "0x00851090",
-   "name": "Exec(33)",
+   "name": "Exec(34)",
    "accuracy": 0.0196078431372549,
    "effective": false,
    "stub": true,
@@ -63291,7 +63883,7 @@
   },
   {
    "address": "0x00852710",
-   "name": "Exec(34)",
+   "name": "Exec(35)",
    "accuracy": 0.006430868167202572,
    "effective": false,
    "stub": true,
@@ -64499,7 +65091,7 @@
   },
   {
    "address": "0x008662c0",
-   "name": "Exec(35)",
+   "name": "Exec(36)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -64947,14 +65539,6 @@
   },
   {
    "address": "0x00869d60",
-   "name": "FUN_00869d60",
-   "accuracy": 1.0,
-   "effective": false,
-   "stub": false,
-   "library": false
-  },
-  {
-   "address": "0x00869e30",
    "name": "RdCasinoCheckAct1toAct3",
    "accuracy": 1.0,
    "effective": false,
@@ -64962,8 +65546,16 @@
    "library": false
   },
   {
-   "address": "0x00869f00",
+   "address": "0x00869e30",
    "name": "RdCasinoCheckAct1toAct4",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x00869f00",
+   "name": "FUN_00869f00",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65547,7 +66139,7 @@
   },
   {
    "address": "0x00872b30",
-   "name": "Exec(36)",
+   "name": "Exec(37)",
    "accuracy": 0.011363636363636364,
    "effective": false,
    "stub": true,
@@ -65579,7 +66171,7 @@
   },
   {
    "address": "0x00872ef0",
-   "name": "Exec(37)",
+   "name": "Exec(38)",
    "accuracy": 0.02,
    "effective": false,
    "stub": true,
@@ -65611,7 +66203,7 @@
   },
   {
    "address": "0x00873190",
-   "name": "Exec(38)",
+   "name": "Exec(39)",
    "accuracy": 0.02,
    "effective": false,
    "stub": true,
@@ -65731,7 +66323,7 @@
   },
   {
    "address": "0x00874a70",
-   "name": "Exec(39)",
+   "name": "Exec(40)",
    "accuracy": 0.014184397163120567,
    "effective": false,
    "stub": true,
@@ -65755,7 +66347,7 @@
   },
   {
    "address": "0x008752f0",
-   "name": "EndKuzu",
+   "name": "End(4)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65771,7 +66363,7 @@
   },
   {
    "address": "0x008753c0",
-   "name": "Exec(40)",
+   "name": "Exec(41)",
    "accuracy": 0.004210526315789474,
    "effective": false,
    "stub": true,
@@ -65795,7 +66387,7 @@
   },
   {
    "address": "0x008769e0",
-   "name": "End(4)",
+   "name": "End(5)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65804,14 +66396,14 @@
   {
    "address": "0x008769f0",
    "name": "Disp(42)",
-   "accuracy": 0.9818181818181818,
+   "accuracy": 1.0,
    "effective": false,
    "stub": false,
    "library": false
   },
   {
    "address": "0x00876aa0",
-   "name": "Exec(41)",
+   "name": "Exec(42)",
    "accuracy": 0.044444444444444446,
    "effective": false,
    "stub": true,
@@ -65851,7 +66443,7 @@
   },
   {
    "address": "0x008777b0",
-   "name": "End(5)",
+   "name": "End(6)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65867,7 +66459,7 @@
   },
   {
    "address": "0x00877880",
-   "name": "Exec(42)",
+   "name": "Exec(43)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65979,7 +66571,7 @@
   },
   {
    "address": "0x00878690",
-   "name": "End(6)",
+   "name": "End(7)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -65995,7 +66587,7 @@
   },
   {
    "address": "0x00878760",
-   "name": "Exec(43)",
+   "name": "Exec(44)",
    "accuracy": 0.0392156862745098,
    "effective": false,
    "stub": true,
@@ -67907,7 +68499,7 @@
   },
   {
    "address": "0x0088e660",
-   "name": "Exec(44)",
+   "name": "Exec(45)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -68787,7 +69379,7 @@
   },
   {
    "address": "0x008a2800",
-   "name": "Exec(45)",
+   "name": "Exec(46)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -68827,7 +69419,7 @@
   },
   {
    "address": "0x008a2ee0",
-   "name": "Exec(46)",
+   "name": "Exec(47)",
    "accuracy": 0.012269938650306749,
    "effective": false,
    "stub": true,
@@ -68867,7 +69459,7 @@
   },
   {
    "address": "0x008a3f20",
-   "name": "Exec(47)",
+   "name": "Exec(48)",
    "accuracy": 0.020202020202020204,
    "effective": false,
    "stub": true,
@@ -69027,7 +69619,7 @@
   },
   {
    "address": "0x008a5ce0",
-   "name": "Exec(48)",
+   "name": "Exec(49)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -69051,7 +69643,7 @@
   },
   {
    "address": "0x008a5e60",
-   "name": "Exec(49)",
+   "name": "Exec(50)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -69739,7 +70331,7 @@
   },
   {
    "address": "0x008b41e0",
-   "name": "Exec(50)",
+   "name": "Exec(51)",
    "accuracy": 0.021052631578947368,
    "effective": false,
    "stub": true,
@@ -69771,7 +70363,7 @@
   },
   {
    "address": "0x008b4440",
-   "name": "Exec(51)",
+   "name": "Exec(52)",
    "accuracy": 0.008333333333333333,
    "effective": false,
    "stub": true,
@@ -69795,7 +70387,7 @@
   },
   {
    "address": "0x008b4810",
-   "name": "Exec(52)",
+   "name": "Exec(53)",
    "accuracy": 0.03389830508474576,
    "effective": false,
    "stub": true,
@@ -69835,7 +70427,7 @@
   },
   {
    "address": "0x008b4da0",
-   "name": "Exec(53)",
+   "name": "Exec(54)",
    "accuracy": 0.012422360248447204,
    "effective": false,
    "stub": true,
@@ -69915,7 +70507,7 @@
   },
   {
    "address": "0x008b57a0",
-   "name": "Exec(54)",
+   "name": "Exec(55)",
    "accuracy": 0.024691358024691357,
    "effective": false,
    "stub": true,
@@ -69955,7 +70547,7 @@
   },
   {
    "address": "0x008b6060",
-   "name": "Exec(55)",
+   "name": "Exec(56)",
    "accuracy": 0.020833333333333332,
    "effective": false,
    "stub": true,
@@ -70011,7 +70603,7 @@
   },
   {
    "address": "0x008b6da0",
-   "name": "Exec(56)",
+   "name": "Exec(57)",
    "accuracy": 0.019230769230769232,
    "effective": false,
    "stub": true,
@@ -70259,7 +70851,7 @@
   },
   {
    "address": "0x008b9be0",
-   "name": "Exec(57)",
+   "name": "Exec(58)",
    "accuracy": 0.0273972602739726,
    "effective": false,
    "stub": true,
@@ -70307,7 +70899,7 @@
   },
   {
    "address": "0x008ba240",
-   "name": "Exec(58)",
+   "name": "Exec(59)",
    "accuracy": 0.019704433497536946,
    "effective": false,
    "stub": true,
@@ -70339,7 +70931,7 @@
   },
   {
    "address": "0x008bac40",
-   "name": "FUN_008bac40",
+   "name": "Normal(29)",
    "accuracy": 0.08,
    "effective": false,
    "stub": true,
@@ -70355,7 +70947,7 @@
   },
   {
    "address": "0x008bae10",
-   "name": "FUN_008bae10",
+   "name": "Hold",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -72195,7 +72787,7 @@
   },
   {
    "address": "0x008d56f0",
-   "name": "FUN_008d56f0",
+   "name": "MirenMenuGetCommand",
    "accuracy": 0.1111111111111111,
    "effective": false,
    "stub": true,
@@ -72227,7 +72819,7 @@
   },
   {
    "address": "0x008d57e0",
-   "name": "MirenMenuGetCommand",
+   "name": "FUN_008d57e0",
    "accuracy": 0.27586206896551724,
    "effective": false,
    "stub": true,
@@ -72315,7 +72907,7 @@
   },
   {
    "address": "0x008d6200",
-   "name": "FUN_008d6200",
+   "name": "PondTurn",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -72611,7 +73203,7 @@
   },
   {
    "address": "0x008d88f0",
-   "name": "FUN_008d88f0",
+   "name": "SaiRangeOut",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -72707,7 +73299,7 @@
   },
   {
    "address": "0x008d93f0",
-   "name": "FUN_008d93f0",
+   "name": "bubble_small_test_die",
    "accuracy": 0.13157894736842105,
    "effective": false,
    "stub": true,
@@ -72715,7 +73307,7 @@
   },
   {
    "address": "0x008d94c0",
-   "name": "FUN_008d94c0",
+   "name": "bubble_small_init_work",
    "accuracy": 0.10666666666666667,
    "effective": false,
    "stub": true,
@@ -72747,7 +73339,7 @@
   },
   {
    "address": "0x008d9820",
-   "name": "FUN_008d9820",
+   "name": "bubble_calc_move",
    "accuracy": 0.14035087719298245,
    "effective": false,
    "stub": true,
@@ -72907,7 +73499,7 @@
   },
   {
    "address": "0x008dad00",
-   "name": "FUN_008dad00",
+   "name": "SnakePartsDead",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -72915,7 +73507,7 @@
   },
   {
    "address": "0x008dad60",
-   "name": "SnakePartsDead",
+   "name": "FUN_008dad60",
    "accuracy": 0.11267605633802817,
    "effective": false,
    "stub": true,
@@ -73179,7 +73771,7 @@
   },
   {
    "address": "0x008dd760",
-   "name": "FUN_008dd760",
+   "name": "MirenObjRotateMobileLandObject",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -78955,7 +79547,7 @@
   },
   {
    "address": "0x00903550",
-   "name": "FUN_00903550",
+   "name": "StopMotion",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79011,7 +79603,7 @@
   },
   {
    "address": "0x00903ba0",
-   "name": "FUN_00903ba0",
+   "name": "stControllerManager::GetInstance",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79019,7 +79611,7 @@
   },
   {
    "address": "0x00903c50",
-   "name": "FUN_00903c50",
+   "name": "stControllerManager::GetPortMask",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79027,7 +79619,7 @@
   },
   {
    "address": "0x00903c70",
-   "name": "FUN_00903c70",
+   "name": "stControllerManager::GetOwner",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79035,7 +79627,7 @@
   },
   {
    "address": "0x00904010",
-   "name": "FUN_00904010",
+   "name": "TModeCtrl::GetInstance",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79043,7 +79635,7 @@
   },
   {
    "address": "0x009041e0",
-   "name": "FUN_009041e0",
+   "name": "TModeCtrl::GG_BGM_Play",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79051,7 +79643,7 @@
   },
   {
    "address": "0x00904200",
-   "name": "FUN_00904200",
+   "name": "TModeCtrl::GG_BGM_Stop",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79059,7 +79651,7 @@
   },
   {
    "address": "0x00904210",
-   "name": "FUN_00904210",
+   "name": "TModeCtrl::ModeExitExecOrder",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79067,7 +79659,7 @@
   },
   {
    "address": "0x00904220",
-   "name": "FUN_00904220",
+   "name": "TModeCtrl::SetNextMode",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79163,7 +79755,7 @@
   },
   {
    "address": "0x00906db0",
-   "name": "FUN_00906db0",
+   "name": "TAdvertiseSelectCursor::GetSelectNum",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79195,7 +79787,7 @@
   },
   {
    "address": "0x00907da0",
-   "name": "FUN_00907da0",
+   "name": "TAdvertiseBase::SetTexlist",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79203,7 +79795,7 @@
   },
   {
    "address": "0x00908040",
-   "name": "FUN_00908040",
+   "name": "TAdvertiseBase::SetColor",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79219,7 +79811,7 @@
   },
   {
    "address": "0x00908780",
-   "name": "FUN_00908780",
+   "name": "stController::FUN_00908780",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79235,15 +79827,15 @@
   },
   {
    "address": "0x00908890",
-   "name": "FUN_00908890",
-   "accuracy": 0.13333333333333333,
+   "name": "stController::FUN_00908890",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x009088c0",
-   "name": "FUN_009088c0",
+   "name": "stController::FUN_009088c0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79251,7 +79843,7 @@
   },
   {
    "address": "0x009088f0",
-   "name": "FUN_009088f0",
+   "name": "stController::FUN_009088f0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79259,18 +79851,18 @@
   },
   {
    "address": "0x00908a90",
-   "name": "FUN_00908a90",
-   "accuracy": 0.08695652173913043,
+   "name": "stController::ConnectionStatusCheck",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x00908ad0",
-   "name": "FUN_00908ad0",
-   "accuracy": 0.06896551724137931,
+   "name": "stController::ConnectionChangeCheck",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -79283,7 +79875,7 @@
   },
   {
    "address": "0x00908fb0",
-   "name": "FUN_00908fb0",
+   "name": "TGameGearPauseTask::FUN_00908fb0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79299,7 +79891,7 @@
   },
   {
    "address": "0x009094c0",
-   "name": "FUN_009094c0",
+   "name": "TGameGearTask::FUN_009094c0",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -79459,7 +80051,7 @@
   },
   {
    "address": "0x0090b5b0",
-   "name": "FUN_0090b5b0",
+   "name": "GameGear::GetComPortPtr",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -86971,10 +87563,10 @@
   },
   {
    "address": "0x0091b5f0",
-   "name": "FUN_0091b5f0",
-   "accuracy": 0.5,
+   "name": "memClass::setVCounter",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -88139,7 +88731,7 @@
   },
   {
    "address": "0x009225a0",
-   "name": "Magic::RenderCore::LockedSurface::FUN_009225a0",
+   "name": "Magic::RenderCore::LockedSurface::GetLockedTexture",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88147,7 +88739,7 @@
   },
   {
    "address": "0x009225b0",
-   "name": "Magic::RenderCore::LockedSurface::FUN_009225b0",
+   "name": "Magic::RenderCore::LockedSurface::GetPitch",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88155,7 +88747,7 @@
   },
   {
    "address": "0x009225c0",
-   "name": "FUN_009225c0",
+   "name": "Magic::RenderCore::LockedSurface::GetBaseAddr",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88163,8 +88755,8 @@
   },
   {
    "address": "0x009225d0",
-   "name": "FUN_009225d0",
-   "accuracy": 0.09523809523809523,
+   "name": "Magic::RenderCore::LockedSurface::GetTexelOffset",
+   "accuracy": 0.09090909090909091,
    "effective": false,
    "stub": true,
    "library": false
@@ -88203,7 +88795,7 @@
   },
   {
    "address": "0x00922710",
-   "name": "FUN_00922710",
+   "name": "Magic::RenderCore::Texture::IsLocked",
    "accuracy": 0.5,
    "effective": false,
    "stub": true,
@@ -88211,23 +88803,31 @@
   },
   {
    "address": "0x00922720",
-   "name": "FUN_00922720",
-   "accuracy": 0.0,
+   "name": "Magic::RenderCore::Texture::CopyFromTexture",
+   "accuracy": 0.09523809523809523,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00922750",
-   "name": "Magic::RenderCore::Texture::FUN_00922750",
+   "name": "Magic::RenderCore::Texture::Unload",
    "accuracy": 0.06451612903225806,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
+   "address": "0x009227a0",
+   "name": "Magic::RenderCore::Texture::IsLoaded",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x009227b0",
-   "name": "FUN_009227b0",
+   "name": "Magic::RenderCore::Texture::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88235,7 +88835,7 @@
   },
   {
    "address": "0x009227d0",
-   "name": "FUN_009227d0",
+   "name": "Magic::RenderCore::Texture::GetMipmapLevelCount",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88243,7 +88843,7 @@
   },
   {
    "address": "0x009227f0",
-   "name": "Magic::RenderCore::Texture::FUN_009227f0",
+   "name": "Magic::RenderCore::Texture::GetFormat",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88251,15 +88851,15 @@
   },
   {
    "address": "0x00922810",
-   "name": "FUN_00922810",
-   "accuracy": 0.6666666666666666,
+   "name": "Magic::RenderCore::Texture::SetTexFlags",
+   "accuracy": 0.0,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00922820",
-   "name": "FUN_00922820",
+   "name": "Magic::RenderCore::Texture::GetTexFlags",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88267,23 +88867,23 @@
   },
   {
    "address": "0x00922830",
-   "name": "FUN_00922830",
-   "accuracy": 0.4,
+   "name": "Magic::RenderCore::Texture::SetDepth",
+   "accuracy": 0.0,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00922840",
-   "name": "FUN_00922840",
-   "accuracy": 0.4,
+   "name": "Magic::RenderCore::Texture::SetHeight",
+   "accuracy": 0.0,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00922850",
-   "name": "Magic::RenderCore::Texture::FUN_00922850",
+   "name": "Magic::RenderCore::Texture::GetHeight",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88291,15 +88891,15 @@
   },
   {
    "address": "0x00922860",
-   "name": "FUN_00922860",
-   "accuracy": 0.4,
+   "name": "Magic::RenderCore::Texture::SetWidth",
+   "accuracy": 0.0,
    "effective": false,
    "stub": true,
    "library": false
   },
   {
    "address": "0x00922870",
-   "name": "Magic::RenderCore::Texture::FUN_00922870",
+   "name": "Magic::RenderCore::Texture::GetWidth",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -88451,7 +89051,7 @@
   },
   {
    "address": "0x009247e0",
-   "name": "Magic::MEDIA::MC_AudioSystemFactory::FUN_009247e0",
+   "name": "Magic::MEDIA::MC_AudioSystemFactory::Create",
    "accuracy": 0.06451612903225806,
    "effective": false,
    "stub": true,
@@ -89315,7 +89915,7 @@
   },
   {
    "address": "0x009285c0",
-   "name": "Magic::Base::File::FUN_009285c0",
+   "name": "Magic::Base::File::GetSize",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -89323,7 +89923,7 @@
   },
   {
    "address": "0x00928630",
-   "name": "Magic::Base::File::FUN_00928630",
+   "name": "Magic::Base::File::Seek",
    "accuracy": 0.11764705882352941,
    "effective": false,
    "stub": true,
@@ -89339,7 +89939,7 @@
   },
   {
    "address": "0x009286c0",
-   "name": "Magic::Base::File::FUN_009286c0",
+   "name": "Magic::Base::File::Read",
    "accuracy": 0.15384615384615385,
    "effective": false,
    "stub": true,
@@ -89595,7 +90195,7 @@
   },
   {
    "address": "0x00929760",
-   "name": "Magic::Base::Timer::FUN_00929760",
+   "name": "Magic::Base::Timer::GetAbsoluteTime",
    "accuracy": 0.30303030303030304,
    "effective": false,
    "stub": true,
@@ -89859,7 +90459,7 @@
   },
   {
    "address": "0x0092b1b0",
-   "name": "Magic::Base::IniFile::FUN_0092b1b0",
+   "name": "Magic::Base::IniFile::SetString",
    "accuracy": 0.6783625730994152,
    "effective": false,
    "stub": false,
@@ -89867,7 +90467,7 @@
   },
   {
    "address": "0x0092b2b0",
-   "name": "Magic::Base::IniFile::FUN_0092b2b0",
+   "name": "Magic::Base::IniFile::OpenFile",
    "accuracy": 0.004016064257028112,
    "effective": false,
    "stub": true,
@@ -90099,8 +90699,22 @@
   },
   {
    "address": "0x0095c0a0",
-   "name": "DAT_0095c0a0",
+   "name": "kCrc32Tbl",
    "size": 1024,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0095d028",
+   "name": "kBaseButton",
+   "size": 28,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0095d044",
+   "name": "kSelectSWindow",
+   "size": 8,
    "match": false,
    "library": false
   },
@@ -90130,6 +90744,20 @@
    "name": "gAlEntAnimArray_char_e",
    "size": 88,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0095f120",
+   "name": "set_color_tbl",
+   "size": 2,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x0095f15c",
+   "name": "exec_func",
+   "size": 20,
+   "match": true,
    "library": false
   },
   {
@@ -90171,6 +90799,13 @@
    "address": "0x00961f14",
    "name": "DAT_00961f14",
    "size": 24,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x00962c74",
+   "name": "angSpd",
+   "size": 12,
    "match": true,
    "library": false
   },
@@ -90284,6 +90919,13 @@
    "name": "DAT_00987278",
    "size": 24,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0098af20",
+   "name": "color_tbl",
+   "size": 8,
+   "match": true,
    "library": false
   },
   {
@@ -90442,9 +91084,9 @@
   },
   {
    "address": "0x0099226c",
-   "name": "DAT_0099226c",
-   "size": 4,
-   "match": false,
+   "name": "BgTaskInfo",
+   "size": 24,
+   "match": true,
    "library": false
   },
   {
@@ -90513,14 +91155,14 @@
   {
    "address": "0x00997d78",
    "name": "appearStage",
-   "size": 8,
-   "match": false,
+   "size": 144,
+   "match": true,
    "library": false
   },
   {
    "address": "0x0099b0a8",
-   "name": "DAT_0099b0a8",
-   "size": 4,
+   "name": "OptCsrPrmsN",
+   "size": 336,
    "match": false,
    "library": false
   },
@@ -90554,7 +91196,7 @@
   },
   {
    "address": "0x009bf710",
-   "name": "DAT_009bf710",
+   "name": "egm2_adx",
    "size": 20,
    "match": false,
    "library": false
@@ -90569,7 +91211,7 @@
   {
    "address": "0x009bfdd8",
    "name": "egm2_car_data",
-   "size": 512,
+   "size": 296,
    "match": false,
    "library": false
   },
@@ -90638,16 +91280,23 @@
   },
   {
    "address": "0x009c8ad0",
-   "name": "DAT_009c8ad0",
-   "size": 8,
-   "match": false,
+   "name": "param",
+   "size": 4,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x009c8ad4",
+   "name": "param",
+   "size": 4,
+   "match": true,
    "library": false
   },
   {
    "address": "0x009c8ad8",
-   "name": "DAT_009c8ad8",
+   "name": "param",
    "size": 4,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -90659,9 +91308,16 @@
   },
   {
    "address": "0x009c8af4",
-   "name": "DAT_009c8af4",
-   "size": 8,
-   "match": false,
+   "name": "param",
+   "size": 4,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x009c8af8",
+   "name": "param",
+   "size": 4,
+   "match": true,
    "library": false
   },
   {
@@ -90673,7 +91329,7 @@
   },
   {
    "address": "0x009c8b18",
-   "name": "DAT_009c8b18",
+   "name": "ObjectTaskInfo",
    "size": 24,
    "match": true,
    "library": false
@@ -90743,9 +91399,9 @@
   },
   {
    "address": "0x00a098a8",
-   "name": "DAT_00a098a8",
+   "name": "BgTaskInfo",
    "size": 24,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -90771,14 +91427,21 @@
   },
   {
    "address": "0x00a09e7c",
-   "name": "DAT_00a09e7c",
-   "size": 8,
-   "match": false,
+   "name": "param",
+   "size": 1,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x00a09e7d",
+   "name": "param",
+   "size": 1,
+   "match": true,
    "library": false
   },
   {
    "address": "0x00a09e8c",
-   "name": "DAT_00a09e8c",
+   "name": "ObjectTaskInfo",
    "size": 24,
    "match": true,
    "library": false
@@ -90857,7 +91520,7 @@
    "address": "0x00a0a32c",
    "name": "DAT_00a0a32c",
    "size": 24,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -90890,16 +91553,23 @@
   },
   {
    "address": "0x00a0a970",
-   "name": "DAT_00a0a970",
-   "size": 8,
-   "match": false,
+   "name": "param",
+   "size": 4,
+   "match": true,
+   "library": false
+  },
+  {
+   "address": "0x00a0a974",
+   "name": "param",
+   "size": 4,
+   "match": true,
    "library": false
   },
   {
    "address": "0x00a0a978",
-   "name": "DAT_00a0a978",
+   "name": "param",
    "size": 4,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -93011,23 +93681,30 @@
   },
   {
    "address": "0x01c6e418",
-   "name": "DAT_01c6e418",
+   "name": "_st_depthtbl_",
    "size": 4,
    "match": false,
    "library": false
   },
   {
    "address": "0x01c6e428",
-   "name": "DAT_01c6e428",
+   "name": "_st_d3d_width_",
    "size": 4,
    "match": false,
    "library": false
   },
   {
    "address": "0x01c6e42c",
-   "name": "DAT_01c6e42c",
+   "name": "_st_d3d_height_",
    "size": 4,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x01c6e760",
+   "name": "_st_d3d_unitmatrix_",
+   "size": 64,
+   "match": true,
    "library": false
   },
   {
@@ -93035,6 +93712,13 @@
    "name": "DAT_01c6e868",
    "size": 26,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x01c6e898",
+   "name": "DAT_01c6e898",
+   "size": 16,
+   "match": true,
    "library": false
   },
   {
@@ -93067,7 +93751,7 @@
   },
   {
    "address": "0x01c6eea0",
-   "name": "DAT_01c6eea0",
+   "name": "_sg_pad_port_tbl_",
    "size": 16,
    "match": false,
    "library": false
@@ -93081,16 +93765,23 @@
   },
   {
    "address": "0x01c76fa0",
-   "name": "DAT_01c76fa0",
+   "name": "_nj_objmotinfo_ptr_",
    "size": 4,
    "match": false,
    "library": false
   },
   {
-   "address": "0x01c77460",
-   "name": "DAT_01c77460",
-   "size": 1024,
+   "address": "0x01c774e0",
+   "name": "DAT_01c774e0",
+   "size": 76,
    "match": false,
+   "library": false
+  },
+  {
+   "address": "0x01c77698",
+   "name": "DAT_01c77698",
+   "size": 12,
+   "match": true,
    "library": false
   },
   {
@@ -93726,7 +94417,7 @@
   {
    "address": "0x01fb19b0",
    "name": "pPartsObjectListAdult",
-   "size": 4,
+   "size": 60,
    "match": false,
    "library": false
   },
@@ -93752,9 +94443,37 @@
    "library": false
   },
   {
+   "address": "0x01fccc34",
+   "name": "pMotionMinimalWait",
+   "size": 60,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x021eeb60",
    "name": "kBuyerMotionTable",
    "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x021eecb0",
+   "name": "kBaseWindow",
+   "size": 108,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x021eed58",
+   "name": "kSelectWindow",
+   "size": 108,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x021ef340",
+   "name": "kWinTable_SellListSelect",
+   "size": 216,
    "match": false,
    "library": false
   },
@@ -93969,6 +94688,13 @@
    "library": false
   },
   {
+   "address": "0x0222d428",
+   "name": "hintbox_colli_info",
+   "size": 48,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x0222e0b8",
    "name": "objLandTableGarden00",
    "size": 36,
@@ -93993,6 +94719,41 @@
    "address": "0x02299c8c",
    "name": "texlist_obj_al_race",
    "size": 8,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02299d84",
+   "name": "object_al_hanap_hana2_1_hana2_1",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0229ab38",
+   "name": "object_al_hanaw_hana2_1_hana2_1",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0229e654",
+   "name": "object_cr4_gate_gate",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0229f9f4",
+   "name": "object_cr_obj_cr_iwa_cr_iwa",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0229fdec",
+   "name": "object_cr_obj_cr_swaki_cr_swaki",
+   "size": 52,
    "match": false,
    "library": false
   },
@@ -94347,6 +95108,20 @@
    "library": false
   },
   {
+   "address": "0x025a3690",
+   "name": "anim_get_emblem",
+   "size": 40,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025a36b8",
+   "name": "emblem_sc",
+   "size": 32,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x025a36e4",
    "name": "le_env_dflt",
    "size": 48,
@@ -94474,8 +95249,8 @@
   },
   {
    "address": "0x025acd84",
-   "name": "DAT_025acd84",
-   "size": 1,
+   "name": "gFogEmu",
+   "size": 2,
    "match": false,
    "library": false
   },
@@ -94531,6 +95306,13 @@
   {
    "address": "0x025adc60",
    "name": "texlist_tx_chnam",
+   "size": 8,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025adc78",
+   "name": "texlist_ava_fsdlg",
    "size": 8,
    "match": false,
    "library": false
@@ -94642,7 +95424,7 @@
   },
   {
    "address": "0x025add48",
-   "name": "DAT_025add48",
+   "name": "AvaLangTexPrms",
    "size": 20,
    "match": false,
    "library": false
@@ -94670,7 +95452,7 @@
   },
   {
    "address": "0x025d4cad",
-   "name": "DAT_025d4cad",
+   "name": "selfile",
    "size": 1,
    "match": false,
    "library": false
@@ -94685,6 +95467,34 @@
   {
    "address": "0x025d4f40",
    "name": "DAT_025d4f40",
+   "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025d5968",
+   "name": "DAT_025d5968",
+   "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025d596c",
+   "name": "DAT_025d596c",
+   "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025d5970",
+   "name": "DAT_025d5970",
+   "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x025d5974",
+   "name": "DAT_025d5974",
    "size": 4,
    "match": false,
    "library": false
@@ -94768,7 +95578,7 @@
   },
   {
    "address": "0x025d7530",
-   "name": "DAT_025d7530",
+   "name": "RoundMasterList",
    "size": 172,
    "match": false,
    "library": false
@@ -94782,7 +95592,7 @@
   },
   {
    "address": "0x025d77e8",
-   "name": "DAT_025d77e8",
+   "name": "ScrollMasterList",
    "size": 172,
    "match": false,
    "library": false
@@ -95020,49 +95830,49 @@
   },
   {
    "address": "0x025ddb78",
-   "name": "DAT_025ddb78",
+   "name": "texlist_ava_dlg",
    "size": 8,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddb80",
-   "name": "DAT_025ddb80",
-   "size": 4,
+   "name": "JimakuPanel001",
+   "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddb94",
-   "name": "DAT_025ddb94",
-   "size": 4,
+   "name": "JimakuPanel002",
+   "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddba8",
-   "name": "DAT_025ddba8",
-   "size": 4,
+   "name": "JimakuPanel003",
+   "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddbbc",
-   "name": "DAT_025ddbbc",
-   "size": 4,
+   "name": "JimakuPanel004",
+   "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddbd0",
-   "name": "DAT_025ddbd0",
+   "name": "JimakuPanel005",
    "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x025ddbe4",
-   "name": "DAT_025ddbe4",
+   "name": "JimakuPanel006",
    "size": 20,
    "match": false,
    "library": false
@@ -95098,7 +95908,7 @@
   {
    "address": "0x025ddf08",
    "name": "e102_laser_enable_table",
-   "size": 256,
+   "size": 61,
    "match": false,
    "library": false
   },
@@ -95292,6 +96102,20 @@
    "library": false
   },
   {
+   "address": "0x02602abc",
+   "name": "object_hintbox_body_body",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02602b4c",
+   "name": "object_hintbox_body_body2",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x02603650",
    "name": "chaoscam_angacc_lim_def",
    "size": 12,
@@ -95323,6 +96147,13 @@
    "address": "0x02603700",
    "name": "current_event",
    "size": 4,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02603708",
+   "name": "eventrytable",
+   "size": 2048,
    "match": false,
    "library": false
   },
@@ -95370,7 +96201,7 @@
   },
   {
    "address": "0x02604ab8",
-   "name": "DAT_02604ab8",
+   "name": "texlist_gameover",
    "size": 8,
    "match": false,
    "library": false
@@ -95440,7 +96271,7 @@
   },
   {
    "address": "0x02604e68",
-   "name": "DAT_02604e68",
+   "name": "buttoninfo_E",
    "size": 272,
    "match": false,
    "library": false
@@ -95489,57 +96320,57 @@
   },
   {
    "address": "0x02605538",
-   "name": "DAT_02605538",
+   "name": "LbPageOn",
    "size": 4,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x0260553c",
-   "name": "DAT_0260553c",
+   "name": "blLogoPic",
    "size": 1,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x0260553d",
-   "name": "DAT_0260553d",
+   "name": "blclPictimeOn",
    "size": 1,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x0260553e",
-   "name": "DAT_0260553e",
+   "name": "LBOnChange",
    "size": 1,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x0260553f",
-   "name": "DAT_0260553f",
+   "name": "LBOnSLRnk",
    "size": 1,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
    "address": "0x02605a24",
-   "name": "DAT_02605a24",
+   "name": "PicAlphaGame",
    "size": 4,
    "match": false,
    "library": false
   },
   {
    "address": "0x02605a3c",
-   "name": "DAT_02605a3c",
+   "name": "texlist_pause",
    "size": 8,
    "match": false,
    "library": false
   },
   {
    "address": "0x02605a48",
-   "name": "DAT_02605a48",
-   "size": 20,
+   "name": "anim_pause",
+   "size": 1224,
    "match": false,
    "library": false
   },
@@ -95587,7 +96418,7 @@
   },
   {
    "address": "0x02606b10",
-   "name": "DAT_02606b10",
+   "name": "texlist_map_icon",
    "size": 8,
    "match": false,
    "library": false
@@ -95596,7 +96427,7 @@
    "address": "0x02606b18",
    "name": "DAT_02606b18",
    "size": 1,
-   "match": false,
+   "match": true,
    "library": false
   },
   {
@@ -95699,7 +96530,7 @@
   },
   {
    "address": "0x02608e24",
-   "name": "DAT_02608e24",
+   "name": "lig_dbgFlg",
    "size": 1,
    "match": false,
    "library": false
@@ -95804,15 +96635,15 @@
   },
   {
    "address": "0x026313ac",
-   "name": "DAT_026313ac",
-   "size": 4,
+   "name": "JimakuPanel001",
+   "size": 20,
    "match": false,
    "library": false
   },
   {
    "address": "0x02631474",
-   "name": "DAT_02631474",
-   "size": 4,
+   "name": "JimakuPanel029",
+   "size": 20,
    "match": false,
    "library": false
   },
@@ -95868,7 +96699,7 @@
   {
    "address": "0x02639ac4",
    "name": "ball_model",
-   "size": 8,
+   "size": 24,
    "match": false,
    "library": false
   },
@@ -96001,7 +96832,7 @@
   {
    "address": "0x0263d838",
    "name": "texlist_eff_jp",
-   "size": 64,
+   "size": 40,
    "match": false,
    "library": false
   },
@@ -96015,7 +96846,7 @@
   {
    "address": "0x0263da30",
    "name": "faceTbl",
-   "size": 8,
+   "size": 124,
    "match": false,
    "library": false
   },
@@ -97520,28 +98351,28 @@
   {
    "address": "0x026ee110",
    "name": "pScale_Adv01C",
-   "size": 8,
+   "size": 24,
    "match": false,
    "library": false
   },
   {
    "address": "0x026ee128",
    "name": "pClipSky_Adv01C",
-   "size": 8,
+   "size": 24,
    "match": false,
    "library": false
   },
   {
    "address": "0x026ee140",
    "name": "pClipMap_Adv01C",
-   "size": 8,
+   "size": 24,
    "match": false,
    "library": false
   },
   {
    "address": "0x026ee158",
    "name": "pFogTable_Adv01C",
-   "size": 8,
+   "size": 24,
    "match": false,
    "library": false
   },
@@ -97619,6 +98450,13 @@
    "address": "0x026f1b20",
    "name": "DAT_026f1b20",
    "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x026f1d8c",
+   "name": "SeqVarID",
+   "size": 32,
    "match": false,
    "library": false
   },
@@ -97863,7 +98701,7 @@
   {
    "address": "0x027181b8",
    "name": "object_egg_m1_em_mis_em_mis",
-   "size": 4,
+   "size": 52,
    "match": false,
    "library": false
   },
@@ -99702,6 +100540,13 @@
    "library": false
   },
   {
+   "address": "0x0352cc4c",
+   "name": "object_sunabo_sb_iwa_sb_iwa",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x0352e9f4",
    "name": "object_sunabo_sb_jpdai_sb_jpdai",
    "size": 52,
@@ -99711,6 +100556,20 @@
   {
    "address": "0x03532614",
    "name": "object_sunabo_sb_sabos_sb_sabos",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x03539c84",
+   "name": "object_sunabo_sd_sdzo_sd_sdzo",
+   "size": 52,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x0353a3e8",
+   "name": "object_sunabo_sd_srock_sd_srock",
    "size": 52,
    "match": false,
    "library": false
@@ -99857,42 +100716,14 @@
   },
   {
    "address": "0x03710ecc",
-   "name": "DAT_03710ecc",
-   "size": 1,
-   "match": false,
-   "library": false
-  },
-  {
-   "address": "0x03710ed4",
-   "name": "DAT_03710ed4",
-   "size": 4,
-   "match": false,
-   "library": false
-  },
-  {
-   "address": "0x03710ed8",
-   "name": "DAT_03710ed8",
-   "size": 4,
-   "match": false,
-   "library": false
-  },
-  {
-   "address": "0x03710edc",
-   "name": "DAT_03710edc",
-   "size": 4,
-   "match": false,
-   "library": false
-  },
-  {
-   "address": "0x03710ee4",
-   "name": "DAT_03710ee4",
-   "size": 4,
+   "name": "score_sc",
+   "size": 32,
    "match": false,
    "library": false
   },
   {
    "address": "0x03710f14",
-   "name": "DAT_03710f14",
+   "name": "score_spr",
    "size": 32,
    "match": false,
    "library": false
@@ -100075,7 +100906,7 @@
   {
    "address": "0x0398dc14",
    "name": "object_col_hasi_a_hasi_a",
-   "size": 104,
+   "size": 52,
    "match": false,
    "library": false
   },
@@ -101279,7 +102110,7 @@
   {
    "address": "0x03e72378",
    "name": "cts_dmg_body_c",
-   "size": 36,
+   "size": 180,
    "match": false,
    "library": false
   },
@@ -101300,7 +102131,7 @@
   {
    "address": "0x03e72490",
    "name": "texlist_fountain",
-   "size": 64,
+   "size": 32,
    "match": false,
    "library": false
   },
@@ -101602,6 +102433,13 @@
    "address": "0x03feacc8",
    "name": "cts_mount_futa",
    "size": 108,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x03fead78",
+   "name": "TexList",
+   "size": 8,
    "match": false,
    "library": false
   },
@@ -102538,14 +103376,14 @@
   },
   {
    "address": "0x045d9f50",
-   "name": "DAT_045d9f50",
+   "name": "KuguriCount",
    "size": 1,
    "match": false,
    "library": false
   },
   {
    "address": "0x045d9f51",
-   "name": "DAT_045d9f51",
+   "name": "KuguriTimer",
    "size": 1,
    "match": false,
    "library": false
@@ -103336,21 +104174,21 @@
   },
   {
    "address": "0x048093d8",
-   "name": "DAT_048093d8",
+   "name": "OldActNum",
    "size": 1,
    "match": false,
    "library": false
   },
   {
    "address": "0x048093d9",
-   "name": "DAT_048093d9",
+   "name": "BallNum",
    "size": 1,
    "match": false,
    "library": false
   },
   {
    "address": "0x048093da",
-   "name": "DAT_048093da",
+   "name": "IdeaNum",
    "size": 1,
    "match": false,
    "library": false
@@ -103643,13 +104481,6 @@
    "library": false
   },
   {
-   "address": "0x0480a950",
-   "name": "texuvinfo",
-   "size": 60,
-   "match": false,
-   "library": false
-  },
-  {
    "address": "0x0480b064",
    "name": "object_c_info",
    "size": 48,
@@ -103797,9 +104628,9 @@
    "library": false
   },
   {
-   "address": "0x0480cf04",
-   "name": "pos_table",
-   "size": 60,
+   "address": "0x0480cf40",
+   "name": "object_name",
+   "size": 16,
    "match": false,
    "library": false
   },
@@ -104625,8 +105456,8 @@
   {
    "address": "0x04c38b98",
    "name": "cart_se_num",
-   "size": 16,
-   "match": false,
+   "size": 48,
+   "match": true,
    "library": false
   },
   {
@@ -104870,7 +105701,7 @@
   {
    "address": "0x04c6a430",
    "name": "sai_model",
-   "size": 4,
+   "size": 52,
    "match": false,
    "library": false
   },
@@ -105638,6 +106469,13 @@
    "library": false
   },
   {
+   "address": "0x04c7db48",
+   "name": "GameGear",
+   "size": 72,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x04cb95e0",
    "name": "z80_op_dd_cb",
    "size": 1024,
@@ -105716,7 +106554,7 @@
   },
   {
    "address": "0x05a7b20c",
-   "name": "DAT_05a7b20c",
+   "name": "model_obj_ring_ring",
    "size": 44,
    "match": false,
    "library": false
@@ -105772,14 +106610,14 @@
   },
   {
    "address": "0x05a862b0",
-   "name": "DAT_05a862b0",
+   "name": "model_shadow",
    "size": 44,
    "match": false,
    "library": false
   },
   {
    "address": "0x05a862dc",
-   "name": "DAT_05a862dc",
+   "name": "object_shadow",
    "size": 52,
    "match": false,
    "library": false
@@ -105884,14 +106722,14 @@
   },
   {
    "address": "0x05a92330",
-   "name": "DAT_05a92330",
+   "name": "SeVoice_Switch",
    "size": 4,
    "match": false,
    "library": false
   },
   {
    "address": "0x05a92334",
-   "name": "DAT_05a92334",
+   "name": "Bgm_Switch",
    "size": 4,
    "match": false,
    "library": false
@@ -105905,7 +106743,7 @@
   },
   {
    "address": "0x05a9238c",
-   "name": "DAT_05a9238c",
+   "name": "texlist_eggman",
    "size": 8,
    "match": false,
    "library": false
@@ -105997,5 +106835,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "9904bf4b9a4a6ecfe3ba6ee358ca047483575c6486ec780dd5230d712232ad7b"
+ "inputs_sha256": "4572073a4eda27f8107b0f69a824e5a1cc82cd4d9bcc1a15e5cfe0480e3562a3"
 }

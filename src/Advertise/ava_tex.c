@@ -5,11 +5,11 @@ void FUN_004b0a50(int param_1);
 void FUN_004b6520(int param_1);
 void FUN_004b08f0(void);
 extern enum AvaTexLdEnum DAT_00985418;
-extern int DAT_05b40a48;
+extern int TldFlg;
 
-extern int DAT_05b3ebbc;
+extern long Language;
 extern unsigned int DAT_05b40a40[2];
-extern void *(*DAT_025add48[5])[2];
+extern void *(*AvaLangTexPrms[5])[2];
 
 void FUN_004b0870(int param_1);
 void FUN_004b6460(struct NJS_TEXLIST *param_1, char *param_2);
@@ -30,7 +30,7 @@ void AvaLoadTex(enum AvaTexLdEnum *enumlist_ptr)
 		{
 			void *(*local_c)[2];
 
-			local_c = DAT_025add48[DAT_05b3ebbc];
+			local_c = AvaLangTexPrms[Language];
 			texLoadTexturePvmFile((char *)local_c[local_8][0], (struct NJS_TEXLIST *)local_c[local_8][1]);
 			FUN_004b6460((struct NJS_TEXLIST *)local_c[local_8][1], (char *)local_c[local_8][0]);
 		}
@@ -38,7 +38,7 @@ void AvaLoadTex(enum AvaTexLdEnum *enumlist_ptr)
 		{
 			void *(*local_10)[2];
 
-			local_10 = DAT_025add48[DAT_05b3ebbc];
+			local_10 = AvaLangTexPrms[Language];
 			texLoadTexturePvmFile((char *)local_10[local_8][0], (struct NJS_TEXLIST *)local_10[local_8][1]);
 			FUN_004b6460((struct NJS_TEXLIST *)local_10[local_8][1], (char *)local_10[local_8][0]);
 		}
@@ -61,7 +61,7 @@ void AvaLoadTexForCommon()
 {
 	FUN_004b08f0();
 	AvaLoadTex(&DAT_00985418);
-	DAT_05b40a48 = 1;
+	TldFlg = 1;
 }
 
 // FUNCTION: SADX 0x004b08f0
@@ -105,7 +105,7 @@ void AvaReleaseTex(enum AvaTexLdEnum *enumlist_ptr)
 			void *(*local_c)[2];
 
 			FUN_004b0a50(local_8);
-			local_c = DAT_025add48[DAT_05b3ebbc];
+			local_c = AvaLangTexPrms[Language];
 			FUN_004b6520((int)local_c[local_8][1]);
 			late_ReleaseTexture((struct NJS_TEXLIST *)local_c[local_8][1]);
 		}

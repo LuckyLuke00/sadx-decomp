@@ -1,6 +1,6 @@
 #include "decls.h"
 void ChaosEmerald(struct task *tp);
-extern int DAT_060dfe78[7];
+extern struct task *chaoseme_tp[7];
 
 // FUNCTION: SADX 0x008c8a40
 void InitChaosEmerald()
@@ -8,7 +8,7 @@ void InitChaosEmerald()
 	int local_8;
 	for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1)
 	{
-		DAT_060dfe78[local_8] = 0;
+		chaoseme_tp[local_8] = 0;
 	}
 }
 
@@ -19,8 +19,8 @@ struct task *SetDisplayChaosEmerald(struct NJS_POINT3 *pos, int color)
 	struct taskwk *local_10;
 	struct anywk *local_cj;
 
-	if (DAT_060dfe78[color] != 0)
-		DestroyTask((struct task *)DAT_060dfe78[color]);
+	if (chaoseme_tp[color] != 0)
+		DestroyTask(chaoseme_tp[color]);
 	local_8g = CreateElementalTask(3, 2, ChaosEmerald);
 	if (local_8g != 0)
 	{
@@ -30,7 +30,7 @@ struct task *SetDisplayChaosEmerald(struct NJS_POINT3 *pos, int color)
 		local_10->value.b[0] = (signed char)(color * 3);
 		local_cj = local_8g->awp;
 		*(void **)((char *)local_cj + 0x14) = (void *)pos;
-		DAT_060dfe78[color] = (int)local_8g;
+		chaoseme_tp[color] = local_8g;
 	}
 	return local_8g;
 }
@@ -44,20 +44,20 @@ void ChaosEmeraldDisplay(struct task *tp)
 void ReturnChaosEmerald()
 {
 	int local_8g;
-	int local_cg;
+	struct task *local_cg;
 
 	for (local_8g = 0; local_8g < 7; local_8g++)
 	{
-		local_cg = DAT_060dfe78[local_8g];
+		local_cg = chaoseme_tp[local_8g];
 		if (local_cg != 0)
 		{
-			if (*(int *)(local_cg + 0x20) == 0)
+			if (local_cg->twp == 0)
 			{
 				continue;
 			}
-			if (((char *)*(int *)(local_cg + 0x20))[0] != 4)
+			if (local_cg->twp->mode != 4)
 			{
-				((char *)*(int *)(local_cg + 0x20))[0] = 3;
+				local_cg->twp->mode = 3;
 			}
 		}
 	}

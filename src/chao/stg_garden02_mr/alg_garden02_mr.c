@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 extern struct NJS_TEXLIST texlist_al_dx_tex_xybutton;
 void FUN_004b6520(int param_1);
 void BGM_Stop();
@@ -7,7 +7,7 @@ void Serif_Stop();
 void AL_ReleaseMessageTable();
 void AL_MinimalExit();
 void AL_ReleaseTex(unsigned short lev);
-void FUN_0044db20(void);
+void AlMsgFontExit(void);
 
 // FUNCTION: SADX 0x00479e20
 void _alg_garden02_mr_epilog()
@@ -23,7 +23,7 @@ void AL_Garden02MasterExecutor(struct task *tp)
 	short *var1;
 
 	LoopTaskC(tp);
-	var1 = (short *)DAT_05baf368[0];
+	var1 = (short *)playertwp[0];
 	if (((float *)var1)[8] < 10.0f && ((float *)var1)[10] < -150.0f)
 	{
 		SetEntranceNumber(4);
@@ -57,7 +57,7 @@ void AL_Garden02MasterDestructor(struct task *tp)
 	AL_ReleaseMessageTable();
 	AL_MinimalExit();
 	AL_ReleaseTex(1);
-	FUN_0044db20();
+	AlMsgFontExit();
 }
 
 // STUB: SADX 0x0047a120

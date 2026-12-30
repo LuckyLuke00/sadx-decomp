@@ -4,7 +4,7 @@
 #include "../advertise.h"
 
 // STUB: SADX 0x00928630
-bool Magic::Base::File::FUN_00928630(int param_1, int param_2)
+bool Magic::Base::File::Seek(long param_1, int param_2)
 {
 	return (int)0;
 }
@@ -16,7 +16,7 @@ int __fastcall FUN_00928680(int *param_1, int param_2, void *param_3, int param_
 }
 
 // STUB: SADX 0x009286c0
-bool Magic::Base::File::FUN_009286c0(void *param_1, size_t param_2, unsigned long *param_3)
+bool Magic::Base::File::Read(void *param_1, unsigned long param_2, unsigned long *param_3)
 {
 	return (int)0;
 }

@@ -8,7 +8,7 @@ void FUN_00893db0(struct task *param_1)
 	struct taskwk *var1 = param_1->twp;
 	int var2;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

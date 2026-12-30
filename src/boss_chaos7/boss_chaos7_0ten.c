@@ -9,7 +9,7 @@ void DisplayTenT(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		argb.a = 1.0f;
 		argb.b = 1.0f;

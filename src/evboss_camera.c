@@ -6,7 +6,7 @@ void EventBossCameraSet(struct task *bctp)
 }
 
 // STUB: SADX 0x0060e020
-void FUN_0060e020(struct NJS_POINT3 *param_1, struct NJS_POINT3 *param_2, struct NJS_POINT3 *param_3)
+void CameraSmooth(struct EVBOSS_CAMERA *wk, struct taskwk *ptwp, struct taskwk *btwp)
 {
 }
 
@@ -25,7 +25,7 @@ float FUN_0060e1d0(float *param_1, float *param_2)
 // FUNCTION: SADX 0x0060e220
 void NpcGetCameraPos(struct NJS_POINT3 *pos)
 {
-	*pos = DAT_05b42a7c->pos;
+	*pos = camera_twp->pos;
 }
 
 // FUNCTION: SADX 0x0060e240

@@ -1,20 +1,20 @@
 #include "decls.h"
 #include "../ghmath.h"
 
-extern struct NJS_POINT3 *DAT_060c453c;
+extern struct NJS_POINT3 *pPosTgtInside;
 extern struct NJS_POINT3 DAT_060c4544;
 void CameraSetEventCameraFunc(void (*fnCamera)(struct _OBJ_CAMERAPARAM *), unsigned char ucAdjustType, signed char scCameraDirect);
 
 // FUNCTION: SADX 0x00707080
 static void CameraE101Tgt(struct _OBJ_CAMERAPARAM *pParam)
 {
-	struct taskwk *var1 = DAT_05baf368[0];
+	struct taskwk *var1 = playertwp[0];
 	struct NJS_POINT3 vec;
 	struct NJS_POINT3 *var2;
 	float local_18;
 	*(float *)((char *)camcont_wp + 0xc) = DAT_060c4544.x;
 	*(float *)((char *)camcont_wp + 0x10) = DAT_060c4544.y;
-	var2 = DAT_060c453c;
+	var2 = pPosTgtInside;
 	*(float *)((char *)camcont_wp + 0x14) = DAT_060c4544.z;
 	vec.x = var2->x - var1->pos.x;
 	vec.y = var2->y - var1->pos.y;
@@ -38,7 +38,7 @@ static void CameraE101Tgt(struct _OBJ_CAMERAPARAM *pParam)
 // FUNCTION: SADX 0x007071b0
 void StartCameraE101_Tgt(struct NJS_POINT3 *pTgtPos, struct NJS_POINT3 *pEyePos)
 {
-	DAT_060c453c = pTgtPos;
+	pPosTgtInside = pTgtPos;
 	DAT_060c4544.x = pEyePos->x;
 	DAT_060c4544.y = pEyePos->y;
 	DAT_060c4544.z = pEyePos->z;

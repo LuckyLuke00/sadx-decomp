@@ -17,7 +17,7 @@ bool SOCSystem::FreeIModule(IModule* param_1)
 }
 
 // STUB: SADX 0x00403840
-void* SOCSystem::GetFuncAddress(void* param_1, char* param_2)
+void* SOCSystem::GetFuncAddress(IModule* param_1, char* param_2)
 {
 	return 0;
 }

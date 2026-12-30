@@ -1,24 +1,24 @@
 #include "decls.h"
-extern short DAT_05ccde90;
-extern int DAT_05b9d838;
+extern short ssEditorStatus;
+extern int loop_count;
 void MirenObjEditDrawCollision(const struct colliwk *colliWk_p);
-static void initObject(struct task *task_p, void *param_p);
+static void initObject(struct task *task_p, const void *param_p);
 static void execObject(struct task *task_p);
 static void dispObject(struct task *task_p);
 
 // GLOBAL: SADX 0x00962fb8
-static struct TaskInfo DAT_00962fb8 = {0, 2, initObject, execObject, dispObject,
+static struct TaskInfo DAT_00962fb8 = {0, 2, (void (__cdecl *)(struct task *, void *))initObject, execObject, dispObject,
 	(void (__cdecl *)(struct task *))FUN_007d21b0};
 
 // STUB: SADX 0x00493630
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const void *param_p)
 {
 }
 
 // FUNCTION: SADX 0x00493660
 static void dispObject(struct task *task_p)
 {
-	if (DAT_05ccde90 && DAT_05b9d838 == 0)
+	if (ssEditorStatus && loop_count == 0)
 	{
 		MirenObjEditDrawCollision(task_p->twp->cwp);
 	}

@@ -1,10 +1,10 @@
 #include "decls.h"
-void FUN_007d65f0(struct task *param_1);
+void EV_SphereBombExec(struct task *tp);
 
 // FUNCTION: SADX 0x007d6680
 struct task *Create_SphereBomb(float x, float y, float z, long frame, float scl_spd, float sphere_radious)
 {
-	struct task *var1 = CreateElementalTask(3, 3, FUN_007d65f0);
+	struct task *var1 = CreateElementalTask(3, 3, EV_SphereBombExec);
 	if (var1 != 0)
 	{
 		struct taskwk *var2 = var1->twp;

@@ -6,7 +6,7 @@ static struct CCL_INFO colliInfo[1];
 static void _exec(struct task *pTask);
 static void disp(struct task *pTask);
 extern "C" double atan2(double v, double u);
-extern int DAT_060cf238;
+extern int nMountainTgtMissile;
 static void dest(struct task *pTask);
 
 // STUB: SADX 0x00837a10
@@ -21,9 +21,9 @@ static void dest(struct task *pTask)
 	if (local_8[5] == 0)
 	{
 		local_8[5] = 1;
-		if (DAT_060cf238 > 0)
+		if (nMountainTgtMissile > 0)
 		{
-			DAT_060cf238--;
+			nMountainTgtMissile--;
 		}
 	}
 }
@@ -54,7 +54,7 @@ void EnemyMountainTgtMissile(struct NJS_POINT3 *pos, struct NJS_POINT3 *vec, str
 		((int *)local_10)[6] = 0;
 		local_10[7] = -9999.0f;
 		((struct colliwk **)local_10)[8] = pIgnoreColliWk;
-		DAT_060cf238++;
+		nMountainTgtMissile++;
 		local_8->exec = _exec;
 		local_8->disp = disp;
 		local_8->dest = dest;

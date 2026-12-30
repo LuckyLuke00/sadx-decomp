@@ -62,7 +62,7 @@ void SaruExecutor(struct task *tp)
 		SaruWait(local_cg, (struct enemywk *)local_8g);
 		break;
 	case 1:
-		FUN_005c7050(local_cg, (struct enemywk *)local_8g);
+		SaruJump(local_cg, (struct enemywk *)local_8g);
 		break;
 	case 2:
 		SaruPori(local_cg, (struct enemywk *)local_8g);
@@ -83,7 +83,7 @@ void SaruExecutor(struct task *tp)
 		SaruTurnP(local_cg, (struct enemywk *)local_8g);
 		break;
 	case 0xa:
-		FUN_005c8300(local_cg, (struct enemywk *)local_8g);
+		SaruGrad(local_cg, (struct enemywk *)local_8g);
 		break;
 	case 9:
 		SaruThrow(tp, (struct enemywk *)local_8g);
@@ -155,7 +155,7 @@ long SaruCheckInterrupt(struct taskwk *twp, struct enemywk *ewp)
 }
 
 // STUB: SADX 0x005c7050
-void FUN_005c7050(struct taskwk *param_1, struct enemywk *param_2)
+void SaruJump(struct taskwk *twp, struct enemywk *ewp)
 {
 }
 
@@ -186,7 +186,7 @@ void SaruRoundSmoke(struct taskwk *twp, struct enemywk *ewp)
 		saru_smoke1.velo = local_18;
 		njAddVector(&local_3c, &twp->pos);
 		saru_smoke1.pos = local_3c;
-		FUN_005536c0(&saru_smoke1);
+		CreateSmoke2(&saru_smoke1);
 	}
 }
 
@@ -221,7 +221,7 @@ void FUN_005c7ff0(struct task *param_1, struct enemywk *param_2)
 }
 
 // STUB: SADX 0x005c8300
-void FUN_005c8300(struct taskwk *param_1, struct enemywk *param_2)
+void SaruGrad(struct taskwk *twp, struct enemywk *ewp)
 {
 }
 

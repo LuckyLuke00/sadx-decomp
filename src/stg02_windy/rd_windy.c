@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05cbef64;
+extern int MaskBlock;
 void DisplayBg(struct task *tp);
 static void ExecuteBg(struct task *tp);
 static void DisplayBg(struct task *tp);
@@ -39,7 +39,7 @@ void CheckGravity(struct task *tp)
 void FUN_00804340(struct task *param_1)
 {
 	struct taskwk *var1;
-	var1 = DAT_05baf368[0];
+	var1 = playertwp[0];
 	if (var1 != 0 && var1->pos.y > 2250.0f)
 	{
 		*(char *)param_1->twp = 0;
@@ -59,7 +59,7 @@ void FUN_008043a0(void)
 	local_14.x = 4136.0f;
 	local_14.y = -4460.0f;
 	local_14.z = -1620.0f;
-	DAT_05cbef64 = (CheckCollisionP(&local_14, 525.0f) == 1) - 1 + 2;
+	MaskBlock = (CheckCollisionP(&local_14, 525.0f) == 1) - 1 + 2;
 }
 
 // STUB: SADX 0x008044d0

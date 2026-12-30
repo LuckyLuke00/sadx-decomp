@@ -7,7 +7,7 @@ enum AvaCharEnum GetSelectEnableChars()
 	{
 		return AVA_SUPERSONIC;
 	}
-	if (DAT_05cd14e0 != 0)
+	if (AdvertiseWork.flags[0] != 0)
 	{
 		return AVA_CHAR_MAX;
 	}

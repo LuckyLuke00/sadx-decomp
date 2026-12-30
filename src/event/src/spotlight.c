@@ -34,8 +34,9 @@ void light_init(struct task *tp)
 }
 
 // STUB: SADX 0x007da410
-void FUN_007da410(float param_1, float param_2, float param_3)
+struct task *light_create(float x, float y, float z)
 {
+	return (struct task *)0;
 }
 
 // FUNCTION: SADX 0x007da440

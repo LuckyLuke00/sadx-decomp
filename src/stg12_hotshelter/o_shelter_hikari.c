@@ -1,14 +1,14 @@
 #include "decls.h"
 static void DispATask(struct task *tp);
 extern struct obj object_hikari01a_light_light[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008a59e0
 static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

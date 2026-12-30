@@ -3,8 +3,8 @@ extern struct TaskInfo DAT_00961f14;
 static void destObject(struct task *task_p);
 static void dispObject(struct task *task_p);
 static void execObject(struct task *task_p);
-static void initObject(struct task *task_p, void *param_p);
-extern NJS_POINT3 DAT_05b35c58[8];
+static void initObject(struct task *task_p, const struct ActionParam *param_p);
+extern NJS_POINT3 TargetPos_a[8];
 
 // FUNCTION: SADX 0x004900e0
 long SendTargetCoconutCommand(struct task *objTask_p, struct task *chaoTask_p, signed char cmnd)
@@ -47,14 +47,14 @@ long GetTargetCoconutPosition(struct NJS_POINT3 *pos_p, int chaoId)
 {
 	if (pos_p && (unsigned int)chaoId <= 7)
 	{
-		*pos_p = DAT_05b35c58[chaoId];
+		*pos_p = TargetPos_a[chaoId];
 		return 1;
 	}
 	return 0;
 }
 
 // STUB: SADX 0x00490180
-static void initObject(struct task *task_p, void *param_p)
+static void initObject(struct task *task_p, const struct ActionParam *param_p)
 {
 }
 
@@ -87,4 +87,4 @@ struct task *SetTargetCoconut(int id, const struct NJS_POINT3 *pos_p, const stru
 }
 
 // GLOBAL: SADX 0x00961f14
-static struct TaskInfo DAT_00961f14 = {32, 2, initObject, execObject, dispObject, destObject};
+static struct TaskInfo DAT_00961f14 = {32, 2, (void (__cdecl *)(struct task *, void *))initObject, execObject, dispObject, destObject};

@@ -2,8 +2,8 @@
 static void objNormal(struct task *pTask);
 extern struct obj object_caos2obj_tenboutable_tenboutable[];
 extern struct NJS_TEXLIST texlist_chaos2_object;
-extern int DAT_05b9d838;
-extern struct taskwk *DAT_05b42a7c;
+extern int loop_count;
+extern struct taskwk *camera_twp;
 extern struct NJS_MODEL model_caos2obj_tenhana_tenhana[];
 
 // FUNCTION: SADX 0x006eb690
@@ -12,7 +12,7 @@ static void objNormal(struct task *pTask)
 	struct taskwk *var1;
 
 	var1 = pTask->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		if (CheckRangeOut(pTask) == 0)
 		{
@@ -31,9 +31,9 @@ static void objNormal(struct task *pTask)
 			ds_DrawObjectClip((struct obj *)var1->counter.ptr, 1.0f);
 			njPopMatrix(1);
 			FUN_0067d830(NULL, 0.0f, 7.5f, 0.0f);
-			if (DAT_05b42a7c->ang.y != 0)
+			if (camera_twp->ang.y != 0)
 			{
-				njRotateY(NULL, (unsigned short)DAT_05b42a7c->ang.y);
+				njRotateY(NULL, (unsigned short)camera_twp->ang.y);
 			}
 			ds_DrawModelClip(&model_caos2obj_tenhana_tenhana[0], 1.0f);
 			njPopMatrix(1);

@@ -1,10 +1,8 @@
 #include "decls.h"
-extern float DAT_05b39e9c;
-extern int DAT_05b39ea0;
-extern int DAT_05b39eac;
+#include "../advertise.h"
 #include <math.h>
-extern int DAT_05b3df54;
-extern int DAT_05b3df5c;
+extern int chaos7_model_num;
+extern int chaos7_mesh_num;
 void FUN_004a2800();
 void FUN_004a29c0();
 void FUN_005b5aa0(...);
@@ -12,18 +10,19 @@ void FUN_004a0960(struct obj *param_1, struct NJS_MOTION *param_2, float param_3
 void FUN_004a0940(struct NJS_MODEL *param_1);
 static float CHAOS7_MsZofsFnc(struct LATE_MDL_RQ *mrq, const struct NJS_MODEL *m, float z);
 extern "C" void *memcpy(void *param_1, const void *param_2, unsigned int param_3);
-extern void *DAT_05b3dedc;
+extern void (*___DrawModel_func)(const struct NJS_MODEL *, int, float);
 extern int DAT_05b3df24;
-extern float DAT_05b39eb0;
-static int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
-extern float DAT_05b3df44;
+extern float ___DrawModel_scl;
+static __inline int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
+extern float late_modelClipScl;
 void njDrawPolygon3D(NJS_POINT3COL *param_1, Int param_2, Uint32 param_3);
-void motion_init_param(struct NJS_MOTION *motion, float frame);
+static __inline void motion_init_param(struct NJS_MOTION *motion, float frame);
+static __inline void DrawAction(struct NJS_ACTION *action, float frame, int flgs, float clpScl, void *drwMdlFnc);
 void njSetZUpdateMode(long param_1);
 void njSetZUpdateMode(long param_1);
 void late_DrawObject(struct obj *obj, int flgs);
 void ___DrawObject(struct obj *obj);
-extern void (*DAT_05b39df8)(struct obj *obj);
+extern void (*_nj_motion_data_func_)(struct obj *obj);
 void set_motion_func(struct obj *object);
 extern unsigned short DAT_05b39e84;
 extern unsigned short DAT_05b39e14;
@@ -31,7 +30,7 @@ void nlateBegin(int flgs);
 void njSetZUpdateMode(long param_1);
 int dsCheckViewV(struct NJS_POINT3 *ft, float radius);
 void dsPushPopMotion(struct obj *obj);
-extern struct NJS_TEXLIST *DAT_05b3ded0;
+extern struct NJS_TEXLIST *njds_texList;
 void njSetZUpdateMode(long param_1);
 extern void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 void *late_setOdr(int sz, int odr, int no, int flgs);
@@ -41,92 +40,86 @@ void *late_alloca(unsigned int sz);
 struct LATE_PO2D_RQ;
 extern void *late_alloca(unsigned int sz);
 extern struct LATE_FAR_Z_T late_far_z_dflt;
-extern unsigned char DAT_05b3df51;
+extern char late_chaos_no;
 void FUN_004a5c80(struct obj *param_1, int param_2);
-extern int DAT_05b3df64;
-extern void *DAT_05b3df04;
-extern int DAT_05b3df4c;
-extern unsigned char DAT_05b3df52;
-extern int DAT_05b3df68;
+extern float (*late_calc_zofs_func_MS)(struct LATE_MDL_RQ *, const struct NJS_MODEL *, float);
+extern float (*DAT_05b3df04)(struct LATE_MDL_RQ *, const struct NJS_MODEL *, float);
+extern int late_suimen_draw_flag;
+extern char late_suimen_draw_chaos4_flag;
+extern int CHAOS_flgs;
 extern float DAT_05b3df0c[3];
 extern float DAT_05b3df10[3];
 extern float DAT_05b3df14[3];
 extern int DAT_05b39eb8[9];
 extern float DAT_05b39dc0[9];
-extern int DAT_05b39db8;
+extern int motlnk_current_data;
 extern void (*DAT_05b39e78[2])(struct obj *);
 extern void (*DAT_05b39e08[2])(struct obj *);
 extern void (*DAT_05b3dee4[2])(struct obj *);
 extern char DAT_05b39e30[2][0x1c];
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
-extern int DAT_05b39e90;
-extern int DAT_05b39e94;
-extern int DAT_05b39e98;
-extern int DAT_05b39ea4;
-extern void (*DAT_05b3df00)(struct obj *obj);
-extern void (*DAT_05b39e68)(struct obj *obj);
-extern void (*DAT_05b39dbc)(struct obj *obj);
+extern struct MOTIONDATA_INFO _nj_motion_data_info_;
+extern void (*_nj_motion_translate_)(struct obj *obj);
+extern void (*_nj_motion_rotate_)(struct obj *obj);
+extern void (*_nj_motion_scale_)(struct obj *obj);
 void FUN_004a3890();
 extern struct LATE_FAR_Z_T late_far_z_chaos;
 extern struct LATE_FAR_Z_T late_far_z_chaos0;
 extern struct LATE_FAR_Z_T late_far_z_chaos7;
-extern LATE_FAR_Z_T DAT_05b39e18;
+extern struct LATE_FAR_Z_T late_far_z;
 void ___OutputDebugString(char *, ...);
 void late_DrawSprite2D(struct NJS_SPRITE *sp, int n, float pri, unsigned long atr, int flgs);
 int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
 void FUN_004a27c0();
 void FUN_004a2960();
-extern int DAT_05b39df4;
+extern unsigned char *late_memEnd;
 void late_DrawObjectClip(struct obj *obj, int flgs, float clipScl);
 int isTextureNG(NJS_TEXLIST *tl, int numChk);
-extern int DAT_05b3dee0;
-extern int DAT_05b3ded4;
-extern int DAT_05b3ded8;
-extern int DAT_05b3df48;
+extern unsigned char *late_memBuf;
+extern unsigned char *late_mem;
+extern unsigned int late_memSz;
+extern int late_mem_over_flag;
 extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
-extern unsigned char DAT_05b3df53;
-extern float DAT_05b3df38;
+extern char CHAOS_meshMode;
+extern float late_s3_z_ofs;
 void late_DrawModelClip(struct NJS_MODEL *, int, float);
 int isTextureNG(struct NJS_TEXLIST *, int);
 long dsSimpleDrawModel(struct NJS_MODEL *);
-extern unsigned char DAT_02608e24;
-extern float DAT_05b3df40;
+extern char lig_dbgFlg;
+extern float late_z_ofs___;
 extern float DAT_05a922f8;
 extern float DAT_05a922fc;
-extern float DAT_0629c6e0;
-extern float DAT_0629c6ec;
-extern float DAT_0629c6f0;
-extern int DAT_05b39e2c;
-extern int DAT_05cd4078;
+extern struct NJS_SCREEN _nj_screen_;
+extern int late_execMode;
+extern int lig_curGjPaletteNo___;
 int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
-extern NJS_ARGB DAT_05b3df28;
-extern float DAT_05b3df3c;
+extern struct NJS_ARGB black_argb;
+extern float sa_s3_z_ofs;
 
-extern long DAT_06298c64;
-extern long DAT_05b39e6c;
-extern NJS_ARGB DAT_05b39de4;
-extern NJS_TEXLIST *DAT_05b3ded0;
-extern int DAT_05b39eb4;
-extern unsigned char DAT_05b39e10;
-extern unsigned char DAT_05b3e065;
-extern int DAT_05b9d838;
+extern struct NJS_CAMERA View;
+extern long ds_perspective_value;
+extern struct NJS_ARGB cur_argb;
+extern int njds_texNum;
+extern unsigned char njds_alpMode;
+extern unsigned char gu8FogEnbale;
+extern int loop_count;
 
 // FUNCTION: SADX 0x004a0220
 void ___njSetPerspective(long a)
 {
-	if (DAT_06298c64 != a)
+	if (View.ang != a)
 	{
 		njSetPerspective(a);
 	}
-	DAT_05b39e6c = a;
-	DAT_06298c64 = a;
+	ds_perspective_value = a;
+	View.ang = a;
 }
 
 // FUNCTION: SADX 0x004a0250
 long ds_GetPerspective()
 {
-	return DAT_05b39e6c;
+	return ds_perspective_value;
 }
 
 // FUNCTION: SADX 0x004a0260
@@ -149,40 +142,40 @@ void ___njReleaseTextureAll()
 // FUNCTION: SADX 0x004a02c0
 void ___njSetConstantMaterial(NJS_ARGB *argb)
 {
-	DAT_05b39de4 = *argb;
-	if (DAT_05b39de4.a > 1.0)
+	cur_argb = *argb;
+	if (cur_argb.a > 1.0)
 	{
-		DAT_05b39de4.a = 1.0;
+		cur_argb.a = 1.0;
 	}
-	else if (DAT_05b39de4.a < -1.0)
+	else if (cur_argb.a < -1.0)
 	{
-		DAT_05b39de4.a = -1.0;
+		cur_argb.a = -1.0;
 	}
-	if (DAT_05b39de4.r > 1.0)
+	if (cur_argb.r > 1.0)
 	{
-		DAT_05b39de4.r = 1.0;
+		cur_argb.r = 1.0;
 	}
-	else if (DAT_05b39de4.r < -1.0)
+	else if (cur_argb.r < -1.0)
 	{
-		DAT_05b39de4.r = -1.0;
+		cur_argb.r = -1.0;
 	}
-	if (DAT_05b39de4.g > 1.0)
+	if (cur_argb.g > 1.0)
 	{
-		DAT_05b39de4.g = 1.0;
+		cur_argb.g = 1.0;
 	}
-	else if (DAT_05b39de4.g < -1.0)
+	else if (cur_argb.g < -1.0)
 	{
-		DAT_05b39de4.g = -1.0;
+		cur_argb.g = -1.0;
 	}
-	if (DAT_05b39de4.b > 1.0)
+	if (cur_argb.b > 1.0)
 	{
-		DAT_05b39de4.b = 1.0;
+		cur_argb.b = 1.0;
 	}
-	else if (DAT_05b39de4.b < -1.0)
+	else if (cur_argb.b < -1.0)
 	{
-		DAT_05b39de4.b = -1.0;
+		cur_argb.b = -1.0;
 	}
-	njSetConstantMaterial(&DAT_05b39de4);
+	njSetConstantMaterial(&cur_argb);
 }
 
 // FUNCTION: SADX 0x004a03f0
@@ -190,16 +183,16 @@ void ___njSetTexture(NJS_TEXLIST *texlist)
 {
 	long local_8;
 
-	DAT_05b3ded0 = texlist;
-	DAT_05b39eb4 = 0;
+	njds_texList = texlist;
+	njds_texNum = 0;
 	local_8 = njSetTexture(texlist);
 }
 
 // FUNCTION: SADX 0x004a0420
 void ___njSetTextureNum(int num)
 {
-	DAT_05b39eb4 = num;
-	if (DAT_05b3ded0 != 0)
+	njds_texNum = num;
+	if (njds_texList != 0)
 	{
 		njSetTextureNum(num);
 	}
@@ -208,8 +201,8 @@ void ___njSetTextureNum(int num)
 // FUNCTION: SADX 0x004a0450
 int ___dsSetTexture()
 {
-	njSetTexture(DAT_05b3ded0);
-	return DAT_05b39eb4;
+	njSetTexture(njds_texList);
+	return njds_texNum;
 }
 
 // FUNCTION: SADX 0x004a0470
@@ -217,11 +210,11 @@ void ___njColorBlendingMode(int tgt, int mode)
 {
 	if (tgt == 0)
 	{
-		DAT_05b39e10 = (DAT_05b39e10 & ~0xf) | (mode & 0xf);
+		njds_alpMode = (njds_alpMode & ~0xf) | (mode & 0xf);
 	}
 	else if (tgt == 1)
 	{
-		DAT_05b39e10 = (DAT_05b39e10 & 0xf) | ((mode & 0xf) << 4);
+		njds_alpMode = (njds_alpMode & 0xf) | ((mode & 0xf) << 4);
 	}
 	njColorBlendingMode(tgt, mode);
 }
@@ -231,8 +224,8 @@ void ___njDrawTexture(struct NJS_TEXTURE_VTX *v, int num, int ind, int tf)
 {
 	int local_8;
 
-	local_8 = DAT_05b3e065;
-	if (DAT_05b9d838)
+	local_8 = gu8FogEnbale;
+	if (loop_count)
 	{
 		return;
 	}
@@ -268,7 +261,6 @@ int FUN_004a0620(int param_1)
 	return local_10;
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a0690
 void late_ReleaseTexture(NJS_TEXLIST *tl)
 {
@@ -280,7 +272,7 @@ void late_ReleaseTexture(NJS_TEXLIST *tl)
 }
 
 // FUNCTION: SADX 0x004a06c0
-static int isTextureNG(struct NJS_TEXLIST *tl, int numChk)
+static __inline int isTextureNG(struct NJS_TEXLIST *tl, int numChk)
 {
 	struct NJS_TEXLIST *local_8g;
 	unsigned int local_cj;
@@ -329,7 +321,7 @@ int dsCheckViewV(NJS_POINT3 *ft, float radius)
 	float local_ci;
 	float local_8g;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return 0;
 	}
@@ -345,22 +337,22 @@ int dsCheckViewV(NJS_POINT3 *ft, float radius)
 	}
 	local_20k = -fv.z - radius;
 	local_24 = -1.0f / local_20k;
-	local_ci = (fv.x + radius) * (DAT_05a922f8 * DAT_0629c6e0) * local_24 + DAT_0629c6ec;
+	local_ci = (fv.x + radius) * (DAT_05a922f8 * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
 	if (local_ci < 0.0f)
 	{
 		return 0;
 	}
-	local_ci = (fv.x - radius) * (DAT_05a922f8 * DAT_0629c6e0) * local_24 + DAT_0629c6ec;
+	local_ci = (fv.x - radius) * (DAT_05a922f8 * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
 	if (local_ci > ScreenRaitoX * 640.0f)
 	{
 		return 0;
 	}
-	local_8g = (fv.y - radius) * (-DAT_0629c6e0 * DAT_05a922fc) * local_24 + DAT_0629c6f0;
+	local_8g = (fv.y - radius) * (-_nj_screen_.dist * DAT_05a922fc) * local_24 + _nj_screen_.cy;
 	if (local_8g < 0.0f)
 	{
 		return 0;
 	}
-	local_8g = (fv.y + radius) * (-DAT_0629c6e0 * DAT_05a922fc) * local_24 + DAT_0629c6f0;
+	local_8g = (fv.y + radius) * (-_nj_screen_.dist * DAT_05a922fc) * local_24 + _nj_screen_.cy;
 	if (local_8g > ScreenRaitoY * 480.0f)
 	{
 		return 0;
@@ -395,34 +387,34 @@ void FUN_004a0980(const struct obj *param_1, const struct NJS_MOTION *param_2, c
 // FUNCTION: SADX 0x004a09a0
 int FUN_004a09a0(struct NJS_MODEL *param_1)
 {
-	njSetConstantMaterial(&DAT_05b3df28);
+	njSetConstantMaterial(&black_argb);
 	FUN_004a0940(param_1);
-	njSetConstantMaterial(&DAT_05b39de4);
+	njSetConstantMaterial(&cur_argb);
 	return 0;
 }
 
 // FUNCTION: SADX 0x004a09d0
 void FUN_004a09d0(struct obj *param_1, struct NJS_MOTION *param_2, float param_3)
 {
-	njSetConstantMaterial(&DAT_05b3df28);
+	njSetConstantMaterial(&black_argb);
 	FUN_004a0960(param_1, param_2, param_3);
-	njSetConstantMaterial(&DAT_05b39de4);
+	njSetConstantMaterial(&cur_argb);
 }
 
 // FUNCTION: SADX 0x004a0a10
 void njEasyDrawObject(NJS_OBJECT *obj)
 {
-	njSetConstantMaterial(&DAT_05b3df28);
+	njSetConstantMaterial(&black_argb);
 	FUN_004a0920(obj);
-	njSetConstantMaterial(&DAT_05b39de4);
+	njSetConstantMaterial(&cur_argb);
 }
 
 // FUNCTION: SADX 0x004a0a40
 void njEasyDrawShapeMotion(const struct obj *object, const struct NJS_MOTION *motion, const struct NJS_MOTION *shape, float frame)
 {
-	njSetConstantMaterial(&DAT_05b3df28);
+	njSetConstantMaterial(&black_argb);
 	FUN_004a0980(object, motion, shape, frame);
-	njSetConstantMaterial(&DAT_05b39de4);
+	njSetConstantMaterial(&cur_argb);
 }
 
 // FUNCTION: SADX 0x004a0a80
@@ -444,14 +436,48 @@ void ___SAnjSimpleDrawObject(struct obj *obj)
 	FUN_004a0920(obj);
 }
 
-// STUB: SADX 0x004a0ae0
+// FUNCTION: SADX 0x004a0ae0
 void ___dsDrawModel(NJS_MODEL *model)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawModel(model, 1);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if (isTextureNG(njds_texList, 0) != 0)
+		return;
+	if (((unsigned int)model < 0x100000) == 0)
+	{
+		if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
+		{
+			dsSimpleDrawModel(model);
+		}
+		else
+		{
+			njDrawModel(model);
+		}
+	}
 }
 
-// STUB: SADX 0x004a0c10
+// FUNCTION: SADX 0x004a0c10
 void ___dsDrawObject(struct obj *obj)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawObject(obj, 1);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if (isTextureNG(njds_texList, 0) != 0)
+		return;
+	___DrawObject(obj);
 }
 
 // FUNCTION: SADX 0x004a0d10
@@ -481,7 +507,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_c = (unsigned long)obj->model;
 				if ((local_c < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_c);
 					}
@@ -513,7 +539,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_10 = (unsigned long)obj->model;
 				if ((local_10 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_10);
 					}
@@ -538,7 +564,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_14 = (unsigned long)obj->model;
 				if ((local_14 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_14);
 					}
@@ -562,7 +588,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_18 = (unsigned long)obj->model;
 				if ((local_18 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_18);
 					}
@@ -594,7 +620,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_1c = (unsigned long)obj->model;
 				if ((local_1c < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_1c);
 					}
@@ -625,7 +651,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_20 = (unsigned long)obj->model;
 				if ((local_20 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_20);
 					}
@@ -649,7 +675,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_24 = (unsigned long)obj->model;
 				if ((local_24 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_24);
 					}
@@ -671,7 +697,7 @@ void ___DrawObject(struct obj *obj)
 				unsigned long local_28 = (unsigned long)obj->model;
 				if ((local_28 < 0x100000) == 0)
 				{
-					if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+					if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 					{
 						dsSimpleDrawModel((NJS_MODEL *)local_28);
 					}
@@ -691,14 +717,54 @@ void ___DrawObject(struct obj *obj)
 	}
 }
 
-// STUB: SADX 0x004a1290
+// FUNCTION: SADX 0x004a1290
 void ds_DrawModelClip(NJS_MODEL *mdl, float clipScl)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawModelClip(mdl, 1, clipScl);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if (isTextureNG(njds_texList, 0) != 0)
+		return;
+	if (mdl != 0)
+	{
+		if (clipScl == 0.0 || mdl->r == 0.0 || dsCheckViewV(&mdl->center, mdl->r * clipScl) != 0)
+		{
+			if (((unsigned int)mdl < 0x100000) == 0)
+			{
+				if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
+				{
+					dsSimpleDrawModel(mdl);
+				}
+				else
+				{
+					njDrawModel(mdl);
+				}
+			}
+		}
+	}
 }
 
-// STUB: SADX 0x004a1420
+// FUNCTION: SADX 0x004a1420
 void ds_DrawObjectClip(struct obj *obj, float clipScl)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawObjectClip(obj, 1, clipScl);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if (isTextureNG(njds_texList, 0) != 0)
+		return;
+	DrawObjectClip(obj, clipScl);
 }
 
 // FUNCTION: SADX 0x004a1e90
@@ -725,9 +791,10 @@ void dsDrawModel_S(struct NJS_MODEL *m)
 	}
 }
 
-// STUB: SADX 0x004a1fb0
+// FUNCTION: SADX 0x004a1fb0
 void dsOpenDraw_S()
 {
+	UNKNOWN_PALETTE_MACRO(0);
 }
 
 // FUNCTION: SADX 0x004a1fd0
@@ -739,95 +806,133 @@ void ___njDrawSprite3D(struct NJS_SPRITE *sp, int n, unsigned long atr)
 	late_DrawSprite3D(sp, n, atr, local_8);
 }
 
-// DIFF: frame: the original frame has 24 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a2010
 void ___njDrawLine3D(struct NJS_POINT3COL *p, int n, unsigned long atr)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if (atr & 0x80000000)
 	{
-		if (isTextureNG(DAT_05b3ded0, 0) != 0)
+		if (isTextureNG(njds_texList, 0) != 0)
 			return;
-		if (isTextureNG(DAT_05b3ded0, 1) != 0)
+		if (isTextureNG(njds_texList, 1) != 0)
 			return;
 	}
 	njDrawLine3D(p, n, atr);
 }
 
-// DIFF: frame: the original frame has 24 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a2080
 void ___njDrawTriangle3D(struct NJS_POINT3COL *p, int n, unsigned long atr)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if (atr & 0x80000000)
 	{
-		if (isTextureNG(DAT_05b3ded0, 0) != 0)
+		if (isTextureNG(njds_texList, 0) != 0)
 			return;
-		if (isTextureNG(DAT_05b3ded0, 1) != 0)
+		if (isTextureNG(njds_texList, 1) != 0)
 			return;
 	}
 	njDrawTriangle3D(p, n, atr);
 }
 
-// STUB: SADX 0x004a20f0
+// FUNCTION: SADX 0x004a20f0
 void ___njDrawPolygon2D(struct NJS_POINT2COL *p, int n, float pri, unsigned long atr)
 {
+	if (loop_count != 0)
+		return;
+	if ((atr & 0x80000000) != 0)
+	{
+		if (isTextureNG(njds_texList, 0) != 0)
+			return;
+		if (isTextureNG(njds_texList, 1) != 0)
+			return;
+	}
+	UNKNOWN_ZUPDATE_MACRO(7, 0);
+	___SAnjDrawPolygon2D(p, n, pri, atr);
+	njSetZUpdateMode(1);
+	npSetZCompare();
 }
 
-// DIFF: frame: the original frame has 24 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a2180
 void ___njDrawPolygon3D(struct NJS_POINT3COL *p, int n, unsigned long atr)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if ((0x80000000 & atr) != 0)
 	{
-		if (isTextureNG(DAT_05b3ded0, 0) != 0)
+		if (isTextureNG(njds_texList, 0) != 0)
 			return;
-		if (isTextureNG(DAT_05b3ded0, 1) != 0)
+		if (isTextureNG(njds_texList, 1) != 0)
 			return;
 	}
 	njDrawPolygon3D(p, n, atr);
 }
 
-// STUB: SADX 0x004a21f0
+// FUNCTION: SADX 0x004a21f0
 void dsDrawSprite2D(NJS_SPRITE *sp, int n, float pri, unsigned long atr)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawSprite2D(sp, n, pri, atr, 1);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if ((unsigned long)sp < 0x100000)
+		return;
+	if (isTextureNG(sp->tlist, 1) != 0)
+		return;
+	njDrawSprite2D(sp, n, pri, atr);
 }
 
-// STUB: SADX 0x004a2320
+// FUNCTION: SADX 0x004a2320
 void dsDrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr)
 {
+	if (((gFogEmu.u8Emulation & 2) >> 1) != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawSprite3D(sp, n, atr, 1);
+		UNKNOWN_FLAG_MACRO(1);
+	}
+	if (loop_count != 0)
+		return;
+	if ((unsigned long)sp < 0x100000)
+		return;
+	if (isTextureNG(sp->tlist, 1) != 0)
+		return;
+	njDrawSprite3D(sp, n, atr);
 }
 
 // FUNCTION: SADX 0x004a2660
 void saSetSpriteZOffset(float zoffset)
 {
-	DAT_05b3df3c = zoffset;
+	sa_s3_z_ofs = zoffset;
 }
 
 // FUNCTION: SADX 0x004a2670
 void saDrawSprite3D(struct NJS_SPRITE *r4_sp, int r5_n, unsigned long r6_attr)
 {
-	if (DAT_05b9d838)
+	if (loop_count)
 		return;
-	DAT_05b3df38 = DAT_05b3df3c;
+	late_s3_z_ofs = sa_s3_z_ofs;
 	late_DrawSprite3D(r4_sp, r5_n, r6_attr, 0);
-	DAT_05b3df38 = 0.0f;
+	late_s3_z_ofs = 0.0f;
 }
 
 // FUNCTION: SADX 0x004a26b0
 void late_init()
 {
-	if (DAT_05b3dee0 != 0)
+	if (late_memBuf != 0)
 	{
-		syFree((void *)DAT_05b3dee0);
+		syFree(late_memBuf);
 	}
-	DAT_05b3ded8 = 0x88000;
-	DAT_05b3dee0 = (int)syMalloc(0x88000);
-	DAT_05b39df4 = DAT_05b3dee0 + 0x88000;
+	late_memSz = 0x88000;
+	late_memBuf = (unsigned char *)syMalloc(0x88000);
+	late_memEnd = late_memBuf + 0x88000;
 	FUN_004a2960();
 	FUN_004a27c0();
 }
@@ -835,37 +940,37 @@ void late_init()
 // FUNCTION: SADX 0x004a2710
 void *late_alloca(unsigned int sz)
 {
-	int local_8;
+	unsigned char *local_8;
 
 	local_8 = 0;
 	sz = (sz + 0x1f) & 0xffffffe0;
-	if (DAT_05b3ded4 + sz <= DAT_05b39df4)
+	if (late_mem + sz <= late_memEnd)
 	{
-		local_8 = DAT_05b3ded4;
-		DAT_05b3ded4 = DAT_05b3ded4 + sz;
+		local_8 = late_mem;
+		late_mem = late_mem + sz;
 	}
 	else
 	{
-		if (DAT_05b3df48 == 0)
+		if (late_mem_over_flag == 0)
 		{
 			___OutputDebugString("late_alloca() : not enough memory!\n");
-			DAT_05b3df48 = 1;
+			late_mem_over_flag = 1;
 		}
 	}
-	return (void *)local_8;
+	return local_8;
 }
 
 // FUNCTION: SADX 0x004a2780
 void FUN_004a2780(int param_1)
 {
 	param_1 = param_1 + 0x1f & 0xffffffe0;
-	if ((unsigned)(DAT_05b3ded4 - param_1) >= (unsigned)DAT_05b3dee0)
+	if (late_mem - param_1 >= late_memBuf)
 	{
-		DAT_05b3ded4 = DAT_05b3ded4 - param_1;
+		late_mem = late_mem - param_1;
 	}
 	else
 	{
-		DAT_05b3ded4 = DAT_05b3dee0;
+		late_mem = late_memBuf;
 	}
 }
 
@@ -876,43 +981,43 @@ void FUN_004a27c0()
 	ResetMaterial();
 	FUN_004a29c0();
 	FUN_005b5aa0();
-	DAT_05b9d838 = 0;
-	DAT_05b3df54 = 0;
-	DAT_05b3df5c = 0;
+	loop_count = 0;
+	chaos7_model_num = 0;
+	chaos7_mesh_num = 0;
 }
 
 // FUNCTION: SADX 0x004a2800
 void FUN_004a2800(void)
 {
-	DAT_05b3ded4 = (DAT_05b3dee0 + 0x1f) & 0xffffffe0;
-	memset((void *)DAT_05b3dee0, 0, DAT_05b3ded8);
-	DAT_05b3df48 = 0;
+	late_mem = (unsigned char *)((unsigned int)(late_memBuf + 0x1f) & 0xffffffe0);
+	memset(late_memBuf, 0, late_memSz);
+	late_mem_over_flag = 0;
 }
 
 // FUNCTION: SADX 0x004a2840
 void late_DrawShadowObject(struct obj *obj, float clipScl)
 {
 	float local_8;
-	local_8 = DAT_05b3df40;
-	DAT_05b3df40 = -27952.0f;
+	local_8 = late_z_ofs___;
+	late_z_ofs___ = -27952.0f;
 	late_DrawObjectClip(obj, 6, clipScl);
-	DAT_05b3df40 = local_8;
+	late_z_ofs___ = local_8;
 }
 
 // FUNCTION: SADX 0x004a2880
 void late_DrawShadowModel(struct NJS_MODEL *mdl, float clipScl)
 {
 	float local_8;
-	local_8 = DAT_05b3df40;
-	DAT_05b3df40 = -27952.0;
+	local_8 = late_z_ofs___;
+	late_z_ofs___ = -27952.0;
 	late_DrawModelClip(mdl, 6, clipScl);
-	DAT_05b3df40 = local_8;
+	late_z_ofs___ = local_8;
 }
 
 // FUNCTION: SADX 0x004a28c0
 void late_reset_far_z()
 {
-	DAT_05b39e18 = late_far_z_dflt;
+	late_far_z = late_far_z_dflt;
 }
 
 // FUNCTION: SADX 0x004a28f0
@@ -930,9 +1035,9 @@ void late_set_far_z(float nor, float ex, float mesh)
 	{
 		mesh = -1200.0f;
 	}
-	DAT_05b39e18.nor = nor;
-	(&DAT_05b39e18)->ex = ex;
-	(&DAT_05b39e18)->mesh = mesh;
+	late_far_z.nor = nor;
+	(&late_far_z)->ex = ex;
+	(&late_far_z)->mesh = mesh;
 }
 
 // FUNCTION: SADX 0x004a2960
@@ -957,20 +1062,20 @@ void FUN_004a29c0(void)
 	lig_resetGjPaletteNo(0);
 	FUN_004a3890();
 	late_reset_far_z();
-	njSetConstantMaterial(&DAT_05b39de4);
-	DAT_05b39e2c = 0;
+	njSetConstantMaterial(&cur_argb);
+	late_execMode = 0;
 }
 
 // FUNCTION: SADX 0x004a2a10
 void late_execCancel()
 {
-	DAT_05b39e2c = 2;
+	late_execMode = 2;
 }
 
 // FUNCTION: SADX 0x004a2a20
 void late_execCancelNoErase()
 {
-	DAT_05b39e2c = 1;
+	late_execMode = 1;
 }
 
 // FUNCTION: SADX 0x004a3890
@@ -985,7 +1090,7 @@ void FUN_004a3890()
 }
 
 // FUNCTION: SADX 0x004a38d0
-static void *late_addZEntry(float z, struct LATE_LNK *a, int md)
+static __inline void *late_addZEntry(float z, struct LATE_LNK *a, int md)
 {
 	int local_ci;
 	int local_8g;
@@ -995,12 +1100,12 @@ static void *late_addZEntry(float z, struct LATE_LNK *a, int md)
 
 	local_8g = 0;
 	*(float *)((char *)a + 4) = z;
-	local_ci = (int)(z + 2048.0 + DAT_05b3df40);
+	local_ci = (int)(z + 2048.0 + late_z_ofs___);
 	if ((*(unsigned char *)((char *)a + 8) & 0x10) == 0)
 		local_ci += 8;
 	if (local_ci > 0x7fe)
 	{
-		*(float *)((char *)a + 4) = z + DAT_05b3df40;
+		*(float *)((char *)a + 4) = z + late_z_ofs___;
 		if (md == 1 && local_ci >= 10000)
 		{
 			local_ci = 0x7ff;
@@ -1011,7 +1116,7 @@ static void *late_addZEntry(float z, struct LATE_LNK *a, int md)
 	}
 	else if (local_ci < 5)
 	{
-		*(float *)((char *)a + 4) = z + DAT_05b3df40;
+		*(float *)((char *)a + 4) = z + late_z_ofs___;
 		if (local_ci > -7952)
 			local_ci = 4;
 		else if (local_ci > -17952)
@@ -1046,29 +1151,29 @@ static void *late_addZEntry(float z, struct LATE_LNK *a, int md)
 }
 
 // FUNCTION: SADX 0x004a3a50
-static void *late_setOdr(int sz, int odr, int no, int flgs)
+static __inline void *late_setOdr(int sz, int odr, int no, int flgs)
 {
 	int local_8g;
 	void *local_cg;
 	NJS_ARGB *local_10g;
 
-	if (DAT_05b39e2c != 0)
+	if (late_execMode != 0)
 		return 0;
 	if (flgs & 8)
 		return 0;
 	local_cg = late_alloca(sz);
 	if (local_cg == 0)
 		return 0;
-	*(unsigned char *)((char *)local_cg + 8) = DAT_05b3e065 << 5 | (flgs & 1) << 4 | odr;
+	*(unsigned char *)((char *)local_cg + 8) = gu8FogEnbale << 5 | (flgs & 1) << 4 | odr;
 	*(unsigned short *)((char *)local_cg + 0xa) = no;
-	*(NJS_TEXLIST **)((char *)local_cg + 0xc) = DAT_05b3ded0;
-	*(unsigned char *)((char *)local_cg + 9) = DAT_05b39e10;
-	*(int *)((char *)local_cg + 0x20) = DAT_0629c6c8;
-	*(int *)((char *)local_cg + 0x24) = DAT_0629c540;
-	*(int *)((char *)local_cg + 0x28) = DAT_0629c6c4;
-	local_10g = (flgs & 2) ? &DAT_05b3df28 : &DAT_05b39de4;
+	*(NJS_TEXLIST **)((char *)local_cg + 0xc) = njds_texList;
+	*(unsigned char *)((char *)local_cg + 9) = njds_alpMode;
+	*(int *)((char *)local_cg + 0x20) = _nj_control_3d_flag_;
+	*(int *)((char *)local_cg + 0x24) = _nj_constant_attr_and_;
+	*(int *)((char *)local_cg + 0x28) = _nj_constant_attr_or_;
+	local_10g = (flgs & 2) ? &black_argb : &cur_argb;
 	*(NJS_ARGB *)((char *)local_cg + 0x10) = *local_10g;
-	local_8g = DAT_05cd4078;
+	local_8g = lig_curGjPaletteNo___;
 	if (flgs & 4)
 		*(unsigned short *)((char *)local_cg + 0xa) |= 0x8000;
 	*(unsigned char *)((char *)local_cg + 8) |= local_8g << 6;
@@ -1096,7 +1201,7 @@ static float nlateBegin2D(int flgs, float pri)
 	{
 		UNKNOWN_ZUPDATE_MACRO(3, 1);
 	}
-	njSetConstantMaterial((flgs & 2) ? &DAT_05b3df28 : &DAT_05b39de4);
+	njSetConstantMaterial((flgs & 2) ? &black_argb : &cur_argb);
 	if (pri > -1.0)
 		pri = -1.0f;
 	return pri;
@@ -1113,7 +1218,7 @@ int late_setPo3D(struct LATE_PO3D_RQ *s, struct NJS_POINT3COL *p, int n, unsigne
 	int local_8;
 
 	*(unsigned long *)((char *)s + 0x80) = atr;
-	*(int *)((char *)s + 0x84) = DAT_05b39eb4;
+	*(int *)((char *)s + 0x84) = njds_texNum;
 	*(struct NJS_POINT3COL *)((char *)s + 0x30) = *p;
 	if (p->p != 0)
 	{
@@ -1164,7 +1269,7 @@ static void nlateBegin(int flgs)
 	{
 		UNKNOWN_ZUPDATE_MACRO(7, 0);
 	}
-	njSetConstantMaterial((flgs & 2) ? &DAT_05b3df28 : &DAT_05b39de4);
+	njSetConstantMaterial((flgs & 2) ? &black_argb : &cur_argb);
 }
 
 // STUB: SADX 0x004a4070
@@ -1182,20 +1287,26 @@ void late_DrawPolygon3D(struct NJS_POINT3COL *p, int n, unsigned long atr, int f
 {
 }
 
-// DIFF: frame: the original frame has 48 more bytes; their source is unknown.
+// PLACEHOLDER: UNKNOWN_PRI_INLINE: likely an inline function, since the frame of late_DrawSprite2D has room for its argument.
+static __inline float UNKNOWN_PRI_INLINE(float param_1)
+{
+	if (param_1 >= -2.0 && param_1 < 10000.0)
+		param_1 += 12048.0;
+	return param_1;
+}
+
 // FUNCTION: SADX 0x004a44b0
 void late_DrawSprite2D(NJS_SPRITE *sp, int n, float pri, unsigned long atr, int flgs)
 {
 	void *local_8g;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if ((unsigned int)sp < 0x100000)
 		return;
 	if (isTextureNG(sp->tlist, 1) != 0)
 		return;
-	if (pri >= -2.0 && pri < 10000.0)
-		pri += 12048.0;
+	pri = UNKNOWN_PRI_INLINE(pri);
 	local_8g = late_setOdr(0x98, 2, n, flgs);
 	if (local_8g != 0)
 	{
@@ -1215,14 +1326,13 @@ void late_DrawSprite2D(NJS_SPRITE *sp, int n, float pri, unsigned long atr, int 
 	}
 }
 
-// DIFF: frame: the original frame has 44 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a45e0
 void late_DrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr, int flgs)
 {
 	float local_ci;
 	void *local_8g;
 
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if ((unsigned int)sp < 0x100000)
 		return;
@@ -1237,7 +1347,7 @@ void late_DrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr, int flgs)
 		local_ci = sp->p.x * *(float *)((char *)local_8g + 0x60) + sp->p.y * *(float *)((char *)local_8g + 0x70)
 			+ sp->p.z * *(float *)((char *)local_8g + 0x80) + *(float *)((char *)local_8g + 0x90);
 		local_ci = -local_ci;
-		late_addZEntry(local_ci + DAT_05b3df38, (struct LATE_LNK *)local_8g, 0);
+		late_addZEntry(local_ci + late_s3_z_ofs, (struct LATE_LNK *)local_8g, 0);
 	}
 	else
 	{
@@ -1254,30 +1364,28 @@ void late_SetFunc(void (*fnc)(void *), void *arg, float zprio, int flgs)
 {
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a47d0
 void late_DrawObjectClip(struct obj *obj, int flgs, float clipScl)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 		return;
 	lateDrawObject(obj, flgs, clipScl);
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a4820
 void late_DrawObject(struct obj *obj, int flgs)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
-	lateDrawObject(obj, flgs, DAT_05b3df44);
+	lateDrawObject(obj, flgs, late_modelClipScl);
 }
 
 // STUB: SADX 0x004a4ff0
@@ -1285,51 +1393,48 @@ void late_DrawModelClip(struct NJS_MODEL *mdl, int flgs, float clipScl)
 {
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a5080
 void late_DrawModel(struct NJS_MODEL *mdl, int flgs)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
 	if (mdl != 0)
 	{
-		if (DAT_05b3df44 == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * DAT_05b3df44) != 0)
+		if (late_modelClipScl == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * late_modelClipScl) != 0)
 		{
 			lateDrawModel(mdl, flgs);
 		}
 	}
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a51f0
 void late_DrawObjectClipEx(struct obj *obj, int flgs, float clipScl)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 		return;
 	DrawObjectClipEx(obj, flgs, clipScl);
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a5240
 void late_DrawObjectEx(struct obj *obj, int flgs)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
-	DrawObjectClipEx(obj, flgs, DAT_05b3df44);
+	DrawObjectClipEx(obj, flgs, late_modelClipScl);
 }
 
 // STUB: SADX 0x004a5a10
@@ -1342,28 +1447,26 @@ void late_DrawModelClipEx(struct NJS_MODEL *mdl, int flgs, float clipScl)
 {
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a5c80
 void FUN_004a5c80(struct obj *param_1, int param_2)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
-	DrawObjectMS(param_1, param_2, DAT_05b3df44);
+	DrawObjectMS(param_1, param_2, late_modelClipScl);
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a5cd0
 void late_DrawObjectClipMS(struct obj *obj, int flgs, float clipScl)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 		return;
 	DrawObjectMS(obj, flgs, clipScl);
 }
@@ -1385,28 +1488,26 @@ float FUN_004a6900(void *param_1, float *param_2)
 	return -local_8;
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a6940
 void late_DrawObjectMesh(struct obj *obj, int flgs)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
-	DrawObjectClipMesh(obj, flgs, DAT_05b3df44);
+	DrawObjectClipMesh(obj, flgs, late_modelClipScl);
 }
 
-// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a6990
 void late_DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 		return;
 	DrawObjectClipMesh(obj, flgs, clipScl);
 }
@@ -1425,7 +1526,7 @@ void late_DrawModelClipMesh(struct NJS_MODEL *mdl, int flgs, float clipScl)
 void CHAOS_SetChaosNo(int no)
 {
 
-	DAT_05b3df51 = no;
+	late_chaos_no = no;
 	if (no == 7)
 	{
 		late_far_z_chaos = late_far_z_chaos7;
@@ -1435,20 +1536,20 @@ void CHAOS_SetChaosNo(int no)
 		late_far_z_chaos = late_far_z_chaos0;
 	}
 	DAT_05b3df04 = 0;
-	DAT_05b3df4c = 0;
-	DAT_05b3df52 = 0;
-	DAT_05b3df68 = 0;
-	DAT_05b3df53 = 0;
+	late_suimen_draw_flag = 0;
+	late_suimen_draw_chaos4_flag = 0;
+	CHAOS_flgs = 0;
+	CHAOS_meshMode = 0;
 	switch (no)
 	{
 	case 4:
-		DAT_05b3df4c = 1;
-		DAT_05b3df52 = 1;
-		DAT_05b3df68 = 1;
+		late_suimen_draw_flag = 1;
+		late_suimen_draw_chaos4_flag = 1;
+		CHAOS_flgs = 1;
 		break;
 	case 7:
-		DAT_05b3df4c = 1;
-		DAT_05b3df04 = (void *)CHAOS7_MsZofsFnc;
+		late_suimen_draw_flag = 1;
+		DAT_05b3df04 = CHAOS7_MsZofsFnc;
 		break;
 	}
 }
@@ -1479,158 +1580,158 @@ float CHAOS7_MsZofsFnc(struct LATE_MDL_RQ *mrq, const struct NJS_MODEL *m, float
 // FUNCTION: SADX 0x004a7800
 void CHAOS_SetMeshMode(int sw)
 {
-	DAT_05b3df53 = sw;
+	CHAOS_meshMode = sw;
 }
 
 // FUNCTION: SADX 0x004a7810
 void CHAOS_DrawModel(struct NJS_MODEL *m)
 {
-	DAT_05b3df64 = (int)DAT_05b3df04;
-	DAT_05b39e18 = late_far_z_chaos;
-	if ((char)DAT_05b3df52 != 0)
+	late_calc_zofs_func_MS = DAT_05b3df04;
+	late_far_z = late_far_z_chaos;
+	if ((char)late_suimen_draw_chaos4_flag != 0)
 	{
-		DAT_05b3df40 = -7952.0f;
+		late_z_ofs___ = -7952.0f;
 	}
-	if ((char)DAT_05b3df53 != 0)
+	if ((char)CHAOS_meshMode != 0)
 	{
-		late_DrawModelMesh(m, DAT_05b3df68 | 0x8000);
+		late_DrawModelMesh(m, CHAOS_flgs | 0x8000);
 	}
 	else
 	{
-		late_DrawModelMS(m, DAT_05b3df68);
+		late_DrawModelMS(m, CHAOS_flgs);
 	}
-	if (DAT_05b3df4c != 0)
+	if (late_suimen_draw_flag != 0)
 	{
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 	}
-	DAT_05b39e18 = late_far_z_dflt;
-	DAT_05b3df64 = 0;
+	late_far_z = late_far_z_dflt;
+	late_calc_zofs_func_MS = 0;
 }
 
 // FUNCTION: SADX 0x004a78d0
 void CHAOS_DrawObject(struct obj *o)
 {
-	DAT_05b3df64 = (int)DAT_05b3df04;
-	DAT_05b39e18 = late_far_z_chaos;
-	if ((char)DAT_05b3df52 != 0)
+	late_calc_zofs_func_MS = DAT_05b3df04;
+	late_far_z = late_far_z_chaos;
+	if ((char)late_suimen_draw_chaos4_flag != 0)
 	{
-		DAT_05b3df40 = -7952.0f;
+		late_z_ofs___ = -7952.0f;
 	}
-	FUN_004a5c80(o, DAT_05b3df68);
-	if (DAT_05b3df4c != 0)
+	FUN_004a5c80(o, CHAOS_flgs);
+	if (late_suimen_draw_flag != 0)
 	{
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 	}
-	DAT_05b39e18 = late_far_z_dflt;
-	DAT_05b3df64 = 0;
+	late_far_z = late_far_z_dflt;
+	late_calc_zofs_func_MS = 0;
 }
 
 // FUNCTION: SADX 0x004a7970
 void CHAOS_Action(struct NJS_ACTION *a, float fr)
 {
-	DAT_05b3df64 = (int)DAT_05b3df04;
-	DAT_05b39e18 = late_far_z_chaos;
-	if ((char)DAT_05b3df52 != 0)
+	late_calc_zofs_func_MS = DAT_05b3df04;
+	late_far_z = late_far_z_chaos;
+	if ((char)late_suimen_draw_chaos4_flag != 0)
 	{
-		DAT_05b3df40 = -7952.0f;
+		late_z_ofs___ = -7952.0f;
 	}
-	late_ActionMS(a, fr, DAT_05b3df68);
-	if (DAT_05b3df4c != 0)
+	late_ActionMS(a, fr, CHAOS_flgs);
+	if (late_suimen_draw_flag != 0)
 	{
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 	}
-	DAT_05b39e18 = late_far_z_dflt;
-	DAT_05b3df64 = 0;
+	late_far_z = late_far_z_dflt;
+	late_calc_zofs_func_MS = 0;
 }
 
 // FUNCTION: SADX 0x004a7a10
 void CHAOS_DrawShapeMotion(struct obj *o, struct NJS_MOTION *m, struct NJS_MOTION *shp, float fr)
 {
-	DAT_05b3df64 = (int)DAT_05b3df04;
-	DAT_05b39e18 = late_far_z_chaos;
-	if ((char)DAT_05b3df52 != 0)
+	late_calc_zofs_func_MS = DAT_05b3df04;
+	late_far_z = late_far_z_chaos;
+	if ((char)late_suimen_draw_chaos4_flag != 0)
 	{
-		DAT_05b3df40 = -7952.0f;
+		late_z_ofs___ = -7952.0f;
 	}
-	FUN_004a9a50(o, m, shp, fr, DAT_05b3df68);
-	if (DAT_05b3df4c != 0)
+	FUN_004a9a50(o, m, shp, fr, CHAOS_flgs);
+	if (late_suimen_draw_flag != 0)
 	{
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 	}
-	DAT_05b39e18 = late_far_z_dflt;
-	DAT_05b3df64 = 0;
+	late_far_z = late_far_z_dflt;
+	late_calc_zofs_func_MS = 0;
 }
 
 // FUNCTION: SADX 0x004a7ac0
 void njMotionData0(struct obj *obj)
 {
-	(*DAT_05b3df00)(obj);
-	(*DAT_05b39e68)(obj);
-	(*DAT_05b39dbc)(obj);
+	(*_nj_motion_translate_)(obj);
+	(*_nj_motion_rotate_)(obj);
+	(*_nj_motion_scale_)(obj);
 }
 
 // FUNCTION: SADX 0x004a7af0
 void njMotionData1(struct obj *obj)
 {
-	int local_8;
+	void **local_8;
 
-	local_8 = DAT_05b39e90;
-	DAT_05b39e94 = local_8;
-	DAT_05b39e98 = local_8 + 4;
-	DAT_05b39ea4 = 0;
-	(*DAT_05b3df00)(obj);
-	(*DAT_05b39e68)(obj);
-	(*DAT_05b39dbc)(obj);
-	local_8 += 8;
-	DAT_05b39e90 = local_8;
+	local_8 = (void **)_nj_motion_data_info_.mdata;
+	_nj_motion_data_info_.key = local_8;
+	_nj_motion_data_info_.nbkeys = (unsigned long *)(local_8 + 1);
+	_nj_motion_data_info_.cnt = 0;
+	(*_nj_motion_translate_)(obj);
+	(*_nj_motion_rotate_)(obj);
+	(*_nj_motion_scale_)(obj);
+	local_8 += 2;
+	_nj_motion_data_info_.mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a7b60
 void njMotionData2(struct obj *obj)
 {
-	int local_8;
+	void **local_8;
 
-	local_8 = DAT_05b39e90;
-	DAT_05b39e94 = local_8;
-	DAT_05b39e98 = local_8 + 8;
-	DAT_05b39ea4 = 0;
-	DAT_05b3df00(obj);
-	DAT_05b39e68(obj);
-	DAT_05b39dbc(obj);
-	local_8 += 0x10;
-	DAT_05b39e90 = local_8;
+	local_8 = (void **)_nj_motion_data_info_.mdata;
+	_nj_motion_data_info_.key = local_8;
+	_nj_motion_data_info_.nbkeys = (unsigned long *)(local_8 + 2);
+	_nj_motion_data_info_.cnt = 0;
+	_nj_motion_translate_(obj);
+	_nj_motion_rotate_(obj);
+	_nj_motion_scale_(obj);
+	local_8 += 4;
+	_nj_motion_data_info_.mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a7bd0
 void njMotionData3(struct obj *obj)
 {
-	int iVar1;
-	iVar1 = DAT_05b39e90;
-	DAT_05b39e94 = iVar1;
-	DAT_05b39e98 = iVar1 + 0xc;
-	DAT_05b39ea4 = 0;
-	DAT_05b3df00(obj);
-	DAT_05b39e68(obj);
-	DAT_05b39dbc(obj);
-	iVar1 += 0x18;
-	DAT_05b39e90 = iVar1;
+	void **iVar1;
+	iVar1 = (void **)_nj_motion_data_info_.mdata;
+	_nj_motion_data_info_.key = iVar1;
+	_nj_motion_data_info_.nbkeys = (unsigned long *)(iVar1 + 3);
+	_nj_motion_data_info_.cnt = 0;
+	_nj_motion_translate_(obj);
+	_nj_motion_rotate_(obj);
+	_nj_motion_scale_(obj);
+	iVar1 += 6;
+	_nj_motion_data_info_.mdata = iVar1;
 	return;
 }
 
 // FUNCTION: SADX 0x004a7c40
 void njMotionData4(struct obj *obj)
 {
-	int iVar1;
+	void **iVar1;
 
-	iVar1 = DAT_05b39e90;
-	DAT_05b39e94 = iVar1;
-	DAT_05b39e98 = iVar1 + 0x10;
-	DAT_05b39ea4 = 0;
-	DAT_05b3df00(obj);
-	DAT_05b39e68(obj);
-	DAT_05b39dbc(obj);
-	iVar1 = iVar1 + 0x20;
-	DAT_05b39e90 = iVar1;
+	iVar1 = (void **)_nj_motion_data_info_.mdata;
+	_nj_motion_data_info_.key = iVar1;
+	_nj_motion_data_info_.nbkeys = (unsigned long *)(iVar1 + 4);
+	_nj_motion_data_info_.cnt = 0;
+	_nj_motion_translate_(obj);
+	_nj_motion_rotate_(obj);
+	_nj_motion_scale_(obj);
+	iVar1 = iVar1 + 8;
+	_nj_motion_data_info_.mdata = iVar1;
 }
 
 // FUNCTION: SADX 0x004a7cb0
@@ -1644,7 +1745,7 @@ void ___DrawModel(struct NJS_MODEL *model)
 {
 	if (((unsigned long)model < 0x100000) == 0)
 	{
-		if ((signed char)DAT_02608e24 != 0 && DAT_05cd4078 <= 0)
+		if ((signed char)lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
 		{
 			dsSimpleDrawModel(model);
 		}
@@ -1655,11 +1756,10 @@ void ___DrawModel(struct NJS_MODEL *model)
 	}
 }
 
-// DIFF: frame: the original frame has 20 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a7d20
 void DrawMotion(struct obj *object, struct NJS_MOTION *motion, float frame, int flgs, float clpScl, void *drwMdlFnc)
 {
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
@@ -1667,17 +1767,17 @@ void DrawMotion(struct obj *object, struct NJS_MOTION *motion, float frame, int 
 	{
 		return;
 	}
-	if (isTextureNG(DAT_05b3ded0, 0) != 0)
+	if (isTextureNG(njds_texList, 0) != 0)
 	{
 		return;
 	}
-	DAT_05b3dedc = drwMdlFnc;
+	___DrawModel_func = (void (*)(const struct NJS_MODEL *, int, float))drwMdlFnc;
 	DAT_05b3df24 = flgs;
-	DAT_05b39eb0 = 0.0f;
+	___DrawModel_scl = 0.0f;
 	motion_init_param(motion, frame);
 	set_motion_func(object);
 	dsPushPopMotion(object);
-	DAT_05b39eb0 = 0.0f;
+	___DrawModel_scl = 0.0f;
 }
 
 // STUB: SADX 0x004a7db0
@@ -1686,7 +1786,7 @@ void dsPushPopMotion(struct obj *obj)
 }
 
 // FUNCTION: SADX 0x004a7f60
-void motion_init_param(struct NJS_MOTION *motion, float frame)
+static __inline void motion_init_param(struct NJS_MOTION *motion, float frame)
 {
 	float local_8g;
 	unsigned long local_cg;
@@ -1698,60 +1798,60 @@ void motion_init_param(struct NJS_MOTION *motion, float frame)
 		local_8g -= (float)((unsigned long)frame / local_cg * local_cg);
 		DAT_05b39e84 = motion->inp_fn & ~0xc0;
 		DAT_05b39e14 = motion->type;
-		DAT_05b39e90 = (int)motion->mdata;
-		DAT_05b39ea0 = (int)motion->nbFrame;
+		_nj_motion_data_info_.mdata = motion->mdata;
+		_nj_motion_data_info_.nbframes = motion->nbFrame;
 	}
 	else
 	{
 		DAT_05b39e84 = 0;
 		DAT_05b39e14 = 0;
 	}
-	DAT_05b39e9c = local_8g;
-	DAT_05b39ea4 = 0;
-	DAT_05b39eac = 0;
+	_nj_motion_data_info_.frame = local_8g;
+	_nj_motion_data_info_.cnt = 0;
+	_nj_motion_data_info_.mtrx = 0;
 }
 
 // FUNCTION: SADX 0x004a8020
 void set_motion_func(struct obj *object)
 {
-	DAT_05b39df8 = motion_data_func_table[DAT_05b39e84];
+	_nj_motion_data_func_ = motion_data_func_table[DAT_05b39e84];
 	if ((DAT_05b39e14 & 1) != 0)
 	{
-		DAT_05b3df00 = MotionIntTranslate;
+		_nj_motion_translate_ = MotionIntTranslate;
 	}
 	else
 	{
-		DAT_05b3df00 = MotionObjTranslate;
+		_nj_motion_translate_ = MotionObjTranslate;
 	}
 	if ((DAT_05b39e14 & 2) != 0)
 	{
 		if ((object->evalflags & 0x20) != 0)
 		{
-			DAT_05b39e68 = MotionIntRotateZXY;
+			_nj_motion_rotate_ = MotionIntRotateZXY;
 		}
 		else
 		{
-			DAT_05b39e68 = MotionIntRotateXYZ;
+			_nj_motion_rotate_ = MotionIntRotateXYZ;
 		}
 	}
 	else
 	{
 		if ((object->evalflags & 0x20) != 0)
 		{
-			DAT_05b39e68 = MotionObjRotateZXY;
+			_nj_motion_rotate_ = MotionObjRotateZXY;
 		}
 		else
 		{
-			DAT_05b39e68 = MotionObjRotateXYZ;
+			_nj_motion_rotate_ = MotionObjRotateXYZ;
 		}
 	}
 	if ((DAT_05b39e14 & 4) != 0)
 	{
-		DAT_05b39dbc = MotionIntScale;
+		_nj_motion_scale_ = MotionIntScale;
 	}
 	else
 	{
-		DAT_05b39dbc = MotionObjScale;
+		_nj_motion_scale_ = MotionObjScale;
 	}
 }
 
@@ -1828,75 +1928,87 @@ void late_DrawMotionClipMesh(struct obj *object, struct NJS_MOTION *motion, floa
 	DrawMotion(object, motion, frame, flgs, clipScl, DrawModelMesh);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a88c0
 void FUN_004a88c0(NJS_ACTION *param_1, float param_2)
 {
 	DrawAction(param_1, param_2, 0, 0.0, ___DrawModel);
 }
 
-// STUB: SADX 0x004a88f0
-void DrawAction(struct NJS_ACTION *action, float frame, int flgs, float clpScl, void *drwMdlFnc)
+// FUNCTION: SADX 0x004a88f0
+static __inline void DrawAction(struct NJS_ACTION *action, float frame, int flgs, float clpScl, void *drwMdlFnc)
 {
+	struct NJS_MOTION *local_8g;
+	struct obj *local_cg;
+
+	if (loop_count != 0)
+		return;
+	if ((unsigned long)action < 0x100000)
+		return;
+	local_8g = action->motion;
+	local_cg = action->object;
+	if ((unsigned long)local_cg < 0x100000 || (unsigned long)local_8g < 0x100000)
+		return;
+	if (isTextureNG(njds_texList, 0) != 0)
+		return;
+	g_pSOCRender->FUN_0041a370(0);
+	___DrawModel_func = (void (*)(const struct NJS_MODEL *, int, float))drwMdlFnc;
+	DAT_05b3df24 = flgs;
+	___DrawModel_scl = 0.0f;
+	motion_init_param(local_8g, frame);
+	set_motion_func(local_cg);
+	dsPushPopMotion(local_cg);
+	___DrawModel_scl = 0.0f;
+	g_pSOCRender->FUN_0041a370(-1);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a89c0
 void ds_ActionClip(NJS_ACTION *action, float frame, float clipScl)
 {
 	DrawAction(action, frame, 0, clipScl, (void *)___DrawModel);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a89f0
 void late_Action(NJS_ACTION *action, float frame, int flgs)
 {
 	DrawAction(action, frame, flgs, 0.0, (void *)lateDrawModel);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8a20
 void late_ActionClip(NJS_ACTION *action, float frame, int flgs, float clipScl)
 {
 	DrawAction(action, frame, flgs, clipScl, (void *)lateDrawModel);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8a50
 void late_ActionEx(NJS_ACTION *action, float frame, int flgs)
 {
 	DrawAction(action, frame, flgs, 0.0f, (void *)DrawModelEx);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8a80
 void late_ActionClipEx(struct NJS_ACTION *action, float frame, int flgs, float clipScl)
 {
 	DrawAction(action, frame, flgs, clipScl, (void *)DrawModelEx);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8ab0
 void late_ActionMS(NJS_ACTION *action, float frame, int flgs)
 {
 	DrawAction(action, frame, flgs, 0.0, (void *)DrawModelMS);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8ae0
 void late_ActionClipMS(NJS_ACTION *action, float frame, int flgs, float clipScl)
 {
 	DrawAction(action, frame, flgs, clipScl, (void *)DrawModelMS);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8b10
 void late_ActionMesh(NJS_ACTION *action, float frame, int flgs)
 {
 	DrawAction(action, frame, flgs, 0.0, (void *)DrawModelMesh);
 }
 
-// DIFF: frame: the original frame has 28 more bytes; their source is unknown.
 // FUNCTION: SADX 0x004a8b40
 void late_ActionClipMesh(NJS_ACTION *action, float frame, int flgs, float clipScl)
 {
@@ -1990,54 +2102,54 @@ void late_DrawShapeMotionMesh(struct obj *object, struct NJS_MOTION *motion, str
 // FUNCTION: SADX 0x004a9ab0
 void MotLnkData0(struct obj *obj)
 {
-	DAT_05b39e78[DAT_05b39db8](obj);
-	DAT_05b39e08[DAT_05b39db8](obj);
-	DAT_05b3dee4[DAT_05b39db8](obj);
+	DAT_05b39e78[motlnk_current_data](obj);
+	DAT_05b39e08[motlnk_current_data](obj);
+	DAT_05b3dee4[motlnk_current_data](obj);
 }
 
 // FUNCTION: SADX 0x004a9b00
 void MotLnkData1(struct obj *obj)
 {
 	int local_8;
-	local_8 = *(int *)DAT_05b39e30[DAT_05b39db8];
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x18) = local_8 + 4;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 8) = 0;
-	DAT_05b39e78[DAT_05b39db8](obj);
-	DAT_05b39e08[DAT_05b39db8](obj);
-	DAT_05b3dee4[DAT_05b39db8](obj);
+	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 4;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	DAT_05b39e78[motlnk_current_data](obj);
+	DAT_05b39e08[motlnk_current_data](obj);
+	DAT_05b3dee4[motlnk_current_data](obj);
 	local_8 += 8;
-	*(int *)DAT_05b39e30[DAT_05b39db8] = local_8;
+	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
 }
 
 // FUNCTION: SADX 0x004a9bb0
 void MotLnkData2(struct obj *obj)
 {
 	int local_8;
-	local_8 = *(int *)DAT_05b39e30[DAT_05b39db8];
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x18) = local_8 + 8;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 8) = 0;
-	DAT_05b39e78[DAT_05b39db8](obj);
-	DAT_05b39e08[DAT_05b39db8](obj);
-	DAT_05b3dee4[DAT_05b39db8](obj);
+	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 8;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	DAT_05b39e78[motlnk_current_data](obj);
+	DAT_05b39e08[motlnk_current_data](obj);
+	DAT_05b3dee4[motlnk_current_data](obj);
 	local_8 = local_8 + 0x10;
-	*(int *)DAT_05b39e30[DAT_05b39db8] = local_8;
+	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
 }
 
 // FUNCTION: SADX 0x004a9c60
 void MotLnkData3(struct obj *obj)
 {
 	int local_8;
-	local_8 = *(int *)DAT_05b39e30[DAT_05b39db8];
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x18) = local_8 + 0xc;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 8) = 0;
-	DAT_05b39e78[DAT_05b39db8](obj);
-	DAT_05b39e08[DAT_05b39db8](obj);
-	DAT_05b3dee4[DAT_05b39db8](obj);
+	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 0xc;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	DAT_05b39e78[motlnk_current_data](obj);
+	DAT_05b39e08[motlnk_current_data](obj);
+	DAT_05b3dee4[motlnk_current_data](obj);
 	local_8 += 0x18;
-	*(int *)DAT_05b39e30[DAT_05b39db8] = local_8;
+	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
 }
 
 // FUNCTION: SADX 0x004a9d10
@@ -2045,15 +2157,15 @@ void MotLnkData4(struct obj *obj)
 {
 	int local_8;
 
-	local_8 = *(int *)DAT_05b39e30[DAT_05b39db8];
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 0x18) = local_8 + 0x10;
-	*(int *)(DAT_05b39e30[DAT_05b39db8] + 8) = 0;
-	DAT_05b39e78[DAT_05b39db8](obj);
-	DAT_05b39e08[DAT_05b39db8](obj);
-	DAT_05b3dee4[DAT_05b39db8](obj);
+	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 0x10;
+	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	DAT_05b39e78[motlnk_current_data](obj);
+	DAT_05b39e08[motlnk_current_data](obj);
+	DAT_05b3dee4[motlnk_current_data](obj);
 	local_8 = local_8 + 0x20;
-	*(int *)DAT_05b39e30[DAT_05b39db8] = local_8;
+	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
 }
 
 // FUNCTION: SADX 0x004a9dc0
@@ -2085,25 +2197,25 @@ void FUN_004aa630(int *param_1, int *param_2, int param_3, int param_4, int *par
 // FUNCTION: SADX 0x004aa720
 void FUN_004aa720(float *param_1)
 {
-	DAT_05b39dc0[DAT_05b39db8 * 3] = param_1[2];
-	DAT_05b39dc0[DAT_05b39db8 * 3 + 1] = param_1[3];
-	DAT_05b39dc0[DAT_05b39db8 * 3 + 2] = param_1[4];
+	DAT_05b39dc0[motlnk_current_data * 3] = param_1[2];
+	DAT_05b39dc0[motlnk_current_data * 3 + 1] = param_1[3];
+	DAT_05b39dc0[motlnk_current_data * 3 + 2] = param_1[4];
 }
 
 // FUNCTION: SADX 0x004aa770
 void FUN_004aa770(struct NJS_POINT3 *param_1)
 {
-	DAT_05b39eb8[DAT_05b39db8 * 3] = *(int *)((char *)param_1 + 0x14);
-	DAT_05b39eb8[DAT_05b39db8 * 3 + 1] = *(int *)((char *)param_1 + 0x18);
-	DAT_05b39eb8[DAT_05b39db8 * 3 + 2] = *(int *)((char *)param_1 + 0x1c);
+	DAT_05b39eb8[motlnk_current_data * 3] = *(int *)((char *)param_1 + 0x14);
+	DAT_05b39eb8[motlnk_current_data * 3 + 1] = *(int *)((char *)param_1 + 0x18);
+	DAT_05b39eb8[motlnk_current_data * 3 + 2] = *(int *)((char *)param_1 + 0x1c);
 }
 
 // FUNCTION: SADX 0x004aa7c0
 void FUN_004aa7c0(float *param_1)
 {
-	DAT_05b3df0c[DAT_05b39db8 * 3] = param_1[8];
-	DAT_05b3df10[DAT_05b39db8 * 3] = param_1[9];
-	DAT_05b3df14[DAT_05b39db8 * 3] = param_1[10];
+	DAT_05b3df0c[motlnk_current_data * 3] = param_1[8];
+	DAT_05b3df10[motlnk_current_data * 3] = param_1[9];
+	DAT_05b3df14[motlnk_current_data * 3] = param_1[10];
 }
 
 // FUNCTION: SADX 0x004aac20

@@ -1,14 +1,14 @@
 #include "decls.h"
-extern void *DAT_05b330e4;
+extern struct ODE_MENU_MASTER_WORK *pMaster;
 
 // FUNCTION: SADX 0x0047a9f0
 void FUN_0047a9f0()
 {
-	if (DAT_05b330e4)
+	if (pMaster)
 	{
-		if (*(int **)((char *)DAT_05b330e4 + 0x34))
+		if (pMaster->mfStageExit)
 		{
-			(*(void (**)(void *))((char *)DAT_05b330e4 + 0x34))(DAT_05b330e4);
+			(*(void (**)(void *))((char *)pMaster + 0x34))(pMaster);
 		}
 	}
 }

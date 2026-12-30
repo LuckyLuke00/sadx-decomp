@@ -2,7 +2,7 @@
 extern float g_RotaryCircleR;
 void initRotaryEmeraldTask(struct task *task_p);
 void FUN_007d4120(int param_1);
-extern struct task *DAT_060cc154;
+extern struct task *g_RotaryEmerald_p;
 
 // STUB: SADX 0x007d40a0
 void SetEffectRotaryEmerald(int eme_num, struct NJS_TEXLIST *ef_name, float scale, float col_a, float col_r, float col_g, float col_b)
@@ -12,7 +12,7 @@ void SetEffectRotaryEmerald(int eme_num, struct NJS_TEXLIST *ef_name, float scal
 // FUNCTION: SADX 0x007d4120
 void FUN_007d4120(int param_1)
 {
-	struct taskwk *local_8 = DAT_060cc154->twp;
+	struct taskwk *local_8 = g_RotaryEmerald_p->twp;
 	if (*(int *)((char *)local_8->value.ptr + param_1 * 4 - 4) != 0)
 	{
 		effect_delete(--param_1);

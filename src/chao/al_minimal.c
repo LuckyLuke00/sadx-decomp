@@ -1,5 +1,5 @@
 #include "decls.h"
-void FUN_004da910(int param_1);
+void FreeColliWork(struct taskwk *twp);
 
 // STUB: SADX 0x0046c740
 void MiniKiran(struct task *tp)
@@ -15,7 +15,7 @@ void AL_MinimalDestructor(struct task *tp)
 	{
 		if (tp->twp->cwp != 0)
 		{
-			FUN_004da910((int)tp->twp);
+			FreeColliWork(tp->twp);
 		}
 		syFree(tp->twp);
 		tp->twp = 0;

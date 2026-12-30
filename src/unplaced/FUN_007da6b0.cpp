@@ -1,12 +1,12 @@
 #include "decls.h"
-extern struct task *DAT_060cca74;
+extern struct task *task_dark;
 
 // FUNCTION: SADX 0x007da6b0
-void FUN_007da6b0()
+void dark_off()
 {
-	if (DAT_060cca74)
+	if (task_dark)
 	{
-		FreeTask(DAT_060cca74);
-		DAT_060cca74 = 0;
+		FreeTask(task_dark);
+		task_dark = 0;
 	}
 }

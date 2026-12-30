@@ -1,12 +1,12 @@
 #include "decls.h"
 #include "../advertise.h"
-extern unsigned char DAT_05ab4225;
+extern unsigned char g_bSetShaderLight;
 extern unsigned char DAT_05ab4226;
 
 // FUNCTION: SADX 0x0041a7f0
 void FUN_0041a7f0(void)
 {
-	DAT_05ab4225 = 1;
+	g_bSetShaderLight = 1;
 	DAT_05ab4226 = 1;
 }
 

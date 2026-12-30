@@ -6,15 +6,15 @@ static char *get_message[2];
 // GLOBAL: SADX 0x026dcc68
 static struct CCL_INFO obj_c_info[2];
 
-extern int DAT_05b9d838;
-extern struct taskwk *DAT_05baf368[8];
+extern int loop_count;
+extern struct taskwk *playertwp[8];
 
 // FUNCTION: SADX 0x006862e0
 static void disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -66,7 +66,7 @@ static void Exec(struct task *tp)
 		}
 		break;
 	case 2:
-		var1->ang.y = -DAT_05baf368[0]->ang.y;
+		var1->ang.y = -playertwp[0]->ang.y;
 		ObjectMovableSRegularExecute(tp);
 		if (!(var1->flag & 0x1000))
 		{

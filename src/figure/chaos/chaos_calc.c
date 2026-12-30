@@ -1,7 +1,7 @@
 #include "decls.h"
-extern float DAT_05edd144;
+extern float walk_dist;
 long AdjustAngle(long ang0, long ang1, long dang);
-extern struct bosswk *DAT_05edd138;
+extern struct CHAOS_PARAM *chaosparam;
 extern "C" double atan2(double v, double u);
 extern "C" double atan2(double v, double u);
 extern "C" double atan2(double v, double u);
@@ -13,10 +13,10 @@ void moveToTarget(struct taskwk *twp, struct motionwk2 *mwp, struct bosswk *bwp)
 	int local_cg;
 	local_8g = bwp;
 	local_cg = (int)(atan2(*(float *)((char *)local_8g + 0x6c) - twp->pos.z, *(float *)((char *)local_8g + 0x64) - twp->pos.x) * 65536.0 / 6.283184);
-	twp->ang.y = AdjustAngle(twp->ang.y, local_cg, *(long *)((char *)DAT_05edd138 + 0x10));
-	twp->pos.x = njCos(twp->ang.y) * *(float *)((char *)DAT_05edd138 + 0xc) + twp->pos.x;
-	twp->pos.z = njSin(twp->ang.y) * *(float *)((char *)DAT_05edd138 + 0xc) + twp->pos.z;
-	DAT_05edd144 = DAT_05edd144 + *(float *)((char *)DAT_05edd138 + 0xc);
+	twp->ang.y = AdjustAngle(twp->ang.y, local_cg, chaosparam->turn_spd);
+	twp->pos.x = njCos(twp->ang.y) * chaosparam->walk_spd + twp->pos.x;
+	twp->pos.z = njSin(twp->ang.y) * chaosparam->walk_spd + twp->pos.z;
+	walk_dist = walk_dist + chaosparam->walk_spd;
 }
 
 // STUB: SADX 0x008c6ca0
@@ -27,7 +27,7 @@ void turnToPlayer(struct taskwk *twp, struct bosswk *bwp)
 // FUNCTION: SADX 0x008c6d30
 long getForPlayerAngle(struct taskwk *twp, int num)
 {
-	if (DAT_05baf368[num] == 0)
+	if (playertwp[num] == 0)
 		return 0;
-	return (long)(atan2(DAT_05baf368[num]->pos.z - twp->pos.z, DAT_05baf368[num]->pos.x - twp->pos.x) * 65536.0 / 6.283184);
+	return (long)(atan2(playertwp[num]->pos.z - twp->pos.z, playertwp[num]->pos.x - twp->pos.x) * 65536.0 / 6.283184);
 }

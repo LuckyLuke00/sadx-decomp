@@ -1,7 +1,7 @@
 #include "decls.h"
 
 // STUB: SADX 0x008d57e0
-signed char MirenMenuGetCommand(struct task *task_p, int *selItem_p, int itemNumb, signed char (*func_p)(struct task *))
+signed char FUN_008d57e0(struct task *param_1, int *param_2, int param_3, signed char (*param_4)(struct task *))
 {
 	return (signed char)0;
 }

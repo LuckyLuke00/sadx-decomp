@@ -12,7 +12,7 @@ static void DeadJumpdai(struct task *tp)
 void DrawJumpdai(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (CheckRangeOut(tp) == 0 && DAT_05b9d838 == 0)
+	if (CheckRangeOut(tp) == 0 && loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(0);

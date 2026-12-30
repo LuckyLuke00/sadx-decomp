@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct NJS_POINT3 *DAT_05b32e50;
+extern struct task *pRadicaseTask;
 extern "C" int rand(void);
 
 // FUNCTION: SADX 0x0046c680
@@ -10,9 +10,9 @@ long ALO_GetRadicaseListenPos(struct NJS_POINT3 *pPos)
 	float var3;
 	int var4;
 
-	if (DAT_05b32e50 == 0)
+	if (pRadicaseTask == 0)
 		return 0;
-	var1 = (struct NJS_POINT3 *)*(int *)((char *)DAT_05b32e50 + 0x20);
+	var1 = (struct NJS_POINT3 *)(int)pRadicaseTask->twp;
 	var2 = (float)rand() * 3.0517578e-5f;
 	var2 = var2 * 3.0f + 10.0f;
 	var3 = (float)rand() * 3.0517578e-5f;

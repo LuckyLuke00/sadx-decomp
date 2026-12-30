@@ -1,11 +1,10 @@
 #include "decls.h"
-extern struct task *DAT_060b9540;
-extern struct task *DAT_060b9560;
+extern struct task *pTaskTable[8];
 
 // FUNCTION: SADX 0x006bc300
 void FUN_006bc300(void)
 {
-	struct task **var1 = (struct task **)&DAT_060b9540;
+	struct task **var1 = (struct task **)&pTaskTable[0];
 
 	do
 	{
@@ -15,5 +14,5 @@ void FUN_006bc300(void)
 			*var1 = NULL;
 		}
 		var1++;
-	} while ((long)var1 < (long)&DAT_060b9560);
+	} while ((long)var1 < (long)&pTaskTable[8]);
 }

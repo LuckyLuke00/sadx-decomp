@@ -1,7 +1,7 @@
 #include "decls.h"
-void FUN_004c3310(int *param_1);
+void NH_MSG_Close(struct MSGC *msgc);
 void drawmessage(struct ALERT_TASK_WORK *wk);
-extern void *DAT_05cda188;
+extern char *AlertMsgBuf;
 
 // STUB: SADX 0x0059c810
 void AlertWindowTask(struct task *tp)
@@ -27,11 +27,11 @@ void AlertWindowDestructor(struct task *tp)
 	local_8 = tp->awp;
 	if (*(int *)((char *)local_8 + 0x54) != 0)
 	{
-		FUN_004c3310((int *)((char *)local_8 + 0x2c));
-		if (DAT_05cda188 != 0)
+		NH_MSG_Close((struct MSGC *)((char *)local_8 + 0x2c));
+		if (AlertMsgBuf != 0)
 		{
-			syFree(DAT_05cda188);
-			DAT_05cda188 = 0;
+			syFree(AlertMsgBuf);
+			AlertMsgBuf = 0;
 		}
 	}
 }
@@ -47,11 +47,11 @@ long CloseAlertWindow(struct task *tp)
 		*(char *)local_8 = 2;
 		if (*(int *)((char *)local_8 + 0x54) != 0)
 		{
-			FUN_004c3310((int *)((char *)local_8 + 0x2c));
-			if (DAT_05cda188 != 0)
+			NH_MSG_Close((struct MSGC *)((char *)local_8 + 0x2c));
+			if (AlertMsgBuf != 0)
 			{
-				syFree(DAT_05cda188);
-				DAT_05cda188 = 0;
+				syFree(AlertMsgBuf);
+				AlertMsgBuf = 0;
 			}
 		}
 		return 1;

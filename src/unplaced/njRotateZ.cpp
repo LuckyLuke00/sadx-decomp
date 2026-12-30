@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 
 // FUNCTION: SADX 0x00430aa0
 void njRotateZ(NJS_MATRIX *m, Angle ang)
@@ -16,7 +16,7 @@ void njRotateZ(NJS_MATRIX *m, Angle ang)
 	local_c = njCos(ang);
 	if (m == 0)
 	{
-		var2 = (float *)DAT_0629c518;
+		var2 = (float *)_nj_current_matrix_ptr_;
 	}
 	else
 	{

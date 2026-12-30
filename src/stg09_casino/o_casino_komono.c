@@ -10,7 +10,7 @@ static struct CCL_INFO coll_2[1];
 static struct CCL_INFO coll_3[2];
 
 // GLOBAL: SADX 0x04809af0
-static struct CCL_INFO coll_4;
+static struct CCL_INFO coll_4[1];
 
 // GLOBAL: SADX 0x04809b50
 static struct CCL_INFO coll_6[1];
@@ -44,7 +44,7 @@ extern struct NJS_ACTION action_cas_obj_gomi_r[1];
 extern struct obj object_cas_obj_fune_gbox_fune_gbox[];
 extern struct CCL_INFO coll_7[];
 extern struct obj object_cas_obj_fune_hako_fune_hako[1];
-extern struct obj object_cas_obj_taru_taru;
+extern struct obj object_cas_obj_taru_taru[];
 extern struct obj object_cas_obj_slot_isu_slot_isu[1];
 extern struct CCL_INFO coll_slotisu[1];
 extern struct obj object_cas_obj_fune_kdan_b_fune_kdan_b[1];
@@ -122,13 +122,13 @@ void ObjectCasinoSaku(struct task *tp)
 // FUNCTION: SADX 0x0086d3e0
 void ObjectCasinoTaru(struct task *tp)
 {
-	ObjCasino_InitCV(tp, 160000.0f, &object_cas_obj_taru_taru, &coll_4, 1);
+	ObjCasino_InitCV(tp, 160000.0f, object_cas_obj_taru_taru, coll_4, 1);
 }
 
 // FUNCTION: SADX 0x0086d410
 void ObjectCasinoHako(struct task *tp)
 {
-	ObjCasino_InitCV(tp, 160000.0f, (struct obj *)&object_cas_obj_fune_hako_fune_hako, (struct CCL_INFO *)&coll_6, 1);
+	ObjCasino_InitCV(tp, 160000.0f, (struct obj *)&object_cas_obj_fune_hako_fune_hako, coll_6, 1);
 }
 
 // FUNCTION: SADX 0x0086d440

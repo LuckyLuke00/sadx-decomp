@@ -1,5 +1,5 @@
 #include "decls.h"
-extern void *DAT_05b330e4;
+extern struct ODE_MENU_MASTER_WORK *pMaster;
 void FUN_0047a9f0();
 void AL_GBAManagerSleep();
 void Free(void *mp);
@@ -12,11 +12,11 @@ void AL_OdekakeMenuMaster(struct task *tp)
 // FUNCTION: SADX 0x0047aab0
 void AL_OdekakeMenuMasterDestructor(struct task *tp)
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
 		FUN_0047a9f0();
-		Free((void *)DAT_05b330e4);
-		DAT_05b330e4 = 0;
+		Free((void *)pMaster);
+		pMaster = 0;
 	}
 	AL_GBAManagerSleep();
 }
@@ -24,38 +24,38 @@ void AL_OdekakeMenuMasterDestructor(struct task *tp)
 // FUNCTION: SADX 0x0047aae0
 void AL_OdeMenuSetNextStage(enum OdeMenuStage stage)
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
-		*(int *)((char *)DAT_05b330e4 + 8) = (int)stage;
+		pMaster->NextStage = (int)stage;
 	}
 }
 
 // FUNCTION: SADX 0x0047ab00
 void AL_OdeMenuChangeStage()
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
 		FUN_0047a9f0();
-		*(int *)DAT_05b330e4 = *(int *)((char *)DAT_05b330e4 + 4);
-		*(int *)((char *)DAT_05b330e4 + 4) = *(int *)((char *)DAT_05b330e4 + 8);
-		*(int *)((char *)DAT_05b330e4 + 0xc) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x10) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x14) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x1c) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x24) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x28) = 2;
-		*(int *)((char *)DAT_05b330e4 + 0x20) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x34) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x30) = 0;
+		pMaster->PreStage = pMaster->CurrStage;
+		pMaster->CurrStage = pMaster->NextStage;
+		pMaster->mode = 0;
+		pMaster->timer = 0;
+		pMaster->subtimer = 0;
+		pMaster->state = ODE_MENU_STATE_OK;
+		pMaster->cursorX = 0;
+		pMaster->cursorY = 2;
+		pMaster->EndFlag = 0;
+		pMaster->mfStageExit = 0;
+		pMaster->mpStageWork = 0;
 	}
 }
 
 // FUNCTION: SADX 0x0047ab80
 long AL_OdeMenuGetMode()
 {
-	if (DAT_05b330e4)
+	if (pMaster)
 	{
-		return *(int *)((char *)DAT_05b330e4 + 0xc);
+		return pMaster->mode;
 	}
 	return -1;
 }
@@ -63,20 +63,20 @@ long AL_OdeMenuGetMode()
 // FUNCTION: SADX 0x0047aba0
 void AL_OdeMenuSetMode(long mode)
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
-		*(int *)((char *)DAT_05b330e4 + 0xc) = (int)mode;
-		*(int *)((char *)DAT_05b330e4 + 0x10) = 0;
-		*(int *)((char *)DAT_05b330e4 + 0x14) = 0;
+		pMaster->mode = (int)mode;
+		pMaster->timer = 0;
+		pMaster->subtimer = 0;
 	}
 }
 
 // FUNCTION: SADX 0x0047abd0
 long AL_OdeMenuIsEnd()
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
-		return *(long *)((char *)DAT_05b330e4 + 0x20);
+		return pMaster->EndFlag;
 	}
 	return 0;
 }
@@ -84,18 +84,18 @@ long AL_OdeMenuIsEnd()
 // FUNCTION: SADX 0x0047abe0
 void AL_OdeMenuSetEnd()
 {
-	if (DAT_05b330e4)
+	if (pMaster)
 	{
-		*(int *)((char *)DAT_05b330e4 + 0x20) = 1;
+		pMaster->EndFlag = 1;
 	}
 }
 
 // FUNCTION: SADX 0x0047ac00
 enum OdeMenuState AL_OdeMenuGetState()
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
-		return *(enum OdeMenuState *)((char *)DAT_05b330e4 + 0x1c);
+		return pMaster->state;
 	}
 	return ODE_MENU_STATE_FAIL;
 }
@@ -103,9 +103,9 @@ enum OdeMenuState AL_OdeMenuGetState()
 // FUNCTION: SADX 0x0047ac20
 void AL_OdeMenuSetStateBusy()
 {
-	if (DAT_05b330e4 != 0)
+	if (pMaster != 0)
 	{
-		*(int *)((char *)DAT_05b330e4 + 0x1c) = 1;
+		pMaster->state = ODE_MENU_STATE_BUSY;
 	}
 }
 
@@ -114,14 +114,14 @@ void CreateOdekakeMenuMaster()
 {
 	struct task *var1;
 
-	if (DAT_05b330e4 == 0)
+	if (pMaster == 0)
 	{
-		DAT_05b330e4 = CAlloc(1, 0x38);
-		if (DAT_05b330e4 != 0)
+		pMaster = (struct ODE_MENU_MASTER_WORK *)CAlloc(1, 0x38);
+		if (pMaster != 0)
 		{
 			var1 = CreateElementalTask(2, 2, AL_OdekakeMenuMaster);
-			*(struct task **)((char *)DAT_05b330e4 + 0x2c) = var1;
-			*(int *)((char *)DAT_05b330e4 + 0x28) = 2;
+			pMaster->tp = var1;
+			pMaster->cursorY = 2;
 			var1->disp = (void (__cdecl *)(struct task *))FUN_007d21b0;
 			var1->dest = AL_OdekakeMenuMasterDestructor;
 			CreateOdeBG();

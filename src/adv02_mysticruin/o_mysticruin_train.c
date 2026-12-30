@@ -5,9 +5,11 @@ static struct CCL_INFO ccinfo[10];
 
 static void KasyaMain(struct task *tp);
 static void KasyaDisplay(struct task *tp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_060b9138;
+extern short ssStageNumber;
+extern short ssActNumber;
+
+// GLOBAL: SADX 0x060b9138
+static long adxflag;
 
 // STUB: SADX 0x006b4290
 static void KasyaDisplay(struct task *tp)
@@ -46,9 +48,9 @@ void KasyaInit(struct task *tp)
 	var1->pos[0] = var2->pos.x;
 	var1->pos[1] = var2->pos.y;
 	var1->pos[2] = var2->pos.z;
-	var1->model = *(struct NJS_MODEL **)((char *)*(void **)((char *)DAT_060eea9c + 0x1c) + 4);
-	var1->child = *(struct obj **)((char *)*(void **)((char *)DAT_060eea9c + 0x1c) + 0x2c);
-	var1->sibling = *(struct obj **)((char *)*(void **)((char *)DAT_060eea9c + 0x1c) + 0x30);
+	var1->model = *(struct NJS_MODEL **)((char *)*(void **)((char *)___ADV02_OBJECTS + 0x1c) + 4);
+	var1->child = *(struct obj **)((char *)*(void **)((char *)___ADV02_OBJECTS + 0x1c) + 0x2c);
+	var1->sibling = *(struct obj **)((char *)*(void **)((char *)___ADV02_OBJECTS + 0x1c) + 0x30);
 	RegisterCollisionEntry(0x48001001, tp, var1);
 	tp->dest = KasyaDestruct;
 	CCL_Init(tp, ccinfo, 0xa, 4);
@@ -59,13 +61,13 @@ void KasyaInit(struct task *tp)
 // FUNCTION: SADX 0x006b4a70
 void mrtrain_adxdestruct(struct task *tp)
 {
-	DAT_060b9138 = 0;
+	adxflag = 0;
 }
 
 // FUNCTION: SADX 0x006b4a80
 void mrtrain_adxprove(struct task *tp)
 {
-	if ((((int)DAT_05b9d724 << 8) | (int)DAT_05b9d744) != 0x2100)
+	if ((((int)ssStageNumber << 8) | (int)ssActNumber) != 0x2100)
 	{
 		DestroyTask(tp);
 		return;

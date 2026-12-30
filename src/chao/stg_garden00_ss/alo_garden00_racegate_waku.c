@@ -6,7 +6,7 @@ static struct CCL_INFO ccinfo[2];
 
 static void ObjectDisplay(struct task *tp);
 static void ObjectMain(struct task *tp);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct NJS_TEXLIST texlist_Garden00SSObj;
 extern struct obj object_stch_racegate_waku_waku[1];
 extern struct NJS_MOTION motion_stch_racegate_waku[1];
@@ -16,7 +16,7 @@ static void ObjectDisplay(struct task *tp)
 {
 	struct taskwk *var1;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		var1 = tp->twp;
 		njPushMatrix(0);

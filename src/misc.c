@@ -4,14 +4,14 @@ char *FUN_004cdab0(char *param_1, unsigned int param_2);
 char *FUN_004cdaf0(char *param_1, unsigned int param_2);
 char *FUN_004cdb40(char *param_1, unsigned int param_2);
 static struct obj *SearchTheObjectForTheObject(struct obj *pobj, struct obj *obj, long *pnum);
-extern float DAT_05b9d860[32][16];
-struct obj *scanObjectSub(float **mbp, struct obj *obj, float *m);
-extern int DAT_0629c6c8;
-extern int DAT_05b9e064;
-extern int DAT_0629c540;
-extern int DAT_0629c6c4;
-extern int DAT_05b9e060;
-extern int DAT_05b9e068;
+extern float matrix_buf[32][16];
+struct obj *scanObjectSub(float (**mbp)[16], struct obj *obj, float (*m)[16]);
+extern unsigned long _nj_control_3d_flag_;
+extern unsigned long _control_3d_flag_;
+extern unsigned long _nj_constant_attr_and_;
+extern unsigned long _nj_constant_attr_or_;
+extern unsigned long _constant_attr_or_;
+extern unsigned long _constant_attr_and_;
 extern "C" double floor(double param_1);
 
 // FUNCTION: SADX 0x004cb9c0
@@ -269,53 +269,53 @@ void GetZYAngleForTheTargetPoint(struct NJS_POINT3 *tvp, struct NJS_POINT3 *bvp,
 // FUNCTION: SADX 0x004cce50
 void SaveConstantAttr()
 {
-	DAT_05b9e068 = DAT_0629c540;
-	DAT_05b9e060 = DAT_0629c6c4;
+	_constant_attr_and_ = _nj_constant_attr_and_;
+	_constant_attr_or_ = _nj_constant_attr_or_;
 }
 
 // FUNCTION: SADX 0x004cce70
 void LoadConstantAttr()
 {
-	DAT_0629c540 = DAT_05b9e068;
-	DAT_0629c6c4 = DAT_05b9e060 | 0x800000;
+	_nj_constant_attr_and_ = _constant_attr_and_;
+	_nj_constant_attr_or_ = _constant_attr_or_ | 0x800000;
 }
 
 // FUNCTION: SADX 0x004ccea0
 void OnConstantAttr(unsigned long soc_and, unsigned long soc_or)
 {
-	DAT_0629c540 = DAT_0629c540 | soc_and;
-	DAT_0629c6c4 = soc_or | 0x800000 | DAT_0629c6c4;
+	_nj_constant_attr_and_ = _nj_constant_attr_and_ | soc_and;
+	_nj_constant_attr_or_ = soc_or | 0x800000 | _nj_constant_attr_or_;
 }
 
 // FUNCTION: SADX 0x004cced0
 void OffConstantAttr(unsigned long soc_and, unsigned long soc_or)
 {
-	DAT_0629c540 &= ~(int)soc_and;
-	DAT_0629c6c4 &= ~(int)soc_or;
+	_nj_constant_attr_and_ &= ~(int)soc_and;
+	_nj_constant_attr_or_ &= ~(int)soc_or;
 }
 
 // FUNCTION: SADX 0x004ccf00
 void SaveControl3D()
 {
-	DAT_05b9e064 = DAT_0629c6c8;
+	_control_3d_flag_ = _nj_control_3d_flag_;
 }
 
 // FUNCTION: SADX 0x004ccf10
 void LoadControl3D()
 {
-	DAT_0629c6c8 = DAT_05b9e064;
+	_nj_control_3d_flag_ = _control_3d_flag_;
 }
 
 // FUNCTION: SADX 0x004ccf20
 void OnControl3D(unsigned long flag)
 {
-	DAT_0629c6c8 |= flag;
+	_nj_control_3d_flag_ |= flag;
 }
 
 // FUNCTION: SADX 0x004ccf40
 void OffControl3D(unsigned long flag)
 {
-	DAT_0629c6c8 &= ~(int)flag;
+	_nj_control_3d_flag_ &= ~(int)flag;
 }
 
 // FUNCTION: SADX 0x004ccf60
@@ -351,16 +351,16 @@ void clrObjFlags(struct obj **obj, unsigned long flag)
 }
 
 // STUB: SADX 0x004cd4e0
-struct obj *scanObjectSub(float **mbp, struct obj *obj, float *m)
+struct obj *scanObjectSub(float (**mbp)[16], struct obj *obj, float (*m)[16])
 {
 	return (struct obj *)0;
 }
 
 // FUNCTION: SADX 0x004cd600
-float *getObjectMatrix(float *mat, struct obj *obj, int num)
+float (*getObjectMatrix(float (*mat)[16], struct obj *obj, int num))[16]
 {
 	float tmp[16];
-	float *mbp;
+	float (*mbp)[16];
 
 	if (mat == 0)
 	{
@@ -370,15 +370,15 @@ float *getObjectMatrix(float *mat, struct obj *obj, int num)
 	{
 		njSetMatrix(&tmp, (NJS_MATRIX *)mat);
 	}
-	mbp = DAT_05b9d860[0];
-	scanObjectSub(&mbp, obj, tmp);
-	return DAT_05b9d860[num];
+	mbp = matrix_buf;
+	scanObjectSub(&mbp, obj, &tmp);
+	return &matrix_buf[num];
 }
 
 // FUNCTION: SADX 0x004cd670
-void getObjectMatrixBuf(float *mat, int num)
+void getObjectMatrixBuf(float (*mat)[16], int num)
 {
-	njSetMatrix((NJS_MATRIX *)mat, &DAT_05b9d860[num]);
+	njSetMatrix((NJS_MATRIX *)mat, &matrix_buf[num]);
 }
 
 // FUNCTION: SADX 0x004cd690

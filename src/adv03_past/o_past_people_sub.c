@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct NJS_MODEL DAT_05a862b0;
+extern struct NJS_MODEL model_shadow[];
 
 // FUNCTION: SADX 0x006b0700
 void PASTDrawShadow(float radius)
@@ -9,6 +9,6 @@ void PASTDrawShadow(float radius)
 	njPushMatrix(0);
 	radius *= 0.25;
 	FUN_0067d2d0(0, radius, radius, radius * 0.800000011920929);
-	late_DrawShadowModel(&DAT_05a862b0, radius);
+	late_DrawShadowModel(model_shadow, radius);
 	njPopMatrix(1);
 }

@@ -1,16 +1,16 @@
 #include "decls.h"
 void flickE102Shot(struct task *pTask);
-extern void (*DAT_05b9e0b0)();
-extern void *DAT_060c4570;
-extern int DAT_060c462c;
-extern struct PDS_PERIPHERAL *DAT_05b93264[4];
-extern void *DAT_060c4574;
+extern void (*___epilogfunc)();
+extern struct E101R_WK *pE101RWk_stock;
+extern void *NbE101R;
+extern struct PDS_PERIPHERAL *per[8];
+extern int *_E101R_B_END;
 
 // FUNCTION: SADX 0x00707650
 void _boss_e101_r_epilog()
 {
 	changere101rend();
-	syFree(DAT_060c4574);
+	syFree(_E101R_B_END);
 }
 
 // FUNCTION: SADX 0x00707670
@@ -57,7 +57,7 @@ void FUN_00708820(struct task *param_1, struct taskwk *param_2)
 // FUNCTION: SADX 0x0070a380
 void edit(struct task *pTask)
 {
-	if ((DAT_05b93264[0]->press & 6) != 0)
+	if ((per[0]->press & 6) != 0)
 	{
 		if (pTask->twp->mode != 1)
 		{
@@ -71,18 +71,18 @@ void edit(struct task *pTask)
 // FUNCTION: SADX 0x0070a3c0
 void callbackE101R(struct obj *obj)
 {
-	if (obj == (struct obj *)(DAT_060c462c + 0x8238))
+	if (obj == (struct obj *)((char *)NbE101R + 0x8238))
 	{
-		FUN_0067d830((float *)0x0, 0.0f, 0.0f, *(float *)((char *)DAT_060c4570 + 0x174));
+		FUN_0067d830((float *)0x0, 0.0f, 0.0f, pE101RWk_stock->fEyeSlip);
 	}
 }
 
 // FUNCTION: SADX 0x0070a690
 void _boss_e101_r_prolog()
 {
-	DAT_060c4574 = syMalloc(0x4b800);
+	_E101R_B_END = (int *)syMalloc(0x4b800);
 	changere101rinit();
-	DAT_05b9e0b0 = _boss_e101_r_epilog;
+	___epilogfunc = _boss_e101_r_epilog;
 }
 
 // STUB: SADX 0x0070a850

@@ -1,5 +1,7 @@
 #include "decls.h"
-extern struct task *DAT_060cca28;
+
+// GLOBAL: SADX 0x060cca28
+static struct task *gP;
 
 // FUNCTION: SADX 0x007d9540
 void CE101Factory_Draw(struct task *tp)
@@ -13,18 +15,18 @@ void CE101Factory_Draw(struct task *tp)
 // FUNCTION: SADX 0x007d9580
 void E101Factory_Create()
 {
-	if (DAT_060cca28 == 0)
+	if (gP == 0)
 	{
-		DAT_060cca28 = CreateElementalTask(0, 5, CE101Factory_Draw);
+		gP = CreateElementalTask(0, 5, CE101Factory_Draw);
 	}
 }
 
 // FUNCTION: SADX 0x007d95a0
 void E101Factory_Delete()
 {
-	if (DAT_060cca28)
+	if (gP)
 	{
-		FreeTask(DAT_060cca28);
-		DAT_060cca28 = 0;
+		FreeTask(gP);
+		gP = 0;
 	}
 }

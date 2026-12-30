@@ -49,6 +49,7 @@ Standard library only.
 import collections
 import csv
 import itertools
+import math
 import re
 from pathlib import Path
 
@@ -69,6 +70,8 @@ RETURNS_POINTER_TO = re.compile(r"(?:const\s+)?(?:struct|union)\s+(\w+)\s*\*")  
 BY_VALUE = re.compile(r"\b(struct|union)\s+(\w+)\b(?!(?:\s*\b(?:const|volatile)\b)*\s*\*)")  # one passed by value
 STD_HEADERS = {"allocator": "memory", "basic_string": "string", "char_traits": "string", "string": "string",
                "vector": "vector", "wstring": "string"}  # the header of each standard name that decls.h declares
+OWN_TYPE = re.compile(r"^(?:class|struct|union|enum)\s+(\w+)\s*(?::[^;{]*)?\{", re.M)
+PURE_SLOT = re.compile(r"\bvirtual\b[^;{}()]*\b(FUN_[0-9a-f]{8})\s*\([^;{}]*\)\s*(?:const\s*)?=\s*0\s*;")
 PLACEHOLDER_TAG = re.compile(r"\b(?:struct|union|enum)\s+(?:(?:param|local)_\w+|[a-z]*Var\d+)\b")  # a variable's name
 
 
@@ -130,6 +133,11 @@ class Types(names.Types):
         return "\n".join(lines)
 
 
+def own_types(text: str) -> set[str]:
+    """The classes, structs, unions and enums that the source TEXT defines itself, at file scope."""
+    return set(OWN_TYPE.findall(names.strip_code(text)))
+
+
 def return_type(sig: str) -> str:
     """SIG's return type, without its storage class, inline and calling convention."""
     ret = sig.split("(")[0]
@@ -142,6 +150,11 @@ def return_type(sig: str) -> str:
 def returns_std_value(ret: str) -> bool:
     """Whether the return type RET is a standard class by value, as std::string or std::vector<int *> is."""
     return re.match(r"(const\s+)?std::", ret) is not None and not re.search(r"[*&]", re.sub(r"<.*>", "", ret))
+
+
+def name_line(definition: str) -> list[str]:
+    """The comment that tells reccmp the name of a pointer to an array, `T (*name)[4]`: reccmp reads no name there."""
+    return [f"// {names.declared_name(definition)}"] if re.search(r"\(\s*\*\s*\w+\s*\)\s*\[", definition) else []
 
 
 def stub_body(sig: str) -> str:
@@ -177,11 +190,12 @@ def write(context: Path | None, tables: Path | None) -> int:
     defined_globals = {}  # address: (file, definition)
     tokens = set()
     counts = collections.Counter()
+    pure_slots = collections.Counter()  # the address names that interfaces give their slots, as counts
     local_funcs = collections.defaultdict(set)
     local_vars = collections.defaultdict(set)
     own_decls = set()  # (name, declaration) pairs from this tree's files, not the context's
     free_decls = collections.defaultdict(set)  # name: (file, declaration) of this tree's file-scope function ones
-    own_copies = {}  # file: the names of the static functions it defines with no annotation
+    own_copies = {}  # file: the names of its static variables and of the static functions it defines unannotated
     header_funcs = set()  # LIBRARY addresses: a use by name gets the library header's own declaration, as swprintf
     file_tokens = {}
     member_tokens = {}  # file: the names it writes after . or ->, as counts
@@ -203,9 +217,10 @@ def write(context: Path | None, tables: Path | None) -> int:
         found = re.findall(r"[A-Za-z_]\w*", code)
         file_tokens[rel] = collections.Counter(found)
         member_tokens[rel] = collections.Counter(re.findall(r"(?:\.|->)\s*([A-Za-z_]\w*)", code))
-        own_copies[rel] = names.unannotated_statics(text)
+        own_copies[rel] = names.unannotated_statics(text) | names.static_variables(text)
         tokens |= set(found)
         counts.update(found)
+        pure_slots.update(PURE_SLOT.findall(code))
         lf, lv = names.local_declarations(text)
         for name, decl in lf:
             local_funcs[name].add(decl)
@@ -296,7 +311,7 @@ def write(context: Path | None, tables: Path | None) -> int:
     used_funcs = set()
     users = collections.defaultdict(set)  # address: the files that use it by name
     for rel, found in file_tokens.items():
-        for tok in (fnames.keys() & found) - own_copies[rel]:  # a file's own copy means that copy
+        for tok in (fnames.keys() & found) - own_copies[rel]:  # a file's own copy or variable means that one
             for a in meaning(tok, rel):
                 if a in header_funcs:
                     continue
@@ -307,7 +322,7 @@ def write(context: Path | None, tables: Path | None) -> int:
     for tok in tokens:
         if re.fullmatch(r"FUN_[0-9a-f]{8}", tok):
             a = int(tok[4:], 16)
-            if a in funcs and (a not in defined_funcs or counts[tok] > 1):
+            if a in funcs and (a not in defined_funcs or counts[tok] > 1) and counts[tok] > pure_slots[tok]:
                 used_funcs.add(a)
                 library_name = runtime.get(a, "")  # a library function such as memset: the tables may not name it
                 name = library_name if re.fullmatch(r"[A-Za-z_]\w*", library_name) else funcs[a]["name"]
@@ -379,28 +394,37 @@ def write(context: Path | None, tables: Path | None) -> int:
     # these files. A global function that the original made static may still share one while functions.h leaves it
     # out (see left_out), as when its caller is not ported yet.
     def left_out(name, group):
-        """Whether one function of GROUP is global, one of scope L that this tree or the context defines and that
-        functions.h leaves out: no file but its own names it, and that one only in its definition. Each other function
-        is static, and each other file that names it defines one of them or a folded copy, so every file means its
-        own."""
+        """Whether the global functions of GROUP are of scope L, defined in this tree or the context, and left out of
+        functions.h: no file but its own names each one, and that one only in its definition. Two or more take
+        different parameters, so the linker tells them apart. Each other function is static, and each other file that
+        names it defines one of them or a folded copy, so every file means its own."""
         outside = [a for a in group if not (defined_funcs.get(a) or context_funcs.get(a) or ("", "", False))[2]]
-        if len(outside) != 1 or outside[0] in decls:
+        if not outside or any(a in decls or funcs[a]["scope"] != "L" for a in outside):
             return False
-        own = (defined_funcs.get(outside[0]) or context_funcs[outside[0]])[0]
-        statics = {(defined_funcs.get(a) or context_funcs[a])[0] for a in group if a != outside[0]}
+        found_in = {a: defined_funcs.get(a) or context_funcs[a] for a in group}
+        if len({names.declaration_key(found_in[a][1]) for a in outside}) != len(outside):
+            return False
+        own = {found_in[a][0] for a in outside}
+        statics = {found_in[a][0] for a in group if a not in outside}
         namers = {rel: found[name] for tokens in (file_tokens, context_tokens) for rel, found in tokens.items()
                   if name in found}
-        return (funcs[outside[0]]["scope"] == "L" and namers.get(own) == 1
-                and all(rel == own or rel in statics or name in own_copies.get(rel, context_copies.get(rel, ()))
+        return (all(namers.get(rel) == 1 for rel in own)
+                and all(rel in own or rel in statics or name in own_copies.get(rel, context_copies.get(rel, ()))
                         for rel in namers))
+
+    def bears(a, name):
+        """Whether the tree or the context defines the function at A under NAME, not under another name such as its
+        address name."""
+        d = defined_funcs.get(a) or context_funcs.get(a)
+        return d is not None and names.declared_name(d[1]) == name
 
     declared = {funcs[a]["name"] for a in decls}
     for a, d in list(context_funcs.items()) + list(defined_funcs.items()):
         name = funcs[a]["name"] if a in funcs else ""
-        if not d[2] and "::" not in (names.declared_name(d[1]) or "") and counts[name] + context_counts[name] > 1:
+        if not d[2] and bears(a, name) and counts[name] + context_counts[name] > 1:
             declared.add(name)
     for name in sorted(declared & fnames.keys()):
-        group = [a for a in fnames[name] if a in decls or a in defined_funcs or a in context_funcs]
+        group = [a for a in fnames[name] if a in decls or bears(a, name)]
         if len(group) > 1 and any(funcs[a]["scope"] != "G" for a in group) and not left_out(name, group):
             where = ", ".join(f"0x{a:08x} ({funcs[a]['file']})" for a in group)
             shared.append(f"{name}: {where} share the name. Make each one static in its own file, "
@@ -532,12 +556,15 @@ def write(context: Path | None, tables: Path | None) -> int:
 
     # Types: full definitions for struct names the hand-written code uses; forward
     # declarations for those only signatures name.
-    used_types = {t for t in tokens if t in types.blocks}
+    # A file that defines a struct itself means its own: two files may each have one of the same name.
+    used_types = {t for rel, found in file_tokens.items() for t in found.keys() - own_types(sources[rel])
+                  if t in types.blocks}
+    hand_written = names.header_blocks((ROOT / names.TYPES_H).parent)  # such as ninja.h
     for a, (definition, _) in gdefs.items():
         m = re.match(r"(?:const\s+)?(?:struct|union)\s+(\w+)\s+[^*]*$", definition.split("=")[0])
         if m:
             used_types.add(m.group(1))
-            if m.group(1) not in types.blocks:
+            if m.group(1) not in types.blocks and m.group(1) not in hand_written:
                 gname = names.declared_name(definition)
                 size = glob[a]["size"] if a in glob and glob[a]["size"] else "N"
                 fatal.append(f"{gname}: no file gives the layout of {m.group(1)}, so it cannot be defined. Declare it "
@@ -594,7 +621,7 @@ def write(context: Path | None, tables: Path | None) -> int:
     dlines = [HEADER, '#include "decls.h"', ""]
     for a, (definition, const) in sorted(gdefs.items()):
         init = " = {}" if const and "[" in definition else (" = 0" if const else "")
-        dlines += [f"// GLOBAL: {target} 0x{a:08x}", f"{definition}{init};", ""]
+        dlines += [f"// GLOBAL: {target} 0x{a:08x}", *name_line(definition), f"{definition}{init};", ""]
     out[names.GLOBALS_CPP] = "\n".join(dlines)
     for rel, text in out.items():
         path = ROOT / rel
@@ -613,14 +640,8 @@ def write(context: Path | None, tables: Path | None) -> int:
 
 def declared_size(decl: str, types: Types) -> int | None:
     """The bytes that a global's declaration takes, or None when its type or an array length is unknown."""
-    name = names.declared_name(decl)
-    tail_start = list(re.finditer(rf"\b{re.escape(name)}\b", decl))[-1].end()
-    size = names.element_size(decl[:tail_start - len(name)].strip(), types)
-    for length in re.findall(r"\[\s*([^\]]*?)\s*\]", decl[tail_start:]):
-        if size is None or not re.fullmatch(r"\d+|0x[0-9a-f]+", length):
-            return None
-        size *= int(length, 0)
-    return size
+    _, element, counts = names.element_layout(decl, names.declared_name(decl), types)
+    return None if element is None or None in counts else element * math.prod(counts)
 
 
 def type_of(decl: str) -> str:

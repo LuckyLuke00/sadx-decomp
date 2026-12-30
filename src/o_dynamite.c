@@ -1,7 +1,7 @@
 #include "decls.h"
 extern struct obj DAT_05a9014c;
-extern int DAT_05b9d838;
-extern unsigned char DAT_05edc100;
+extern int loop_count;
+extern unsigned char dynamite_num;
 
 // FUNCTION: SADX 0x005b7170
 void objDisplay(struct task *tp)
@@ -9,7 +9,7 @@ void objDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 		return;
 	if (local_8->mode != 0)
 		return;
@@ -39,5 +39,5 @@ int CheckDynamiteBroken(int id)
 // FUNCTION: SADX 0x005b7520
 void InitialDynamite()
 {
-	DAT_05edc100 = 0;
+	dynamite_num = 0;
 }

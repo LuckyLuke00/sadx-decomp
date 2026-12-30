@@ -6,9 +6,9 @@ extern void _njCnkPushPopMotion(struct cnkobj const *);
 void _njCnkPushPopMotion(struct cnkobj const *);
 extern void _njCnkDrawObject(struct cnkobj *param_1);
 extern void stSetBaseMatrix(float (*param_1)[16]);
-extern class SOCRender *DAT_05ab39ac;
+extern class SOCRender *g_pSOCRender;
 void stSetBaseMatrix(float (*)[16]);
-extern int DAT_0629c518;
+extern int _nj_current_matrix_ptr_;
 extern int DAT_05ada5b8;
 
 // FUNCTION: SADX 0x00435fd0
@@ -16,9 +16,9 @@ void njCnkDrawMotion(const NJS_CNK_OBJECT *param_1, const NJS_MOTION *param_2, F
 {
 	njStartMotionObj(param_2, param_3);
 	DAT_05ada5b8 = 1;
-	stSetBaseMatrix((float (*)[16])DAT_0629c518);
-	DAT_05ab39ac->FUN_0041b120(0, 0);
-	DAT_05ab39ac->FUN_0041b120(1, 0);
+	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
+	g_pSOCRender->FUN_0041b120(0, 0);
+	g_pSOCRender->FUN_0041b120(1, 0);
 	_njCnkPushPopMotion(param_1);
 }
 
@@ -27,9 +27,9 @@ void njCnkDrawMotionLink(const NJS_CNK_OBJECT *param_1, const NJS_MOTION_LINK *p
 {
 	njStartMotionLink(param_2, param_3);
 	DAT_05ada5b8 = 1;
-	stSetBaseMatrix((float (*)[16])DAT_0629c518);
-	DAT_05ab39ac->FUN_0041b120(0, 0);
-	DAT_05ab39ac->FUN_0041b120(1, 0);
+	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
+	g_pSOCRender->FUN_0041b120(0, 0);
+	g_pSOCRender->FUN_0041b120(1, 0);
 	_njCnkPushPopMotionLink(param_1);
 }
 
@@ -54,8 +54,8 @@ void njCnkDrawModel(struct NJS_CNK_MODEL *param_1)
 void njCnkDrawObject(NJS_CNK_OBJECT *param_1)
 {
 	DAT_05ada5b8 = 0;
-	stSetBaseMatrix((float (*)[16])DAT_0629c518);
-	DAT_05ab39ac->FUN_0041b120(0, 0);
-	DAT_05ab39ac->FUN_0041b120(1, 0);
+	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
+	g_pSOCRender->FUN_0041b120(0, 0);
+	g_pSOCRender->FUN_0041b120(1, 0);
 	_njCnkDrawObject(param_1);
 }

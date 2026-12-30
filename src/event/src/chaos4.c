@@ -4,21 +4,21 @@
 static struct PL_JOIN_VERTEX chaos4_jv_list[1];
 
 extern struct NJS_ACTION _action_c4_wait0_c4_kihon0_chaos4[1];
-extern struct task *DAT_060cc954;
+extern struct task *p_Chaos4Task;
 
 // FUNCTION: SADX 0x007d8100
 void DeleteChaos4(void)
 {
-	if (DAT_060cc954 != NULL)
+	if (p_Chaos4Task != NULL)
 	{
-		FreeTask(DAT_060cc954);
+		FreeTask(p_Chaos4Task);
 	}
 }
 
 // FUNCTION: SADX 0x007d8120
 void FUN_007d8120(float param_1)
 {
-	*(float *)(*(int *)(*(int *)((char *)DAT_060cc954 + 0x20) + 0x10) + 0x20) = param_1;
+	*(float *)(*(int *)((int)p_Chaos4Task->twp + 0x10) + 0x20) = param_1;
 }
 
 // FUNCTION: SADX 0x007d84b0

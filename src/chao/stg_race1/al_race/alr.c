@@ -138,9 +138,9 @@ void FUN_00486a90(struct Alr *param_1)
 }
 
 // FUNCTION: SADX 0x00486bb0
-int FUN_00486bb0(struct Alr *param_1)
+int Alr_GetRank(const struct Alr *___this)
 {
-	return param_1->rank;
+	return ___this->rank;
 }
 
 // STUB: SADX 0x00486bc0
@@ -170,9 +170,9 @@ void Alr_StopAim(struct Alr *___this)
 }
 
 // FUNCTION: SADX 0x00486e50
-int FUN_00486e50(struct Alr *param_1)
+int Alr_GetUsePath(struct Alr *___this)
 {
-	return param_1->use_path;
+	return ___this->use_path;
 }
 
 // FUNCTION: SADX 0x00486e60

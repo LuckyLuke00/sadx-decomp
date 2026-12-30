@@ -1,14 +1,14 @@
 #include "decls.h"
-extern struct task *DAT_060cc134;
+extern struct task *p_CrushLightTask;
 void FUN_007d6940(struct task *param_1);
 
 // FUNCTION: SADX 0x007d2c50
 void FUN_007d2c50()
 {
-	if (DAT_060cc134)
+	if (p_CrushLightTask)
 	{
-		FreeTask(DAT_060cc134);
-		DAT_060cc134 = 0;
+		FreeTask(p_CrushLightTask);
+		p_CrushLightTask = 0;
 	}
 }
 

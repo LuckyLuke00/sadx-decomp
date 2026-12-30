@@ -11,9 +11,9 @@ void mainAmyMR01(int seqno)
 	case 0:
 		if (SeqCheckStage(0x21, 0))
 		{
-			FUN_004f5550(0x14f);
-			FUN_004f5550(0x150);
-			FUN_004f5550(0x155);
+			SeqSetFlag(0x14f);
+			SeqSetFlag(0x150);
+			SeqSetFlag(0x155);
 			SeqSave();
 			SeqNext();
 			return;

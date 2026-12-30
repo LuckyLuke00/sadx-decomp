@@ -1,8 +1,8 @@
 #include "decls.h"
-extern struct obj object_youUPan_yogun_yogun;
+extern struct obj object_youUPan_yogun_yogun[];
 extern struct obj object_fujiyou_fujiy_fujiy[1];
 extern struct NJS_TEXLIST texlist_yougan_anim;
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // STUB: SADX 0x00829bd0
 void o_yougan_Display(struct task *tp)
@@ -14,7 +14,7 @@ void YougunSetDisplay(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -31,14 +31,14 @@ void YougunSetDisplayE102(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
 	___njSetTexture(&texlist_yougan_anim);
 	njPushMatrix(0);
 	njTranslateV(0, &var1->pos);
-	ds_DrawModelClip(object_youUPan_yogun_yogun.model, 1.0f);
+	ds_DrawModelClip(object_youUPan_yogun_yogun[0].model, 1.0f);
 	njPopMatrix(1);
 }
 

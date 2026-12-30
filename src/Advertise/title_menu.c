@@ -1,15 +1,17 @@
 #include "decls.h"
+static void TitleMenuWakeProcedure(struct TitleMenuWk *wkp);
 static void DisplayTitleNew(float basez);
 static void title_menu_exec(struct task *tp);
 static void title_menu_sub_exec(struct TitleMenuWk *wkp);
 
 extern struct task *DAT_05b42a8c;
-extern int DAT_05cd265c;
+extern long f_shadow;
 extern int DAT_00987278[6];
-extern unsigned char DAT_05b42a94;
+extern bool blMetalSonicChk;
 
 void FUN_005f22c0(struct task *param_1, struct ModeSelPrmType *param_2);
 void FUN_004c0e10(void *param_1);
+static void FUN_004c12c0(struct task *param_1);
 static void title_menu_disp(struct task *tp);
 
 // FUNCTION: SADX 0x004c0680
@@ -26,7 +28,7 @@ struct task *SetAdvaTitleMenuTask(struct ModeSelPrmType *prmp)
 		local_8g->awp = (struct anywk *)local_cg;
 		FUN_005f22c0(local_8g, prmp);
 		local_8g->exec = title_menu_exec;
-		local_8g->disp = FUN_004c0db0;
+		local_8g->disp = title_menu_disp;
 	}
 	return local_8g;
 }
@@ -36,13 +38,13 @@ static void title_menu_exec(struct task *tp)
 {
 	struct TitleMenuWk *local_8 = (struct TitleMenuWk *)tp->awp;
 
-	if (*(int *)((char *)DAT_05cda18c->awp + 4) == 6 && local_8->Stat == 0)
+	if (*(int *)((char *)SeqTp->awp + 4) == 6 && local_8->Stat == 0)
 	{
-		FUN_004c08b0(local_8);
+		TitleMenuWakeProcedure(local_8);
 		local_8->T = 0.0f;
 		local_8->Stat = (AdvaStatEnum)1;
 	}
-	if (*(int *)((char *)DAT_05cda18c->awp + 8) == 6 && local_8->Stat == 2)
+	if (*(int *)((char *)SeqTp->awp + 8) == 6 && local_8->Stat == 2)
 	{
 		FUN_005b5aa0(local_8);
 		local_8->T = 0.0f;
@@ -55,25 +57,25 @@ static void title_menu_exec(struct task *tp)
 		break;
 	case 1:
 		local_8->BaseCol = GetFadeInColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 			local_8->Stat = (AdvaStatEnum)2;
 		break;
 	case 2:
 		local_8->WakeFlg = 0;
-		*((char *)DAT_05cda18c->awp + 0x20) = 0;
+		*((char *)SeqTp->awp + 0x20) = 0;
 		local_8->BaseCol = 0xffffffff;
-		*(int *)((char *)DAT_05cda18c->awp + 0xc) = 6;
+		*(int *)((char *)SeqTp->awp + 0xc) = 6;
 		title_menu_sub_exec(local_8);
 		break;
 	case 3:
 		local_8->BaseCol = GetFadeOutColFromT(local_8->T);
-		local_8->T = (float)DAT_05b9d848 * 0.1f + local_8->T;
+		local_8->T = (float)gu32loop_count * 0.1f + local_8->T;
 		if (local_8->T >= 1.0f)
 		{
-			*((char *)DAT_05cda18c->awp + 0x20) = 1;
+			*((char *)SeqTp->awp + 0x20) = 1;
 			AvaReleaseTexForEachMode((AdvaModeEnum)6);
-			*((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*((char *)SeqTp->awp + 0x1f) = 1;
 			local_8->Stat = (AdvaStatEnum)0;
 		}
 		break;
@@ -81,7 +83,7 @@ static void title_menu_exec(struct task *tp)
 }
 
 // STUB: SADX 0x004c08b0
-void FUN_004c08b0(void *param_1)
+static void TitleMenuWakeProcedure(struct TitleMenuWk *wkp)
 {
 }
 
@@ -108,7 +110,7 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 	case 1:
 		___njSetTexture(&texlist_ava_title);
 		ghSetPvrTexMaterial(0xffffffff);
-		if (GetDialogStat() >= 0 && DAT_05b40a48 == 1)
+		if (GetDialogStat() >= 0 && TldFlg == 1)
 		{
 			wkp->SelMenu = (TitleMenuEnum)GetDialogStat();
 			AvaGetPutiEnable();
@@ -121,7 +123,7 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 				break;
 			case 1:
 				local_5gu = 0;
-				DAT_05b42a94 = 0;
+				blMetalSonicChk = false;
 				if (!GetEnableTrialActNumAll())
 					css[local_5gu++] = 0;
 				if (!GetEnableMiniGameNumAll())
@@ -146,9 +148,9 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 				break;
 			case 4:
 				CmnAdvaModeProcedure(wkp->PrevMode);
-				DAT_05ccca18.lastPlayer = 0;
+				SaveData[0].lastPlayer = 0;
 				AvaExtractFile();
-				DAT_05cd0f30 = DAT_05ccca18;
+				SAVDAT = SaveData[0];
 				wkp->SubMode = (TitleMenuSbMdEnum)6;
 				break;
 			}
@@ -157,9 +159,9 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 		{
 			if (GetDialogNoKeyTime() >= 480)
 			{
-				DAT_05ccca18.lastPlayer = 0;
+				SaveData[0].lastPlayer = 0;
 				AvaExtractFile();
-				DAT_05cd0f30 = DAT_05ccca18;
+				SAVDAT = SaveData[0];
 				wkp->SubMode = (TitleMenuSbMdEnum)3;
 			}
 		}
@@ -211,7 +213,7 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 	case 4:
 		if (wkp->Cnt++ >= 20)
 		{
-			*(int *)((char *)DAT_05cda18c->awp + 0x10) = 107;
+			*(int *)((char *)SeqTp->awp + 0x10) = 107;
 			CmnAdvaModeProcedure((AdvaModeEnum)0);
 			wkp->SubMode = (TitleMenuSbMdEnum)6;
 		}
@@ -227,26 +229,26 @@ static void title_menu_sub_exec(struct TitleMenuWk *wkp)
 }
 
 // FUNCTION: SADX 0x004c0db0
-void FUN_004c0db0(struct task *param_1)
+static void title_menu_disp(struct task *tp)
 {
 	char *local_8;
 
-	local_8 = (char *)param_1->awp;
+	local_8 = (char *)tp->awp;
 	if (*(int *)(local_8 + 0x18) == 0)
 	{
 		return;
 	}
 	ghDefaultBlendingMode();
 	ghSetPvrTexBaseColor(*(unsigned long *)(local_8 + 0x18));
-	title_menu_disp((struct task *)local_8);
+	FUN_004c12c0((struct task *)local_8);
 	FUN_004c0e10(local_8);
-	DAT_05cd265c = 1;
+	f_shadow = 1;
 }
 
 // FUNCTION: SADX 0x004c12c0
-static void title_menu_disp(struct task *tp)
+static void FUN_004c12c0(struct task *param_1)
 {
-	DisplayTitleNew(*(float *)((char *)tp + 0x10));
+	DisplayTitleNew(*(float *)((char *)param_1 + 0x10));
 }
 
 // STUB: SADX 0x004c12e0

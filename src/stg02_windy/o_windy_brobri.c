@@ -1,7 +1,7 @@
 #include "decls.h"
 static void Exec(struct task *tp);
 static void Disp(struct task *tp);
-extern int DAT_05b9d838;
+extern int loop_count;
 extern struct obj object_windobj_bridge_a2_bridge_a2[];
 extern struct obj object_windobj_bridge_a3_bridge_a3[];
 extern struct obj object_windobj_bridge_a4_bridge_a4[];
@@ -13,7 +13,7 @@ static void Disp(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

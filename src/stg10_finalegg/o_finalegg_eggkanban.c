@@ -7,7 +7,7 @@ void eggkanban_draw(struct task *task_p)
 {
 	struct taskwk *var1 = task_p->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

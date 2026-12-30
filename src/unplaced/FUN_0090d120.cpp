@@ -1,79 +1,79 @@
 #include "decls.h"
-extern char *DAT_060ee5b8;
+extern struct Z80_Reg *rpp;
 
 // FUNCTION: SADX 0x0090d120
 void FUN_0090d120()
 {
-	char *var1 = DAT_060ee5b8;
-	var1[8] = var1[0xd];
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->DE.B.l = (char)var1->HL.B.h;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d140
 void FUN_0090d140()
 {
-	char *var1 = DAT_060ee5b8;
-	*(char *)(var1 + 8) = *(char *)(var1 + 0xc);
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->DE.B.l = (char)var1->HL.B.l;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d160
 void FUN_0090d160()
 {
-	char *var1;
+	struct Z80_Reg *var1;
 	unsigned char uVar1;
 
-	uVar1 = FUN_0090ccb0(*(unsigned short *)((char *)DAT_060ee5b8 + 0xc));
-	var1 = DAT_060ee5b8;
-	*(unsigned char *)(var1 + 8) = uVar1;
-	*(int *)(var1 + 0x50) = 7;
+	uVar1 = FUN_0090ccb0(rpp->HL.W.l);
+	var1 = rpp;
+	var1->DE.B.l = uVar1;
+	var1->Z80_OneCycle = 7;
 }
 
 // FUNCTION: SADX 0x0090d190
 void FUN_0090d190()
 {
-	char *var1 = DAT_060ee5b8;
-	*(char *)(var1 + 8) = *(char *)(var1 + 1);
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->DE.B.l = (char)var1->AF.B.h;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d1b0
 void FUN_0090d1b0()
 {
-	char *pcVar1;
+	struct Z80_Reg *pcVar1;
 
-	pcVar1 = DAT_060ee5b8;
-	*(char *)(pcVar1 + 0xd) = *(char *)(pcVar1 + 5);
-	*(int *)(pcVar1 + 0x50) = 4;
+	pcVar1 = rpp;
+	pcVar1->HL.B.h = (char)pcVar1->BC.B.h;
+	pcVar1->Z80_OneCycle = 4;
 	return;
 }
 
 // FUNCTION: SADX 0x0090d1d0
 void FUN_0090d1d0()
 {
-	char *var1 = DAT_060ee5b8;
-	*(char *)(var1 + 0xd) = *(char *)(var1 + 4);
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->HL.B.h = (char)var1->BC.B.l;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d1f0
 void FUN_0090d1f0()
 {
-	char *var1 = DAT_060ee5b8;
-	*(char *)(var1 + 0xd) = *(char *)(var1 + 9);
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->HL.B.h = (char)var1->DE.B.h;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d210
 void FUN_0090d210()
 {
-	char *var1 = DAT_060ee5b8;
-	*(char *)(var1 + 0xd) = *(char *)(var1 + 8);
-	*(int *)(var1 + 0x50) = 4;
+	struct Z80_Reg *var1 = rpp;
+	var1->HL.B.h = (char)var1->DE.B.l;
+	var1->Z80_OneCycle = 4;
 }
 
 // FUNCTION: SADX 0x0090d230
 void FUN_0090d230()
 {
-	*(int *)(DAT_060ee5b8 + 0x50) = 4;
+	rpp->Z80_OneCycle = 4;
 }

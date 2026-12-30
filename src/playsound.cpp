@@ -1,13 +1,13 @@
 #include "decls.h"
 #include "advertise.h"
 
-extern int DAT_05b3dfc0;
-extern float DAT_05b3df70[20];
+extern int s_3DFlag;
+extern float normalflag[20];
 
 // FUNCTION: SADX 0x004ab080
 long IsSoundSystem()
 {
-	return Magic::Base::Singleton<SOCAudioSystem>::s_Instance->FUN_00425ac0();
+	return Magic::Base::Singleton<SOCAudioSystem>::s_Instance->IsInited();
 }
 
 // FUNCTION: SADX 0x004ab0b0
@@ -26,13 +26,13 @@ bool EndPlaySound()
 // FUNCTION: SADX 0x004ab0d0
 void Set3Dmode(int flag)
 {
-	DAT_05b3dfc0 = flag;
+	s_3DFlag = flag;
 }
 
 // FUNCTION: SADX 0x004ab0e0
 int Get3Dmode()
 {
-	return DAT_05b3dfc0;
+	return s_3DFlag;
 }
 
 // FUNCTION: SADX 0x004ab0f0
@@ -44,7 +44,7 @@ bool LoadPCM(int ch, void *wavememory, int wavesize, int loopflag)
 // FUNCTION: SADX 0x004ab120
 bool FUN_004ab120(int param_1, int param_2)
 {
-	return Magic::Base::Singleton<SOCAudioSystem>::s_Instance->FUN_00425ad0(param_1);
+	return Magic::Base::Singleton<SOCAudioSystem>::s_Instance->PlayPCM(param_1);
 }
 
 // FUNCTION: SADX 0x004ab150
@@ -60,7 +60,7 @@ bool PlayPCM(int ch, void *wavememory, int wavesize, int loopflag, bool bBGMLike
 // FUNCTION: SADX 0x004ab190
 bool Load3DPCM(int ch, void *wavememory, int wavesize, int loopflag)
 {
-	if (DAT_05b3dfc0)
+	if (s_3DFlag)
 	{
 		return Magic::Base::Singleton<SOCAudioSystem>::s_Instance->Load3DPCM(ch, wavememory, wavesize, loopflag);
 	}
@@ -99,8 +99,8 @@ void FUN_004ab290(int param_1, float param_2)
 {
 	if (param_1 < 20)
 	{
-		DAT_05b3df70[param_1] = param_2;
-		Magic::Base::Singleton<SOCAudioSystem>::s_Instance->FUN_00425cb0(param_1, param_2);
+		normalflag[param_1] = param_2;
+		Magic::Base::Singleton<SOCAudioSystem>::s_Instance->SetFreqencyPCM(param_1, param_2);
 	}
 }
 

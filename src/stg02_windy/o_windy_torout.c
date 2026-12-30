@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_060cee68;
+extern int tornade_flag;
 
 // STUB: SADX 0x00805600
 long NearTornade(struct NJS_POINT3 *pos, float *dist)
@@ -16,5 +16,5 @@ long GetTornadePos(struct NJS_POINT3 *pos)
 // FUNCTION: SADX 0x008059d0
 long TornadeFinish()
 {
-	return DAT_060cee68 == 1;
+	return tornade_flag == 1;
 }

@@ -1,12 +1,12 @@
 #include "decls.h"
 extern struct obj object_obj_house_ita02_house_ita02[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x00862f90
 void Object_IcecapIta02Draw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (CheckRangeOutWithR(tp, 1000100.0) == 0 && DAT_05b9d838 == 0)
+	if (CheckRangeOutWithR(tp, 1000100.0) == 0 && loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

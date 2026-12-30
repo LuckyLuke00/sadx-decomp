@@ -1,7 +1,7 @@
 #include "decls.h"
 
 // GLOBAL: SADX 0x026dd198
-static char *get_message[5];
+static char **get_message[5];
 
 // GLOBAL: SADX 0x026dd110
 static struct CCL_INFO cci_sscard[2];
@@ -10,7 +10,7 @@ static void dispSSCard(struct task *tp);
 static void exitSSCard(struct task *tp);
 static long SeqCheck();
 static void Exec(struct task *tp);
-extern unsigned char DAT_060b5fdc;
+extern unsigned char gu8IsEnable;
 
 #pragma optimize("", off)
 // STUB: SADX 0x006882b0
@@ -41,7 +41,7 @@ static void dispSSCard(struct task *tp)
 			if ((var1->flag & 0x1000) != 0)
 			{
 				var1->timer.f = 0.0f;
-				var1->ang.y = -DAT_05baf368[0]->ang.y;
+				var1->ang.y = -playertwp[0]->ang.y;
 				return;
 			}
 			float var3 = var1->timer.f + 0.5;
@@ -59,7 +59,7 @@ static void dispSSCard(struct task *tp)
 static void exitSSCard(struct task *tp)
 {
 	tp->ocp->ssCondition &= 0xbfff;
-	DAT_060b5fdc = 0;
+	gu8IsEnable = 0;
 }
 
 // FUNCTION: SADX 0x00688470
@@ -94,11 +94,11 @@ static void Exec(struct task *tp)
 		{
 			SetHoldingItemIDP(0, 1);
 			var1->mode = 2;
-			HintMainMessagesTime((const char **)get_message[DAT_05b3ebbc], 0xb4);
+			HintMainMessagesTime((const char **)get_message[Language], 0xb4);
 		}
 		break;
 	case 2:
-		var1->ang.y = -DAT_05baf368[0]->ang.y;
+		var1->ang.y = -playertwp[0]->ang.y;
 		ObjectMovableSRegularExecute(tp);
 		if (!(var1->flag & 0x1000))
 		{
@@ -126,12 +126,12 @@ void ObjectSSKeyice(struct task *tp)
 	{
 		return;
 	}
-	if (DAT_060b5fdc != 0 && tp->ocp != 0)
+	if (gu8IsEnable != 0 && tp->ocp != 0)
 	{
 		FreeTask(tp);
 		return;
 	}
-	DAT_060b5fdc = 1;
+	gu8IsEnable = 1;
 	var1->mode = GetHoldingItemIDP(0) == 1 ? 3 : 0;
 	var1->counter.l = (long)&action_ssobj_keyice;
 	if (!FUN_004c39c0(tp))

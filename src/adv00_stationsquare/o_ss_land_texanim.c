@@ -1,7 +1,7 @@
 #include "decls.h"
 extern struct Tex_anim_land_work *land_works[7];
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
+extern short ssStageNumber;
+extern short ssActNumber;
 
 // STUB: SADX 0x00682130
 void SSTexAnim(struct task *tp)
@@ -15,5 +15,5 @@ void CreateSSTexAnim(unsigned long type)
 	struct taskwk *local_8 = local_4->twp;
 	local_8->mode = 0;
 	local_8->counter.ptr = land_works[type];
-	local_8->wtimer = (DAT_05b9d724 << 8) | DAT_05b9d744;
+	local_8->wtimer = (ssStageNumber << 8) | ssActNumber;
 }

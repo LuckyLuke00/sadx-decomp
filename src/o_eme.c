@@ -56,7 +56,7 @@ void DisplayEmeKiran(struct task *tp)
 		FreeTask(tp);
 		return;
 	}
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetMaterial(0.5f, 1.0f, 1.0f, 1.0f);
 		___njColorBlendingMode(0, 8);

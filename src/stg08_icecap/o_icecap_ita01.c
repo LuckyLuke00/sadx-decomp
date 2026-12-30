@@ -1,6 +1,6 @@
 #include "decls.h"
 extern struct obj object_obj_house_ita01_house_ita01[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x00863090
 void Object_IcecapIta01Draw(struct task *tp)
@@ -8,7 +8,7 @@ void Object_IcecapIta01Draw(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	if (CheckRangeOutWithR(tp, 1000100.0f) == 0)
 	{
-		if (DAT_05b9d838 == 0)
+		if (loop_count == 0)
 		{
 			SetObjectTexture();
 			njPushMatrix(NULL);

@@ -8,7 +8,7 @@ void Disp(struct task *tp)
 	struct obj *var2;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njSetTexture(&texlist_ss_casino);
 		SaveConstantAttr();

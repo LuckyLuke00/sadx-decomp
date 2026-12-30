@@ -1,16 +1,16 @@
 #include "decls.h"
-extern int DAT_05b92e24;
-extern struct NJS_POINT3 DAT_05b42a98[32];
-extern struct NJS_TEXLIST DAT_05b42c40[32];
+extern int msgc_texcnt;
+extern struct NJS_TEXNAME msgc_texname[32];
+extern struct NJS_TEXLIST msgc_texlist[32];
 int FUN_004c2610(int param_1);
 void FUN_004c2a30(struct MSGC *param_1, char *param_2);
-extern unsigned char DAT_05b42e20[0x50000];
-extern struct MSGC *DAT_05b92e20;
-extern int DAT_05cd14d4;
-extern struct PDS_PERIPHERAL *DAT_05b93264[4];
-extern int DAT_05b42c34;
-extern int DAT_05b42c38;
-extern int DAT_05b3ebbc;
+extern char EventMsgBuf[327680];
+extern struct MSGC *pMsgDVD;
+extern int pause_flg;
+extern struct PDS_PERIPHERAL *per[8];
+extern unsigned char *pSOC_ascii24_fntE;
+extern unsigned char *pSOC_kanji24_fnt;
+extern long Language;
 struct BMPLANG {
 	const unsigned char *transtable;
 	const char *pitchdata;
@@ -24,20 +24,20 @@ static struct BMPLANG DAT_025d5978[6];
 extern void MSG_ThreadMainMessages(char **message);
 extern struct thread *TH_Create(void *func, void *pParam, unsigned int stack_size);
 void FUN_004c2fa0(struct MSGC *param_1, int param_2);
-void FUN_005a4d70();
-extern int DAT_05b92e28;
-extern int DAT_05b9d838;
-extern int DAT_05b42c24[4];
-extern char DAT_05b42c1c;
+void TH_Wait();
+extern int msgdispcnt;
+extern int loop_count;
+extern struct MSGC *msgdispflag[4];
+extern char evMessageOn;
 int FUN_004c1800(const unsigned char *param_1);
 void MSG_Putc(struct MSGC *msgc, int c);
 
-extern signed char DAT_05b42c1d;
+extern char mainMessageFlag;
 // GLOBAL: SADX 0x05b42e20
-unsigned char DAT_05b42e20[0x50000] = {0};
+char EventMsgBuf[0x50000] = {0};
 
 // GLOBAL: SADX 0x05b92e20
-struct MSGC *DAT_05b92e20 = 0;
+struct MSGC *pMsgDVD = 0;
 
 // STUB: SADX 0x004c16c0
 void FontInitialLoading()
@@ -142,20 +142,20 @@ struct MSGC *MSG_Open(struct MSGC *msgc, int x, int y, int width, int height, un
 	local_10m = local_8g;
 	msgc->buf_width2 = local_28;
 	msgc->buf_height2 = local_10m;
-	local_18 = DAT_05b42e20;
-	if (((unsigned int)DAT_05b42e20 & 0x1f) == 0)
+	local_18 = (unsigned char *)EventMsgBuf;
+	if (((unsigned int)EventMsgBuf & 0x1f) == 0)
 	{
-		local_18 = DAT_05b42e20;
+		local_18 = (unsigned char *)EventMsgBuf;
 	}
 	else
 	{
-		local_18 = (unsigned char *)((unsigned int)(DAT_05b42e20 + 0x20) & ~0x1f);
+		local_18 = (unsigned char *)((unsigned int)(EventMsgBuf + 0x20) & ~0x1f);
 	}
 	local_20o = local_28 * local_10m * 2;
 	local_24 = MAlloc(local_20o);
 	if (local_24 == 0)
 	{
-		if (local_18 + local_20o < (unsigned char *)&DAT_05b92e20)
+		if (local_18 + local_20o < (unsigned char *)&pMsgDVD)
 		{
 			local_24 = local_18;
 		}
@@ -231,44 +231,44 @@ void MSG_LoadTexture2(struct MSGC *msgc)
 }
 
 // FUNCTION: SADX 0x004c1b70
-void FUN_004c1b70(char *param_1)
+void MSG_CloseRequest(struct MSGC *msgc)
 {
-	if (param_1 == 0)
+	if (msgc == 0)
 	{
-		DAT_05b92e24 = 0;
+		msgc_texcnt = 0;
 	}
 	else
 	{
-		if (DAT_05b92e24 >= 32)
+		if (msgc_texcnt >= 32)
 		{
 			___OutputDebugString("MSGC_Close:?????????????\n");
 		}
-		DAT_05b42a98[DAT_05b92e24] = *(struct NJS_POINT3 *)(param_1 + 0x38);
-		DAT_05b42c40[DAT_05b92e24] = *(struct NJS_TEXLIST *)(param_1 + 0x30);
-		DAT_05b42c40[DAT_05b92e24].textures = (struct NJS_TEXNAME *)&DAT_05b42a98[DAT_05b92e24];
-		DAT_05b92e24++;
+		msgc_texname[msgc_texcnt] = msgc->texname;
+		msgc_texlist[msgc_texcnt] = msgc->texlist;
+		msgc_texlist[msgc_texcnt].textures = &msgc_texname[msgc_texcnt];
+		msgc_texcnt++;
 	}
 }
 
 // FUNCTION: SADX 0x004c1c10
 void MSG_CloseRequestCls()
 {
-	FUN_004c1b70(0);
+	MSG_CloseRequest(0);
 }
 
 // FUNCTION: SADX 0x004c1c20
-void FUN_004c1c20()
+void MSG_ReleaseTexture2()
 {
 	int local_20;
-	for (local_20 = 0; local_20 < DAT_05b92e24; local_20++)
+	for (local_20 = 0; local_20 < msgc_texcnt; local_20++)
 	{
-		if (DAT_05b42c40[local_20].textures != 0)
+		if (msgc_texlist[local_20].textures != 0)
 		{
 			__try
 			{
-				late_ReleaseTexture(&DAT_05b42c40[local_20]);
-				DAT_05b42c40[local_20].textures = 0;
-				DAT_05b42c40[local_20].nbTexture = 0;
+				late_ReleaseTexture(&msgc_texlist[local_20]);
+				msgc_texlist[local_20].textures = 0;
+				msgc_texlist[local_20].nbTexture = 0;
 			}
 			__except (1)
 			{
@@ -276,7 +276,7 @@ void FUN_004c1c20()
 			}
 		}
 	}
-	DAT_05b92e24 = 0;
+	msgc_texcnt = 0;
 }
 
 // FUNCTION: SADX 0x004c1cf0
@@ -284,11 +284,11 @@ void MSG_Close(struct MSGC *msgc)
 {
 	if (msgc->texlist.textures != NULL)
 	{
-		FUN_004c1b70((char *)msgc);
+		MSG_CloseRequest(msgc);
 	}
 	if (msgc->bitmap != NULL)
 	{
-		if (msgc->bitmap < DAT_05b42e20 || msgc->bitmap >= DAT_05b42e20 + sizeof(DAT_05b42e20))
+		if (msgc->bitmap < EventMsgBuf || msgc->bitmap >= EventMsgBuf + sizeof(EventMsgBuf))
 		{
 			Free(msgc->bitmap);
 		}
@@ -301,23 +301,23 @@ void MSG_Disp(struct MSGC *msgc)
 {
 	if (msgc == 0)
 	{
-		DAT_05b92e28 = 0;
+		msgdispcnt = 0;
 		return;
 	}
-	if (DAT_05b92e28 >= 4)
+	if (msgdispcnt >= 4)
 	{
 		return;
 	}
-	if (msgc->kind == 1 && DAT_05b42c1c == 0)
+	if (msgc->kind == 1 && evMessageOn == 0)
 	{
 		return;
 	}
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	DAT_05b42c24[DAT_05b92e28] = (int)msgc;
-	DAT_05b92e28 = DAT_05b92e28 + 1;
+	msgdispflag[msgdispcnt] = msgc;
+	msgdispcnt = msgdispcnt + 1;
 }
 
 // FUNCTION: SADX 0x004c22f0
@@ -338,9 +338,9 @@ void MSG_Cls(struct MSGC *msgc)
 	msgc->ly = 0;
 	msgc->lx = 0;
 	msgc->msgc_flag |= 1;
-	DAT_05cd14d4 = 1;
-	FUN_005a4d70();
-	DAT_05cd14d4 = 0;
+	pause_flg = 1;
+	TH_Wait();
+	pause_flg = 0;
 }
 
 // STUB: SADX 0x004c2390
@@ -357,8 +357,8 @@ void *SOCMSG_Font(int c)
 	int local_14;
 	int local_8g;
 
-	local_ci = DAT_025d5978[DAT_05b3ebbc].shifton & 0xff;
-	local_8g = DAT_025d5978[DAT_05b3ebbc].shiftoff & 0xff;
+	local_ci = DAT_025d5978[Language].shifton & 0xff;
+	local_8g = DAT_025d5978[Language].shiftoff & 0xff;
 	if (c < 0x100)
 	{
 		if (c > local_8g)
@@ -370,15 +370,15 @@ void *SOCMSG_Font(int c)
 		{
 			c = 0;
 		}
-		if (DAT_025d5978[DAT_05b3ebbc].transtable != 0)
+		if (DAT_025d5978[Language].transtable != 0)
 		{
-			c = DAT_025d5978[DAT_05b3ebbc].transtable[c] - 0x20;
+			c = DAT_025d5978[Language].transtable[c] - 0x20;
 		}
-		return (void *)(DAT_05b42c34 + 0x9000 + c * 0x480);
+		return (void *)(pSOC_ascii24_fntE + 0x9000 + c * 0x480);
 	}
 	else
 	{
-		if (DAT_025d5978[DAT_05b3ebbc].sbmpdata != 0)
+		if (DAT_025d5978[Language].sbmpdata != 0)
 		{
 			local_10m = ((c >> 8) & 0xff);
 			local_14 = (int)(c & 0xff);
@@ -392,11 +392,11 @@ void *SOCMSG_Font(int c)
 				local_14 = local_14 - 0x41;
 			}
 			c = local_10m * 0xbc + local_14;
-			return (void *)(c * 0x480 + DAT_05b42c38);
+			return (void *)(c * 0x480 + pSOC_kanji24_fnt);
 		}
 		else
 		{
-			return (void *)DAT_05b42c34;
+			return (void *)pSOC_ascii24_fntE;
 		}
 	}
 }
@@ -407,19 +407,19 @@ int FUN_004c2610(int param_1)
 	int local_cg;
 	int local_8g;
 
-	local_cg = DAT_025d5978[DAT_05b3ebbc].shifton & 0xff;
-	local_8g = DAT_025d5978[DAT_05b3ebbc].shiftoff & 0xff;
+	local_cg = DAT_025d5978[Language].shifton & 0xff;
+	local_8g = DAT_025d5978[Language].shiftoff & 0xff;
 	if (param_1 < 0x100)
 	{
 		if (param_1 > local_8g)
 		{
 			param_1 -= local_8g - local_cg;
 		}
-		if (DAT_025d5978[DAT_05b3ebbc].transtable != 0)
+		if (DAT_025d5978[Language].transtable != 0)
 		{
-			param_1 = DAT_025d5978[DAT_05b3ebbc].transtable[param_1 - 0x20];
+			param_1 = DAT_025d5978[Language].transtable[param_1 - 0x20];
 		}
-		return DAT_025d5978[DAT_05b3ebbc].pitchdata[param_1 - 0x20] + 1;
+		return DAT_025d5978[Language].pitchdata[param_1 - 0x20] + 1;
 	}
 	else
 	{
@@ -455,8 +455,8 @@ void MSG_Puts(struct MSGC *msgc, char *str)
 	{
 		local_10 = 0;
 		local_8g = 0;
-		local_18 = DAT_025d5978[DAT_05b3ebbc].shifton & 0xff;
-		local_ci = DAT_025d5978[DAT_05b3ebbc].shiftoff & 0xff;
+		local_18 = DAT_025d5978[Language].shifton & 0xff;
+		local_ci = DAT_025d5978[Language].shiftoff & 0xff;
 		while ((local_14 = *(unsigned char *)str++) != 0)
 		{
 			if (local_14 >= local_18 && local_14 <= local_ci)
@@ -497,7 +497,7 @@ void MSG_WinFadeIn(struct MSGC *msgc)
 	{
 		msgc->bc.argb.a = FUN_004c2e10(msgc->bc.argb.a + 0xc);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 	msgc->bc.argb.a = 0x80;
 	local_cg = 0xa;
@@ -505,7 +505,7 @@ void MSG_WinFadeIn(struct MSGC *msgc)
 	{
 		msgc->fc.argb.a = FUN_004c2e10(msgc->fc.argb.a + 0x18);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 	msgc->fc.argb.a = 0xff;
 }
@@ -535,7 +535,7 @@ void MSG_WinFadeOut(struct MSGC *msgc)
 	{
 		msgc->fc.argb.a = FUN_004c2e10(msgc->fc.argb.a - 0x18);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 	msgc->fc.argb.a = 0;
 	local_cg = 0xa;
@@ -543,7 +543,7 @@ void MSG_WinFadeOut(struct MSGC *msgc)
 	{
 		msgc->bc.argb.a = FUN_004c2e10(msgc->bc.argb.a - 0xc);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 	msgc->bc.argb.a = 0;
 	FUN_004c2fa0(msgc, 2);
@@ -558,7 +558,7 @@ void MSG_FadeIn(struct MSGC *msgc)
 	{
 		msgc->fc.argb.a = FUN_004c2e10(msgc->fc.argb.a + 0x20);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 }
 
@@ -571,7 +571,7 @@ void MSG_FadeOut(struct MSGC *msgc)
 	{
 		msgc->fc.argb.a = FUN_004c2e10(msgc->fc.argb.a - 0x20);
 		MSG_Disp(msgc);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 	FUN_004c2fa0(msgc, 2);
 }
@@ -583,7 +583,7 @@ void FUN_004c2fa0(struct MSGC *param_1, int param_2)
 	for (local_8 = param_2; local_8 != 0; local_8 = local_8 + -1)
 	{
 		MSG_Disp(param_1);
-		FUN_005a4d70();
+		TH_Wait();
 	}
 }
 
@@ -594,8 +594,8 @@ void MSG_WaitC(struct MSGC *msgc, int time)
 	for (local_8 = time; local_8 != 0; local_8 = local_8 + -1)
 	{
 		MSG_Disp(msgc);
-		FUN_005a4d70();
-		if ((DAT_05b93264[0]->press & 2) != 0)
+		TH_Wait();
+		if ((per[0]->press & 2) != 0)
 		{
 			break;
 		}
@@ -605,7 +605,7 @@ void MSG_WaitC(struct MSGC *msgc, int time)
 // FUNCTION: SADX 0x004c3030
 struct MSGC *NH_MSG_OpenMain(struct MSGC *msgc)
 {
-	return NH_MSG_Open(msgc, 0x46, 0x180, 0x1f4, 0x34, 0xd0000004, (char *)DAT_05b42e20);
+	return NH_MSG_Open(msgc, 0x46, 0x180, 0x1f4, 0x34, 0xd0000004, (char *)EventMsgBuf);
 }
 
 // STUB: SADX 0x004c3060
@@ -616,14 +616,14 @@ void MSG_ThreadMainMessages(char * *message)
 // FUNCTION: SADX 0x004c3150
 void MSG_MainMessages(char **message)
 {
-	DAT_05b42c1d = 1;
+	mainMessageFlag = 1;
 	TH_Create(MSG_ThreadMainMessages, message, 0);
 }
 
 // FUNCTION: SADX 0x004c3170
 int MSG_CheckMainMessage()
 {
-	return DAT_05b42c1d;
+	return mainMessageFlag;
 }
 
 // STUB: SADX 0x004c3180
@@ -633,8 +633,8 @@ struct MSGC *NH_MSG_Open(struct MSGC *msgc, int x, int y, int width, int height,
 }
 
 // FUNCTION: SADX 0x004c3310
-void FUN_004c3310(int *param_1)
+void NH_MSG_Close(struct MSGC *msgc)
 {
-	FUN_004c1b70((char *)param_1);
-	*(int *)((char *)param_1 + 0x28) = 0;
+	MSG_CloseRequest(msgc);
+	msgc->bitmap = 0;
 }

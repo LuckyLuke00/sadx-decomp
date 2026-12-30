@@ -1,7 +1,9 @@
 #include "decls.h"
 extern struct TaskInfo DAT_00961adc;
 struct task *AlrObjSetTask(const struct TaskInfo *info_p, void *param_p);
-extern struct task *DAT_05b35c50;
+
+// GLOBAL: SADX 0x05b35c50
+static struct task *ObjectManageTask_p;
 
 // STUB: SADX 0x0048a780
 void UvScroll(union NJS_COLOR *pUv, int num, int inc_u, int inc_v)
@@ -11,21 +13,21 @@ void UvScroll(union NJS_COLOR *pUv, int num, int inc_u, int inc_v)
 // FUNCTION: SADX 0x0048a7f0
 void AlrObjFreeManageTask()
 {
-	if (DAT_05b35c50)
+	if (ObjectManageTask_p)
 	{
-		FreeTask(DAT_05b35c50);
-		DAT_05b35c50 = 0;
+		FreeTask(ObjectManageTask_p);
+		ObjectManageTask_p = 0;
 	}
 }
 
 // FUNCTION: SADX 0x0048a810
 struct task *AlrObjSetTask(const struct TaskInfo *info_p, void *param_p)
 {
-	if (DAT_05b35c50 == 0)
+	if (ObjectManageTask_p == 0)
 	{
 		return 0;
 	}
-	return MirenSetChildTask(DAT_05b35c50, info_p, param_p);
+	return MirenSetChildTask(ObjectManageTask_p, info_p, param_p);
 }
 
 // STUB: SADX 0x0048a830

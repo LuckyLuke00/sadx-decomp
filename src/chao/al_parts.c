@@ -5,9 +5,9 @@ void FUN_00450d20(struct al_object *param_1);
 void FUN_00450d20(struct al_object *param_1);
 void AL_SetMiminalParts(struct task *tp, long PartsKind, long MinimalType);
 void FUN_00450c30(int param_1);
-extern struct cnkobj **pPartsObjectListAdult[1];
+extern struct cnkobj **pPartsObjectListAdult[];
 extern long PartsObjectListNumber[8][2];
-extern struct cnkobj * pPartsObjectListChild[];
+extern struct cnkobj **pPartsObjectListChild[];
 
 // FUNCTION: SADX 0x004507f0
 long AL_IsExistPartsChild(long MinimalNum, long PartsKind)
@@ -131,23 +131,23 @@ void AL_RemoveItemAll(struct task *tp)
 }
 
 // FUNCTION: SADX 0x00450cb0
-void AL_ClearItemAllSub(struct al_object *pObject)
+void FUN_00450cb0(struct al_object *param_1)
 {
-	pObject->pItemObject = (struct cnkobj *)0;
-	pObject->pItemTexlist = (struct NJS_TEXLIST *)0;
-	pObject->ItemScale = 0.0f;
-	pObject->ItemActiveFlag = 0;
+	param_1->pItemObject = (struct cnkobj *)0;
+	param_1->pItemTexlist = (struct NJS_TEXLIST *)0;
+	param_1->ItemScale = 0.0f;
+	param_1->ItemActiveFlag = 0;
 }
 
 // FUNCTION: SADX 0x00450ce0
-void FUN_00450ce0(struct al_object *param_1)
+void AL_ClearItemAllSub(struct al_object *pObject)
 {
-	for (; param_1 != 0; param_1 = param_1->pSibling)
+	for (; pObject != 0; pObject = pObject->pSibling)
 	{
-		AL_ClearItemAllSub(param_1);
-		if (param_1->pChild != 0)
+		FUN_00450cb0(pObject);
+		if (pObject->pChild != 0)
 		{
-			FUN_00450ce0(param_1->pChild);
+			AL_ClearItemAllSub(pObject->pChild);
 		}
 	}
 }

@@ -7,7 +7,7 @@ static struct CCL_INFO cube_info[1];
 extern struct CCL_INFO cuberange_info[1];
 extern struct CCL_INFO cylinder_info[1];
 extern struct CCL_INFO sphere_info[1];
-extern long DAT_05b42598;
+extern long flagCameraNoUnderWater;
 
 static void ColliSpaceEditMode(struct task *tp, unsigned short form);
 static void ColliOttottoRangeEditMode(struct task *tp);
@@ -62,7 +62,7 @@ static void ColliSpaceEditMode(struct task *tp, unsigned short form)
 	{
 	case 0:
 		FUN_0067d2d0(0, local_10l * 0.1f, local_10l * 0.1f, local_10l * 0.1f);
-		njEasyDrawObject(&object_sphere01);
+		njEasyDrawObject(object_sphere01);
 		break;
 	case 1:
 		FUN_0067d2d0(0, local_10l * 0.1f, local_ci * 0.1f, local_10l * 0.1f);
@@ -398,7 +398,7 @@ void ColliNoWaterRange(struct task *tp)
 		case 1:
 			for (local_ci = 1; local_ci >= 0; local_ci--)
 			{
-				local_10l = DAT_05baf368[local_ci];
+				local_10l = playertwp[local_ci];
 				if (!local_10l)
 					continue;
 				local_14s = local_10l->cwp;
@@ -407,11 +407,11 @@ void ColliNoWaterRange(struct task *tp)
 				if (CS_CheckCollisionPlayer2NoWater(local_14s->info, local_8g))
 					GetPlayerWorkPointer((unsigned char)local_ci)->shadow.Attr_top &= 0xffbffffd;
 			}
-			if (DAT_05b42a7c)
+			if (camera_twp)
 			{
-				camera_sphere_info[0].center = DAT_05b42a7c->pos;
+				camera_sphere_info[0].center = camera_twp->pos;
 				if (CS_CheckCollisionPlayer2NoWater(&camera_sphere_info[0], local_8g))
-					DAT_05b42598 = 1;
+					flagCameraNoUnderWater = 1;
 			}
 			break;
 		default:

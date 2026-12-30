@@ -5,9 +5,9 @@ extern float ScreenRaitoY;
 struct FileSelWk;
 void FUN_004ba980(void);
 enum AvaCharEnum AvaGetlastPlayer();
-extern void *DAT_05b42528;
+extern struct _LIST_DATA *listData;
 void *_SOCMalloc(unsigned int param_1, const char *param_2, int param_3);
-extern unsigned char DAT_025d4cad;
+extern unsigned char selfile;
 
 #pragma warning(disable: 4716)
 
@@ -15,27 +15,40 @@ void _SOCFree(void *param_1, const char *param_2, int param_3);
 void FUN_004b6c50(struct FileSelWk *param_1);
 void FUN_004b7800(struct FileSelWk *param_1);
 void file_sel_disp(struct task *tp);
-void FUN_004b9c10(struct FileSelWk *param_1);
-void FUN_0041c2d0(Magic::RenderCore::Texture *param_1);
+void ChooseFileSelBg(struct FileSelWk *wkp);
+void PopDrawTexture(Magic::RenderCore::Texture *param_1);
 
 extern void *DAT_05cc3564;
 extern unsigned char DAT_05cc3568;
 extern unsigned char DAT_05cc3560;
 extern unsigned char DAT_05cd14e9;
-extern unsigned char DAT_05cd2604;
-extern volatile int DAT_05b9d848;
-extern struct task *DAT_05cda18c;
-extern unsigned char DAT_05b4252c;
-extern unsigned char DAT_05b3e356;
-extern struct task *DAT_05b42524;
-extern struct task *DAT_05b42520;
-extern struct task *DAT_05b42530;
-extern Magic::RenderCore::Texture *DAT_05b3e378;
-extern Magic::RenderCore::Texture *DAT_05b3e37c;
+extern unsigned char D_CanselFlag;
+extern volatile int gu32loop_count;
+extern struct task *SeqTp;
+extern unsigned char CRCAlertFlag;
+extern unsigned char u8FirstSaveFlag;
+extern struct task *CRCErrTp;
+extern struct task *pFirstSaveTask;
+extern struct task *FileSelTp;
+extern Magic::RenderCore::Texture *NewFileTex1;
+extern Magic::RenderCore::Texture *NewFileTex2;
 
-// STUB: SADX 0x004b6b50
+// FUNCTION: SADX 0x004b6b50
 void DrawFileDelDlgSub(struct DDlgType *dlgp)
 {
+	int local_8g;
+	int local_cj;
+	float local_14h;
+	float local_10m;
+	struct FileSelWk *local_18;
+
+	local_18 = (struct FileSelWk *)FileSelTp->awp;
+	___njSetTexture(&texlist_ava_fsdlg);
+	ghSetPvrTexMaterial(-1);
+	ghGetPvrTextureSize(&texlist_ava_fsdlg, 3, &local_8g, &local_cj);
+	local_14h = local_8g * 0.5 + -113.0;
+	local_10m = local_cj * 0.5 + -43.0;
+	ghDrawPvrTextureS(0x4000003, (float)(local_14h * dlgp->SclX + dlgp->CntrX) * ScreenRaitoX, (float)(local_10m * dlgp->SclY + dlgp->CntrY) * ScreenRaitoY, dlgp->BaseZ + -6.0, dlgp->SclX * ScreenRaitoX, dlgp->SclY * ScreenRaitoY);
 }
 
 // FUNCTION: SADX 0x004b6c50
@@ -56,7 +69,7 @@ void FUN_004b6c50(struct FileSelWk *param_1)
 }
 
 // FUNCTION: SADX 0x004b6ca0
-void FUN_004b6ca0(void)
+void DestroyFilenameString(void)
 {
 	if (DAT_05cc3564)
 	{
@@ -72,8 +85,8 @@ struct task *SetAdvaFileSelTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 3, file_sel_exec);
-	DAT_05b42530 = local_8g;
-	if (DAT_05b42530 != 0)
+	FileSelTp = local_8g;
+	if (FileSelTp != 0)
 	{
 		local_cg = CAlloc(1, 0x38);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -103,13 +116,13 @@ void file_sel_exec(struct task *tp)
 	struct FileSelWk *local_8;
 
 	local_8 = (struct FileSelWk *)tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 2 && local_8->Stat == ADVA_STAT_REQWAIT)
+	if (SeqTp->awp->work.sl[1] == 2 && local_8->Stat == ADVA_STAT_REQWAIT)
 	{
 		FileSelModeWakeProcedure(local_8);
 		local_8->T = 0.0f;
 		local_8->Stat = ADVA_STAT_FADEIN;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 2 && local_8->Stat == ADVA_STAT_KEEP)
+	if (SeqTp->awp->work.sl[2] == 2 && local_8->Stat == ADVA_STAT_KEEP)
 	{
 		FUN_004b7800(local_8);
 		local_8->T = 0.0f;
@@ -122,22 +135,22 @@ void file_sel_exec(struct task *tp)
 		break;
 	case ADVA_STAT_FADEIN:
 		local_8->BaseCol = GetFadeInColFromT(local_8->T);
-		local_8->T = (float)(DAT_05b9d848 * 0.05) + local_8->T;
+		local_8->T = (float)(gu32loop_count * 0.05) + local_8->T;
 		if (local_8->T >= 1.0)
 		{
 			CloseDialog();
 			local_8->Stat = ADVA_STAT_KEEP;
 		}
-		DAT_05cd2604 = 1;
+		D_CanselFlag = 1;
 		break;
 	case ADVA_STAT_KEEP:
 		local_8->BaseCol = -1;
-		DAT_05cda18c->awp->work.sl[3] = 2;
+		SeqTp->awp->work.sl[3] = 2;
 		file_sel_sub_exec(local_8);
 		break;
 	case ADVA_STAT_FADEOUT:
 		local_8->BaseCol = GetFadeOutColFromT(local_8->T);
-		local_8->T = (float)(DAT_05b9d848 * 0.05) + local_8->T;
+		local_8->T = (float)(gu32loop_count * 0.05) + local_8->T;
 		if (local_8->T > 1.0)
 		{
 			local_8->T = 1.0f;
@@ -146,7 +159,7 @@ void file_sel_exec(struct task *tp)
 		{
 			AvaReleaseTexForEachMode(ADVA_MODE_FILE_SEL);
 			ghReleaseFontTexture(Ascii16x16FontInfo);
-			*((unsigned char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*((unsigned char *)SeqTp->awp + 0x1f) = 1;
 			local_8->Stat = ADVA_STAT_REQWAIT;
 			ReleaseLineList();
 		}
@@ -157,17 +170,17 @@ void file_sel_exec(struct task *tp)
 // FUNCTION: SADX 0x004b7800
 void FUN_004b7800(struct FileSelWk *param_1)
 {
-	if (DAT_05b3e378)
+	if (NewFileTex1)
 	{
-		FUN_0041c2d0(DAT_05b3e378);
-		delete DAT_05b3e378;
-		DAT_05b3e378 = 0;
+		PopDrawTexture(NewFileTex1);
+		delete NewFileTex1;
+		NewFileTex1 = 0;
 	}
-	if (DAT_05b3e37c)
+	if (NewFileTex2)
 	{
-		FUN_0041c2d0(DAT_05b3e37c);
-		delete DAT_05b3e37c;
-		DAT_05b3e37c = 0;
+		PopDrawTexture(NewFileTex2);
+		delete NewFileTex2;
+		NewFileTex2 = 0;
 	}
 }
 
@@ -184,7 +197,7 @@ void file_sel_disp(struct task *tp)
 	ghDefaultBlendingMode();
 	local_8->OfsX = 20.0f;
 	DrawSkyBg(local_8->BaseZ + -2.0);
-	FUN_004b9c10(local_8);
+	ChooseFileSelBg(local_8);
 	ghSetPvrTexBaseColor(local_8->BaseCol);
 	DrawFileSelScoreWindow(local_8);
 	DrawFileSelBallChar(local_8);
@@ -195,13 +208,13 @@ void file_sel_disp(struct task *tp)
 	DrawStartChiten(local_8);
 	DrawSaishuuClear(local_8);
 	DrawPlayTime(local_8);
-	if (DAT_05b4252c)
+	if (CRCAlertFlag)
 	{
-		AlertWindowTask(DAT_05b42524);
+		AlertWindowTask(CRCErrTp);
 	}
-	if (DAT_05b3e356)
+	if (u8FirstSaveFlag)
 	{
-		AlertWindowTask(DAT_05b42520);
+		AlertWindowTask(pFirstSaveTask);
 	}
 }
 
@@ -228,7 +241,7 @@ void DrawFileEmblem(struct FileSelWk *wkp)
 // FUNCTION: SADX 0x004b9330
 void FUN_004b9330(struct task *param_1)
 {
-	if (!DAT_025d4cad)
+	if (!selfile)
 	{
 		return;
 	}
@@ -240,38 +253,38 @@ void FUN_004b9330(struct task *param_1)
 // FUNCTION: SADX 0x004b9bc0
 void FreeAdvaFileSelTask(void)
 {
-	if (DAT_05b42530)
+	if (FileSelTp)
 	{
-		DestroyTask(DAT_05b42530);
+		DestroyTask(FileSelTp);
 	}
 }
 
 // FUNCTION: SADX 0x004b9be0
 void ChgSeqFileSel(void)
 {
-	((struct FileSelWk *)DAT_05b42530->awp)->NextMode = (enum AdvaModeEnum)7;
-	((struct FileSelWk *)DAT_05b42530->awp)->PrevMode = (enum AdvaModeEnum)7;
+	((struct FileSelWk *)FileSelTp->awp)->NextMode = (enum AdvaModeEnum)7;
+	((struct FileSelWk *)FileSelTp->awp)->PrevMode = (enum AdvaModeEnum)7;
 }
 
 // FUNCTION: SADX 0x004b9c10
-void FUN_004b9c10(struct FileSelWk *param_1)
+void ChooseFileSelBg(struct FileSelWk *wkp)
 {
 	ghSetPvrTexMaterial(-1);
 	___njSetTexture(&texlist_ava_vmssel);
-	DrawTitleBack(0.0f * ScreenRaitoX, ScreenRaitoX * 38.0f, param_1->BaseZ + -8.0f, ScreenRaitoX * 564.0f, ScreenRaitoY * 41.0f);
-	ghDrawPvrTextureS(8, ScreenRaitoX * 42.0f, ScreenRaitoY * 46.0f, param_1->BaseZ + -14.0f, ScreenRaitoX, ScreenRaitoY);
+	DrawTitleBack(0.0f * ScreenRaitoX, ScreenRaitoX * 38.0f, wkp->BaseZ + -8.0f, ScreenRaitoX * 564.0f, ScreenRaitoY * 41.0f);
+	ghDrawPvrTextureS(8, ScreenRaitoX * 42.0f, ScreenRaitoY * 46.0f, wkp->BaseZ + -14.0f, ScreenRaitoX, ScreenRaitoY);
 	ghSetPvrTexMaterial(0x78004fff);
-	DrawShadowWindow(ScreenRaitoX * 47.0f, ScreenRaitoY * 84.0f, param_1->BaseZ + -6.0f, ScreenRaitoX * 200.0f, ScreenRaitoX * 340.0f);
-	AvaDrawInfo(param_1);
+	DrawShadowWindow(ScreenRaitoX * 47.0f, ScreenRaitoY * 84.0f, wkp->BaseZ + -6.0f, ScreenRaitoX * 200.0f, ScreenRaitoX * 340.0f);
+	AvaDrawInfo(wkp);
 }
 
 // FUNCTION: SADX 0x004ba980
 void FUN_004ba980(void)
 {
-	if (DAT_05b42528 == 0)
+	if (listData == 0)
 	{
-		DAT_05b42528 = _SOCMalloc(0x18, "..\\..\\src\\Advertise\\filesel.cpp", 3481);
-		*(int *)((char *)DAT_05b42528 + 0x14) = 0;
+		listData = (struct _LIST_DATA *)_SOCMalloc(0x18, "..\\..\\src\\Advertise\\filesel.cpp", 3481);
+		listData->next = 0;
 	}
 }
 
@@ -286,13 +299,13 @@ void ReleaseLineList()
 	struct _LIST_DATA *local_cg;
 	struct _LIST_DATA *local_8g;
 
-	if (!DAT_05b42528)
+	if (!listData)
 	{
 		return;
 	}
-	while (*(struct _LIST_DATA **)((char *)DAT_05b42528 + 0x14))
+	while (listData->next)
 	{
-		local_cg = (struct _LIST_DATA *)DAT_05b42528;
+		local_cg = (struct _LIST_DATA *)listData;
 		while (*(struct _LIST_DATA **)((char *)local_cg + 0x14))
 		{
 			local_8g = local_cg;
@@ -302,6 +315,6 @@ void ReleaseLineList()
 		_SOCFree(local_cg, "..\\..\\src\\Advertise\\filesel.cpp", 0xe4c);
 		*(struct _LIST_DATA **)((char *)local_8g + 0x14) = 0;
 	}
-	_SOCFree(DAT_05b42528, "..\\..\\src\\Advertise\\filesel.cpp", 0xe4f);
-	DAT_05b42528 = 0;
+	_SOCFree(listData, "..\\..\\src\\Advertise\\filesel.cpp", 0xe4f);
+	listData = 0;
 }

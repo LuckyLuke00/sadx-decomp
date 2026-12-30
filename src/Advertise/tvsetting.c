@@ -1,9 +1,9 @@
 #include "decls.h"
-extern struct task *DAT_05cda18c;
+extern struct task *SeqTp;
 void FUN_005fd5d0(struct anywk *param_1);
 void ghDrawPvrTexture(int index, float x, float y, float z);
-void FUN_005fd510(int param_1, int param_2);
-void FUN_005fd320(struct task *param_1);
+void ChangeTvMode(long tvmode, long bPermanent);
+void TvSetting_view_exec(struct task *tp);
 struct task;
 struct TvSettingWk;
 
@@ -18,14 +18,14 @@ struct task *SetAdvaTvSettingTask(struct ModeSelPrmType *prmp)
 	void *local_cg;
 	struct task *local_8g;
 
-	local_8g = CreateElementalTask(0, 4, FUN_005fd320);
+	local_8g = CreateElementalTask(0, 4, TvSetting_view_exec);
 	DAT_05edd9a0 = local_8g;
 	if (DAT_05edd9a0 != 0)
 	{
 		local_cg = CAlloc(1, 0x38);
 		local_8g->awp = (struct anywk *)local_cg;
 		FUN_005fd2b0(local_8g, prmp);
-		local_8g->exec = FUN_005fd320;
+		local_8g->exec = TvSetting_view_exec;
 		local_8g->disp = FUN_005fd760;
 	}
 	return local_8g;
@@ -53,18 +53,18 @@ void FUN_005fd300(struct anywk *param_1)
 }
 
 // FUNCTION: SADX 0x005fd320
-void FUN_005fd320(struct task *param_1)
+void TvSetting_view_exec(struct task *tp)
 {
 	struct anywk *local_8;
 
-	local_8 = param_1->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 0xc && *(int *)local_8 == 0)
+	local_8 = tp->awp;
+	if (SeqTp->awp->work.sl[1] == 0xc && *(int *)local_8 == 0)
 	{
 		FUN_005fd4c0(local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 0xc && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 0xc && *(int *)local_8 == 2)
 	{
 		FUN_005fd4e0((int)local_8);
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
@@ -87,7 +87,7 @@ void FUN_005fd320(struct task *param_1)
 	case 2:
 		*(float *)((char *)local_8 + 0x10) = 0.0f;
 		*(int *)((char *)local_8 + 0x14) = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 0xc;
+		SeqTp->awp->work.sl[3] = 0xc;
 		FUN_005fd5d0(local_8);
 		break;
 	case 3:
@@ -96,7 +96,7 @@ void FUN_005fd320(struct task *param_1)
 		if (*(float *)((char *)local_8 + 0x10) >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)0xc);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -115,12 +115,12 @@ void FUN_005fd4e0(int param_1)
 {
 	if (*(char *)(param_1 + 0x34) != 0)
 	{
-		FUN_005fd510(*(char *)(param_1 + 0x34), 1);
+		ChangeTvMode(*(char *)(param_1 + 0x34), 1);
 	}
 }
 
 // STUB: SADX 0x005fd510
-void FUN_005fd510(int param_1, int param_2)
+void ChangeTvMode(long tvmode, long bPermanent)
 {
 }
 
@@ -194,7 +194,7 @@ void DrawSprite2DR(unsigned long material, struct NJS_TEXLIST *tlist, short pvri
 	{
 		local_40 = local_40 + 22048.0;
 	}
-	late_DrawSprite2D(&DAT_060eea04, 0, local_40, 0x23, 4);
+	late_DrawSprite2D(HR_NJS_SPRITE, 0, local_40, 0x23, 4);
 	ResetMaterial();
 	LoadControl3D();
 }

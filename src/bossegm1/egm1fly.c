@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct taskwk *DAT_05baf368[8];
+extern struct taskwk *playertwp[8];
 
 // STUB: SADX 0x006c2e40
 long GetVsPlayerAng(struct taskwk *twp)
@@ -40,11 +40,11 @@ int FUN_006c2f60(int param_1, short param_2, short param_3)
 // FUNCTION: SADX 0x006c2ff0
 int FUN_006c2ff0()
 {
-	if ((*DAT_05baf368)->pos.x < 752.0)
+	if ((*playertwp)->pos.x < 752.0)
 	{
 		return 2;
 	}
-	if (1008.0 < (*DAT_05baf368)->pos.x)
+	if (1008.0 < (*playertwp)->pos.x)
 	{
 		return 0;
 	}

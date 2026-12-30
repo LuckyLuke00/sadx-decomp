@@ -12,6 +12,6 @@ void KnucklesStutueDisplayer(struct task *tp)
 	{
 		njRotateY(0, (Uint16)var1->ang.y);
 	}
-	FUN_004a88c0(*(NJS_ACTION **)((char *)DAT_060eeaac + 0x20), var1->value.f);
+	FUN_004a88c0(___ADV02_ACTIONS[8], var1->value.f);
 	njPopMatrix(1);
 }

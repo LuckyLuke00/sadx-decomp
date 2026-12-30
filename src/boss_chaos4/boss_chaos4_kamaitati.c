@@ -5,7 +5,7 @@ void Dsp_Chaos4KamaTame(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

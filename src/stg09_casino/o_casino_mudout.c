@@ -1,11 +1,11 @@
 #include "decls.h"
-extern int DAT_060dc264;
-extern float DAT_060dc260;
+extern long bsonicmud;
+extern float sonicmud;
 
 // FUNCTION: SADX 0x0086e2f0
 float ObjectCasinoGetMud()
 {
-	return DAT_060dc260;
+	return sonicmud;
 }
 
 // STUB: SADX 0x0086e300
@@ -29,12 +29,12 @@ void ExecMud(struct task *tp)
 		njPrintC(0x140013, "Only 1 Obj!");
 		return;
 	}
-	if (DAT_060dc264 != 0)
+	if (bsonicmud != 0)
 	{
 		var1->wtimer++;
 		if (var1->wtimer > 5)
 		{
-			DAT_060dc264 = 0;
+			bsonicmud = 0;
 			var1->wtimer = 0;
 		}
 	}

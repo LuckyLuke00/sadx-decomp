@@ -2,22 +2,22 @@
 long ERobKill();
 long ERobKill(void);
 struct task *Eggrob_GenerateEggrob(struct erctrlstr *);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_05edc428;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern struct task *er_tp;
 
 // FUNCTION: SADX 0x005d1980
 void ERobCtrlInitTP()
 {
-	DAT_05edc428 = 0;
+	er_tp = 0;
 }
 
 // FUNCTION: SADX 0x005d1990
 void ERobCtrlInit()
 {
-	DAT_05edc428 = 0;
-	if ((((int)(DAT_05b9d724 << 8) | (int)DAT_05b9d744) == 0xa00) ||
-		(((((int)(DAT_05b9d724 << 8) | (int)DAT_05b9d744) & 0xff00) != 0x1700) && EV_CheckCansel() == 0))
+	er_tp = 0;
+	if ((((int)(ssStageNumber << 8) | (int)ssActNumber) == 0xa00) ||
+		(((((int)(ssStageNumber << 8) | (int)ssActNumber) & 0xff00) != 0x1700) && EV_CheckCansel() == 0))
 	{
 		texLoadTexturePvmFile("EGGROB", &texlist_eggrob);
 	}
@@ -27,11 +27,11 @@ void ERobCtrlInit()
 long ERobStart(struct erctrlstr *cmd)
 {
 	ERobKill();
-	if (DAT_05edc428 != 0) {
+	if (er_tp != 0) {
 		return 0;
 	}
-	DAT_05edc428 = (int)Eggrob_GenerateEggrob(cmd);
-	if (DAT_05edc428 == 0) {
+	er_tp = Eggrob_GenerateEggrob(cmd);
+	if (er_tp == 0) {
 		return 0;
 	}
 	return 1;
@@ -40,44 +40,44 @@ long ERobStart(struct erctrlstr *cmd)
 // FUNCTION: SADX 0x005d1a40
 long ERobKill(void)
 {
-	if (DAT_05edc428 == 0)
+	if (er_tp == 0)
 	{
 		return 0;
 	}
 	else
 	{
-		FreeTask((struct task *)DAT_05edc428);
+		FreeTask(er_tp);
 	}
-	DAT_05edc428 = 0;
+	er_tp = 0;
 	return 1;
 }
 
 // FUNCTION: SADX 0x005d1a80
 long ERobByenara()
 {
-	if (DAT_05edc428 == 0)
+	if (er_tp == 0)
 	{
 		return 0;
 	}
-	if (*(int *)(DAT_05edc428 + 0x20) == 0)
+	if (er_tp->twp == 0)
 	{
 		ERobKill();
 		return 0;
 	}
-	*(unsigned char *)(*(int *)(DAT_05edc428 + 0x20) + 3) = *(unsigned char *)(*(int *)(DAT_05edc428 + 0x20) + 3) | 1;
+	er_tp->twp->btimer = er_tp->twp->btimer | 1;
 	return 1;
 }
 
 // FUNCTION: SADX 0x005d1ad0
 long ERobGetPosition(struct NJS_POINT3 *posp)
 {
-	if ((DAT_05edc428 == 0) || (posp == 0)) {
+	if ((er_tp == 0) || (posp == 0)) {
 		return 0;
 	}
-	if (*(int *)(DAT_05edc428 + 0x20) == 0) {
+	if (er_tp->twp == 0) {
 		ERobKill();
 		return 0;
 	}
-	*posp = ((struct task *)DAT_05edc428)->twp->pos;
+	*posp = er_tp->twp->pos;
 	return 1;
 }

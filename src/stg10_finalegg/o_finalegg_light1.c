@@ -1,13 +1,13 @@
 #include "decls.h"
 static void DispATask(struct task *tp);
 extern struct obj object_ligpfr_light01_light01[];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x008913b0
 static void DispATask(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		SetObjectTexture();
 		njPushMatrix(NULL);

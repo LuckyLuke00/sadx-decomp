@@ -13,7 +13,7 @@ void mainLastPast01(int seqno)
 		SeqNext();
 		return;
 	case 1:
-		if (DAT_05baf368[0]->pos.z < 500.0)
+		if (playertwp[0]->pos.z < 500.0)
 		{
 			SeqEvent(0xf7);
 			SeqNext();
@@ -33,7 +33,7 @@ void mainLastPast01(int seqno)
 		}
 		break;
 	case 4:
-		if (DAT_05baf368[0]->pos.y >= 90.0f && DAT_05baf368[0]->pos.z <= 100.0)
+		if (playertwp[0]->pos.y >= 90.0f && playertwp[0]->pos.z <= 100.0)
 		{
 			SeqEvent(0xf8);
 			SeqNext();

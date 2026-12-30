@@ -1,6 +1,6 @@
 #include "decls.h"
 extern struct MJOIN_VERTEX DAT_0317857c;
-extern struct task *DAT_060cca6c;
+extern struct task *task_frog;
 
 // FUNCTION: SADX 0x007da460
 void frog_disp(struct task *tp)
@@ -27,12 +27,12 @@ void frog_exec(struct task *tp)
 }
 
 // FUNCTION: SADX 0x007da560
-void FUN_007da560(void)
+void frog_create(void)
 {
 	struct task *local_4;
 
 	local_4 = CreateElementalTask(2, 5, 0);
-	DAT_060cca6c = local_4;
+	task_frog = local_4;
 	if (local_4 != NULL)
 	{
 		local_4->exec = frog_exec;
@@ -45,9 +45,9 @@ void FUN_007da560(void)
 // FUNCTION: SADX 0x007da5a0
 void frog_delete()
 {
-	if (DAT_060cca6c)
+	if (task_frog)
 	{
-		FreeTask(DAT_060cca6c);
-		DAT_060cca6c = 0;
+		FreeTask(task_frog);
+		task_frog = 0;
 	}
 }

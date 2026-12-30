@@ -4,7 +4,7 @@ struct ModeSelPrmType;
 extern unsigned char DAT_05cd14ed;
 void FUN_006077f0(struct TrialActSelWk *param_1);
 void FUN_00606810(struct AvaStgActPrmT *param_1);
-extern struct task *DAT_05edd9c0;
+extern struct task *TrialActSelTp;
 
 // FUNCTION: SADX 0x00606730
 struct task *SetAdvaTrialActSelTask(struct ModeSelPrmType *prmp)
@@ -13,8 +13,8 @@ struct task *SetAdvaTrialActSelTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 4, trial_act_sel_exec);
-	DAT_05edd9c0 = local_8g;
-	if (DAT_05edd9c0)
+	TrialActSelTp = local_8g;
+	if (TrialActSelTp)
 	{
 		local_cg = CAlloc(1, 0xd0);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -56,13 +56,13 @@ void trial_act_sel_exec(struct task *tp)
 	struct TrialActSelWk *local_8;
 
 	local_8 = (struct TrialActSelWk *)tp->awp;
-	if (DAT_05cda18c->awp->work.sl[1] == 3 && *(int *)local_8 == 0)
+	if (SeqTp->awp->work.sl[1] == 3 && *(int *)local_8 == 0)
 	{
 		FUN_00606a00((struct AvaStgActPrmT *)local_8);
 		local_8->T = 0.0f;
 		*(int *)local_8 = 1;
 	}
-	if (DAT_05cda18c->awp->work.sl[2] == 3 && *(int *)local_8 == 2)
+	if (SeqTp->awp->work.sl[2] == 3 && *(int *)local_8 == 2)
 	{
 		FUN_00606a50((struct task *)local_8);
 		local_8->T = 0.0f;
@@ -85,7 +85,7 @@ void trial_act_sel_exec(struct task *tp)
 	case 2:
 		local_8->T = 0.0f;
 		local_8->BaseCol = 0xffffffff;
-		DAT_05cda18c->awp->work.sl[3] = 3;
+		SeqTp->awp->work.sl[3] = 3;
 		trial_act_sel_sub_exec(local_8);
 		break;
 	case 3:
@@ -94,7 +94,7 @@ void trial_act_sel_exec(struct task *tp)
 		if (local_8->T >= 1.0f)
 		{
 			AvaReleaseTexForEachMode((AdvaModeEnum)3);
-			*(char *)((char *)DAT_05cda18c->awp + 0x1f) = 1;
+			*(char *)((char *)SeqTp->awp + 0x1f) = 1;
 			*(int *)local_8 = 0;
 		}
 		break;
@@ -201,8 +201,8 @@ void FUN_006077f0(struct TrialActSelWk *param_1)
 // FUNCTION: SADX 0x00607bc0
 void FreeAdvaTrialActSelTask()
 {
-	if (DAT_05edd9c0)
+	if (TrialActSelTp)
 	{
-		DestroyTask(DAT_05edd9c0);
+		DestroyTask(TrialActSelTp);
 	}
 }

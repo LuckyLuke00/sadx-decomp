@@ -1,9 +1,9 @@
 #include "decls.h"
-extern struct NJS_POINT2 DAT_05b3e050;
-extern struct NJS_POINT2 DAT_05b3e080;
+extern struct ___stcClip gClipMap;
+extern struct ___stcClip gClipSky;
 extern void FUN_00441fb0();
-extern void FUN_00711c20();
-extern char objLandTableChaoRace[36];
+extern void AL_JoyInputStart();
+extern struct _OBJ_LANDTABLE objLandTableChaoRace;
 
 // FUNCTION: SADX 0x00482130
 void AL_RaceMasterDest(struct task *tp)
@@ -48,20 +48,20 @@ void AL_RaceMaster(struct task *tp)
 	tp->disp = (void (__cdecl *)(struct task *))FUN_007d21b0;
 	tp->dest = AL_RaceMasterDest;
 	ADV1_AL_InitChaoList();
-	var1->value.ptr = FUN_004822c0();
+	var1->value.ptr = AlrReal_Constructor();
 	var1->mode = 1;
 	MirenSoundSetStartBgmTask(0x13, 0xa);
 	___njSetBackColor(0xff000000, 0xff000000, 0xff000000);
 	ALW_Create();
 	AlrReal_changeAct_for_Entrance((struct AlrReal *)var1->value.ptr);
-	DAT_05b3e050.x = -1.0f;
-	DAT_05b3e050.y = -5000.0f;
-	DAT_05b3e080.y = -5000.0f;
-	DAT_05b3e080.x = -1.0f;
+	gClipMap.f32Near = -1.0f;
+	gClipMap.f32Far = -5000.0f;
+	gClipSky.f32Far = -5000.0f;
+	gClipSky.f32Near = -1.0f;
 	AL_LoadTex("OBJ_AL_RACE", &texlist_obj_al_race, 1);
 	AL_LoadTex("AL_TOY", &texlist_al_toy, 1);
 	FUN_00441fb0();
-	FUN_00711c20();
+	AL_JoyInputStart();
 }
 
 // FUNCTION: SADX 0x00482260
@@ -69,7 +69,7 @@ void _alg_race_prolog()
 {
 	___OutputDebugString("ChaoStgRace _prolog begin.\n");
 	CreateElementalTask(2, 2, AL_RaceMaster);
-	LandChangeLandTable((struct _OBJ_LANDTABLE *)&objLandTableChaoRace);
+	LandChangeLandTable(&objLandTableChaoRace);
 	___OutputDebugString("ChaoStgRace _prolog end.\n");
 	PauseDisable();
 }

@@ -1,6 +1,6 @@
 #include "decls.h"
-extern struct task *DAT_060cc4c8;
-extern struct _OBJ_CAMERAPARAM *DAT_05edd128;
+extern struct task *g_Chaos7CtrlTask_p;
+extern struct taskwk *chaostwp;
 
 // FUNCTION: SADX 0x007d56a0
 void StgChaos7Howl1()
@@ -17,13 +17,13 @@ void StgChaos7Breath(float length)
 // FUNCTION: SADX 0x007d56c0
 void StgChaos7SetPos(float pos_x, float pos_y, float pos_z)
 {
-	struct taskwk *var1 = DAT_060cc4c8->twp;
+	struct taskwk *var1 = g_Chaos7CtrlTask_p->twp;
 	var1->pos.x = pos_x;
 	var1->pos.y = pos_y;
 	var1->pos.z = pos_z;
-	*(float *)((char *)DAT_05edd128 + 0x20) = pos_x;
-	*(float *)((char *)DAT_05edd128 + 0x24) = pos_y;
-	*(float *)((char *)DAT_05edd128 + 0x28) = pos_z;
+	chaostwp->pos.x = pos_x;
+	chaostwp->pos.y = pos_y;
+	chaostwp->pos.z = pos_z;
 }
 
 // FUNCTION: SADX 0x007d5700
@@ -31,13 +31,13 @@ void StgChaos7SetAng(long ang_x, long ang_y, long ang_z)
 {
 	struct taskwk *var1;
 
-	var1 = DAT_060cc4c8->twp;
+	var1 = g_Chaos7CtrlTask_p->twp;
 	var1->ang.x = ang_x;
 	var1->ang.y = ang_y;
 	var1->ang.z = ang_z;
-	*(long *)((char *)DAT_05edd128 + 0x14) = ang_x;
-	*(long *)((char *)DAT_05edd128 + 0x18) = ang_y;
-	*(long *)((char *)DAT_05edd128 + 0x1c) = ang_z;
+	chaostwp->ang.x = ang_x;
+	chaostwp->ang.y = ang_y;
+	chaostwp->ang.z = ang_z;
 }
 
 // STUB: SADX 0x007d5740

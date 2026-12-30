@@ -1,16 +1,17 @@
 #include "decls.h"
-extern int DAT_05b9d844;
-extern int DAT_05b9d834;
-extern int DAT_05b9d838;
+#include "sg_sd.h"
+extern int vsync_const;
+extern int loop_const;
+extern int loop_count;
 extern int DAT_05a922f4;
 
 // FUNCTION: SADX 0x004cb7d0
 void dsInitInt(int vsync, int loop)
 {
 
-	DAT_05b9d844 = vsync;
-	DAT_05b9d834 = loop;
-	DAT_05b9d838 = 0;
+	vsync_const = vsync;
+	loop_const = loop;
+	loop_count = 0;
 	switch (vsync)
 	{
 	case 1:
@@ -26,7 +27,9 @@ void dsInitInt(int vsync, int loop)
 	njSetVSyncFunction(dsVSyncServer);
 }
 
-// STUB: SADX 0x004cb9b0
+// FUNCTION: SADX 0x004cb9b0
 void dsVSyncServer()
 {
+	sdSysServer();
+	CheckSoftResetTiming();
 }

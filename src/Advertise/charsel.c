@@ -7,7 +7,7 @@ extern unsigned char DAT_05cd14eb;
 extern unsigned char DAT_05cd14ed;
 extern unsigned char DAT_05cd14ea;
 void FUN_00607c50(struct task *, struct ModeSelPrmType *);
-extern struct task *DAT_05edd9c4;
+extern struct task *ChSelTp;
 
 // FUNCTION: SADX 0x00607be0
 struct task *SetAdvaCharSelTask(struct ModeSelPrmType *prmp)
@@ -16,8 +16,8 @@ struct task *SetAdvaCharSelTask(struct ModeSelPrmType *prmp)
 	struct task *local_8g;
 
 	local_8g = CreateElementalTask(0, 3, char_sel_exec);
-	DAT_05edd9c4 = local_8g;
-	if (DAT_05edd9c4 != 0)
+	ChSelTp = local_8g;
+	if (ChSelTp != 0)
 	{
 		local_cg = CAlloc(1, 0x38);
 		local_8g->awp = (struct anywk *)local_cg;
@@ -110,14 +110,14 @@ void FUN_00608f80(struct ModeSelPrmType *param_1)
 // FUNCTION: SADX 0x00609560
 void FreeAdvaCharSelTask()
 {
-	if (DAT_05edd9c4)
+	if (ChSelTp)
 	{
-		DestroyTask(DAT_05edd9c4);
+		DestroyTask(ChSelTp);
 	}
 }
 
 // FUNCTION: SADX 0x00609580
 void ChgCharSelNextAdvaMode(enum AdvaModeEnum next)
 {
-	DAT_05edd9c4->awp->work.ul[2] = (unsigned long)next;
+	ChSelTp->awp->work.ul[2] = (unsigned long)next;
 }

@@ -1,6 +1,6 @@
 #include "decls.h"
-extern int DAT_060d0acc;
-extern int DAT_060d0ad0;
+extern long tAngX;
+extern long tAngZ;
 
 // FUNCTION: SADX 0x0083e500
 void dispSkyLever(struct task *tp)
@@ -36,8 +36,8 @@ void exitSkyLever(struct task *tp)
 		ReleaseMobileLandObject((struct obj *)var1->counter.ptr);
 		if (tp->ptp)
 		{
-			DAT_060d0acc = tp->twp->ang.x;
-			DAT_060d0ad0 = tp->twp->ang.z;
+			tAngX = tp->twp->ang.x;
+			tAngZ = tp->twp->ang.z;
 		}
 	}
 }
@@ -53,8 +53,8 @@ void FUN_0083e5e0(struct task *param_1)
 		ReleaseMobileLandObject((struct obj *)var1->counter.ptr);
 		if (param_1->ptp)
 		{
-			DAT_060d0acc = param_1->twp->ang.x;
-			DAT_060d0ad0 = param_1->twp->ang.z;
+			tAngX = param_1->twp->ang.x;
+			tAngZ = param_1->twp->ang.z;
 		}
 	}
 }

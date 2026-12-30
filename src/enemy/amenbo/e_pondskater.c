@@ -5,7 +5,7 @@ void FUN_008d63e0(struct taskwk *param_1, struct enemywk *param_2);
 extern struct NJS_TEXLIST texlist_e_amenbo;
 void FUN_008d62e0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_008d6360(struct taskwk *param_1, struct enemywk *param_2);
-void FUN_008d6200(struct taskwk *param_1, struct enemywk *param_2);
+void PondTurn(struct taskwk *twp, struct enemywk *ewp);
 void FUN_008d63e0(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_008d6480(struct taskwk *param_1, struct enemywk *param_2);
 void FUN_008d6640(struct taskwk *param_1, struct enemywk *param_2);
@@ -50,7 +50,7 @@ void FUN_008d6150(struct taskwk *param_1, struct enemywk *param_2)
 	param_2->actp = &action_walk_ene_s_amb_root[0];
 	param_2->view_angle = 0x38e3;
 	FUN_008d6480(param_1, param_2);
-	FUN_008d6200(param_1, param_2);
+	PondTurn(param_1, param_2);
 	FUN_008d6640(param_1, param_2);
 	FUN_008d68e0(param_1, param_2);
 	PondRectifyPosition(param_1, param_2);
@@ -60,25 +60,25 @@ void FUN_008d6150(struct taskwk *param_1, struct enemywk *param_2)
 }
 
 // FUNCTION: SADX 0x008d6200
-void FUN_008d6200(struct taskwk *param_1, struct enemywk *param_2)
+void PondTurn(struct taskwk *twp, struct enemywk *ewp)
 {
-	if ((param_1->flag & 0x1200) != 0)
+	if ((twp->flag & 0x1200) != 0)
 	{
-		EnemyTurnToHome(param_1, param_2);
+		EnemyTurnToHome(twp, ewp);
 		return;
 	}
-	switch (param_1->mode)
+	switch (twp->mode)
 	{
 		case 0:
-			FUN_008d62e0(param_1, param_2);
-			param_1->ang.y = AdjustAngle(param_1->ang.y, param_2->aim_angle, param_2->angy_spd);
+			FUN_008d62e0(twp, ewp);
+			twp->ang.y = AdjustAngle(twp->ang.y, ewp->aim_angle, ewp->angy_spd);
 			break;
 		case 2:
-			if ((param_1->flag & 0x800) != 0)
-				FUN_008d62e0(param_1, param_2);
+			if ((twp->flag & 0x800) != 0)
+				FUN_008d62e0(twp, ewp);
 			else
-				FUN_008d6360(param_1, param_2);
-			param_1->ang.y = AdjustAngle(param_1->ang.y, param_2->aim_angle, param_2->angy_spd);
+				FUN_008d6360(twp, ewp);
+			twp->ang.y = AdjustAngle(twp->ang.y, ewp->aim_angle, ewp->angy_spd);
 			break;
 	}
 }
@@ -199,7 +199,7 @@ void FUN_008d6d10(struct taskwk *param_1, struct enemywk *param_2)
 	param_2->view_angle = 0x8000;
 	param_2->actp = &action_run_ene_s_amb_root[0];
 	FUN_008d6480(param_1, param_2);
-	FUN_008d6200(param_1, param_2);
+	PondTurn(param_1, param_2);
 	FUN_008d6640(param_1, param_2);
 	FUN_008d68e0(param_1, param_2);
 	PondRectifyPosition(param_1, param_2);

@@ -5,9 +5,9 @@ static struct CCL_INFO object_c_info[1];
 
 static void Exec(struct task *tp);
 static void Disp(struct task *tp);
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern int DAT_05b39be8;
+extern short ssStageNumber;
+extern short ssActNumber;
+extern long c_roty;
 static void End(struct task *tp);
 
 // FUNCTION: SADX 0x008777b0
@@ -16,9 +16,9 @@ static void End(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	if (FUN_004c39c0(tp) == 0)
 	{
-		if (var1->value.w[0] == (DAT_05b9d724 << 8 | DAT_05b9d744))
+		if (var1->value.w[0] == (ssStageNumber << 8 | ssActNumber))
 		{
-			DAT_05b39be8 = var1->smode;
+			c_roty = var1->smode;
 		}
 	}
 }
@@ -60,9 +60,9 @@ static void Exec(struct task *tp)
 			return;
 		}
 		EntryColliList(var1);
-		if (var1->value.w[0] == (DAT_05b9d724 << 8 | DAT_05b9d744))
+		if (var1->value.w[0] == (ssStageNumber << 8 | ssActNumber))
 		{
-			DAT_05b39be8 = var1->ang.y;
+			c_roty = var1->ang.y;
 		}
 	}
 }
@@ -80,7 +80,7 @@ void ObjectCasinoMBall(struct task *tp)
 		{
 			CCL_Init(tp, &object_c_info[0], 1, 4);
 		}
-		var1->value.w[0] = (DAT_05b9d724 << 8) | DAT_05b9d744;
-		var1->smode = (char)DAT_05b39be8;
+		var1->value.w[0] = (ssStageNumber << 8) | ssActNumber;
+		var1->smode = (char)c_roty;
 	}
 }

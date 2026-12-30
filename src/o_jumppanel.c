@@ -1,5 +1,5 @@
 #include "decls.h"
-extern struct NJS_TEXLIST texlist_eff_jp[8];
+extern struct NJS_TEXLIST texlist_eff_jp[5];
 extern struct NJS_SPRITE spr_eff_jp;
 
 // GLOBAL: SADX 0x0263d728
@@ -9,7 +9,7 @@ void RefreshJumpPanel();
 extern struct obj DAT_05a8c05c;
 extern struct obj DAT_05a8c248;
 void FUN_005b3ee0(struct task *param_1);
-extern int DAT_05edbe48[10];
+extern struct task *jumppanel_tp_list[10];
 
 // FUNCTION: SADX 0x005b35b0
 void InitJumpPanel(void)
@@ -18,7 +18,7 @@ void InitJumpPanel(void)
 
 	for (local_8 = 0; local_8 < 10; local_8++)
 	{
-		DAT_05edbe48[local_8] = 0;
+		jumppanel_tp_list[local_8] = 0;
 	}
 }
 
@@ -80,11 +80,11 @@ void RefreshJumpPanel(void)
 
 	for (local_8 = 0; local_8 < 10; local_8++)
 	{
-		if (DAT_05edbe48[local_8] == 0)
+		if (jumppanel_tp_list[local_8] == 0)
 		{
 			continue;
 		}
-		*((char *)*(int *)(DAT_05edbe48[local_8] + 0x20)) = 0;
+		jumppanel_tp_list[local_8]->twp->mode = 0;
 	}
 }
 
@@ -94,7 +94,7 @@ void StartPlayerPanelJump(struct taskwk *ptwp)
 }
 
 // FUNCTION: SADX 0x005b3c80
-int FUN_005b3c80(void)
+long CheckWhichJumpPanelKicked()
 {
 	int local_cg;
 	int local_8g;
@@ -102,11 +102,11 @@ int FUN_005b3c80(void)
 	local_cg = 0;
 	for (local_8g = 0; local_8g < 10; local_8g++)
 	{
-		if (DAT_05edbe48[local_8g] == 0)
+		if (jumppanel_tp_list[local_8g] == 0)
 		{
 			continue;
 		}
-		if (*((char *)*(int *)(DAT_05edbe48[local_8g] + 0x20)) == 1)
+		if (jumppanel_tp_list[local_8g]->twp->mode == 1)
 		{
 			local_cg = local_8g;
 		}
@@ -134,7 +134,7 @@ void ObjectJumpPanel(struct task *tp)
 			CCL_Init(tp, &object_c_info[0], 2, 4);
 			SET_COLLI_RANGE(local_8->cwp, 10.3f);
 		}
-		DAT_05edbe48[local_8->wtimer] = (int)tp;
+		jumppanel_tp_list[local_8->wtimer] = tp;
 	}
 	tp->dest = ObjectJumpPanelExit;
 	tp->disp = ObjectJumpPanelDisplay;
@@ -187,15 +187,15 @@ void ObjectJumpPanelDisplay(struct task *tp)
 	struct taskwk *local_8;
 
 	local_8 = tp->twp;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}
-	if (DAT_05baf368[0] == 0 || DAT_05b42a7c == 0)
+	if (playertwp[0] == 0 || camera_twp == 0)
 	{
 		return;
 	}
-	if (njSqrt((DAT_05b42a7c->pos.x - local_8->pos.x) * (DAT_05b42a7c->pos.x - local_8->pos.x) + (DAT_05b42a7c->pos.y - local_8->pos.y) * (DAT_05b42a7c->pos.y - local_8->pos.y) + (DAT_05b42a7c->pos.z - local_8->pos.z) * (DAT_05b42a7c->pos.z - local_8->pos.z)) >= 500.0f)
+	if (njSqrt((camera_twp->pos.x - local_8->pos.x) * (camera_twp->pos.x - local_8->pos.x) + (camera_twp->pos.y - local_8->pos.y) * (camera_twp->pos.y - local_8->pos.y) + (camera_twp->pos.z - local_8->pos.z) * (camera_twp->pos.z - local_8->pos.z)) >= 500.0f)
 	{
 		return;
 	}
@@ -243,9 +243,9 @@ void ObjectJumpPanelExit(struct task *tp)
 	short local_8;
 
 	local_8 = tp->twp->wtimer;
-	if (DAT_05edbe48[local_8] == (int)tp)
+	if (jumppanel_tp_list[local_8] == tp)
 	{
-		DAT_05edbe48[local_8] = 0;
+		jumppanel_tp_list[local_8] = 0;
 	}
 }
 
@@ -265,7 +265,7 @@ void EffJPDisp(struct task *tp)
 
 	local_8g = tp->twp;
 	local_cg = *(unsigned char *)((char *)local_8g + 3) >> 1;
-	if (DAT_05b9d838 != 0)
+	if (loop_count != 0)
 	{
 		return;
 	}

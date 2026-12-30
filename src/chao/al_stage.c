@@ -1,23 +1,30 @@
 #include "decls.h"
-extern short DAT_05b9d724;
-extern short DAT_05b9d744;
-extern void (*DAT_05b9e0b0)();
+struct chao_save_info *AL_SetHoldingEggAdventure(long param_1, long param_2);
+extern short ssStageNumber;
+extern short ssActNumber;
+extern void (*___epilogfunc)();
 extern enum eCHAO_STAGE_NUMBER ChaoOldStageNumber;
 extern long ChaoExitStage;
 extern enum eCHAO_STAGE_NUMBER ChaoStageNumber;
-extern void *DAT_05b08844;
-extern int DAT_05b9e064;
+extern void (*ModuleEpilog[4])();
+extern unsigned long _control_3d_flag_;
 extern enum eCHAO_STAGE_NUMBER ChaoNextStageNumber;
 void AL_ChangeStage(enum eCHAO_STAGE_NUMBER NextStage);
 void FUN_00442520();
 void PlayerEnable(unsigned char pno);
-extern int DAT_05aeaa7c;
+extern long gsPlayerDisabled;
 
 // GLOBAL: SADX 0x05aeaa78
-static struct task *DAT_05aeaa78;
-extern int DAT_05aeaa38;
-extern struct task *DAT_05aeaa3c[15];
-extern struct taskwk *DAT_05baf368[8];
+static struct task *pPlayerControlManagerTask;
+extern int gWaitForSaveTaskNum;
+extern struct task *DAT_05aeaa3c[4];
+extern long ChaoChangeStageRequested;
+extern long ChaoExitAct;
+extern unsigned long _chao_control_3d_flag_;
+extern long ChaoInitializedFlag;
+extern struct task *pStageMaster;
+extern long ChaoWorldLoadFlag;
+extern struct taskwk *playertwp[8];
 
 
 // FUNCTION: SADX 0x0043dff0
@@ -53,15 +60,48 @@ int FUN_0043e030()
 // FUNCTION: SADX 0x0043e050
 void FUN_0043e050()
 {
-	if (DAT_05aeaa78)
+	if (pPlayerControlManagerTask)
 	{
-		*(char *)DAT_05aeaa78->twp = 0;
+		*(char *)pPlayerControlManagerTask->twp = 0;
 	}
 }
 
-// STUB: SADX 0x0043e060
+// FUNCTION: SADX 0x0043e060
 void AL_CheckEggHold()
 {
+	switch (GetHoldingItemIDP(0))
+	{
+	case 11:
+		if (!SeqCheckFlag(0x51))
+		{
+			SetHoldingItemIDP(0, 0);
+			if (AL_SetHoldingEggAdventure(0xd, 5))
+			{
+				SeqSetFlag(0x51);
+			}
+		}
+		break;
+	case 10:
+		if (!SeqCheckFlag(0x50))
+		{
+			SetHoldingItemIDP(0, 0);
+			if (AL_SetHoldingEggAdventure(0x37, 6))
+			{
+				SeqSetFlag(0x50);
+			}
+		}
+		break;
+	case 5:
+		if (!SeqCheckFlag(0x4f))
+		{
+			SetHoldingItemIDP(0, 0);
+			if (AL_SetHoldingEggAdventure(0x36, 4))
+			{
+				SeqSetFlag(0x4f);
+			}
+		}
+		break;
+	}
 }
 
 // FUNCTION: SADX 0x0043e110
@@ -129,8 +169,8 @@ static void AL_PlayerControlManager(struct task *tp)
 			}
 			break;
 		}
-		DAT_05baf368[0]->pos = var2->pos;
-		DAT_05baf368[0]->ang.y = var2->angy;
+		playertwp[0]->pos = var2->pos;
+		playertwp[0]->ang.y = var2->angy;
 		var1->mode++;
 	}
 }
@@ -138,20 +178,20 @@ static void AL_PlayerControlManager(struct task *tp)
 // FUNCTION: SADX 0x0043e1f0
 static void AL_PlayerControlManagerDestructor(struct task *tp)
 {
-	DAT_05aeaa78 = 0;
+	pPlayerControlManagerTask = 0;
 }
 
 // FUNCTION: SADX 0x0043e200
 void AL_CreatePlayerControlManager()
 {
-	if (DAT_05aeaa78)
+	if (pPlayerControlManagerTask)
 	{
 		FUN_0043e050();
 	}
 	else
 	{
 		struct task *var1 = CreateElementalTask(2, 0, AL_PlayerControlManager);
-		DAT_05aeaa78 = var1;
+		pPlayerControlManagerTask = var1;
 		var1->dest = AL_PlayerControlManagerDestructor;
 	}
 }
@@ -159,14 +199,14 @@ void AL_CreatePlayerControlManager()
 // FUNCTION: SADX 0x0043e230
 void FUN_0043e230()
 {
-	DAT_05aeaa38 = 0;
+	gWaitForSaveTaskNum = 0;
 }
 
 // FUNCTION: SADX 0x0043e240
 void AL_WaitForSaveHookAdd(struct task *tp)
 {
-	DAT_05aeaa3c[DAT_05aeaa38] = tp;
-	DAT_05aeaa38++;
+	DAT_05aeaa3c[gWaitForSaveTaskNum] = tp;
+	gWaitForSaveTaskNum++;
 }
 
 // FUNCTION: SADX 0x0043e260
@@ -176,7 +216,7 @@ void AL_WaitForSaveHookRemove(struct task *tp)
 	int var2;
 
 	var2 = 0;
-	for (var1 = 0; var1 < DAT_05aeaa38; var1++)
+	for (var1 = 0; var1 < gWaitForSaveTaskNum; var1++)
 	{
 		if (DAT_05aeaa3c[var1] != tp)
 		{
@@ -184,18 +224,18 @@ void AL_WaitForSaveHookRemove(struct task *tp)
 			var2++;
 		}
 	}
-	DAT_05aeaa38 = var2;
+	gWaitForSaveTaskNum = var2;
 }
 
 // FUNCTION: SADX 0x0043e2a0
 void AL_PlayerDisable()
 {
-	if (DAT_05aeaa7c == 0)
+	if (gsPlayerDisabled == 0)
 	{
 		if (FUN_0043e030() == 0 || ChaoStageNumber == -1)
 		{
 			PlayerDisable(0);
-			DAT_05aeaa7c = 1;
+			gsPlayerDisabled = 1;
 		}
 	}
 }
@@ -203,10 +243,10 @@ void AL_PlayerDisable()
 // FUNCTION: SADX 0x0043e2d0
 void AL_PlayerEnable()
 {
-	if (DAT_05aeaa7c != 0)
+	if (gsPlayerDisabled != 0)
 	{
 		PlayerEnable(0);
-		DAT_05aeaa7c = 0;
+		gsPlayerDisabled = 0;
 	}
 }
 
@@ -220,8 +260,8 @@ void FUN_0043e420()
 	FUN_00442520();
 	AL_ReleaseModule((enum EChaoModuleEntry)2);
 	AL_ReleaseModule((enum EChaoModuleEntry)1);
-	AL_WaitForSaveHookRemove(DAT_05aeaa3c[8]);
-	DAT_05aeaa3c[8] = 0;
+	AL_WaitForSaveHookRemove(pStageMaster);
+	pStageMaster = 0;
 }
 
 // FUNCTION: SADX 0x0043e470
@@ -235,31 +275,31 @@ void StageMasterInit(struct task *tp)
 	{
 	case 1:
 		_alg_race_prolog();
-		DAT_05b08844 = (void *)_alg_race_epilog;
+		ModuleEpilog[1] = _alg_race_epilog;
 		return;
 	case 3:
 		_al_odekake_prolog();
-		DAT_05b08844 = (void *)_al_odekake_epilog;
+		ModuleEpilog[1] = _al_odekake_epilog;
 		return;
 	case 2:
 		_alg_entrance_prolog();
-		DAT_05b08844 = (void *)_alg_entrance_epilog;
+		ModuleEpilog[1] = _alg_entrance_epilog;
 		return;
 	case 4:
 		_alg_garden00_ss_prolog();
-		DAT_05b08844 = (void *)_alg_garden00_ss_epilog;
+		ModuleEpilog[1] = _alg_garden00_ss_epilog;
 		return;
 	case 5:
 		_alg_garden01_ec_prolog();
-		DAT_05b08844 = (void *)_alg_garden01_ec_epilog;
+		ModuleEpilog[1] = _alg_garden01_ec_epilog;
 		return;
 	case 6:
 		_alg_garden02_mr_prolog();
-		DAT_05b08844 = (void *)_alg_garden02_mr_epilog;
+		ModuleEpilog[1] = _alg_garden02_mr_epilog;
 		return;
 	case 7:
 		_alg_blackmarket_prolog();
-		DAT_05b08844 = (void *)_alg_blackmarket_epilog;
+		ModuleEpilog[1] = _alg_blackmarket_epilog;
 		return;
 	}
 }
@@ -277,7 +317,7 @@ void AL_ChangeStageLater(enum eCHAO_STAGE_NUMBER NextStage)
 	if (FUN_0043e030() == 0)
 	{
 		FUN_0043dfd0(NextStage);
-		*(int *)(DAT_05aeaa3c + 4) = 1;
+		ChaoChangeStageRequested = 1;
 	}
 }
 
@@ -288,11 +328,11 @@ void AL_ExitToStage(long stage, long act)
 	{
 		FUN_0043dfd0((enum eCHAO_STAGE_NUMBER)8);
 		ChaoExitStage = stage;
-		DAT_05aeaa3c[5] = (struct task *)act;
-		FUN_0043fb50();
-		if (DAT_05aeaa3c[8] != 0)
+		ChaoExitAct = act;
+		AL_PackageAllSaveInfo();
+		if (pStageMaster != 0)
 		{
-			*(char *)(DAT_05aeaa3c[8]->twp) = 0xb;
+			pStageMaster->twp->mode = 0xb;
 		}
 	}
 }
@@ -301,10 +341,10 @@ void AL_ExitToStage(long stage, long act)
 void _al_stage_epilog()
 {
 	___OutputDebugString("ChaoMain Epilog begin\n");
-	if (DAT_05aeaa3c[7] != 0)
+	if (ChaoInitializedFlag != 0)
 	{
 		FUN_0043e420();
-		DAT_05aeaa3c[7] = 0;
+		ChaoInitializedFlag = 0;
 	}
 	FUN_007d21b0();
 	FUN_005b5aa0();
@@ -312,19 +352,19 @@ void _al_stage_epilog()
 	ChaoStageNumber = (enum eCHAO_STAGE_NUMBER)-1;
 	ChaoNextStageNumber = (enum eCHAO_STAGE_NUMBER)-1;
 	ChaoExitStage = -1;
-	DAT_05aeaa3c[4] = 0;
-	DAT_05aeaa3c[5] = 0;
-	DAT_05b9e064 = (int)DAT_05aeaa3c[6];
-	njControl3D((unsigned long)DAT_05aeaa3c[6]);
+	ChaoChangeStageRequested = 0;
+	ChaoExitAct = 0;
+	_control_3d_flag_ = _chao_control_3d_flag_;
+	njControl3D(_chao_control_3d_flag_);
 	___OutputDebugString("ChaoMain Epilog end\n");
 }
 
 // FUNCTION: SADX 0x0043e6e0
 void FUN_0043e6e0()
 {
-	if (DAT_05aeaa3c[4])
+	if (ChaoChangeStageRequested)
 	{
-		DAT_05aeaa3c[4] = NULL;
+		ChaoChangeStageRequested = 0;
 		AL_ChangeStage(ChaoNextStageNumber);
 	}
 }
@@ -346,16 +386,16 @@ void _al_stage_prolog()
 {
 	___OutputDebugString("ChaoMain Prolog begin\n");
 	SaveControl3D();
-	DAT_05aeaa3c[6] = (struct task *)DAT_05b9e064;
+	_chao_control_3d_flag_ = _control_3d_flag_;
 	FUN_00440050();
-	DAT_05aeaa3c[7] = 0;
-	DAT_05aeaa3c[14] = 0;
+	ChaoInitializedFlag = 0;
+	ChaoWorldLoadFlag = 0;
 	FUN_005b5aa0();
 	FUN_007d21b0();
 	{
-		unsigned short var1 = (DAT_05b9d724 << 8) | DAT_05b9d744;
+		unsigned short var1 = (ssStageNumber << 8) | ssActNumber;
 		LandClearLandTable((long)(var1 >> 8), (long)(var1 & 0xff));
 	}
 	___OutputDebugString("ChaoMain Prolog end\n");
-	DAT_05b9e0b0 = _al_stage_epilog;
+	___epilogfunc = _al_stage_epilog;
 }

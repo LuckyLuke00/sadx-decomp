@@ -3,35 +3,35 @@ void FUN_0067e510(float *param_1, float param_2, float param_3, float param_4);
 void setParticleDispTask(struct taskwk *twp);
 extern struct NJS_TEXLIST texlist_chaos_effect;
 void DestroyTask(struct task *tp);
-extern struct taskwk *DAT_060df330[0x80];
-extern struct NJS_SPRITE DAT_060df534;
+extern struct taskwk *atc_b_ptr[128];
+extern struct NJS_SPRITE sprite_c0_attack_a;
 extern struct NJS_SPRITE DAT_060df6d8;
-extern struct NJS_SPRITE DAT_060df700;
-extern struct NJS_SPRITE DAT_060df720;
-extern struct NJS_SPRITE DAT_060df55c;
+extern struct NJS_SPRITE sprite_c0_attack_c;
+extern struct NJS_SPRITE sprite_c0_drop;
+extern struct NJS_SPRITE sprite_c0_ato;
 extern int DAT_060df530;
 extern float DAT_060df57c;
-extern float DAT_060df554;
-extern float DAT_060df6fc;
+extern float eff_c_lp_posadd;
+extern float eff_scale_b;
 extern int DAT_060df558;
-extern struct taskwk *DAT_060df740[256];
-extern char DAT_060df580[1];
-extern float DAT_060df6f8;
+extern struct taskwk *particle_ptr[256];
+extern struct NJS_LIGHT chaos_light;
+extern float eff_scale_a;
 
 // FUNCTION: SADX 0x008c4400
 void LoadEffectTexture()
 {
-	initSpriteSub(&DAT_060df534, &texlist_chaos_effect, &anim_c0_attack_a[0]);
+	initSpriteSub(&sprite_c0_attack_a, &texlist_chaos_effect, &anim_c0_attack_a[0]);
 	initSpriteSub(&DAT_060df6d8, &texlist_chaos_effect, &anim_c0_attack_b[0]);
-	initSpriteSub(&DAT_060df700, &texlist_chaos_effect, &anim_c0_attack_c[0]);
-	initSpriteSub(&DAT_060df720, &texlist_chaos_effect, &anim_c0_drop[0]);
-	initSpriteSub(&DAT_060df55c, &texlist_chaos_effect, &anim_c0_ato[0]);
+	initSpriteSub(&sprite_c0_attack_c, &texlist_chaos_effect, &anim_c0_attack_c[0]);
+	initSpriteSub(&sprite_c0_drop, &texlist_chaos_effect, &anim_c0_drop[0]);
+	initSpriteSub(&sprite_c0_ato, &texlist_chaos_effect, &anim_c0_ato[0]);
 	DAT_060df558 = 0;
 	DAT_060df530 = 0;
-	DAT_060df6f8 = 1.3f;
-	DAT_060df6fc = 1.3f;
+	eff_scale_a = 1.3f;
+	eff_scale_b = 1.3f;
 	DAT_060df57c = 1.0f;
-	DAT_060df554 = 0.2f;
+	eff_c_lp_posadd = 0.2f;
 }
 
 // STUB: SADX 0x008c44c0
@@ -96,7 +96,7 @@ void SetEffectPunchTame(struct NJS_POINT3 *pos)
 	{
 		local_cg = local_8g->twp;
 		local_cg->counter.f = 0.0f;
-		local_cg->scl.x = DAT_060df6f8;
+		local_cg->scl.x = eff_scale_a;
 		local_cg->timer.ptr = pos;
 	}
 }
@@ -117,15 +117,15 @@ void ChaosUnderLightInit(float radius)
 // FUNCTION: SADX 0x008c5000
 void ChaosUnderLight(struct taskwk *twp)
 {
-	njUnitLightMatrix((struct NJS_LIGHT *)DAT_060df580);
-	njTranslateLightV((struct NJS_LIGHT *)DAT_060df580, &twp->pos);
+	njUnitLightMatrix(&chaos_light);
+	njTranslateLightV(&chaos_light, &twp->pos);
 }
 
 // FUNCTION: SADX 0x008c5030
 void ChaosUnderLight2(struct NJS_POINT3 *pos, float yofs)
 {
-	njUnitLightMatrix((struct NJS_LIGHT *)&DAT_060df580);
-	FUN_0067e510((float *)&DAT_060df580, pos->x, pos->y + yofs, pos->z);
+	njUnitLightMatrix(&chaos_light);
+	FUN_0067e510((float *)&chaos_light, pos->x, pos->y + yofs, pos->z);
 }
 
 // FUNCTION: SADX 0x008c5080
@@ -160,7 +160,7 @@ void setParticleDispTask(struct taskwk *twp)
 		{
 			CreateElementalTask(0, 6, drawEffectChaos0LightParticle);
 		}
-		DAT_060df740[DAT_060df558] = twp;
+		particle_ptr[DAT_060df558] = twp;
 		DAT_060df558 = DAT_060df558 + 1;
 	}
 }
@@ -181,7 +181,7 @@ void dispEffectChaos0AttackB_init(struct task *tp)
 	struct taskwk *local_8;
 	local_8 = tp->twp;
 	local_8->counter.f = 0.0f;
-	local_8->scl.x = DAT_060df6fc;
+	local_8->scl.x = eff_scale_b;
 	tp->exec = dispEffectChaos0AttackB;
 }
 
@@ -205,7 +205,7 @@ void dispEffectChaos0AttackB(struct task *tp)
 			{
 				CreateElementalTask(0, 6, drawEffectChaos0EffectB);
 			}
-			DAT_060df330[DAT_060df530] = local_8g;
+			atc_b_ptr[DAT_060df530] = local_8g;
 			DAT_060df530 = DAT_060df530 + 1;
 		}
 	}
@@ -261,11 +261,11 @@ void SetChaosEffectParam(float sa, float sb, float sc, float add)
 {
 	if (sa > 0.0f)
 	{
-		DAT_060df6f8 = sa;
+		eff_scale_a = sa;
 	}
 	if (sb > 0.0f)
 	{
-		DAT_060df6fc = sb;
+		eff_scale_b = sb;
 	}
 	if (sc > 0.0f)
 	{
@@ -273,6 +273,6 @@ void SetChaosEffectParam(float sa, float sb, float sc, float add)
 	}
 	if (add > 0.0f)
 	{
-		DAT_060df554 = add;
+		eff_c_lp_posadd = add;
 	}
 }

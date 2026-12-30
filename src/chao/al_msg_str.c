@@ -1,6 +1,6 @@
 #include "decls.h"
 
-extern int DAT_05b3ebbc;
+extern long Language;
 
 #pragma optimize("", off)
 // STUB: SADX 0x0044c420
@@ -37,5 +37,5 @@ int AlMsgStrEmbed(char *dst, const char *format, const char * *suite)
 // FUNCTION: SADX 0x0044c520
 const unsigned long *AlMsgStrLoad(const char *name)
 {
-	return AlMsgStrLoadLang(name, DAT_05b3ebbc);
+	return AlMsgStrLoadLang(name, Language);
 }

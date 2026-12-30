@@ -1,9 +1,5 @@
 #include "decls.h"
-extern unsigned char DAT_05bafb96;
-extern unsigned char DAT_05bafbd5;
-extern unsigned char DAT_05bafc11;
-extern unsigned char DAT_05bafc92;
-extern unsigned char DAT_05bafccc;
+extern unsigned char seqVars[512];
 
 // FUNCTION: SADX 0x006aded0
 int GetBreakRockState()
@@ -13,15 +9,15 @@ int GetBreakRockState()
 	switch (var1)
 	{
 	case 0:
-		return DAT_05bafb96;
+		return seqVars[150];
 	case 2:
-		return DAT_05bafbd5;
+		return seqVars[213];
 	case 3:
-		return DAT_05bafc11;
+		return seqVars[273];
 	case 6:
-		return DAT_05bafc92;
+		return seqVars[402];
 	case 7:
-		return DAT_05bafccc;
+		return seqVars[460];
 	}
 	return 0;
 }

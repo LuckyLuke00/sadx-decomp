@@ -12,14 +12,14 @@ void FUN_00479840(void)
 }
 
 // FUNCTION: SADX 0x00479910
-void FUN_00479910(int param_1)
+void AlgKinderPrDest(struct task *tp)
 {
 	int *var1;
 
-	var1 = *(int **)((char *)param_1 + 0x2c);
+	var1 = (int *)tp->awp;
 	FUN_00479840();
-	Free((void *)var1);
-	*(int *)((char *)param_1 + 0x2c) = 0;
+	Free(var1);
+	tp->awp = 0;
 }
 
 // FUNCTION: SADX 0x00479ac0

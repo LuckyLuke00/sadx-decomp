@@ -1,7 +1,7 @@
 #include "decls.h"
 struct task *mrp_walk_act_init(long act_num);
-extern short DAT_05b9d744;
-extern unsigned char DAT_05bafce4;
+extern short ssActNumber;
+extern unsigned char seqVars[512];
 
 // FUNCTION: SADX 0x006af220
 void mrp_walk_man_end(struct task *task_p)
@@ -53,7 +53,7 @@ void mrp_walk_man_eveidle(struct task *task_p)
 	}
 	else
 	{
-		if (DAT_05bafce4 != 0)
+		if (seqVars[484] != 0)
 		{
 			LoopTaskC(task_p);
 		}
@@ -88,7 +88,7 @@ void mrp_actman(struct task *task_p)
 	var1 = task_p->awp;
 	if (var1->work.ul[0] == 0)
 	{
-		var2 = (DAT_05b9d744 & 0xff);
+		var2 = (ssActNumber & 0xff);
 		MRPcInit();
 		var1->work.ptr[1] = mrp_walk_act_init(var2);
 		var1->work.ul[2] = var2;
@@ -96,7 +96,7 @@ void mrp_actman(struct task *task_p)
 	}
 	else
 	{
-		if (var1->work.ul[2] != (DAT_05b9d744 & 0xff))
+		if (var1->work.ul[2] != (ssActNumber & 0xff))
 		{
 			MRPcEnd();
 			if (var1->work.ptr[1] != NULL)

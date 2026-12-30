@@ -1,10 +1,10 @@
 #include "decls.h"
-extern int DAT_060dd058;
-extern int DAT_060dd05c;
+extern long gachapon_sortnum;
+extern long gachawall_num;
 void ColliGachapon();
 void QSortGachapon();
 extern struct NJS_TEXLIST texlist_gachapon;
-extern struct obj DAT_05a862dc;
+extern struct obj object_shadow[];
 
 // STUB: SADX 0x0088e830
 void GachaSetPosition(struct taskwk *twp, struct gachamotionwk *mwp)
@@ -53,7 +53,7 @@ void GachaponPartsDisplayer(struct task *tp)
 	SetRegularTexture();
 	njPushMatrix(0);
 	FUN_0067d830(0, var2->pos.x, var1->height + 0.5, var2->pos.z);
-	late_DrawShadowObject(&DAT_05a862dc, 1.0);
+	late_DrawShadowObject(object_shadow, 1.0);
 	njPopMatrix(1);
 }
 
@@ -72,15 +72,15 @@ void GachaponManager(struct task *tp)
 			var1->mode = 1;
 			break;
 		case 1:
-			if (DAT_060dd058 != 0)
+			if (gachapon_sortnum != 0)
 			{
 				ColliGachapon();
 				QSortGachapon();
 			}
 			break;
 	}
-	DAT_060dd058 = 0;
-	DAT_060dd05c = 0;
+	gachapon_sortnum = 0;
+	gachawall_num = 0;
 }
 
 // STUB: SADX 0x008909c0

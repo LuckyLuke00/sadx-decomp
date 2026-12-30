@@ -66,7 +66,7 @@ unsigned short ZCountMdl(struct obj *obj)
 }
 
 // FUNCTION: SADX 0x006c2df0
-void ZRotateYXZ(float *matp, struct Angle3 *angp)
+void ZRotateYXZ(float (*matp)[16], struct Angle3 *angp)
 {
 	if (angp->z != 0)
 	{

@@ -3,9 +3,11 @@ struct DialogPrmType;
 enum DiaTypeEnum;
 void OpenDialog(struct DialogPrmType *, int);
 extern struct DialogPrmType DAT_009919e0[31];
-extern int DAT_05b3ebbc;
-extern char *DAT_026313ac[];
-extern char *DAT_02631474[];
+extern long Language;
+extern char *JimakuPanel029[5];
+
+// GLOBAL: SADX 0x026313ac
+static char *JimakuPanel001[5];
 
 // FUNCTION: SADX 0x005a3f60
 void DialogJimakuProcDel(struct DDlgType *ddltype)
@@ -15,10 +17,10 @@ void DialogJimakuProcDel(struct DDlgType *ddltype)
 	switch (ddltype->Csr)
 	{
 	case 0:
-		DialogJimakuPut(DAT_026313ac[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel001[Language]);
 		break;
 	case 1:
-		DialogJimakuPut(DAT_02631474[DAT_05b3ebbc]);
+		DialogJimakuPut(JimakuPanel029[Language]);
 		break;
 	}
 	return;

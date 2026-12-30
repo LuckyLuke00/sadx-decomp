@@ -5,14 +5,14 @@ static struct CCL_INFO colliInfo[1];
 
 extern struct NJS_TEXLIST texlist_egm2_common;
 extern struct obj object_egm2_mine[1];
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x006ca110
 void Dsp_bomb(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

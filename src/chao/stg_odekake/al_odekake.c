@@ -1,11 +1,11 @@
 #include "decls.h"
-extern int DAT_05b3ebbc;
-extern int DAT_060cae20;
+extern long Language;
+extern long OdekakeInitPosFlag;
 int FUN_0043ef70();
 void FUN_007d21b0(...);
 extern struct NJS_TEXLIST texlist_al_odekake_menu;
-extern struct taskwk *DAT_05baf368[8];
-extern int DAT_05b33088;
+extern struct taskwk *playertwp[8];
+extern long gLoadingAnotherGarden;
 
 // FUNCTION: SADX 0x0047a770
 void _al_odekake_epilog()
@@ -21,19 +21,19 @@ void AL_OdekakeStageExecutor(struct task *tp)
 {
 	struct taskwk *var1;
 
-	var1 = DAT_05baf368[0];
+	var1 = playertwp[0];
 	var1->pos.x = 0.0f;
 	var1->pos.y = 100.0f;
 	var1->pos.z = 0.0f;
 	PauseDisable();
-	if (DAT_05b33088 != 0)
+	if (gLoadingAnotherGarden != 0)
 	{
 		___OutputDebugString("another: loading done.\n");
 		if (AL_CheckSaveDataCrc2(AL_GetAnotherGardenInfo()) != 0)
 		{
 			___OutputDebugString("another: crc ok.\n");
 			AL_SetAnotherGardenLoaded();
-			DAT_05b33088 = 0;
+			gLoadingAnotherGarden = 0;
 		}
 	}
 }
@@ -46,7 +46,7 @@ void AL_OdekakeStageDestructor(struct task *tp)
 	Serif_Stop();
 	AlMsgSelectExit();
 	AlMsgWarnExit();
-	FUN_0044db20();
+	AlMsgFontExit();
 	AL_ReleaseMessageTable();
 	AL_ReleaseTex(1);
 }
@@ -80,7 +80,7 @@ void AL_OdekakeStage(struct task *tp)
 	BGM_Stop();
 	AL_LoadTex("AL_TEX_COMMON", &texlist_al_tex_common, 1);
 	AL_LoadTex("AL_OBJECT", &texlist_al_object, 1);
-	if (DAT_05b3ebbc != 0)
+	if (Language != 0)
 	{
 		AL_LoadTex("AL_TEX_ODEKAKE_MENU_EN", &texlist_al_odekake_menu, 1);
 	}
@@ -98,7 +98,7 @@ void AL_OdekakeStage(struct task *tp)
 	tp->twp->btimer = 0x10;
 	AL_PlayerDisable();
 	AL_LoadMessageTable("ChaoDX_Message_Odekake");
-	FUN_0044daf0();
+	AlMsgFontInit();
 	AlMsgFontColorSet(0, -1);
 	AlMsgWarnInit();
 	AlMsgSelectInit();
@@ -106,9 +106,9 @@ void AL_OdekakeStage(struct task *tp)
 	ALCAM_ClearCameraWork();
 	FUN_0047a8a0();
 	CreateOdekakeMenuMaster();
-	DAT_060cae20 = 1;
-	DAT_05b33088 = FUN_0043ef70();
-	FUN_00711c50((int)&texlist_al_odekake_menu, 6, 5, -1);
+	OdekakeInitPosFlag = 1;
+	gLoadingAnotherGarden = FUN_0043ef70();
+	AL_SetChaoMenuTexInfo(&texlist_al_odekake_menu, 6, 5, -1);
 }
 
 // FUNCTION: SADX 0x0047a9c0

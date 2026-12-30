@@ -16,7 +16,7 @@ void Display1(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -33,9 +33,9 @@ void Display1(struct task *tp)
 	njTranslateV(0, &var1->pos);
 	FUN_0067d2d0(0, 1.0f, 1.0f, 1.0f);
 	___njSetTexture(&texlist_chaos7_0dead_ptchg);
-	DAT_05b3df40 = 1000.0f;
+	late_z_ofs___ = 1000.0f;
 	late_ActionMS((struct NJS_ACTION *)&action_c7_dead01, var1->counter.f, 4);
-	DAT_05b3df40 = 0.0f;
+	late_z_ofs___ = 0.0f;
 	njPopMatrix(1);
 	LoadControl3D();
 	___njFogEnable();
@@ -63,7 +63,7 @@ void Display2(struct task *tp)
 	struct NJS_ARGB argb;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		object_c7_dead02_dead02[0].model->mats->attr_texId = var1->timer.b[1] + 8;
 		argb.a = var1->value.f;
@@ -78,9 +78,9 @@ void Display2(struct task *tp)
 		njTranslateV(NULL, &var1->pos);
 		FUN_0067d2d0(NULL, 1.0f, 1.0f, 1.0f);
 		___njSetTexture(&texlist_chaos7_0dead_ptchg);
-		DAT_05b3df40 = 1000.0f;
+		late_z_ofs___ = 1000.0f;
 		late_ActionMS((struct NJS_ACTION *)&action_c7_dead02, var1->counter.f, 4);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 		LoadControl3D();
 		___njFogEnable();
@@ -109,7 +109,7 @@ void Display3(struct task *tp)
 	struct NJS_ARGB argb;
 
 	var1 = tp->twp;
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		object_c7_dead03_dead03[0].model->mats->attr_texId = var1->timer.b[1] + 0x10;
 		argb.a = var1->value.f;
@@ -128,9 +128,9 @@ void Display3(struct task *tp)
 		}
 		FUN_0067d2d0(NULL, 1.0f, 1.0f, 1.0f);
 		___njSetTexture(&texlist_chaos7_0dead_ptchg);
-		DAT_05b3df40 = 1000.0f;
+		late_z_ofs___ = 1000.0f;
 		late_ActionMS((struct NJS_ACTION *)&action_c7_dead03, var1->counter.f, 4);
-		DAT_05b3df40 = 0.0f;
+		late_z_ofs___ = 0.0f;
 		njPopMatrix(1);
 		LoadControl3D();
 		___njFogEnable();

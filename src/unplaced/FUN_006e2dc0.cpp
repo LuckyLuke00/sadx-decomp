@@ -10,7 +10,7 @@ extern int DAT_060bd550;
 extern int DAT_060bd554;
 extern int DAT_060bd558;
 extern int DAT_060bd55c;
-extern void *DAT_06276c40;
+extern struct obj **___BOSSCHAOS0_OBJECTS;
 
 // FUNCTION: SADX 0x006e2dc0
 void FUN_006e2dc0()
@@ -20,7 +20,7 @@ void FUN_006e2dc0()
 	if (!(DAT_060bd560 & 1))
 	{
 		DAT_060bd560 |= 1;
-		var1 = (int *)DAT_06276c40;
+		var1 = (int *)___BOSSCHAOS0_OBJECTS;
 		DAT_060bd538 = var1[0x24];
 		DAT_060bd53c = var1[0x17];
 		DAT_060bd540 = var1[0x19];

@@ -1,11 +1,11 @@
 #include "decls.h"
 #include <math.h>
 
-extern int DAT_060c4538;
+extern int nBossE101Missile;
 extern struct NJS_TEXLIST texlist_e101;
 extern struct obj object_01_misile_01_misile_01_misile[];
-void FUN_0060d560(struct NJS_POINT3 *param_1, float param_2);
-void FUN_005e5770(struct task *param_1);
+void CreateBomb(struct NJS_POINT3 *pos, float scl);
+void E102KillCursor(struct task *tp);
 static void FUN_00810290(struct NJS_POINT3 *param_1, float param_2);
 static void updownHeight(struct task *pTask);
 
@@ -16,43 +16,42 @@ static struct CCL_INFO colliInfo[1];
 static struct particle_info missile_smoke;
 
 // FUNCTION: SADX 0x007069d0
-static void death(struct task *pTask, float fSize)
+static __inline void death(struct task *pTask, float fSize)
 {
 	struct taskwk *local_8 = pTask->twp;
-	FUN_0060d560(&local_8->pos, fSize);
+	CreateBomb(&local_8->pos, fSize);
 	FreeTask(pTask);
 	dsPlay_oneshot_v(0x9e, 0, 0, 0, local_8->pos.x, local_8->pos.y, local_8->pos.z);
 }
 
-// DIFF: code: the original has the body of death at some call sites in place of the call.
 // FUNCTION: SADX 0x00706a20
 static void chkDamage(struct task *pTask)
 {
 	struct taskwk *local_8 = pTask->twp;
 	struct enemywk *local_c = (struct enemywk *)pTask->mwp;
-	int *local_10 = (int *)pTask->awp;
+	struct MISSILE_WK *local_10 = (struct MISSILE_WK *)pTask->awp;
 	struct colliwk *var4;
 	struct task *local_18;
-	struct NJS_POINT3 local_14;
-	if (DAT_060c4538 < 0)
+	struct NJS_POINT3 vecDummy;
+	if (nBossE101Missile < 0)
 	{
-		FUN_005e5770(pTask);
+		E102KillCursor(pTask);
 		death(pTask, 0.5f);
 		return;
 	}
 	if ((local_8->flag & 4) && local_c->lock_tp != 0)
 	{
-		FUN_005e5770(pTask);
+		E102KillCursor(pTask);
 		death(pTask, 0.5f);
 		return;
 	}
-	if (ChkE103ColliLandXZ(&local_8->pos, 2.0f, 0, &local_14) == 1)
+	if (ChkE103ColliLandXZ(&local_8->pos, 2.0f, 0, &vecDummy) == 1)
 	{
 		death(pTask, 0.5f);
 		return;
 	}
 	var4 = local_8->cwp;
-	if ((var4->flag & 1) && var4->hit_cwp != (struct colliwk *)local_10[8])
+	if ((var4->flag & 1) && var4->hit_cwp != local_10->pIgnoreColliWk)
 	{
 		if (var4->hit_cwp->id != 1)
 		{
@@ -67,7 +66,7 @@ static void chkDamage(struct task *pTask)
 			return;
 		}
 	}
-	if (local_10[3] <= 0)
+	if (local_10->nLifeTime <= 0)
 	{
 		death(pTask, 0.5f);
 	}
@@ -107,11 +106,11 @@ static void smoke(struct task *pTask)
 static void disp(struct task *pTask)
 {
 	struct taskwk *local_8 = pTask->twp;
-	float *local_c = (float *)pTask->awp;
+	struct MISSILE_WK *local_c = (struct MISSILE_WK *)pTask->awp;
 	struct NJS_ARGB argb;
-	local_c[7] = Shadow(local_8, 1.0f);
+	local_c->fShadowY = Shadow(local_8, 1.0f);
 	___njSetTexture(&texlist_e101);
-	if (((int *)local_c)[6])
+	if (local_c->flagBrink)
 	{
 		SaveControl3D();
 		SaveConstantAttr();
@@ -154,34 +153,50 @@ static void disp(struct task *pTask)
 // FUNCTION: SADX 0x00706db0
 static void dest(struct task *pTask)
 {
-	int *local_8 = (int *)pTask->awp;
-	if (local_8[5] == 0)
+	struct MISSILE_WK *local_8 = (struct MISSILE_WK *)pTask->awp;
+	if (local_8->flag == 0)
 	{
-		local_8[5] = 1;
-		if (DAT_060c4538 > 0)
+		local_8->flag = 1;
+		if (nBossE101Missile > 0)
 		{
-			DAT_060c4538--;
+			nBossE101Missile--;
 		}
 	}
+}
+
+// PLACEHOLDER: UNKNOWN_SPEED_INLINE: likely an inline function, since the vectors and the matrix lie in its own part of the frame.
+static __inline void UNKNOWN_SPEED_INLINE(struct MISSILE_WK *param_1, struct taskwk *param_2)
+{
+	struct NJS_POINT3 local_60;
+	struct NJS_POINT3 local_54;
+	NJS_MATRIX local_48;
+
+	local_60.x = -0.4f;
+	local_60.y = local_60.z = 0.0f;
+	njUnitMatrix(&local_48);
+	if (param_2->ang.y)
+	{
+		njRotateY(&local_48, (Uint16)param_2->ang.y);
+	}
+	njCalcPoint(&local_48, &local_60, &local_54);
+	param_1->spd.x += local_54.x;
+	param_1->spd.z += local_54.z;
 }
 
 // FUNCTION: SADX 0x00706de0
 static void _exec(struct task *pTask)
 {
-	struct NJS_POINT3 *local_8 = (struct NJS_POINT3 *)pTask->awp;
+	struct MISSILE_WK *local_8 = (struct MISSILE_WK *)pTask->awp;
 	struct taskwk *local_c = pTask->twp;
 	struct taskwk *local_10;
 	long local_14;
-	struct NJS_POINT3 local_60;
-	struct NJS_POINT3 local_54;
-	NJS_MATRIX local_48;
 	float local_64;
-	((int *)local_8)[3]--;
+	local_8->nLifeTime--;
 	chkDamage(pTask);
 	local_10 = pTask->twp;
 	local_14 = SubAngle(local_10->ang.y, (long)(atan2(
-		(double)(float)(local_10->pos.z - DAT_05baf368[0]->pos.z),
-		(double)(float)(local_10->pos.x - DAT_05baf368[0]->pos.x)) * 65536.0 / -6.283184));
+		(double)(float)(local_10->pos.z - playertwp[0]->pos.z),
+		(double)(float)(local_10->pos.x - playertwp[0]->pos.x)) * 65536.0 / -6.283184));
 	if (local_14 < -0x38e)
 	{
 		local_14 = -0x38e;
@@ -192,30 +207,21 @@ static void _exec(struct task *pTask)
 	}
 	local_10->ang.y += local_14;
 	updownHeight(pTask);
-	local_60.x = -0.4f;
-	local_60.y = local_60.z = 0.0f;
-	njUnitMatrix(&local_48);
-	if (local_c->ang.y)
-	{
-		njRotateY(&local_48, (Uint16)local_c->ang.y);
-	}
-	njCalcPoint(&local_48, &local_60, &local_54);
-	local_8->x += local_54.x;
-	local_8->z = local_8->z + local_54.z;
-	FUN_00810290(local_8, 1.0f);
-	local_64 = (local_8->z * local_8->z) + local_8->x * local_8->x;
+	UNKNOWN_SPEED_INLINE(local_8, local_c);
+	FUN_00810290(&local_8->spd, 1.0f);
+	local_64 = local_8->spd.x * local_8->spd.x + local_8->spd.z * local_8->spd.z;
 	local_64 = njSqrt(local_64);
-	local_c->ang.x = (long)(atan2((double)local_64, (double)local_8->y) * 65536.0 / 6.283184);
-	local_c->pos.x += local_8->x;
-	local_c->pos.y += local_8->y;
-	local_c->pos.z += local_8->z;
-	if (((int *)local_8)[3] < 5)
+	local_c->ang.x = (long)(atan2((double)local_64, (double)local_8->spd.y) * 65536.0 / 6.283184);
+	local_c->pos.x += local_8->spd.x;
+	local_c->pos.y += local_8->spd.y;
+	local_c->pos.z += local_8->spd.z;
+	if (local_8->nLifeTime < 5)
 	{
-		((int *)local_8)[6] = 1;
+		local_8->flagBrink = 1;
 	}
-	else if (((int *)local_8)[3] < 24)
+	else if (local_8->nLifeTime < 24)
 	{
-		((int *)local_8)[6] = (((int *)local_8)[3] >> 1) & 1;
+		local_8->flagBrink = (local_8->nLifeTime >> 1) & 1;
 	}
 	smoke(pTask);
 	EntryColliList(local_c);
@@ -228,23 +234,23 @@ void EnemyBossE101Missile(struct NJS_POINT3 *pos, struct NJS_POINT3 *vec, struct
 {
 	struct task *local_8 = CreateElementalTask(2, 3, _exec);
 	struct taskwk *local_c;
-	float *local_10;
+	struct MISSILE_WK *local_10;
 	if (local_8)
 	{
 		local_c = local_8->twp;
 		CCL_Init(local_8, colliInfo, 1, 3);
 		EnemyInitialize(local_8, local_c);
-		local_10 = (float *)MAlloc(0x24);
+		local_10 = (struct MISSILE_WK *)MAlloc(sizeof(struct MISSILE_WK));
 		local_8->awp = (struct anywk *)local_10;
 		local_c->pos = *pos;
 		local_c->ang.y = (long)(atan2((double)vec->z, (double)vec->x) * 65536.0 / -6.283184);
-		local_10[0] = local_10[1] = local_10[2] = 0.0f;
-		((int *)local_10)[3] = 0x1a4;
-		((int *)local_10)[5] = 0;
-		((int *)local_10)[6] = 0;
-		local_10[7] = -9999.0f;
-		((struct colliwk **)local_10)[8] = pIgnoreColliWk;
-		DAT_060c4538++;
+		local_10->spd.x = local_10->spd.y = local_10->spd.z = 0.0f;
+		local_10->nLifeTime = 0x1a4;
+		local_10->flag = 0;
+		local_10->flagBrink = 0;
+		local_10->fShadowY = -9999.0f;
+		local_10->pIgnoreColliWk = pIgnoreColliWk;
+		nBossE101Missile++;
 		local_8->exec = _exec;
 		local_8->disp = disp;
 		local_8->dest = dest;
@@ -268,18 +274,18 @@ static void FUN_00810290(struct NJS_POINT3 *param_1, float param_2)
 // FUNCTION: SADX 0x00837890
 static void updownHeight(struct task *pTask)
 {
-	struct NJS_POINT3 *local_4 = (struct NJS_POINT3 *)pTask->awp;
+	struct MISSILE_WK *local_4 = (struct MISSILE_WK *)pTask->awp;
 	struct taskwk *var2 = pTask->twp;
-	float local_8 = GetPlayerWorkPointer(0)->p.center_height + DAT_05baf368[0]->pos.y - var2->pos.y;
+	float local_8 = GetPlayerWorkPointer(0)->p.center_height + playertwp[0]->pos.y - var2->pos.y;
 	if (fabs(local_8) < 0.1f)
 	{
-		local_4->y *= 0.7f;
+		local_4->spd.y *= 0.7f;
 	}
 	else
 	{
 		local_8 = local_8 > 0.0f ? 0.03f : -0.02f;
-		local_4->y += local_8;
+		local_4->spd.y += local_8;
 	}
-	local_8 = local_4->y < -1.5f ? -1.5f : (local_4->y > 2.0f ? 2.0f : local_4->y);
-	local_4->y = local_8;
+	local_8 = local_4->spd.y < -1.5f ? -1.5f : (local_4->spd.y > 2.0f ? 2.0f : local_4->spd.y);
+	local_4->spd.y = local_8;
 }

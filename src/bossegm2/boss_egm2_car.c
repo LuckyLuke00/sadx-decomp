@@ -1,13 +1,13 @@
 #include "decls.h"
 extern "C" double fabs(double param_1);
-extern const struct Egm2CarData egm2_car_data[64];
+extern const struct Egm2CarData egm2_car_data[37];
 
 // FUNCTION: SADX 0x006cbb70
 void Dsp_car(struct task *pTask)
 {
 	struct taskwk *var1 = pTask->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}
@@ -28,7 +28,7 @@ void Dsp_car_broken(struct task *pTask)
 	struct taskwk *var1 = pTask->twp;
 	struct anywk *var2 = pTask->awp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

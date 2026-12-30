@@ -1,7 +1,7 @@
 #include "decls.h"
 extern "C" double floor(double param_1);
 extern "C" double floor(double param_1);
-extern int DAT_060d1344;
+extern int sound_flag;
 
 // FUNCTION: SADX 0x00857320
 void End(struct task *tp)
@@ -11,7 +11,7 @@ void End(struct task *tp)
 	WithdrawCollisionEntry(tp, (struct obj *)var1->counter.ptr);
 	ReleaseMobileLandObject((struct obj *)var1->counter.ptr);
 	FreeTaskC(tp);
-	DAT_060d1344 = 0;
+	sound_flag = 0;
 }
 
 // FUNCTION: SADX 0x00857470

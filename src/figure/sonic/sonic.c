@@ -1,24 +1,24 @@
 #include "decls.h"
 void SonicThrowTheObjectOut(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
-extern struct PDS_PERIPHERAL DAT_05b932e8[8];
+extern struct PDS_PERIPHERAL perG[8];
 extern long action_button;
-extern int DAT_060eea5c;
+extern struct NJS_ACTION **___SONIC_ACTIONS;
 struct playerwk;
 void FUN_00547070(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
-extern short DAT_05b9d724;
-void FUN_004e2f70(int param_1, int param_2);
+extern short ssStageNumber;
+void PClearSpeed(struct motionwk2 *mwp, struct playerwk *pwp);
 int FUN_0054f7b0(struct playerwk *param_1, int param_2);
 extern int sonic_snowboard_design;
 extern struct NJS_TEXLIST texlist_s_sboard;
 extern struct NJS_TEXLIST texlist_sb[2];
 void FUN_0054f850(struct playerwk *param_1);
-extern void *DAT_060eea60;
-extern void *DAT_06276b1c;
-void FUN_0054f960(struct task *param_1);
+extern struct obj **___SONIC_OBJECTS;
+extern struct NJS_MOTION **___SONIC_MOTIONS;
+void BlurManagerForMetalSonic(struct task *tp);
 int FUN_0054f7b0(struct playerwk *param_1, int param_2);
-extern unsigned char DAT_05bb00a9;
-int FUN_0054f920(int param_1);
-extern struct taskwk *DAT_05baf368[8];
+extern unsigned char gu8flgPlayingMetalSonic;
+long CreateBlurManagerForMetalSonic(long timer);
+extern struct taskwk *playertwp[8];
 
 // FUNCTION: SADX 0x00547070
 void FUN_00547070(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3)
@@ -41,7 +41,7 @@ void SonicDestruct(struct task *tp)
 	SonicInterpolateFeetModel(local_10, local_8g, local_cj);
 	PDestruct(local_10->counter.b[0]);
 	dsStop_id((int)local_10);
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		ReleasePlayersTexture(8);
 	}
@@ -59,7 +59,7 @@ void SonicChangeRunningMotion(struct taskwk *twp, struct motionwk2 *mwp, struct 
 }
 
 // STUB: SADX 0x00547a80
-void FUN_00547a80(struct task *param_1, struct task *param_2, struct taskwk *param_3)
+void SonicChangeRunningMotionS(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
 }
 
@@ -74,7 +74,7 @@ void FUN_005488e0(char *param_1, char *param_2, char *param_3)
 	if (*(float *)(param_3 + 0x38) < *(float *)(param_3 + 0xc0))
 		return;
 	int local_8;
-	if ((((DAT_05b9d724 << 8) | DAT_05b9d744) & 0xff00) == 0x800)
+	if ((((ssStageNumber << 8) | ssActNumber) & 0xff00) == 0x800)
 	{
 		if (*(int *)(param_3 + 0x5c) == 4)
 		{
@@ -132,10 +132,10 @@ long SonicCheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 // FUNCTION: SADX 0x00549ed0
 long SonicCheckJumpCancel(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (DAT_05b932e8[twp->counter.b[0]].press & action_button)
+	if (perG[twp->counter.b[0]].press & action_button)
 	{
 		twp->mode = 0xc;
-		FUN_004e2f70(0, (int)pwp);
+		PClearSpeed(0, pwp);
 		pwp->mj.reqaction = 0x12;
 		pwp->work.f = 0.0f;
 		twp->flag &= ~0x500;
@@ -167,7 +167,7 @@ long SonicCheckInputInSnowBoard(struct taskwk *twp, struct motionwk2 *mwp, struc
 		pwp->mj.reqaction = 0x4b;
 		twp->ang.z = 0;
 		twp->ang.x = 0;
-		FUN_004e2f70((int)mwp, (int)pwp);
+		PClearSpeed(mwp, pwp);
 		twp->flag = twp->flag & ~0x2000;
 		return 1;
 	}
@@ -237,7 +237,7 @@ long SonicCheckStop(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 // FUNCTION: SADX 0x0054c480
 long SonicCheckStartSpin(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	if (DAT_05b932e8[twp->counter.b[0]].press & action_button)
+	if (perG[twp->counter.b[0]].press & action_button)
 	{
 		twp->mode = 4;
 		ChangeMotionSonicSpin(pwp);
@@ -346,7 +346,7 @@ long SonicCheckPickObject(struct taskwk *twp, struct motionwk2 *mwp, struct play
 				if ((local_8 & 0x200) != 0)
 				{
 					twp->mode = 0x17;
-					if (DAT_05bb00a9 == 0)
+					if (gu8flgPlayingMetalSonic == 0)
 					{
 						dsPlay_oneshot(0x4c8, 0, 0, 0);
 					}
@@ -428,10 +428,10 @@ void SonicFaceMotion(struct task *tp)
 		return;
 	}
 	tp->mwp = local_8;
-	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)DAT_060eea60 + 0xb4);
-	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)DAT_060eea60 + 0xb8);
-	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)DAT_060eea60 + 0xbc);
-	local_8->ang_aim.x = *(long *)DAT_06276b1c;
+	*(long *)((char *)local_8 + 0x10) = *(long *)((char *)___SONIC_OBJECTS + 0xb4);
+	*(long *)((char *)local_8 + 0x14) = *(long *)((char *)___SONIC_OBJECTS + 0xb8);
+	*(long *)((char *)local_8 + 0x18) = *(long *)((char *)___SONIC_OBJECTS + 0xbc);
+	local_8->ang_aim.x = *(long *)___SONIC_MOTIONS;
 	tp->dest = PlayerFaceMotionEnd;
 	tp->exec = PlayerFaceMotionExec;
 }
@@ -571,7 +571,7 @@ void ManageSonicLightSpinChargeExit(struct task *tp)
 {
 	struct _OBJ_EDITENTRY *local_8;
 	local_8 = (struct _OBJ_EDITENTRY *)tp->awp->work.ptr[1];
-	if (DAT_05baf368[0] != 0)
+	if (playertwp[0] != 0)
 	{
 		*(float *)((char *)local_8 + 0xac) = tp->awp->work.f[2];
 	}
@@ -584,7 +584,7 @@ void SonicSnowBoard(struct task *tp)
 	int local_cg;
 
 	local_8g = tp->twp;
-	local_8g->timer.ptr = *(void **)((char *)DAT_060eea60 + 0x11c);
+	local_8g->timer.ptr = *(void **)((char *)___SONIC_OBJECTS + 0x11c);
 	local_cg = (int)(GetGlobalTime() % (unsigned long)(sonic_snowboard_design + 1));
 	if (local_cg >= sonic_snowboard_design)
 	{
@@ -698,11 +698,11 @@ void DrawSonicMotionLink(struct playerwk *pwp)
 // FUNCTION: SADX 0x0054f760
 void ChangeMotionSonicRush(struct playerwk *pwp)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		if (FUN_0054f7b0(pwp, 0x92) == 0)
 		{
-			FUN_0054f920(5);
+			CreateBlurManagerForMetalSonic(5);
 		}
 		pwp->mj.reqaction = 0x92;
 	}
@@ -723,11 +723,11 @@ int FUN_0054f7b0(struct playerwk *param_1, int param_2)
 // FUNCTION: SADX 0x0054f7d0
 void ChangeMotionSonicLaunch(struct playerwk *pwp)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		if (FUN_0054f7b0(pwp, 0x10) == 0)
 		{
-			FUN_0054f920(0x14);
+			CreateBlurManagerForMetalSonic(0x14);
 		}
 	}
 	pwp->mj.reqaction = 0x10;
@@ -736,11 +736,11 @@ void ChangeMotionSonicLaunch(struct playerwk *pwp)
 // FUNCTION: SADX 0x0054f810
 void ChangeMotionSonicRun(struct playerwk *pwp)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		if (FUN_0054f7b0(pwp, 0x92) != 0)
 		{
-			FUN_0054f920(5);
+			CreateBlurManagerForMetalSonic(5);
 		}
 	}
 	pwp->mj.reqaction = 0xb;
@@ -749,11 +749,11 @@ void ChangeMotionSonicRun(struct playerwk *pwp)
 // FUNCTION: SADX 0x0054f850
 void FUN_0054f850(struct playerwk *param_1)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		if (FUN_0054f7b0(param_1, 0xd) == 0)
 		{
-			FUN_0054f920(0xa);
+			CreateBlurManagerForMetalSonic(0xa);
 		}
 	}
 	param_1->mj.reqaction = 0xd;
@@ -762,63 +762,63 @@ void FUN_0054f850(struct playerwk *param_1)
 // FUNCTION: SADX 0x0054f890
 void ChangeMotionSonicSpin(struct playerwk *pwp)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
 		if (FUN_0054f7b0(pwp, 0xe) == 0)
 		{
-			FUN_0054f920(0xa);
+			CreateBlurManagerForMetalSonic(0xa);
 		}
 	}
 	pwp->mj.reqaction = 0xe;
 }
 
 // FUNCTION: SADX 0x0054f8d0
-void CreateBlurManagerForMetalSonic(long timer)
+void FUN_0054f8d0(struct playerwk *param_1)
 {
-	if (DAT_05bb00a9 != 0)
+	if (gu8flgPlayingMetalSonic != 0)
 	{
-		if (FUN_0054f7b0((struct playerwk *)timer, 0x49) == 0)
+		if (FUN_0054f7b0(param_1, 0x49) == 0)
 		{
-			FUN_0054f920(0x14);
+			CreateBlurManagerForMetalSonic(0x14);
 		}
 	}
-	*(short *)((char *)timer + 0x124) = 0x49;
+	param_1->mj.reqaction = 0x49;
 }
 
 // FUNCTION: SADX 0x0054f910
-void FUN_0054f910()
+void EnableMetalSonic()
 {
-	FUN_004f5550(0x59);
+	SeqSetFlag(0x59);
 }
 
 // FUNCTION: SADX 0x0054f920
-int FUN_0054f920(int param_1)
+long CreateBlurManagerForMetalSonic(long timer)
 {
 	struct task *local_8;
-	local_8 = CreateElementalTask(2, 3, FUN_0054f960);
+	local_8 = CreateElementalTask(2, 3, BlurManagerForMetalSonic);
 	if (local_8 == 0)
 	{
 		return 0;
 	}
-	local_8->twp->timer.l = param_1;
+	local_8->twp->timer.l = timer;
 	return 1;
 }
 
 // STUB: SADX 0x0054f960
-void FUN_0054f960(struct task *param_1)
+void BlurManagerForMetalSonic(struct task *tp)
 {
 }
 
 // FUNCTION: SADX 0x0054fa60
-void FUN_0054fa60(struct task *param_1)
+void BlurOfMetalSonic(struct task *tp)
 {
 	struct taskwk *local_8;
-	local_8 = param_1->twp;
-	DrawBlurOfMetalSonic(param_1);
+	local_8 = tp->twp;
+	DrawBlurOfMetalSonic(tp);
 	local_8->counter.f -= 0.1f;
 	if (local_8->counter.f <= 0.0f)
 	{
-		FreeTask(param_1);
+		FreeTask(tp);
 	}
 }
 
@@ -876,6 +876,6 @@ long IsSonicWhistling(struct taskwk *twp)
 // FUNCTION: SADX 0x0054fc80
 void _sonicmot_init()
 {
-	DAT_05cc7fe8 = *(int *)((char *)DAT_060eea5c + 0x190);
-	DAT_05cc7ff8 = *(int *)((char *)DAT_060eea5c + 0x194);
+	sonic_action[75].actptr = ___SONIC_ACTIONS[100];
+	sonic_action[76].actptr = ___SONIC_ACTIONS[101];
 }

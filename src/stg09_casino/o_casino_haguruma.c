@@ -6,7 +6,7 @@ void ObjectCasinoHagurumaDraw(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
 
-	if (DAT_05b9d838)
+	if (loop_count)
 	{
 		return;
 	}

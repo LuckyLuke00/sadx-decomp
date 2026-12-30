@@ -9,67 +9,67 @@ std::string FUN_0092cd20(const std::string& param_1);
 // FUNCTION: SADX 0x00425a40
 SOCAudio::SOCAudio()
 {
-	field_0x0 = 0;
+	m_pAudio = 0;
 }
 
 // FUNCTION: SADX 0x00425a50
 void SOCAudio::Stop()
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		field_0x0->Stop();
+		m_pAudio->Stop();
 	}
 }
 
 // FUNCTION: SADX 0x00425a60
 void SOCAudio::Pause()
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		field_0x0->Pause();
+		m_pAudio->Pause();
 	}
 }
 
 // FUNCTION: SADX 0x00425a70
 void SOCAudio::Resume()
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		field_0x0->Resume();
+		m_pAudio->Resume();
 	}
 }
 
 // FUNCTION: SADX 0x00425a80
 void SOCAudio::SetVolume(float param_1)
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		field_0x0->SetVolume(param_1);
+		m_pAudio->SetVolume(param_1);
 	}
 }
 
 // FUNCTION: SADX 0x00425aa0
-int SOCAudio::GetStat()
+Magic::MEDIA::AudioStat SOCAudio::GetStat() const
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		return field_0x0->GetStat();
+		return m_pAudio->GetStat();
 	}
-	return 2;
+	return Magic::MEDIA::AUDIO_STAT_STOP;
 }
 
 // FUNCTION: SADX 0x00425ac0
-bool SOCAudioSystem::FUN_00425ac0()
+bool SOCAudioSystem::IsInited()
 {
-	return field_0x0;
+	return m_InitFlag;
 }
 
 // FUNCTION: SADX 0x00425ad0
-bool SOCAudioSystem::FUN_00425ad0(int param_1)
+bool SOCAudioSystem::PlayPCM(int param_1)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 	{
-		return field_0x4[param_1]->Play(0);
+		return m_Channel[param_1]->Play(Magic::MEDIA::AUDIO_PLAY_DEFAULT);
 	}
 	return false;
 }
@@ -79,18 +79,18 @@ void SOCAudioSystem::StopPCM(int param_1)
 {
 	if (param_1 != -1)
 	{
-		if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+		if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 		{
-			field_0x4[param_1]->Stop();
+			m_Channel[param_1]->Stop();
 		}
 	}
 	else
 	{
 		for (int var1 = 0; var1 < 36; var1++)
 		{
-			if (field_0x4[var1])
+			if (m_Channel[var1])
 			{
-				field_0x4[var1]->Stop();
+				m_Channel[var1]->Stop();
 			}
 		}
 	}
@@ -101,9 +101,9 @@ void SOCAudioSystem::FUN_00425b50()
 {
 	for (int var1 = 0; var1 < 36; var1++)
 	{
-		if ((unsigned int)var1 <= 35 && field_0x4[var1] && (field_0x4[var1]->GetStat() == 4 || field_0x4[var1]->GetStat() == 3))
+		if ((unsigned int)var1 <= 35 && m_Channel[var1] && (m_Channel[var1]->GetStat() == Magic::MEDIA::AUDIO_STAT_PLAYING || m_Channel[var1]->GetStat() == Magic::MEDIA::AUDIO_STAT_PREP))
 		{
-			field_0x4[var1]->Pause();
+			m_Channel[var1]->Pause();
 		}
 	}
 }
@@ -113,9 +113,9 @@ void SOCAudioSystem::FUN_00425ba0()
 {
 	for (int var1 = 0; var1 < 36; var1++)
 	{
-		if (field_0x4[var1])
+		if (m_Channel[var1])
 		{
-			field_0x4[var1]->Resume();
+			m_Channel[var1]->Resume();
 		}
 	}
 }
@@ -123,18 +123,18 @@ void SOCAudioSystem::FUN_00425ba0()
 // FUNCTION: SADX 0x00425bd0
 void SOCAudioSystem::SetPanPCM(int param_1, int param_2)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 	{
-		field_0x4[param_1]->SetPan((float)(param_2 / 32.0));
+		m_Channel[param_1]->SetPan((float)(param_2 / 32.0));
 	}
 }
 
 // FUNCTION: SADX 0x00425c10
 bool SOCAudioSystem::Set3DPositionPCM(int param_1, float param_2, float param_3, float param_4)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 	{
-		return field_0x4[param_1]->Set3DPosition(param_2, param_3, param_4);
+		return m_Channel[param_1]->Set3DPosition(param_2, param_3, param_4);
 	}
 	return false;
 }
@@ -142,19 +142,19 @@ bool SOCAudioSystem::Set3DPositionPCM(int param_1, float param_2, float param_3,
 // FUNCTION: SADX 0x00425c50
 bool SOCAudioSystem::Set3DMinMaxPCM(int param_1, float param_2, float param_3)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 	{
-		return field_0x4[param_1]->SetMinDistance(param_2) && field_0x4[param_1]->SetMaxDistance(param_3);
+		return m_Channel[param_1]->SetMinDistance(param_2) && m_Channel[param_1]->SetMaxDistance(param_3);
 	}
 	return false;
 }
 
 // FUNCTION: SADX 0x00425cb0
-void SOCAudioSystem::FUN_00425cb0(int param_1, float param_2)
+void SOCAudioSystem::SetFreqencyPCM(int param_1, float param_2)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x0 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_InitFlag && m_Channel[param_1])
 	{
-		field_0x4[param_1]->SetSpeed(param_2);
+		m_Channel[param_1]->SetSpeed(param_2);
 	}
 }
 
@@ -174,69 +174,69 @@ float FUN_00425ce0(const float& param_1, const float& param_2, const float& para
 // FUNCTION: SADX 0x00425d70
 void SOCAudio::Play(float param_1, int param_2)
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
-		field_0x0->SetVolume(param_1);
-		field_0x0->Play(param_2 != 0);
+		m_pAudio->SetVolume(param_1);
+		m_pAudio->Play(param_2 != 0 ? Magic::MEDIA::AUDIO_PLAY_LOOP : Magic::MEDIA::AUDIO_PLAY_DEFAULT);
 	}
 }
 
 // FUNCTION: SADX 0x00425db0
 void SOCAudioSystem::Initialize()
 {
-	if (!field_0x0)
+	if (!m_InitFlag)
 	{
-		field_0x1b4->FUN_0092c4c0(Magic::Base::App::Get("hInstance"), Magic::Base::App::Get("hWnd"));
-		memset(field_0x4, 0, sizeof(field_0x4));
-		memset(field_0x94, 0, sizeof(field_0x94));
-		memset(field_0x124, 0, sizeof(field_0x124));
-		field_0x0 = true;
+		m_pSubject->Initialize(Magic::Base::App::Get("hInstance"), Magic::Base::App::Get("hWnd"));
+		memset(m_Channel, 0, sizeof(m_Channel));
+		memset(wavMemPtr, 0, sizeof(wavMemPtr));
+		memset(wavMemLen, 0, sizeof(wavMemLen));
+		m_InitFlag = true;
 	}
 }
 
 // FUNCTION: SADX 0x00425e30
 void SOCAudioSystem::Finalize()
 {
-	if (field_0x0)
+	if (m_InitFlag)
 	{
 		for (int var1 = 0; var1 < 36; var1++)
 		{
-			if (field_0x94[var1])
+			if (wavMemPtr[var1])
 			{
-				_SOCFree(field_0x94[var1], "..\\src\\soc\\SOCAudioSystem.cpp", 171);
-				field_0x94[var1] = 0;
+				_SOCFree(wavMemPtr[var1], "..\\src\\soc\\SOCAudioSystem.cpp", 171);
+				wavMemPtr[var1] = 0;
 			}
-			if (field_0x4[var1])
+			if (m_Channel[var1])
 			{
-				field_0x4[var1]->Stop();
-				if (field_0x0)
+				m_Channel[var1]->Stop();
+				if (m_InitFlag)
 				{
-					field_0x1b4->FUN_0092c480(field_0x4[var1]);
+					m_pSubject->DestroyAudio(m_Channel[var1]);
 				}
-				field_0x4[var1] = 0;
+				m_Channel[var1] = 0;
 			}
 		}
-		field_0x1b4->FUN_0092c6b0();
-		field_0x0 = false;
+		m_pSubject->Finalize();
+		m_InitFlag = false;
 	}
 }
 
 // FUNCTION: SADX 0x00425ec0
 void SOCAudioSystem::Update()
 {
-	if (field_0x0)
+	if (m_InitFlag)
 	{
-		field_0x1b4->FUN_0092c530();
+		m_pSubject->Update();
 		for (int var1 = 0; var1 < 36; var1++)
 		{
-			if (field_0x4[var1] && field_0x4[var1]->GetStat() == 5)
+			if (m_Channel[var1] && m_Channel[var1]->GetStat() == Magic::MEDIA::AUDIO_STAT_END)
 			{
-				field_0x4[var1]->Stop();
-				if (field_0x0)
+				m_Channel[var1]->Stop();
+				if (m_InitFlag)
 				{
-					field_0x1b4->FUN_0092c480(field_0x4[var1]);
+					m_pSubject->DestroyAudio(m_Channel[var1]);
 				}
-				field_0x4[var1] = 0;
+				m_Channel[var1] = 0;
 			}
 		}
 	}
@@ -247,28 +247,28 @@ bool SOCAudioSystem::LoadPCM(int param_1, void *param_2, int param_3, int param_
 {
 	if ((unsigned int)param_1 <= 35)
 	{
-		if (field_0x4[param_1])
+		if (m_Channel[param_1])
 		{
-			field_0x4[param_1]->Stop();
-			if (field_0x0)
+			m_Channel[param_1]->Stop();
+			if (m_InitFlag)
 			{
-				field_0x1b4->FUN_0092c480(field_0x4[param_1]);
+				m_pSubject->DestroyAudio(m_Channel[param_1]);
 			}
 		}
-		if (!field_0x94[param_1])
+		if (!wavMemPtr[param_1])
 		{
-			field_0x94[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 219);
-			field_0x124[param_1] = param_3;
+			wavMemPtr[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 219);
+			wavMemLen[param_1] = param_3;
 		}
-		else if (field_0x124[param_1] < param_3 || field_0x124[param_1] >> 1 > param_3)
+		else if (wavMemLen[param_1] < param_3 || wavMemLen[param_1] >> 1 > param_3)
 		{
-			_SOCFree(field_0x94[param_1], "..\\src\\soc\\SOCAudioSystem.cpp", 227);
-			field_0x94[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 228);
-			field_0x124[param_1] = param_3;
+			_SOCFree(wavMemPtr[param_1], "..\\src\\soc\\SOCAudioSystem.cpp", 227);
+			wavMemPtr[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 228);
+			wavMemLen[param_1] = param_3;
 		}
-		memcpy(field_0x94[param_1], param_2, param_3);
-		void* var1 = field_0x94[param_1];
-		return (field_0x4[param_1] = field_0x0 ? field_0x1b4->FUN_0092c6d0(var1, param_3, 0) : 0) != 0;
+		memcpy(wavMemPtr[param_1], param_2, param_3);
+		void* var1 = wavMemPtr[param_1];
+		return (m_Channel[param_1] = m_InitFlag ? m_pSubject->CreateAudioMem(var1, param_3, 0) : 0) != 0;
 	}
 	return false;
 }
@@ -278,38 +278,39 @@ bool SOCAudioSystem::Load3DPCM(int param_1, void *param_2, int param_3, int para
 {
 	if ((unsigned int)param_1 <= 35)
 	{
-		if (field_0x4[param_1])
+		if (m_Channel[param_1])
 		{
-			field_0x4[param_1]->Stop();
-			if (field_0x0)
+			m_Channel[param_1]->Stop();
+			if (m_InitFlag)
 			{
-				field_0x1b4->FUN_0092c480(field_0x4[param_1]);
+				m_pSubject->DestroyAudio(m_Channel[param_1]);
 			}
 		}
-		if (!field_0x94[param_1])
+		if (!wavMemPtr[param_1])
 		{
-			field_0x94[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 250);
-			field_0x124[param_1] = param_3;
+			wavMemPtr[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 250);
+			wavMemLen[param_1] = param_3;
 		}
-		else if (field_0x124[param_1] < param_3 || field_0x124[param_1] >> 1 > param_3)
+		else if (wavMemLen[param_1] < param_3 || wavMemLen[param_1] >> 1 > param_3)
 		{
-			_SOCFree(field_0x94[param_1], "..\\src\\soc\\SOCAudioSystem.cpp", 258);
-			field_0x94[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 259);
-			field_0x124[param_1] = param_3;
+			_SOCFree(wavMemPtr[param_1], "..\\src\\soc\\SOCAudioSystem.cpp", 258);
+			wavMemPtr[param_1] = _SOCMalloc(param_3, "..\\src\\soc\\SOCAudioSystem.cpp", 259);
+			wavMemLen[param_1] = param_3;
 		}
-		memcpy(field_0x94[param_1], param_2, param_3);
-		void* var1 = field_0x94[param_1];
-		FUN_0040b860_0* var2;
-		if (field_0x0)
+		memcpy(wavMemPtr[param_1], param_2, param_3);
+		void* var1 = wavMemPtr[param_1];
+		Magic::MEDIA::MC_Audio* var2;
+		if (m_InitFlag)
 		{
-			int local_8 = 1;
-			var2 = field_0x1b4->FUN_0092c6d0(var1, param_3, &local_8);
+			Magic::MEDIA::AudioParam local_8;
+			local_8.field_0x0 = 1;
+			var2 = m_pSubject->CreateAudioMem(var1, param_3, &local_8);
 		}
 		else
 		{
 			var2 = 0;
 		}
-		return (field_0x4[param_1] = var2) != 0;
+		return (m_Channel[param_1] = var2) != 0;
 	}
 	return false;
 }
@@ -317,21 +318,21 @@ bool SOCAudioSystem::Load3DPCM(int param_1, void *param_2, int param_3, int para
 // FUNCTION: SADX 0x00426130
 void SOCAudioSystem::SetVolumePCM(int param_1, int param_2)
 {
-	if ((unsigned int)param_1 <= 35 && field_0x4[param_1])
+	if ((unsigned int)param_1 <= 35 && m_Channel[param_1])
 	{
 		float var1 = (float)((float)(FUN_00425ce0((float)((param_2 + 128) / 255.0 + 0.1f), 0.0f, 1.0f) * 1.3f) / 100.0);
-		field_0x4[param_1]->SetVolume(FUN_0092c9e0(var1) * DAT_025acd78);
+		m_Channel[param_1]->SetVolume(FUN_0092c9e0(var1) * DAT_025acd78);
 	}
 }
 
 // FUNCTION: SADX 0x004261d0
 SOCAudioSystem::SOCAudioSystem()
 {
-	field_0x0 = false;
-	memset(field_0x4, 0, sizeof(field_0x4));
-	memset(field_0x94, 0, sizeof(field_0x94));
-	memset(field_0x124, 0, sizeof(field_0x124));
-	field_0x1b4 = UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->FUN_009247e0(0, 0);
+	m_InitFlag = false;
+	memset(m_Channel, 0, sizeof(m_Channel));
+	memset(wavMemPtr, 0, sizeof(wavMemPtr));
+	memset(wavMemLen, 0, sizeof(wavMemLen));
+	m_pSubject = UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->Create((Magic::MEDIA::AudioSystemType)0, 0);
 }
 
 // FUNCTION: SADX 0x00426240
@@ -339,30 +340,30 @@ SOCAudioSystem::~SOCAudioSystem()
 {
 	for (int var1 = 0; var1 < 36; var1++)
 	{
-		if (field_0x94[var1])
+		if (wavMemPtr[var1])
 		{
-			_SOCFree(field_0x94[var1], "..\\src\\soc\\SOCAudioSystem.cpp", 119);
-			field_0x94[var1] = 0;
+			_SOCFree(wavMemPtr[var1], "..\\src\\soc\\SOCAudioSystem.cpp", 119);
+			wavMemPtr[var1] = 0;
 		}
 	}
-	if (field_0x0)
+	if (m_InitFlag)
 	{
 		Finalize();
 	}
-	UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->Destroy(field_0x1b4);
+	UNKNOWN_SINGLETON_SUBJECT_MACRO(DAT_05ad9670)->Destroy(m_pSubject);
 }
 
 // FUNCTION: SADX 0x004262b0
 SOCAudio::~SOCAudio()
 {
-	if (field_0x0)
+	if (m_pAudio)
 	{
 		SOCAudioSystem* var1 = Magic::Base::Singleton<SOCAudioSystem>::s_Instance.GetSubject();
-		if (var1->field_0x0)
+		if (var1->m_InitFlag)
 		{
-			var1->field_0x1b4->FUN_0092c480(field_0x0);
+			var1->m_pSubject->DestroyAudio(m_pAudio);
 		}
-		field_0x0 = 0;
+		m_pAudio = 0;
 	}
 }
 
@@ -370,10 +371,10 @@ SOCAudio::~SOCAudio()
 bool SOCAudio::Open(const std::string& param_1)
 {
 	SOCAudioSystem* var1 = Magic::Base::Singleton<SOCAudioSystem>::s_Instance.GetSubject();
-	field_0x0 = var1->field_0x0 ? var1->field_0x1b4->FUN_0092c910() : 0;
-	if (!field_0x0)
+	m_pAudio = var1->m_InitFlag ? var1->m_pSubject->CreateAudio() : 0;
+	if (!m_pAudio)
 	{
 		return false;
 	}
-	return field_0x0->Open(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, 1);
+	return m_pAudio->Open(FUN_0092cd20(SOCFile::ToLower(param_1)), 0, true);
 }

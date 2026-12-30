@@ -1,5 +1,5 @@
 #include "decls.h"
-extern int DAT_05b9d838;
+extern int loop_count;
 
 // FUNCTION: SADX 0x006ad0e0
 void fade_screen(float fade)
@@ -8,7 +8,7 @@ void fade_screen(float fade)
 	float var2;
 	int var3;
 
-	if (DAT_05b9d838 == 0)
+	if (loop_count == 0)
 	{
 		___njColorBlendingMode(0, 8);
 		___njColorBlendingMode(1, 6);

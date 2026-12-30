@@ -1,19 +1,21 @@
 #include "decls.h"
 static void FExec(struct task *tp);
 struct task *CreateElementalTask(unsigned short im, long level, void (*exec)(struct task *));
-extern int DAT_05b288a0;
-extern int DAT_05b2889c;
+extern long gLoaded;
+
+// GLOBAL: SADX 0x05b2889c
+static long gBusy;
 
 // FUNCTION: SADX 0x00442db0
 long AL_ConfirmLoadIsBusy()
 {
-	return DAT_05b2889c;
+	return gBusy;
 }
 
 // FUNCTION: SADX 0x00442dc0
 long AL_ConfirmLoadIsLoaded()
 {
-	return DAT_05b288a0;
+	return gLoaded;
 }
 
 // STUB: SADX 0x00442dd0
@@ -24,10 +26,10 @@ static void FExec(struct task *tp)
 // FUNCTION: SADX 0x00443320
 void AL_ConfirmLoadStart()
 {
-	if (DAT_05b2889c == 0)
+	if (gBusy == 0)
 	{
-		DAT_05b2889c = 1;
-		DAT_05b288a0 = 0;
+		gBusy = 1;
+		gLoaded = 0;
 		CreateElementalTask(0, 2, FExec);
 	}
 }
