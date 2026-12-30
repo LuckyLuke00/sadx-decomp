@@ -85,6 +85,7 @@ import ehdata
 import endrefs
 import immediates
 import folds
+import tabletitles
 import varfiles
 
 HEX = re.compile(r"0x[0-9a-f]+")
@@ -252,6 +253,7 @@ def run_reccmp(args: list[str]) -> int:
         return lambda address, operand: address > binfile.imagebase and lookup(address, operand)
 
     functions.create_valid_addr_lookup = make_lookup_above_base
+    tabletitles.install()
     folds.install()
     endrefs.install()
     immediates.install()

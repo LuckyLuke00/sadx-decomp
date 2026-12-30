@@ -1,4 +1,4 @@
-reccmp==0.1.10
-cmake==4.4.4
+reccmp==0.1.12
+cmake==4.5.2
 ninja==1.13.2
-cryptography==50.0.2
+cryptography==51.0.1

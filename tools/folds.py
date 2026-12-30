@@ -212,7 +212,8 @@ def code(image, start: int, size: int, target: Callable[[int], int | None]) -> l
         return ehdata.record(image, value, address) or address(value)
 
     parser = ParseAsm(addr_test=lambda value, kind: True, name_lookup=operand)
-    return [text for _, text in parser.parse_asm(image.read(start, size), start)]
+    _, lines = parser.parse_asm(image.read(start, size), start)
+    return lines
 
 
 def install() -> None:

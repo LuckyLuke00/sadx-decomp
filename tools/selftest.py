@@ -1019,7 +1019,8 @@ def check_units() -> list[str]:
     the split in link.py, of the recipe checks in recipes.py, of the type search in retype.py, of the rewrites in
     permute.py, of the stack argument audit in stackargs.py, of the fold rule in folds.py, of the array-end names
     in endrefs.py, of the fold test in groups.py, of the names in dossier.py, of the variable pairs in varfiles.py,
-    of the cloud pack in cloudpack.py and of the evidence modules in tools/evidence, one module each."""
+    of the cloud pack in cloudpack.py, of the table titles in tabletitles.py and of the evidence modules in
+    tools/evidence, one module each."""
     # here, not at the top: they need .venv's packages, and check.py imports this module before .venv
     import benchtests
     import bytetests
@@ -1042,11 +1043,13 @@ def check_units() -> list[str]:
     import sitetests
     import solvetests
     import stackargtests
+    import tabletitlestests
     import tricktests
     import varfilestests
     modules = (ctexttests, bytetests, casttests, decltests, dossiertests, benchtests, solvetests, facttests, tricktests,
                sitetests, progresstests, linktests, recipetests, retypetests, permutetests, stackargtests, foldtests,
-               endrefstests, groupstests, varfilestests, immediatestests, constanttests, cloudpacktests)
+               endrefstests, groupstests, varfilestests, immediatestests, constanttests, cloudpacktests,
+               tabletitlestests)
     failures = [failure for module in modules for failure in module.run()]
     # each evidence test runs on its own, as docs/EVIDENCE.md says: they put tools/evidence first on sys.path
     for test in sorted((ROOT / "tools" / "evidence").glob("*tests.py")):

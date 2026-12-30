@@ -61,6 +61,6 @@ def record(image, address: int, place) -> str | None:
         blocks.append((low, high, catch_high, [(kind, caught_type and place(caught_type), local, place(catch))
                                                for kind, caught_type, local, catch in caught]))
     parser = ParseAsm(addr_test=lambda value, operand: True, name_lookup=place)
-    checks = [text for _, text in parser.parse_asm(image.read(address, tail.start()), address)]
+    _, checks = parser.parse_asm(image.read(address, tail.start()), address)
     runtime = address + tail.end() + int.from_bytes(tail[2], "little", signed=True)
     return repr((checks, place(runtime & 0xffffffff), magic, unwind[::2], blocks, types and place(types), flags))

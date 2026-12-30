@@ -158,7 +158,7 @@ def compare_data(build: Build, spans: list[range]) -> list[dict]:
 
 
 def compare_wide_reals_raw() -> None:
-    """Make reccmp compare a global that holds an 80-bit real byte by byte. reccmp (0.1.9 and 0.1.10) reads such a member as
+    """Make reccmp compare a global that holds an 80-bit real byte by byte. reccmp (0.1.9 to 0.1.12) reads such a member as
     10 values, then raises because the values outnumber the members. Calling it again changes nothing."""
     from reccmp.compare import variables
     from reccmp.cvdump.cvinfo import CVInfoTypeEnum, CvdumpTypeKey
