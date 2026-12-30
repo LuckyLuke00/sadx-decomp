@@ -20,11 +20,15 @@ CALLEE = 0x405000  # a function that the code calls
 
 class FakeImage:
     """Our image: the code of each function or the bytes of each constant at its address. READ_ONLY: the addresses of
-    the constants in read-only data."""
+    the constants in read-only data. HANDLERS: the addresses of the exception handlers."""
 
-    def __init__(self, code: dict[int, bytes], read_only: tuple[int, ...] = ()):
+    def __init__(self, code: dict[int, bytes], read_only: tuple[int, ...] = (), handlers: tuple[int, ...] = ()):
         self.code = code
         self.read_only = read_only
+        self.handlers = handlers
+
+    def get_code_regions(self) -> list[ImageRegion]:
+        return [ImageRegion(address, self.code[address]) for address in self.handlers]
 
     def get_const_regions(self) -> list[ImageRegion]:
         return [ImageRegion(address, self.code[address]) for address in self.read_only]
@@ -156,6 +160,38 @@ def check_chain() -> list[str]:
                                                wanted)]
 
 
+def with_handler(start: int, handler: int, funcinfo: int, catch: int, unwind_code: int = 0) -> dict[int, bytes]:
+    """The function at START that pushes its exception HANDLER, that handler, and its FUNCINFO with one try block, whose
+    catch (...) is at offset CATCH of the function. UNWIND_CODE: the code of the first unwind step."""
+    unwind, tries, catches = funcinfo + 0x24, funcinfo + 0x34, funcinfo + 0x48
+    data = (struct.pack("<9I", 0x19930522, 2, unwind, 1, tries, 0, 0, 0, 1)
+            + struct.pack("<4I", 0xffffffff, unwind_code, 0xffffffff, 0)
+            + struct.pack("<5I", 0, 0, 1, 1, catches)
+            + struct.pack("<4I", 0x40, 0, 0, start + catch))
+    return {start: b"\x68" + struct.pack("<I", handler) + b"\xc3",
+            handler: b"\xb8" + struct.pack("<I", funcinfo) + b"\xe9" + struct.pack("<i", CALLEE - (handler + 10)),
+            **{part: data[part - funcinfo:] for part in (funcinfo, unwind, tries, catches)}}
+
+
+def check_exception_handler() -> list[str]:
+    """A copy whose exception handler does the same as the kept function's folds. One whose catch block is elsewhere in
+    the function, or whose unwind step runs code, does not."""
+    kept = with_handler(0x401000, 0x403000, 0x406000, 4)
+    cases = {"the same handler": (with_handler(0x402000, 0x403100, 0x407000, 4), {0x402000: 0x401000}),
+             "another catch block": (with_handler(0x402000, 0x403100, 0x407000, 5), {}),
+             "an unwind step with code": (with_handler(0x402000, 0x403100, 0x407000, 4, CALLEE), {})}
+    failures = []
+    for case, (copy, wanted) in cases.items():
+        db, _ = database([(0x401000, "Reserve", kept[0x401000], True, None),
+                          (0x402000, "Reserve", copy[0x402000], False, None)])
+        parts = kept | copy
+        image = FakeImage(parts, tuple(part for part in parts if part >= 0x406000), (0x403000, 0x403100))
+        found = folds.alias_folds(db, image)
+        if found != wanted:
+            failures.append(failure("alias_folds", found, case, wanted))
+    return failures
+
+
 EMPTY_HELPER = ("std::_Destroy<A>", "??$_Destroy@UA@@@std@@YAXPAUA@@@Z")
 
 
@@ -250,7 +286,7 @@ def check_constants() -> list[str]:
 def run() -> list[str]:
     """Every check of the fold rule, in order: the failures of all."""
     failures = []
-    for check in (check_copy, check_same_code, check_template, check_not_folded, check_chain, check_listed,
-                  check_listed_static, check_listed_stub, check_constants):
+    for check in (check_copy, check_same_code, check_template, check_not_folded, check_chain,
+                  check_exception_handler, check_listed, check_listed_static, check_listed_stub, check_constants):
         failures += check()
     return failures
