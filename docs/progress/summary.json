@@ -29499,7 +29499,7 @@
   },
   {
    "address": "0x0056d310",
-   "name": "FUN_0056d310",
+   "name": "NpcMessageInit",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -107947,5 +107947,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "dff49c25aa91f58f5d5d0e437781cbb303016d8dc4edabbc9ab166e7572587e2"
+ "inputs_sha256": "b65ca75aa9e9d32c71f704d79d6990937902d6cf929d48f29e5017e18536300d"
 }

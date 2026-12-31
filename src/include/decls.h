@@ -92,23 +92,6 @@ struct SystemTime_t
 		} \
 	} while (0)
 
-// PLACEHOLDER: UNKNOWN_WAIT_MACRO: likely a macro, since the code is a do-while (0) block that shows a message for some frames, and two files repeat it.
-#define UNKNOWN_WAIT_MACRO(param_1, param_2) \
-	do \
-	{ \
-		long var1 = param_1; \
-		while (var1 != 0 && hint_message_break == 0) \
-		{ \
-			if (loop_count == 0) \
-			{ \
-				MSG_Disp(param_2); \
-			} \
-			TH_Wait(); \
-			var1--; \
-			score_d_display = -1; \
-		} \
-	} while (0)
-
 // PLACEHOLDER: UNKNOWN_ROTATE_X_MACRO: likely a macro, since the code tests the angle against 0 before it calls njRotateX, also when the angle is a constant.
 #define UNKNOWN_ROTATE_X_MACRO(param_1, param_2) if ((param_2) != 0) njRotateX((param_1), (unsigned short)(param_2))
 

@@ -339,6 +339,7 @@ struct NJS_TEXMEMLIST;
 struct NJS_TEXNAME;
 struct NJS_TEXTURE_VTX;
 struct NJS_VERTEX_BUF;
+struct NpcMessageMemory;
 struct NpcMessageTable;
 struct obj;
 struct OBJ_CONDITION;
@@ -7531,6 +7532,18 @@ struct sParabola {
     struct NJS_POINT3 speed;
 };
 static_assert(sizeof(sParabola) == 0x2c, "sizeof sParabola");
+
+enum mesdata_type : int {
+    ENUM_MESDATA_HINT = 0,
+    ENUM_MESDATA_NPC = 1,
+    ENUM_MESDATA_END = 2,
+};
+
+struct NpcMessageMemory {
+    const char **message_p;
+    long flag_index;
+};
+static_assert(sizeof(NpcMessageMemory) == 0x8, "sizeof NpcMessageMemory");
 
 struct NpcMessageTable {
     const short *code;

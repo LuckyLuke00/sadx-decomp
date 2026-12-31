@@ -27,17 +27,34 @@ extern long hint_adx_status;
 extern long hint_message_break;
 extern signed char *mes_status_out_p;
 extern long message_time;
-int FUN_0056d680(int param_1, int *param_2, int *param_3, int param_4);
-int FUN_0056d700(short *param_1);
-int FUN_0056d770(short *param_1);
+int FUN_0056d680(int param_1, const short **param_2, const void **param_3, enum mesdata_type param_4);
+int FUN_0056d700(const short *param_1);
+int FUN_0056d770(const short *param_1);
 int FUN_0056d7e0(short param_1);
-short *FUN_0056d800(short *param_1);
-int *FUN_0056d830(int *param_1, int param_2);
+const short *FUN_0056d800(const short *param_1);
+const void *FUN_0056d830(const void *param_1, enum mesdata_type param_2);
 void FUN_0056dc00();
 void disp_message_draw_wait_button(struct MSGC *msgc_p);
-void field_msg_back_fade(struct MSGC *msgc_p);
+void field_msg_back_fade(struct MSGC *param_1);
 void field_msg_wait_message_loop(struct task *task_p);
 extern const struct HintMessageTable *DAT_02678598[43][6];
+
+// PLACEHOLDER: UNKNOWN_WAIT_MACRO: likely a macro, since the code is a do-while (0) block that shows a message for some frames, and seven functions repeat it.
+#define UNKNOWN_WAIT_MACRO(param_1, param_2) \
+	do \
+	{ \
+		long var1 = param_1; \
+		while (var1 != 0 && hint_message_break == 0) \
+		{ \
+			if (loop_count == 0) \
+			{ \
+				MSG_Disp(param_2); \
+			} \
+			TH_Wait(); \
+			var1--; \
+			score_d_display = -1; \
+		} \
+	} while (0)
 
 // PLACEHOLDER: UNKNOWN_MESSAGE_CONDITION: the original tests a value that is always 1 here, so its name is unknown.
 #define UNKNOWN_MESSAGE_CONDITION 1
@@ -94,7 +111,7 @@ long HintMessageInit(const long number, struct HintMessageMemory *data_p)
 		data_p->adx_index = -1;
 		data_p->flag_index = -1;
 		data_p->message_p = 0;
-		local_cn = field_message_init(data_p, local_10, local_cn, (enum mesdata_type)0);
+		local_cn = field_message_init(data_p, local_10, local_cn, ENUM_MESDATA_HINT);
 		if (local_cn != 0)
 		{
 			data_p->message_p = local_cn != (const void *)-1 ? (const struct HintMessageString *)local_cn : 0;
@@ -105,25 +122,25 @@ long HintMessageInit(const long number, struct HintMessageMemory *data_p)
 }
 
 // FUNCTION: SADX 0x0056d310
-int FUN_0056d310(int param_1, struct NpcMessageMemory *param_2)
+long NpcMessageInit(const long number, struct NpcMessageMemory *data_p)
 {
 	const short *local_18;
 	const void *local_8s;
-	struct HintMessageMemory local_14;
+	struct HintMessageMemory temp_data;
 	if (npc_message_tbl != 0)
 	{
-		local_18 = (npc_message_tbl)[param_1].code;
-		local_8s = (npc_message_tbl)[param_1].message;
-		local_14.adx_index = -1;
-		local_14.flag_index = -1;
-		local_14.message_p = 0;
-		*(void **)param_2 = field_message_init(&local_14, local_18, local_8s, (enum mesdata_type)1);
-		*(long *)((char *)param_2 + 4) = local_14.flag_index;
-		if (*(int *)param_2 != 0)
+		local_18 = npc_message_tbl[number].code;
+		local_8s = npc_message_tbl[number].message;
+		temp_data.adx_index = -1;
+		temp_data.flag_index = -1;
+		temp_data.message_p = 0;
+		data_p->message_p = (const char **)field_message_init(&temp_data, local_18, local_8s, ENUM_MESDATA_NPC);
+		data_p->flag_index = temp_data.flag_index;
+		if (data_p->message_p != 0)
 		{
-			if (*(int *)param_2 == -1)
+			if (data_p->message_p == (const char **)-1)
 			{
-				*(int *)param_2 = 0;
+				data_p->message_p = 0;
 			}
 			return 1;
 		}
@@ -219,16 +236,16 @@ void *field_message_init(struct HintMessageMemory *data_p, const short *code_p, 
 				break;
 			case -6:
 				code_p++;
-				local_8g = FUN_0056d700((short *)code_p);
-				if (FUN_0056d680(local_8g, (int *)&code_p, (int *)&message_p, mes_data_type) == 0)
+				local_8g = FUN_0056d700(code_p);
+				if (FUN_0056d680(local_8g, &code_p, &message_p, mes_data_type) == 0)
 				{
 					return 0;
 				}
 				break;
 			case -7:
 				code_p++;
-				local_cg = FUN_0056d770((short *)code_p);
-				if (FUN_0056d680(local_cg, (int *)&code_p, (int *)&message_p, mes_data_type) == 0)
+				local_cg = FUN_0056d770(code_p);
+				if (FUN_0056d680(local_cg, &code_p, &message_p, mes_data_type) == 0)
 				{
 					return 0;
 				}
@@ -238,10 +255,10 @@ void *field_message_init(struct HintMessageMemory *data_p, const short *code_p, 
 				if (FUN_0056d7e0(*code_p) == 0)
 				{
 					code_p++;
-					code_p = FUN_0056d800((short *)code_p);
+					code_p = FUN_0056d800(code_p);
 					if (code_p != 0)
 					{
-						message_p = FUN_0056d830((int *)message_p, mes_data_type);
+						message_p = FUN_0056d830(message_p, mes_data_type);
 					}
 					else
 					{
@@ -263,15 +280,15 @@ void *field_message_init(struct HintMessageMemory *data_p, const short *code_p, 
 }
 
 // FUNCTION: SADX 0x0056d680
-int FUN_0056d680(int param_1, int *param_2, int *param_3, int param_4)
+int FUN_0056d680(int param_1, const short **param_2, const void **param_3, enum mesdata_type param_4)
 {
 	if (param_1 == 0)
 	{
-		*param_2 += 2;
-		*param_2 = (int)FUN_0056d800((short *)*param_2);
+		(*param_2)++;
+		*param_2 = FUN_0056d800(*param_2);
 		if (*param_2 != 0)
 		{
-			*param_3 = (int)FUN_0056d830((int *)*param_3, param_4);
+			*param_3 = FUN_0056d830(*param_3, param_4);
 		}
 		else
 		{
@@ -280,16 +297,16 @@ int FUN_0056d680(int param_1, int *param_2, int *param_3, int param_4)
 	}
 	else
 	{
-		while (*(short *)(*param_2 += 2) >= 0)
+		while (*++*param_2 >= 0)
 		{
 		}
-		*param_2 -= 2;
+		(*param_2)--;
 	}
 	return 1;
 }
 
 // FUNCTION: SADX 0x0056d700
-int FUN_0056d700(short *param_1)
+int FUN_0056d700(const short *param_1)
 {
 	int local_8;
 
@@ -317,7 +334,7 @@ int FUN_0056d700(short *param_1)
 }
 
 // FUNCTION: SADX 0x0056d770
-int FUN_0056d770(short *param_1)
+int FUN_0056d770(const short *param_1)
 {
 	int local_8;
 	do
@@ -351,7 +368,7 @@ int FUN_0056d7e0(short param_1)
 }
 
 // FUNCTION: SADX 0x0056d800
-short * FUN_0056d800(short *param_1)
+const short *FUN_0056d800(const short *param_1)
 {
 	while (*param_1 != -1)
 	{
@@ -365,23 +382,23 @@ short * FUN_0056d800(short *param_1)
 }
 
 // FUNCTION: SADX 0x0056d830
-int * FUN_0056d830(int *param_1, int param_2)
+const void *FUN_0056d830(const void *param_1, enum mesdata_type param_2)
 {
-	struct HintMessageString *local_8g;
-	int *local_cg;
+	const struct HintMessageString *local_8g;
+	const char **local_cg;
 	if (param_1 != 0)
 	{
 		switch (param_2)
 		{
-		case 0:
-			local_8g = (struct HintMessageString *)param_1;
+		case ENUM_MESDATA_HINT:
+			local_8g = (const struct HintMessageString *)param_1;
 			while ((++local_8g)->message != 0)
 			{
 			}
 			local_8g++;
-			return (int *)local_8g;
-		case 1:
-			local_cg = param_1;
+			return local_8g;
+		case ENUM_MESDATA_NPC:
+			local_cg = (const char **)param_1;
 			while (*++local_cg != 0)
 			{
 			}
@@ -458,14 +475,25 @@ void field_msg_front_fade(struct MSGC *msgc_p, long time, long rate)
 }
 
 // FUNCTION: SADX 0x0056daf0
-void field_msg_back_fade(struct MSGC *msgc_p)
+void field_msg_back_fade(struct MSGC *param_1)
 {
-	msgc_p->bc.argb.a = 0;
-	msgc_p->fc.argb.a = 0;
-	FUN_0056db40(msgc_p, 0xa, 0xc);
-	msgc_p->bc.argb.a = 0x80;
-	field_msg_front_fade(msgc_p, 0xa, 0x18);
-	msgc_p->fc.argb.a = 0xff;
+	param_1->bc.argb.a = 0;
+	param_1->fc.argb.a = 0;
+	FUN_0056db40(param_1, 0xa, 0xc);
+	param_1->bc.argb.a = 0x80;
+	field_msg_front_fade(param_1, 0xa, 0x18);
+	param_1->fc.argb.a = 0xff;
+}
+
+// FUNCTION: SADX 0x0056db40
+void FUN_0056db40(struct MSGC *param_1, long param_2, long param_3)
+{
+	long local_8;
+	for (local_8 = param_2; local_8 != 0; local_8--)
+	{
+		param_1->bc.argb.a = param_1->bc.argb.a + param_3 < 0 ? 0 : (param_1->bc.argb.a + param_3 > 255 ? 255 : param_1->bc.argb.a + param_3);
+		UNKNOWN_WAIT_MACRO(1, param_1);
+	}
 }
 
 // FUNCTION: SADX 0x0056dc00
