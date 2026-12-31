@@ -2195,22 +2195,6 @@ extern void FUN_005d96c0(void *, int, int)
 {
 }
 
-// STUB: SADX 0x005da940
-void BlowingWind(struct task *)
-{
-}
-
-// STUB: SADX 0x005db0e0
-void MirenSaveDataLoadCartData(struct BEST3_CART *cartData_p)
-{
-}
-
-// STUB: SADX 0x005db5a0
-long MirenScoreCheckDisplayCartTime()
-{
-	return (long)0;
-}
-
 // STUB: SADX 0x005db720
 void BSetMotion(struct taskwk *twp, struct bosswk *bwp)
 {
@@ -3248,6 +3232,20 @@ void fegg_zangai_exec(struct task *tp)
 // STUB: SADX 0x007e48b0
 void endCheckSeq(struct task *tp)
 {
+}
+
+// STUB: SADX 0x007e4bd0
+struct FUN_005daf70_0 FUN_007e4bd0(signed char)
+{
+	struct FUN_005daf70_0 r = {};
+	return r;
+}
+
+// STUB: SADX 0x007e4c90
+struct FUN_005daf70_0 FUN_007e4c90()
+{
+	struct FUN_005daf70_0 r = {};
+	return r;
 }
 
 // STUB: SADX 0x007e5960

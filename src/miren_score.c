@@ -1,9 +1,48 @@
 #include "decls.h"
+extern struct NJS_ARGB DAT_00a0ac90;
+extern float DAT_00a0ac7c[2];
+float FUN_005db5f0(float param_1, float param_2, float param_3, int param_4);
 extern int DAT_05edcc7c;
 extern struct NJS_SPRITE DAT_05edcc5c;
 extern struct NJS_SPRITE DAT_05edcc3c;
 extern struct NJS_TEXANIM DAT_00997a5c;
 extern struct NJS_TEXANIM DAT_00997a48;
+
+// FUNCTION: SADX 0x005db280
+void FUN_005db280(long param_1)
+{
+	float local_cj;
+	float local_10m;
+	long local_8g;
+	int local_18g;
+	int local_14;
+	if (loop_count != 0)
+	{
+		return;
+	}
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 6);
+	FUN_007d21b0(0);
+	___njSetConstantMaterial(&DAT_00a0ac90);
+	local_cj = 127.0f;
+	local_10m = 43.0f;
+	local_8g = param_1;
+	if (local_8g > 99999)
+	{
+		local_8g = 99999;
+	}
+	local_18g = 10000;
+	local_14 = 0;
+	while (local_18g > 0)
+	{
+		local_cj += FUN_005db5f0(local_cj, local_10m, DAT_00a0ac7c[local_14], local_8g / local_18g);
+		local_8g %= local_18g;
+		local_18g /= 10;
+		local_14 ^= 1;
+	}
+	ResetMaterial();
+	FUN_007d21b0(1);
+}
 
 // FUNCTION: SADX 0x005db370
 void MirenScoreDisplayScoreTitle()
@@ -51,4 +90,31 @@ void MirenScoreDisplayScoreTitle()
 		local_cg = local_cg + 22048.0f;
 	}
 	late_DrawSprite2D(&DAT_05edcc3c, 0, local_cg, 0x20, 4);
+}
+
+// FUNCTION: SADX 0x005db530
+long FUN_005db530()
+{
+	long local_cj = 0;
+	int local_8g = ssStageNumber << 8 | ssActNumber;
+	unsigned char local_eh = (unsigned char)((local_8g & 0xff00) >> 8);
+	unsigned char local_dh = (unsigned char)(local_8g & 0xff);
+	if (local_eh == 0x26 || (local_eh == 8 && local_dh == 2 && ulGlobalMode == 9))
+	{
+		local_cj = 1;
+	}
+	return local_cj;
+}
+
+// FUNCTION: SADX 0x005db5a0
+long MirenScoreCheckDisplayCartTime()
+{
+	long local_cg = 0;
+	int local_8g = ssStageNumber << 8 | ssActNumber;
+	unsigned char local_d = (unsigned char)((local_8g & 0xff00) >> 8);
+	if (local_d == 0x23)
+	{
+		local_cg = 1;
+	}
+	return local_cg;
 }

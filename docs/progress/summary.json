@@ -39492,25 +39492,105 @@
   {
    "address": "0x005da940",
    "name": "BlowingWind",
-   "accuracy": 0.0761904761904762,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005daab0",
    "name": "GetWindStatus",
-   "accuracy": 0.10989010989010989,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dabd0",
+   "name": "FUN_005dabd0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dac30",
+   "name": "FUN_005dac30",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dac60",
+   "name": "FUN_005dac60",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dacc0",
+   "name": "FUN_005dacc0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dacf0",
+   "name": "FUN_005dacf0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dad60",
+   "name": "FUN_005dad60",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dadb0",
+   "name": "FUN_005dadb0",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005dae90",
+   "name": "FUN_005dae90",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005daf70",
+   "name": "FUN_005daf70",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x005db0e0",
    "name": "MirenSaveDataLoadCartData",
-   "accuracy": 0.3076923076923077,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x005db120",
+   "name": "FUN_005db120",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -39530,6 +39610,14 @@
    "library": false
   },
   {
+   "address": "0x005db280",
+   "name": "FUN_005db280",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x005db370",
    "name": "MirenScoreDisplayScoreTitle",
    "accuracy": 1.0,
@@ -39538,11 +39626,19 @@
    "library": false
   },
   {
+   "address": "0x005db530",
+   "name": "FUN_005db530",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
    "address": "0x005db5a0",
    "name": "MirenScoreCheckDisplayCartTime",
-   "accuracy": 0.3076923076923077,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -57706,11 +57802,27 @@
    "library": false
   },
   {
+   "address": "0x007e4bd0",
+   "name": "FUN_007e4bd0",
+   "accuracy": 0.0,
+   "effective": false,
+   "stub": true,
+   "library": false
+  },
+  {
    "address": "0x007e4c10",
    "name": "FUN_007e4c10",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x007e4c90",
+   "name": "FUN_007e4c90",
+   "accuracy": 0.14285714285714285,
+   "effective": false,
+   "stub": true,
    "library": false
   },
   {
@@ -92174,6 +92286,27 @@
    "library": false
   },
   {
+   "address": "0x00997a18",
+   "name": "DAT_00997a18",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x00997a24",
+   "name": "DAT_00997a24",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x00997a30",
+   "name": "DAT_00997a30",
+   "size": 15,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x00997a48",
    "name": "DAT_00997a48",
    "size": 20,
@@ -92653,6 +92786,13 @@
    "address": "0x00a0aa60",
    "name": "CactusTaskInfo",
    "size": 24,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x00a0ac7c",
+   "name": "DAT_00a0ac7c",
+   "size": 8,
    "match": false,
    "library": false
   },
@@ -98575,6 +98715,13 @@
    "address": "0x02675a10",
    "name": "MinimalList",
    "size": 65,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02675ba8",
+   "name": "DAT_02675ba8",
+   "size": 450,
    "match": false,
    "library": false
   },
@@ -107947,5 +108094,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "b65ca75aa9e9d32c71f704d79d6990937902d6cf929d48f29e5017e18536300d"
+ "inputs_sha256": "b0278c8f59ef50b9844cdbc30dff490bdd0110168a66541e81609a65edaa017c"
 }
