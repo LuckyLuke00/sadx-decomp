@@ -110,5 +110,12 @@ class SOCSystem;
 class SOCTimer;
 namespace Magic { namespace MEDIA { class MC_AudioSystemFactory; } }
 namespace Magic { namespace Font { class cFontManager; } }
+struct FUN_005daf70_0
+{
+	signed char field_0x0;
+	signed char field_0x1;
+	signed char field_0x2;
+	signed char field_0x3;
+};
 #include "functions.h"
 #include "globals.h"

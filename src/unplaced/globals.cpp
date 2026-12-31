@@ -167,6 +167,15 @@ void (*DAT_0099613c[4])(struct task *);
 // GLOBAL: SADX 0x00996dd0
 const struct CCL_INFO rocket_colli_info[1] = {};
 
+// GLOBAL: SADX 0x00997a18
+struct BEST3_SCORE DAT_00997a18;
+
+// GLOBAL: SADX 0x00997a24
+struct BEST3_SCORE DAT_00997a24;
+
+// GLOBAL: SADX 0x00997a30
+struct BEST3_CART DAT_00997a30;
+
 // GLOBAL: SADX 0x00997a48
 struct NJS_TEXANIM DAT_00997a48;
 
@@ -277,6 +286,9 @@ struct ActionParam DAT_00a0a9bc;
 
 // GLOBAL: SADX 0x00a0aa18
 struct ActionParam DAT_00a0aa18;
+
+// GLOBAL: SADX 0x00a0ac7c
+float DAT_00a0ac7c[2];
 
 // GLOBAL: SADX 0x00a0ac90
 struct NJS_ARGB DAT_00a0ac90;
@@ -1873,6 +1885,9 @@ void (*animal[15])(struct task *);
 
 // GLOBAL: SADX 0x02675a10
 signed char MinimalList[13][5];
+
+// GLOBAL: SADX 0x02675ba8
+struct BEST3_CART DAT_02675ba8[5][6];
 
 // GLOBAL: SADX 0x02675d70
 struct NJS_TEXANIM DAT_02675d70;
