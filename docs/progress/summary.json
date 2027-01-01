@@ -11691,7 +11691,7 @@
   },
   {
    "address": "0x00477f70",
-   "name": "hintbox_draw",
+   "name": "hintbox_draw(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -11803,7 +11803,7 @@
   },
   {
    "address": "0x00478750",
-   "name": "hintbox_exec",
+   "name": "hintbox_exec(1)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27884,17 +27884,17 @@
   {
    "address": "0x0055e2c0",
    "name": "ObjectHintbox",
-   "accuracy": 0.05755395683453238,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055e470",
-   "name": "hintbox_getwork(struct task *)",
-   "accuracy": 0.18181818181818182,
+   "name": "hintbox_getwork(2)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -27908,9 +27908,17 @@
   {
    "address": "0x0055e540",
    "name": "FUN_0055e540",
-   "accuracy": 0.06349206349206349,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0055e6b0",
+   "name": "hintbox_exec(2)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
    "library": false
   },
   {
@@ -27924,22 +27932,22 @@
   {
    "address": "0x0055e8c0",
    "name": "hintbox_test_range(2)",
-   "accuracy": 0.08064516129032258,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055ea20",
    "name": "FUN_0055ea20",
-   "accuracy": 0.1568627450980392,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055eab0",
-   "name": "hintbox_exec_turn_back(struct task *)",
+   "name": "hintbox_exec_turn_back(2)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27948,38 +27956,46 @@
   {
    "address": "0x0055eaf0",
    "name": "FUN_0055eaf0",
-   "accuracy": 0.11594202898550725,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055ebc0",
-   "name": "hintbox_exec_turn(struct task *)",
-   "accuracy": 0.13114754098360656,
+   "name": "hintbox_exec_turn(2)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055ec70",
    "name": "hintbox_turn(2)",
-   "accuracy": 0.11267605633802817,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055ed40",
-   "name": "hintbox_exec_turn_wait(struct task *)",
-   "accuracy": 0.11940298507462686,
+   "name": "hintbox_exec_turn_wait(2)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055ee00",
-   "name": "hintbox_exec_message(struct task *)",
+   "name": "hintbox_exec_message(2)",
+   "accuracy": 1.0,
+   "effective": false,
+   "stub": false,
+   "library": false
+  },
+  {
+   "address": "0x0055ee80",
+   "name": "hintbox_draw(2)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -27987,7 +28003,7 @@
   },
   {
    "address": "0x0055f0c0",
-   "name": "hintbox_end(struct task *)",
+   "name": "hintbox_end(2)",
    "accuracy": 1.0,
    "effective": false,
    "stub": false,
@@ -28004,17 +28020,17 @@
   {
    "address": "0x0055f130",
    "name": "hintbox_monitor_set(2)",
-   "accuracy": 0.09009009009009009,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0055f280",
-   "name": "hintbox_monitor_exec(struct task *)",
-   "accuracy": 0.09523809523809523,
+   "name": "hintbox_monitor_exec(2)",
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -28028,9 +28044,9 @@
   {
    "address": "0x0055f3b0",
    "name": "FUN_0055f3b0",
-   "accuracy": 0.07142857142857142,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -28084,9 +28100,9 @@
   {
    "address": "0x0055f990",
    "name": "FUN_0055f990",
-   "accuracy": 0.32,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -28100,9 +28116,9 @@
   {
    "address": "0x0055f9f0",
    "name": "FUN_0055f9f0",
-   "accuracy": 0.29411764705882354,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -92076,6 +92092,13 @@
    "library": false
   },
   {
+   "address": "0x0098af0c",
+   "name": "exec_func",
+   "size": 20,
+   "match": true,
+   "library": false
+  },
+  {
    "address": "0x0098af20",
    "name": "color_tbl",
    "size": 8,
@@ -97343,6 +97366,13 @@
    "address": "0x02601b98",
    "name": "sprite_score_cart",
    "size": 128,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02601c18",
+   "name": "hintbox_colli_info",
+   "size": 48,
    "match": false,
    "library": false
   },
@@ -108094,5 +108124,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "b0278c8f59ef50b9844cdbc30dff490bdd0110168a66541e81609a65edaa017c"
+ "inputs_sha256": "fa0d9c1c17faab0baa6b6c0dbddb4dcb5f4a1ad093c7ed1055ac4f8b2c51255d"
 }

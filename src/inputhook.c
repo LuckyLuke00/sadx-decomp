@@ -5,6 +5,7 @@ static void inputhook_exec(struct task *task_p);
 int FUN_0055f9f0(struct task *param_1, struct hook_list **param_2);
 extern struct hook_list *hook_list_p;
 extern struct hook_list *hooking_list_p;
+extern struct motionwk2 *playermwp[8];
 
 // FUNCTION: SADX 0x0055f530
 struct task *InputHookInit()
@@ -101,9 +102,14 @@ static void inputhook_exec(struct task *task_p)
 {
 }
 
-// STUB: SADX 0x0055f990
-void FUN_0055f990(struct task *param_1)
+// FUNCTION: SADX 0x0055f990
+void FUN_0055f990(struct hook_list *param_1)
 {
+	*param_1->status_p = 1;
+	hooking_list_p = param_1;
+	PadReadOffP(0xff);
+	GetSwitchData();
+	PClearSpeed(playermwp[0], GetPlayerWorkPointer(0));
 }
 
 // FUNCTION: SADX 0x0055f9e0
@@ -112,10 +118,20 @@ void inputhook_end(struct task *task_p)
 	FUN_0055fa50();
 }
 
-// STUB: SADX 0x0055f9f0
+// FUNCTION: SADX 0x0055f9f0
 int FUN_0055f9f0(struct task *param_1, struct hook_list **param_2)
 {
-	return (int)0;
+	struct hook_list *local_8 = hook_list_p;
+	*param_2 = 0;
+	for (local_8 = hook_list_p; local_8 != 0; local_8 = local_8->next_p)
+	{
+		*param_2 = local_8;
+		if (local_8->task_p == param_1)
+		{
+			return 1;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: SADX 0x0055fa50
