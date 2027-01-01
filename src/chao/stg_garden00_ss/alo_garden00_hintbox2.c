@@ -15,17 +15,6 @@ static struct task *hintbox_monitor_set(struct task *task_p, enum monitor_mode m
 // GLOBAL: SADX 0x0222d428
 static struct CCL_INFO hintbox_colli_info[1] = {{0, 0, 0x77, 0, 0, {-2.5f, -1.5f, 0.0f}, 7.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0}};
 
-// FUNCTION: SADX 0x00477c00
-inline float FUN_00477c00(float *param_1, float *param_2)
-{
-	float var1;
-	float var2;
-
-	var1 = *param_2 - *param_1;
-	var2 = param_2[2] - param_1[2];
-	return var1 * var1 + 0.0 + var2 * var2;
-}
-
 // FUNCTION: SADX 0x00477c40
 static void FUN_00477c40(struct NJS_MODEL *param_1)
 {
