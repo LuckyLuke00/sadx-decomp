@@ -491,6 +491,7 @@ struct STAGENAME_DATA;
 struct STAGENAME_PVR;
 struct StartBgmParam;
 struct stCAMERABACKUPMI;
+struct stcAnim;
 struct stcMiMessage;
 struct stcMissionControl;
 struct stcMissionNumDisplay;
@@ -6518,6 +6519,14 @@ static_assert(offsetof(sp_task, argb) == 0x30, "sp_task::argb");
 static_assert(offsetof(sp_task, offset) == 0x40, "sp_task::offset");
 static_assert(offsetof(sp_task, work) == 0x44, "sp_task::work");
 static_assert(offsetof(sp_task, wrtZflg) == 0x4c, "sp_task::wrtZflg");
+
+struct stcAnim {
+    signed char s8TexNo;
+    signed char s8Frame;
+};
+static_assert(sizeof(stcAnim) == 0x2, "sizeof stcAnim");
+static_assert(offsetof(stcAnim, s8TexNo) == 0x0, "stcAnim::s8TexNo");
+static_assert(offsetof(stcAnim, s8Frame) == 0x1, "stcAnim::s8Frame");
 
 struct strCamCartData {
     struct NJS_POINT3 transCam;

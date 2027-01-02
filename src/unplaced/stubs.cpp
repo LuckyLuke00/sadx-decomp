@@ -2387,25 +2387,13 @@ void FUN_007f25b0()
 {
 }
 
-// STUB: SADX 0x007f6280
-float FUN_007f6280(struct NJS_POINT3 *)
+// STUB: SADX 0x007f74c0
+void Object_beach_asiato(struct task *tp)
 {
-	return (float)0;
 }
 
 // STUB: SADX 0x007f9f90
 void FUN_007f9f90(struct task *)
-{
-}
-
-// STUB: SADX 0x00801950
-float GetWaveHeight25(struct task *tp, float pos_x, float pos_z)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x00802220
-void ObjectBeachWave25(struct task *tp)
 {
 }
 

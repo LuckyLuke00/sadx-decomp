@@ -401,6 +401,9 @@ struct TaskInfo DAT_00a0aca0;
 // GLOBAL: SADX 0x00a0c8f0
 struct TaskInfo RockyHeadTaskInfo;
 
+// GLOBAL: SADX 0x00a124ec
+const struct stcAnim cosSaltWaterAnimation[16] = {};
+
 // GLOBAL: SADX 0x00a21cf8
 const char DAT_00a21cf8[1] = {};
 
@@ -4061,6 +4064,27 @@ void *DAT_0387c638;
 // GLOBAL: SADX 0x0387c63c
 void *DAT_0387c63c;
 
+// GLOBAL: SADX 0x0388ca94
+struct NJS_POINT3 *pScale_Stg01[3];
+
+// GLOBAL: SADX 0x0388caa0
+struct ___stcClip *pClipSky_Stg01[3];
+
+// GLOBAL: SADX 0x0388caac
+struct ___stcClip *pClipMap_Stg01[3];
+
+// GLOBAL: SADX 0x0388cab8
+struct ___stcFog *pFogTable_Stg01[3];
+
+// GLOBAL: SADX 0x0397f1e8
+struct obj object_sea_nbg_nbg[1];
+
+// GLOBAL: SADX 0x0397f2f4
+struct obj object_sea_nbg3_nbg3[1];
+
+// GLOBAL: SADX 0x0397f34c
+struct NJS_TEXLIST texlist_bg_beach;
+
 // GLOBAL: SADX 0x03984694
 struct obj object_seaobj_yashi04_yashi04[1];
 
@@ -4121,6 +4145,9 @@ struct obj object_seaobj_sanngo01_sanngo01[1];
 // GLOBAL: SADX 0x039e7068
 struct obj object_seaobj_iwapole_iwapole[1];
 
+// GLOBAL: SADX 0x039e70a8
+struct NJS_TEXLIST texlist_water_tube;
+
 // GLOBAL: SADX 0x039e9778
 struct obj object_seaobj_komorebi_komorebi[1];
 
@@ -4132,6 +4159,18 @@ struct obj object_seaobj_kusa7_kusa7[1];
 
 // GLOBAL: SADX 0x039fe4d0
 struct obj object_seaobj_rock2_rock2[1];
+
+// GLOBAL: SADX 0x03a04374
+struct obj object_sea_wt_2525umi_wt_2525umi[1];
+
+// GLOBAL: SADX 0x03a04480
+struct NJS_TEXLIST texlist_seates;
+
+// GLOBAL: SADX 0x03a04560
+struct obj object_sea_wt_60x04nbg_wt_60x04nbg[1];
+
+// GLOBAL: SADX 0x03a0bdc8
+struct NJS_POINT3 act3_pos;
 
 // GLOBAL: SADX 0x03a0c380
 struct CCL_INFO object_seki_info[2];
