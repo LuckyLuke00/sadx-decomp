@@ -1184,6 +1184,9 @@ struct cnkobj object_breedingflower01_breedingflower01[1];
 // GLOBAL: SADX 0x01fccc34
 struct NJS_MOTION *pMotionMinimalWait[15];
 
+// GLOBAL: SADX 0x020ffe40
+long vertex_al_hrp_reg_l[153];
+
 // GLOBAL: SADX 0x021eeb60
 const struct NJS_MOTION *kBuyerMotionTable[3] = {};
 
@@ -2057,6 +2060,9 @@ unsigned char u8EmblemTbl[9];
 // GLOBAL: SADX 0x02604a94
 unsigned char u8MissionTbl[4];
 
+// GLOBAL: SADX 0x02604aa0
+struct NJS_TEXLIST texlist_eff_regular;
+
 // GLOBAL: SADX 0x02604aa8
 struct NJS_TEXLIST texlist_con_regular;
 
@@ -2332,6 +2338,15 @@ struct CCL_INFO relbox_switch_colli_info[1];
 
 // GLOBAL: SADX 0x0263cf50
 struct MIZUIKIINFO mizuikiinfos[15];
+
+// GLOBAL: SADX 0x0263d50c
+struct NJS_TEXLIST texlist_spinball0[1];
+
+// GLOBAL: SADX 0x0263d514
+struct NJS_TEXLIST texlist_spinball1[1];
+
+// GLOBAL: SADX 0x0263d658
+struct NJS_TEXLIST texlist_ribbon[2];
 
 // GLOBAL: SADX 0x0263d680
 struct NJS_SPRITE sprite_hitodama[2];
@@ -8780,6 +8795,9 @@ long set_flag;
 
 // GLOBAL: SADX 0x05edbde4
 struct task *releasebox_task_p;
+
+// GLOBAL: SADX 0x05edbe08
+NJS_MATRIX DAT_05edbe08;
 
 // GLOBAL: SADX 0x05edbe48
 struct task *jumppanel_tp_list[10];
