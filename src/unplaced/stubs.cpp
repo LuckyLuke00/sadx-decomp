@@ -2392,11 +2392,6 @@ void Object_beach_asiato(struct task *tp)
 {
 }
 
-// STUB: SADX 0x007f9f90
-void FUN_007f9f90(struct task *)
-{
-}
-
 // STUB: SADX 0x00802ae0
 void ObjectBeachYurehasi(struct task *tp)
 {

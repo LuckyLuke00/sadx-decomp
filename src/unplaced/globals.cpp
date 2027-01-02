@@ -4184,6 +4184,18 @@ struct obj object_seaobj_iwapole_iwapole[1];
 // GLOBAL: SADX 0x039e70a8
 struct NJS_TEXLIST texlist_water_tube;
 
+// GLOBAL: SADX 0x039e80e8
+struct obj object_seaobj_kamome_b_kb_01[1];
+
+// GLOBAL: SADX 0x039e8310
+struct obj object_seaobj_kamome_b_kb_03[1];
+
+// GLOBAL: SADX 0x039e867c
+struct NJS_MODEL model_seaobj_kamome_b_kamome_b[1];
+
+// GLOBAL: SADX 0x039e8e3c
+struct NJS_ACTION action_seaobj_kamome_a[1];
+
 // GLOBAL: SADX 0x039e9778
 struct obj object_seaobj_komorebi_komorebi[1];
 
@@ -4192,6 +4204,15 @@ struct obj object_seaobj_sekichuu_sekichuu[1];
 
 // GLOBAL: SADX 0x039eca98
 struct obj object_seaobj_kusa7_kusa7[1];
+
+// GLOBAL: SADX 0x039f017c
+struct obj object_seaobj_fish00_fish00[1];
+
+// GLOBAL: SADX 0x039f0288
+struct obj object_seaobj_fish01_fish01[1];
+
+// GLOBAL: SADX 0x039f0394
+struct obj object_seaobj_fish02_fish02[1];
 
 // GLOBAL: SADX 0x039f11b0
 struct NJS_MKEY_A rot_seaobj_oruka_attack_oruka_attack[32];
