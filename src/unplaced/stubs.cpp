@@ -1089,6 +1089,12 @@ long CL_ListUpPolygonsInObject(struct obj *obp, unsigned long ulattr, struct CL_
 	return (long)0;
 }
 
+// STUB: SADX 0x004fa6e0
+long CL_ColPolBeamHit(struct beamhitstr *bhsp)
+{
+	return (long)0;
+}
+
 // STUB: SADX 0x004fc6b0
 long GetZxShadowOnFDPolygon(struct zxsdwstr *carry, struct obj *object)
 {
@@ -1221,6 +1227,12 @@ void SonicChangeWaitingMotion(struct taskwk *twp, struct motionwk2 *mwp, struct 
 {
 }
 
+// STUB: SADX 0x005491d0
+struct taskwk *SonicCheckLSSTargetEnemy(struct taskwk *twp, struct playerwk *pwp)
+{
+	return (struct taskwk *)0;
+}
+
 // STUB: SADX 0x0054e510
 void SonicDirectAhead(struct task *tp)
 {
@@ -1293,16 +1305,6 @@ void FUN_0055de60(struct _SC_NUMBERS *)
 {
 }
 
-// STUB: SADX 0x00561ed0
-void gravDispose3(struct _OBJ_CAMERAPARAM *pParam)
-{
-}
-
-// STUB: SADX 0x005622f0
-void CameraCollisitonCheck(struct NJS_POINT3 *src, struct NJS_POINT3 *dst)
-{
-}
-
 // STUB: SADX 0x00562560
 void calcAddAngle(int hit_flag)
 {
@@ -1312,16 +1314,6 @@ void calcAddAngle(int hit_flag)
 signed char calcCameraPos(int coli_on)
 {
 	return (signed char)0;
-}
-
-// STUB: SADX 0x00566940
-void CameraKnuckle(struct _OBJ_CAMERAPARAM *pParam)
-{
-}
-
-// STUB: SADX 0x00569420
-void CameraCollisitonCheckAdj(struct NJS_POINT3 *src, struct NJS_POINT3 *dst)
-{
 }
 
 // STUB: SADX 0x0056a5d0

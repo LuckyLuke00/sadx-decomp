@@ -1883,8 +1883,17 @@ struct obj object_hintbox_body_body[1];
 // GLOBAL: SADX 0x02602b4c
 struct obj object_hintbox_body_body2[1];
 
+// GLOBAL: SADX 0x02602b80
+float fOffset;
+
 // GLOBAL: SADX 0x02603668
 struct NJS_POINT3 chaoscam_camspd_lim_def;
+
+// GLOBAL: SADX 0x02603674
+struct NJS_POINT3 surcam_vec[2];
+
+// GLOBAL: SADX 0x0260368c
+struct NJS_POINT3 surcam_BackKos_vec[2];
 
 // GLOBAL: SADX 0x026036a8
 struct strCamCartData camCartData[1];
@@ -7626,6 +7635,9 @@ signed char ccsi_mode;
 // GLOBAL: SADX 0x05ccdad1
 signed char ccsi_flag;
 
+// GLOBAL: SADX 0x05ccdad2
+signed char DAT_05ccdad2;
+
 // GLOBAL: SADX 0x05ccdad4
 float DAT_05ccdad4;
 
@@ -7638,14 +7650,26 @@ float DAT_05ccdadc;
 // GLOBAL: SADX 0x05ccdaec
 float param_disp_p_min;
 
+// GLOBAL: SADX 0x05ccdaf0
+struct NJS_POINT3 inertia;
+
 // GLOBAL: SADX 0x05ccdafc
 long sonic_p2c_check;
+
+// GLOBAL: SADX 0x05ccdb00
+float DAT_05ccdb00;
 
 // GLOBAL: SADX 0x05ccdb04
 float adjust_point;
 
 // GLOBAL: SADX 0x05ccdb08
 int DAT_05ccdb08;
+
+// GLOBAL: SADX 0x05ccdb0c
+long klamath_LR_flag;
+
+// GLOBAL: SADX 0x05ccdb10
+int DAT_05ccdb10;
 
 // GLOBAL: SADX 0x05ccdb14
 float DAT_05ccdb14;
@@ -7655,6 +7679,9 @@ struct NJS_POINT3 chaoscam_camspd_lim;
 
 // GLOBAL: SADX 0x05ccdb24
 float air_pos;
+
+// GLOBAL: SADX 0x05ccdb28
+long point_LR_flag;
 
 // GLOBAL: SADX 0x05ccdb30
 float DAT_05ccdb30;
@@ -7674,6 +7701,9 @@ long ashland_LR_flag;
 // GLOBAL: SADX 0x05ccdb54
 struct Angle3 angle_c2p;
 
+// GLOBAL: SADX 0x05ccdb60
+long quadratic_timer;
+
 // GLOBAL: SADX 0x05ccdb64
 int DAT_05ccdb64;
 
@@ -7683,11 +7713,23 @@ float DAT_05ccdb68;
 // GLOBAL: SADX 0x05ccdb6c
 long ccsi_roll_angle;
 
+// GLOBAL: SADX 0x05ccdb70
+int DAT_05ccdb70;
+
+// GLOBAL: SADX 0x05ccdb74
+int DAT_05ccdb74;
+
 // GLOBAL: SADX 0x05ccdb7c
 struct Angle3 chaoscam_angspd_lim;
 
+// GLOBAL: SADX 0x05ccdb88
+long LR_support_flag;
+
 // GLOBAL: SADX 0x05ccdb8c
 struct Angle3 chaoscam_angacc_lim;
+
+// GLOBAL: SADX 0x05ccdb98
+float DAT_05ccdb98;
 
 // GLOBAL: SADX 0x05ccdb9c
 struct Angle3 screen_in_ang;
@@ -7698,11 +7740,17 @@ struct NJS_POINT3 ccsi_camera_tgtpos;
 // GLOBAL: SADX 0x05ccdbc0
 struct NJS_POINT3 *pCamTgtLinePos;
 
+// GLOBAL: SADX 0x05ccdbc4
+enum AVOID_CAMERA_MODE avoidMode;
+
 // GLOBAL: SADX 0x05ccdbcc
 int DAT_05ccdbcc;
 
 // GLOBAL: SADX 0x05ccdbd0
 long CamPathCam2Core_AliveFlag;
+
+// GLOBAL: SADX 0x05ccdbd4
+int DAT_05ccdbd4;
 
 // GLOBAL: SADX 0x05ccdbd8
 long sonic_rotate_timer;
@@ -7736,6 +7784,15 @@ struct Angle3 CamPathCam2Core_Angle;
 
 // GLOBAL: SADX 0x05ccdc28
 signed char camera_local_path_switch;
+
+// GLOBAL: SADX 0x05ccdc38
+float DAT_05ccdc38;
+
+// GLOBAL: SADX 0x05ccdc40
+struct pathinfo DAT_05ccdc40;
+
+// GLOBAL: SADX 0x05ccdd20
+int DAT_05ccdd20;
 
 // GLOBAL: SADX 0x05ccdd28
 struct EV_CAMERA_W evCameraW;

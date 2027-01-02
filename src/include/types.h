@@ -139,6 +139,7 @@ struct bankdata;
 struct bankdatalist;
 struct bbl_small_taskwk;
 struct bbl_small_work;
+struct beamhitstr;
 struct BEST3_CART;
 struct BEST3_SCORE;
 struct BEST3_TIME;
@@ -220,6 +221,7 @@ struct EmblemViewWk;
 struct ENEMY_CART_DATA;
 struct ENEMY_MOGURA_DATA;
 struct enemywk;
+struct epathang3;
 struct EPATHTAG;
 struct epathtbl;
 struct erctrlstr;
@@ -5512,6 +5514,22 @@ static_assert(offsetof(cpathtag, type) == 0x0, "cpathtag::type");
 static_assert(offsetof(cpathtag, points) == 0x4, "cpathtag::points");
 static_assert(offsetof(cpathtag, tblhead) == 0x8, "cpathtag::tblhead");
 
+struct cpathtbl {
+    short roty;
+    short rotx;
+    short rotz;
+    float camx;
+    float camy;
+    float camz;
+};
+static_assert(sizeof(cpathtbl) == 0x14, "sizeof cpathtbl");
+static_assert(offsetof(cpathtbl, roty) == 0x0, "cpathtbl::roty");
+static_assert(offsetof(cpathtbl, rotx) == 0x2, "cpathtbl::rotx");
+static_assert(offsetof(cpathtbl, rotz) == 0x4, "cpathtbl::rotz");
+static_assert(offsetof(cpathtbl, camx) == 0x8, "cpathtbl::camx");
+static_assert(offsetof(cpathtbl, camy) == 0xc, "cpathtbl::camy");
+static_assert(offsetof(cpathtbl, camz) == 0x10, "cpathtbl::camz");
+
 struct csts {
     float radius;
     struct NJS_POINT3 pos;
@@ -5669,6 +5687,24 @@ static_assert(offsetof(enemywk, link_spd) == 0x1f0, "enemywk::link_spd");
 static_assert(offsetof(enemywk, actp) == 0x1f4, "enemywk::actp");
 static_assert(offsetof(enemywk, linkactp) == 0x1f8, "enemywk::linkactp");
 static_assert(offsetof(enemywk, mat) == 0x1fc, "enemywk::mat");
+
+struct epathang3 {
+    signed char x;
+    signed char y;
+    signed char z;
+};
+static_assert(sizeof(epathang3) == 0x3, "sizeof epathang3");
+static_assert(offsetof(epathang3, x) == 0x0, "epathang3::x");
+static_assert(offsetof(epathang3, y) == 0x1, "epathang3::y");
+static_assert(offsetof(epathang3, z) == 0x2, "epathang3::z");
+
+struct epathtbl {
+    struct epathang3 ang;
+    struct NJS_POINT3 pos;
+};
+static_assert(sizeof(epathtbl) == 0x10, "sizeof epathtbl");
+static_assert(offsetof(epathtbl, ang) == 0x0, "epathtbl::ang");
+static_assert(offsetof(epathtbl, pos) == 0x4, "epathtbl::pos");
 
 // Offsets not checked against the code yet.
 struct facewk {
@@ -8416,6 +8452,13 @@ static_assert(offsetof(PLAYER_CONTINUE_DATA, continue_flag) == 0x8, "PLAYER_CONT
 static_assert(offsetof(PLAYER_CONTINUE_DATA, pos) == 0xc, "PLAYER_CONTINUE_DATA::pos");
 static_assert(offsetof(PLAYER_CONTINUE_DATA, ang) == 0x18, "PLAYER_CONTINUE_DATA::ang");
 
+enum AVOID_CAMERA_MODE {
+    AVOID_MODE_INIT = 0,
+    AVOID_MODE_CHASE = 1,
+    AVOID_MODE_KNUCKLES = 2,
+    AVOID_MODE_END = 3,
+};
+
 enum AdvaFirstEnum {
     ADVA_FMD_TITLE = 0,
     ADVA_FMD_CHSEL = 1,
@@ -10285,6 +10328,22 @@ static_assert(offsetof(bbl_small_work, yuragi_ang) == 0x28, "bbl_small_work::yur
 static_assert(offsetof(bbl_small_work, prev) == 0x2c, "bbl_small_work::prev");
 static_assert(offsetof(bbl_small_work, next) == 0x30, "bbl_small_work::next");
 
+struct beamhitstr {
+    float reach;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 vec;
+    float dist;
+    struct NJS_POINT3 hitpos;
+    struct xssunit hitinfo;
+};
+static_assert(sizeof(beamhitstr) == 0x4c, "sizeof beamhitstr");
+static_assert(offsetof(beamhitstr, reach) == 0x0, "beamhitstr::reach");
+static_assert(offsetof(beamhitstr, pos) == 0x4, "beamhitstr::pos");
+static_assert(offsetof(beamhitstr, vec) == 0x10, "beamhitstr::vec");
+static_assert(offsetof(beamhitstr, dist) == 0x1c, "beamhitstr::dist");
+static_assert(offsetof(beamhitstr, hitpos) == 0x20, "beamhitstr::hitpos");
+static_assert(offsetof(beamhitstr, hitinfo) == 0x2c, "beamhitstr::hitinfo");
+
 // Offsets not checked against the code yet.
 struct dummy_crushwk {
     struct NJS_MODEL *model;
@@ -10353,6 +10412,34 @@ static_assert(offsetof(gachamotionwk, playerang) == 0x4c, "gachamotionwk::player
 static_assert(offsetof(gachamotionwk, playerangdiff) == 0x50, "gachamotionwk::playerangdiff");
 static_assert(offsetof(gachamotionwk, playerdist) == 0x54, "gachamotionwk::playerdist");
 static_assert(offsetof(gachamotionwk, prio) == 0x58, "gachamotionwk::prio");
+
+struct pathinfo {
+    long slangx;
+    long slangz;
+    long slangax;
+    long slangaz;
+    float onpathpos;
+    struct NJS_POINT3 pos;
+    float xpos;
+    float ypos;
+    float zpos;
+    struct NJS_POINT3 normal;
+    struct NJS_POINT3 normala;
+    struct NJS_POINT3 front;
+};
+static_assert(sizeof(pathinfo) == 0x50, "sizeof pathinfo");
+static_assert(offsetof(pathinfo, slangx) == 0x0, "pathinfo::slangx");
+static_assert(offsetof(pathinfo, slangz) == 0x4, "pathinfo::slangz");
+static_assert(offsetof(pathinfo, slangax) == 0x8, "pathinfo::slangax");
+static_assert(offsetof(pathinfo, slangaz) == 0xc, "pathinfo::slangaz");
+static_assert(offsetof(pathinfo, onpathpos) == 0x10, "pathinfo::onpathpos");
+static_assert(offsetof(pathinfo, pos) == 0x14, "pathinfo::pos");
+static_assert(offsetof(pathinfo, xpos) == 0x20, "pathinfo::xpos");
+static_assert(offsetof(pathinfo, ypos) == 0x24, "pathinfo::ypos");
+static_assert(offsetof(pathinfo, zpos) == 0x28, "pathinfo::zpos");
+static_assert(offsetof(pathinfo, normal) == 0x2c, "pathinfo::normal");
+static_assert(offsetof(pathinfo, normala) == 0x38, "pathinfo::normala");
+static_assert(offsetof(pathinfo, front) == 0x44, "pathinfo::front");
 
 // Offsets not checked against the code yet.
 struct sMobleCtrl {
