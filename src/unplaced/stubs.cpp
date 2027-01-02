@@ -855,11 +855,6 @@ void CheckEmbleAchievement(struct SAVE_DATA *psd)
 {
 }
 
-// STUB: SADX 0x0049e390
-void GetEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long level)
-{
-}
-
 // STUB: SADX 0x004a5d20
 void DrawObjectMS(struct obj *obj, int flgs, float clipScl)
 {
@@ -928,44 +923,6 @@ void FUN_004c0e10(void *)
 // STUB: SADX 0x004c26f0
 void MSG_Putc(struct MSGC *, int)
 {
-}
-
-// STUB: SADX 0x004c5390
-short Action()
-{
-	return (short)0;
-}
-
-// STUB: SADX 0x004c79b0
-void GameInit()
-{
-}
-
-// STUB: SADX 0x004c9650
-void SetPlayerInitialPosition(struct taskwk *twp)
-{
-}
-
-// STUB: SADX 0x004c9e40
-short Mission()
-{
-	return (short)0;
-}
-
-// STUB: SADX 0x004cbf50
-void CalculatePlaneNormals(struct NJS_MODEL *dp)
-{
-}
-
-// STUB: SADX 0x004cc620
-void CalculatePointNormals(struct NJS_MODEL *dp)
-{
-}
-
-// STUB: SADX 0x004ccfc0
-long MSetPositionWIgnoreAttribute(struct NJS_POINT3 *p, struct NJS_POINT3 *v, struct Angle3 *a, long attrmask, float r)
-{
-	return (long)0;
 }
 
 // STUB: SADX 0x004cdc40
@@ -1063,6 +1020,11 @@ void E102(struct task *tp)
 
 // STUB: SADX 0x00515760
 void E102ChangeWaitingMotion(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
+{
+}
+
+// STUB: SADX 0x005162a0
+void AmyRose(struct task *tp)
 {
 }
 
@@ -1512,16 +1474,6 @@ void dispKnuEffectChargeScl(struct task *)
 {
 }
 
-// STUB: SADX 0x005d8f00
-void DrawCustomObject_wz(struct obj *top_object, struct CUSTOM_OBJ *custom)
-{
-}
-
-// STUB: SADX 0x005d96c0
-extern void FUN_005d96c0(void *, int, int)
-{
-}
-
 // STUB: SADX 0x005db720
 void BSetMotion(struct taskwk *twp, struct bosswk *bwp)
 {
@@ -1829,6 +1781,11 @@ void DrawMapSS(unsigned short act, struct NJS_POINT3 *pos)
 {
 }
 
+// STUB: SADX 0x0067fbd0
+void SetPlayerInitialPositionSS(struct taskwk *twp)
+{
+}
+
 // STUB: SADX 0x0067fc20
 void SSPcEnd()
 {
@@ -1967,8 +1924,18 @@ void ButtonExec(struct task *tp)
 {
 }
 
+// STUB: SADX 0x006a6b10
+void SetPlayerInitialPositionEC(struct taskwk *twp)
+{
+}
+
 // STUB: SADX 0x006a8500
 void DrawMapMR(unsigned short act, struct NJS_POINT3 *pos)
+{
+}
+
+// STUB: SADX 0x006a9420
+void SetPlayerInitialPositionMR(struct taskwk *twp)
 {
 }
 
@@ -1979,6 +1946,11 @@ void ObjectMysticRuinHandyKey(struct task *tp)
 
 // STUB: SADX 0x006bc6b0
 void DrawMapPAST(unsigned short act, struct NJS_POINT3 *pos)
+{
+}
+
+// STUB: SADX 0x006bcb80
+void SetPlayerInitialPositionPast(struct taskwk *twp)
 {
 }
 
@@ -2554,6 +2526,11 @@ void CartTimeDisplayTime(long time)
 int StageEventCheck()
 {
 	return (int)0;
+}
+
+// STUB: SADX 0x007eabb0
+void SonicMilesTornade(struct task *tp)
+{
 }
 
 // STUB: SADX 0x007eb4e0

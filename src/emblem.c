@@ -1,5 +1,6 @@
 #include <math.h>
 #include "decls.h"
+#include "SteamManager.h"
 struct NJS_SPRITE;
 struct NJS_ARGB;
 struct NJS_TEXLIST;
@@ -161,6 +162,38 @@ long CheckEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long
 	else
 	{
 		return 1 << FUN_0049f2a0(stage, level) & SaveData[0].M_emblem;
+	}
+}
+
+// FUNCTION: SADX 0x0049e390
+void GetEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long level)
+{
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	if (gu8flgPlayingMetalSonic == 0)
+	{
+		GetEmblem(psd, GetEmblemNumberofStageClear(chara, stage, level));
+	}
+	else
+	{
+		SaveData[0].M_emblem |= 1 << FUN_0049f2a0(stage, level);
+		local_8g = 0;
+		for (local_ci = 1; local_ci <= 10; local_ci++)
+		{
+			for (local_10 = 0; local_10 <= 2; local_10++)
+			{
+				if ((1 << FUN_0049f2a0(local_ci, local_10) & SaveData[0].M_emblem) != 0)
+				{
+					local_8g++;
+				}
+			}
+		}
+		if (local_8g >= 30)
+		{
+			STEAM::StatsAchievementsManager::FUN_00418a40()->FUN_00419040(13);
+		}
 	}
 }
 

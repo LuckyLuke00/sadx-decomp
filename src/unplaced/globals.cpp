@@ -128,6 +128,42 @@ unsigned char DAT_0098b338;
 // GLOBAL: SADX 0x0098b838
 struct TaskInfo StartBgmTaskInfo;
 
+// GLOBAL: SADX 0x0098b860
+const char gc8GGName_Jap[12][43] = {};
+
+// GLOBAL: SADX 0x0098ba64
+const char gc8MetalSonic_Ger[58] = {};
+
+// GLOBAL: SADX 0x0098baa0
+const char gc8GGName_Pal[12][43] = {};
+
+// GLOBAL: SADX 0x0098bca4
+const char gc8MetalSonic_Spa[51] = {};
+
+// GLOBAL: SADX 0x0098bcd8
+const char DAT_0098bcd8[1] = {};
+
+// GLOBAL: SADX 0x0098bd68
+const char gc8MetalSonic_Eng[45] = {};
+
+// GLOBAL: SADX 0x0098bd98
+const char gc8MetalSonic_Fre[68] = {};
+
+// GLOBAL: SADX 0x0098bddc
+const char gc8GGMsg_Eng[28] = {};
+
+// GLOBAL: SADX 0x0098bdf8
+const char DAT_0098bdf8[1] = {};
+
+// GLOBAL: SADX 0x0098be6c
+const char gc8GGMsg_Ger[34] = {};
+
+// GLOBAL: SADX 0x0098be90
+const char gc8GGMsg_Fre[30] = {};
+
+// GLOBAL: SADX 0x0098beb0
+const char gc8GGMsg_Spa[33] = {};
+
 // GLOBAL: SADX 0x0098beec
 struct TaskInfo MirenEfLensFlareTaskInfo;
 
@@ -1655,11 +1691,47 @@ int DAT_025d5a68[1];
 // GLOBAL: SADX 0x025d5a70
 struct GM_EVENT_TABLE starteventtable[1];
 
+// GLOBAL: SADX 0x025d5af4
+short nextTrialBossE102[5];
+
 // GLOBAL: SADX 0x025d5b00
 struct GM_EVENT_TABLE cleareventtable[1];
 
 // GLOBAL: SADX 0x025d5bcc
 short ssPauseEnable;
+
+// GLOBAL: SADX 0x025d5bd0
+struct GM_START_POSANG paSonicIP[72];
+
+// GLOBAL: SADX 0x025d6170
+struct GM_START_POSANG paMilesIP[41];
+
+// GLOBAL: SADX 0x025d64b8
+struct GM_START_POSANG paKnucklesIP[39];
+
+// GLOBAL: SADX 0x025d67c8
+struct GM_START_POSANG paBigIP[35];
+
+// GLOBAL: SADX 0x025d6a88
+struct GM_START_POSANG paAmyIP[41];
+
+// GLOBAL: SADX 0x025d6dc0
+struct GM_START_POSANG paE102IP[43];
+
+// GLOBAL: SADX 0x025d711c
+short nextTrialBossSonic[11];
+
+// GLOBAL: SADX 0x025d7134
+short nextTrialBossMiles[7];
+
+// GLOBAL: SADX 0x025d7144
+short nextTrialBossKnuckles[7];
+
+// GLOBAL: SADX 0x025d7154
+short nextTrialBossAmy[3];
+
+// GLOBAL: SADX 0x025d715c
+short nextTrialBossBig[3];
 
 // GLOBAL: SADX 0x025d750c
 struct GM_START_POSANG *paRPTable[8];
@@ -1675,6 +1747,12 @@ void (*ScrollMasterList[43])(struct task *);
 
 // GLOBAL: SADX 0x025d7a78
 struct NEXT_ADVENTURE *nextadv_table[8];
+
+// GLOBAL: SADX 0x025d7a98
+int DAT_025d7a98[1];
+
+// GLOBAL: SADX 0x025d7aa8
+int DAT_025d7aa8[1];
 
 // GLOBAL: SADX 0x025d7b20
 struct __MYMEM_DATA *DAT_025d7b20;
@@ -1889,6 +1967,9 @@ struct SD_STAGE_TABLE SDStageTable[6];
 // GLOBAL: SADX 0x02601138
 long bWake;
 
+// GLOBAL: SADX 0x0260113c
+struct NJS_TEXLIST texlist_numbers;
+
 // GLOBAL: SADX 0x02601144
 struct NJS_TEXLIST texlist_score;
 
@@ -1966,6 +2047,15 @@ struct obj object_Arrow_Y[1];
 
 // GLOBAL: SADX 0x02604a34
 struct obj object_Arrow_Z[1];
+
+// GLOBAL: SADX 0x02604a78
+unsigned char u8MessageNoTbl[13];
+
+// GLOBAL: SADX 0x02604a88
+unsigned char u8EmblemTbl[9];
+
+// GLOBAL: SADX 0x02604a94
+unsigned char u8MissionTbl[4];
 
 // GLOBAL: SADX 0x02604aa8
 struct NJS_TEXLIST texlist_con_regular;
@@ -2206,6 +2296,18 @@ struct NJS_TEXLIST texlist_ring;
 
 // GLOBAL: SADX 0x02639c38
 struct NJS_TEXANIM anim_ring[1];
+
+// GLOBAL: SADX 0x0263b5c8
+struct pathtag pathtag_a_camera0;
+
+// GLOBAL: SADX 0x0263baec
+struct pathtag pathtag_s_camera0;
+
+// GLOBAL: SADX 0x0263c140
+struct pathtag pathtag_e_camera0;
+
+// GLOBAL: SADX 0x0263c740
+struct pathtag pathtag_k_camera0;
 
 // GLOBAL: SADX 0x0263c750
 struct pathgrp pathgrp_tbl[22];
@@ -2512,6 +2614,9 @@ void (*animal[15])(struct task *);
 
 // GLOBAL: SADX 0x02675a10
 signed char MinimalList[13][5];
+
+// GLOBAL: SADX 0x02675a58
+struct NJS_TEXANIM DAT_02675a58;
 
 // GLOBAL: SADX 0x02675ba8
 struct BEST3_CART DAT_02675ba8[5][6];
@@ -7170,6 +7275,9 @@ int DAT_05b9370c;
 // GLOBAL: SADX 0x05b93710
 short ssPauseSelect;
 
+// GLOBAL: SADX 0x05b93718
+struct sp_task DAT_05b93718[512];
+
 // GLOBAL: SADX 0x05b9d718
 unsigned short usPlayer;
 
@@ -7218,6 +7326,9 @@ short ssNextActNumber;
 // GLOBAL: SADX 0x05b9d772
 unsigned char AlertFlag;
 
+// GLOBAL: SADX 0x05b9d773
+unsigned char u8SaveFlag;
+
 // GLOBAL: SADX 0x05b9d774
 short ssGameModeChange;
 
@@ -7226,6 +7337,15 @@ signed char palloop;
 
 // GLOBAL: SADX 0x05b9d778
 struct GM_START_POSANG *pReturnPositionAngle;
+
+// GLOBAL: SADX 0x05b9d780
+struct MSGC DAT_05b9d780;
+
+// GLOBAL: SADX 0x05b9d7c8
+int DAT_05b9d7c8;
+
+// GLOBAL: SADX 0x05b9d7cc
+int DAT_05b9d7cc;
 
 // GLOBAL: SADX 0x05b9d7dc
 struct NJS_ARGB matmatargb;
@@ -8055,6 +8175,9 @@ short ssMiEditorStatus;
 // GLOBAL: SADX 0x05ccdeb0
 struct task *StartBgmTask_p;
 
+// GLOBAL: SADX 0x05ccdeb8
+unsigned char gu8DispMessageTbl[4];
+
 // GLOBAL: SADX 0x05ccdebc
 void *DAT_05ccdebc;
 
@@ -8063,6 +8186,9 @@ struct MSGC DAT_05ccdec0;
 
 // GLOBAL: SADX 0x05ccdf08
 unsigned char gu8GGFlag;
+
+// GLOBAL: SADX 0x05ccdf0c
+unsigned char *DAT_05ccdf0c;
 
 // GLOBAL: SADX 0x05cced10
 unsigned long matctr;
