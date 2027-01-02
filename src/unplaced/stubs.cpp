@@ -2,39 +2,6 @@
 
 #include "decls.h"
 
-// No header lays these out. Each stub only needs them complete, so any layout serves.
-struct _GUID { int unknown; };
-
-// STUB: SADX 0x00401040
-void LoadChrmodels()
-{
-}
-
-// STUB: SADX 0x00401770
-void LoadAdv00models()
-{
-}
-
-// STUB: SADX 0x00401ae0
-void LoadAdv01models()
-{
-}
-
-// STUB: SADX 0x00401fd0
-void LoadAdv01Cmodels()
-{
-}
-
-// STUB: SADX 0x00402440
-void LoadAdv02models()
-{
-}
-
-// STUB: SADX 0x004027b0
-void LoadAdv03models()
-{
-}
-
 // STUB: SADX 0x00402d00
 void FUN_00402d00()
 {
@@ -49,12 +16,6 @@ void ___SAnjDrawPolygon2D(struct NJS_POINT2COL *p, int n, float pri, unsigned lo
 int FUN_00407e30()
 {
 	return (int)0;
-}
-
-// STUB: SADX 0x00413e90
-char *FUN_00413e90(int, int *, int, struct _GUID, int)
-{
-	return (char *)0;
 }
 
 // STUB: SADX 0x00419570

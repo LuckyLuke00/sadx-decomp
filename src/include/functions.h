@@ -2,12 +2,12 @@
 
 #pragma once
 
-void LoadChrmodels();
-void LoadAdv00models();
-void LoadAdv01models();
-void LoadAdv01Cmodels();
-void LoadAdv02models();
-void LoadAdv03models();
+void LoadChrmodels(void *param);
+void LoadAdv00models(void *param);
+void LoadAdv01models(void *param);
+void LoadAdv01Cmodels(void *param);
+void LoadAdv02models(void *param);
+void LoadAdv03models(void *param);
 void LoadBosschaos0models(void *param);
 void FUN_00402d00();
 inline class SOCSystem* FUN_00403000();
@@ -34,7 +34,7 @@ bool FUN_0040f160();
 bool FUN_0040f9d0();
 bool FUN_004101c0(struct FUN_0040e8f0_0 *param_1);
 struct FUN_00412290_0 *FUN_00412260(int param_1);
-char *FUN_00413e90(int, int *, int, struct _GUID, int);
+char *FUN_00413e90(int param_1, int *param_2, int param_3, struct _GUID param_4, int param_5);
 void __stdcall FUN_00415a10(int param_1);
 void FUN_004160c0(char *param_1, int param_2, char *param_3, char *param_4);
 void FUN_00418a70(void);
