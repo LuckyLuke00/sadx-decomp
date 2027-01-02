@@ -1985,6 +1985,9 @@ struct NJS_TEXLIST texlist_knuckles;
 // GLOBAL: SADX 0x025de350
 struct NJS_TEXLIST texlist_knu_eff;
 
+// GLOBAL: SADX 0x025de618
+struct NJS_TEXLIST texlist_miles;
+
 // GLOBAL: SADX 0x025de62c
 struct NJS_TEXLIST texlist_m_sboard_snowboard;
 
@@ -4115,6 +4118,12 @@ struct obj object_col_hasi_a_hasi_a[1];
 // GLOBAL: SADX 0x0398dd0c
 struct obj object_col_hasi_b_hasi_b[1];
 
+// GLOBAL: SADX 0x0398e1c0
+struct NJS_MODEL model_seaobj_flootiwa_flootiwa[1];
+
+// GLOBAL: SADX 0x0398e1ec
+struct obj object_seaobj_flootiwa_flootiwa[1];
+
 // GLOBAL: SADX 0x0398ff84
 struct obj object_seaobj_dolphin_dolphin[1];
 
@@ -4238,6 +4247,9 @@ struct obj object_seaobj_fish01_fish01[1];
 // GLOBAL: SADX 0x039f0394
 struct obj object_seaobj_fish02_fish02[1];
 
+// GLOBAL: SADX 0x039f117c
+struct obj object_sea02_taki_taki[1];
+
 // GLOBAL: SADX 0x039f11b0
 struct NJS_MKEY_A rot_seaobj_oruka_attack_oruka_attack[32];
 
@@ -4258,6 +4270,9 @@ struct NJS_TEXLIST texlist_seates;
 
 // GLOBAL: SADX 0x03a04560
 struct obj object_sea_wt_60x04nbg_wt_60x04nbg[1];
+
+// GLOBAL: SADX 0x03a0b7a4
+struct obj object_zangai_toru_toru[1];
 
 // GLOBAL: SADX 0x03a0bdc8
 struct NJS_POINT3 act3_pos;
@@ -10499,6 +10514,9 @@ void *PrsBuffer;
 
 // GLOBAL: SADX 0x060ce908
 long MoguraEndScoreFlag;
+
+// GLOBAL: SADX 0x060ce9ec
+struct NJS_ACTION action_m_m0118_miles[1];
 
 // GLOBAL: SADX 0x060ce9fc
 long pier_se_flag;

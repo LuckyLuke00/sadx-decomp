@@ -4180,6 +4180,7 @@ void DrawSaltWater3D_1(unsigned long *pu32SaltStat);
 void InitIndirectEffect3D_1();
 void EffectBeachDrop(struct task *tp);
 void FUN_007f9f90(struct task *param_1);
+void ObjectBeachBigrockC(struct task *tp);
 void Draw3(struct task *tp);
 int FUN_008014a0();
 void CreateRippleSource25(struct task *tp, float pp_x, float pp_z, float start_rad, float end_rad, float scl);
