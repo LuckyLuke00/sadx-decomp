@@ -43,6 +43,7 @@ struct _SC_NUMBERS;
 struct _SEcallbuf;
 struct _SOCViewport;
 struct _sSTVERTEXSTREAM;
+struct _SYSTEMTIME;
 union _UNION_STATUS;
 struct ActionParam;
 struct ADV1_AL_BODY;

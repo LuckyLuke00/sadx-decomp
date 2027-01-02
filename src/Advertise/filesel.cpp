@@ -24,7 +24,7 @@ void file_sel_disp(struct task *tp);
 void ChooseFileSelBg(struct FileSelWk *wkp);
 void PopDrawTexture(Magic::RenderCore::Texture *param_1);
 
-extern void *DAT_05cc3564;
+extern char *DAT_05cc3564;
 extern unsigned char DAT_05cc3568;
 extern unsigned char DAT_05cc3560;
 extern unsigned char DAT_05cd14e9;

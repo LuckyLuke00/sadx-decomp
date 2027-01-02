@@ -1204,17 +1204,6 @@ void FUN_005015e0(void *)
 {
 }
 
-// STUB: SADX 0x00502cd0
-int FUN_00502cd0()
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x00503160
-void FUN_00503160()
-{
-}
-
 // STUB: SADX 0x005037a0
 void BigTheCat(struct task *tp)
 {

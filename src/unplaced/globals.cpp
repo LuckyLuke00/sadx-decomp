@@ -1529,6 +1529,9 @@ struct NJS_TEXLIST texlist_segalogo;
 // GLOBAL: SADX 0x02604d7c
 struct NJS_TEXLIST texlist_pressstart;
 
+// GLOBAL: SADX 0x02604e00
+short demotbl[6][4];
+
 // GLOBAL: SADX 0x02604e4c
 struct NJS_TEXLIST texlist_adv_window;
 
@@ -6168,6 +6171,9 @@ unsigned char u8FirstSaveFlag;
 // GLOBAL: SADX 0x05b3e357
 unsigned char TEXTURE_FLAG;
 
+// GLOBAL: SADX 0x05b3e358
+unsigned char SaveRetry;
+
 // GLOBAL: SADX 0x05b3e359
 bool g_bGoToMenu;
 
@@ -6988,7 +6994,7 @@ char DAT_05cc3554[9];
 unsigned char DAT_05cc3560;
 
 // GLOBAL: SADX 0x05cc3564
-void *DAT_05cc3564;
+char *DAT_05cc3564;
 
 // GLOBAL: SADX 0x05cc3568
 unsigned char DAT_05cc3568;
@@ -7014,8 +7020,17 @@ long now_saving;
 // GLOBAL: SADX 0x05cc3631
 unsigned char SaveReady;
 
+// GLOBAL: SADX 0x05cc3634
+unsigned char DAT_05cc3634;
+
+// GLOBAL: SADX 0x05cc3635
+signed char SaveOK;
+
 // GLOBAL: SADX 0x05cc3636
 unsigned char SaveCount;
+
+// GLOBAL: SADX 0x05cc3637
+unsigned char FirstCreateFlag;
 
 // GLOBAL: SADX 0x05cc3b14
 struct NJS_MODEL *h_list[2];
