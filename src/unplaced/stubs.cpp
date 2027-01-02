@@ -1072,11 +1072,6 @@ void PlayerFaceMotionExec(struct task *tp)
 {
 }
 
-// STUB: SADX 0x004f5fe0
-void ADX_TaskLoop(struct task *tp)
-{
-}
-
 // STUB: SADX 0x004f6fe0
 long CL_ColPolListUpRangeIn()
 {
@@ -1428,12 +1423,6 @@ long Title()
 // STUB: SADX 0x0059c040
 void SelectPlayerManager(struct task *tp)
 {
-}
-
-// STUB: SADX 0x0059ce70
-struct MDHANDLE *MDHeaderOpen(char *fname, int flag)
-{
-	return (struct MDHANDLE *)0;
 }
 
 // STUB: SADX 0x0059d540

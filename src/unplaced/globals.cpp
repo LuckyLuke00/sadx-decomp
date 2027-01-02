@@ -1721,6 +1721,12 @@ short flgEggCarrierInTheSea[8];
 // GLOBAL: SADX 0x025da830
 int last_eventlist[16];
 
+// GLOBAL: SADX 0x025dac58
+unsigned short duration_jp[2049];
+
+// GLOBAL: SADX 0x025dbc60
+unsigned short duration_us[2049];
+
 // GLOBAL: SADX 0x025dcc64
 int ADX_BGM_FLAG;
 

@@ -650,16 +650,94 @@ int FUN_004aee80(int param_1, int param_2)
 	return local_8g;
 }
 
-// STUB: SADX 0x004aeee0
+// FUNCTION: SADX 0x004aeee0
 int dsPlay_timer(int tone, int id, int pri, int volofs, int timer)
 {
-	return (int)0;
+	int local_cg;
+	int local_8g;
+
+	local_8g = FUN_004aee80(tone, id);
+	if (local_8g >= 0)
+	{
+		local_cg = sebuf[local_8g].mode & 1;
+	}
+	else
+	{
+		local_8g = dsCheckHandle(pri, tone);
+		if (local_8g < 0)
+		{
+			return -1;
+		}
+		local_cg = 1;
+	}
+	sebuf[local_8g].timer = timer + 1;
+	sebuf[local_8g].pri = pri;
+	sebuf[local_8g].id = id;
+	sebuf[local_8g].mode = local_cg | 0x10;
+	sebuf[local_8g].tone = tone;
+	sebuf[local_8g].angle = 0;
+	sebuf[local_8g].vol = volofs;
+	sebuf[local_8g].volmax = 0;
+	sebuf[local_8g].pitch = 0;
+	sebuf[local_8g].pos.x = 0.0f;
+	sebuf[local_8g].pos.y = 0.0f;
+	sebuf[local_8g].pos.z = 0.0f;
+	return 1;
 }
 
-// STUB: SADX 0x004af000
+// FUNCTION: SADX 0x004af000
 int dsPlay_timer_v(int tone, int id, int pri, int volofs, int timer, float x, float y, float z)
 {
-	return (int)0;
+	int local_20;
+	float local_1c;
+	float local_18;
+	float local_14;
+	float local_10;
+	int local_ci;
+	int local_8g;
+
+	local_8g = 0;
+	local_ci = 0xc8;
+	if (local_ci >= 0)
+	{
+		local_1c = x - camera_twp->pos.x;
+		local_10 = y - camera_twp->pos.y;
+		local_14 = z - camera_twp->pos.z;
+		local_18 = local_ci;
+		local_18 *= local_18;
+		if (local_18 * local_18 < (float)(local_14 * local_14 + (local_10 * local_10 + local_1c * local_1c)))
+		{
+			return -1;
+		}
+		local_8g |= 0x1000;
+	}
+	local_20 = FUN_004aee80(tone, id);
+	if (local_20 >= 0)
+	{
+		local_8g = sebuf[local_20].mode & 1;
+	}
+	else
+	{
+		local_20 = dsCheckHandle(pri, tone);
+		if (local_20 < 0)
+		{
+			return -1;
+		}
+		local_8g |= 1;
+	}
+	sebuf[local_20].timer = timer + 1;
+	sebuf[local_20].pri = pri;
+	sebuf[local_20].id = id;
+	sebuf[local_20].mode = local_8g | 0x10 | 0x100 | 0x20;
+	sebuf[local_20].tone = tone;
+	sebuf[local_20].angle = 0;
+	sebuf[local_20].vol = volofs;
+	sebuf[local_20].volmax = volofs;
+	sebuf[local_20].pitch = 0;
+	sebuf[local_20].pos.x = x;
+	sebuf[local_20].pos.y = y;
+	sebuf[local_20].pos.z = z;
+	return 0;
 }
 
 // STUB: SADX 0x004af1c0
@@ -1015,16 +1093,84 @@ void dsSoundServer()
 	}
 }
 
-// STUB: SADX 0x004afc60
+// FUNCTION: SADX 0x004afc60
 int dsGetVolume(int ii)
 {
-	return (int)0;
+	float local_1c;
+	float local_18;
+	float local_14;
+	float local_10;
+	long local_ci;
+	float local_8g;
+
+	if (camera_twp != 0)
+	{
+		local_1c = sebuf[ii].pos.x - camera_twp->pos.x;
+		local_8g = sebuf[ii].pos.y - camera_twp->pos.y;
+		local_14 = sebuf[ii].pos.z - camera_twp->pos.z;
+		local_1c *= local_1c;
+		local_8g *= local_8g;
+		local_14 *= local_14;
+		local_18 = local_1c + local_8g + local_14;
+	}
+	else
+	{
+		local_18 = 0.0f;
+	}
+	if (local_18 < 400.0f)
+	{
+		local_ci = 0;
+	}
+	else
+	{
+		local_18 = njSqrt(local_18);
+		local_10 = (local_18 - 20.0f) / 580.0f;
+		if (local_10 < 0.0f)
+		{
+			local_10 = 0.0f;
+		}
+		local_10 *= 127.0f;
+		local_ci = (long)(0.0f - local_10);
+	}
+	local_ci += sebuf[ii].vol;
+	if (local_ci < -0x7f)
+	{
+		local_ci = -0x7f;
+	}
+	if (local_ci > sebuf[ii].volmax)
+	{
+		local_ci = sebuf[ii].volmax;
+	}
+	return local_ci;
 }
 
-// STUB: SADX 0x004afda0
+// FUNCTION: SADX 0x004afda0
 long IsPlayOk(int tone)
 {
-	return (long)0;
+	int local_8;
+
+	local_8 = 0;
+	do
+	{
+		if (gu8overlap_se[local_8][0] == 0)
+		{
+			gu8overlap_se[local_8][0] = (signed char)tone;
+			return 1;
+		}
+		if (gu8overlap_se[local_8][0] == tone)
+		{
+			gu8overlap_se[local_8][1]++;
+			if (gu8overlap_se[local_8][1] >= 3)
+			{
+				return 0;
+			}
+			else
+			{
+				return 1;
+			}
+		}
+	} while (local_8++ < 0x14);
+	return 1;
 }
 
 // FUNCTION: SADX 0x004afe30
@@ -1041,9 +1187,61 @@ void dsSetFxAny(int depth)
 	fx_depth = depth;
 }
 
-// STUB: SADX 0x004afe70
+// FUNCTION: SADX 0x004afe70
 void dsLoadCharacterVoice()
 {
+	long local_8;
+
+	local_8 = GetPlayerNumber();
+	switch (local_8)
+	{
+	case 3:
+		if (Speech == 0)
+		{
+			SetBankDir(0x45);
+		}
+		else
+		{
+			SetBankDir(0x46);
+		}
+		return;
+	case 5:
+		if (Speech == 0)
+		{
+			SetBankDir(0x3f);
+		}
+		else
+		{
+			SetBankDir(0x40);
+		}
+		return;
+	case 6:
+		if (Speech == 0)
+		{
+			SetBankDir(0x43);
+		}
+		else
+		{
+			SetBankDir(0x44);
+		}
+		return;
+	case 7:
+		if (Speech == 0)
+		{
+			SetBankDir(0x41);
+		}
+		else
+		{
+			SetBankDir(0x42);
+		}
+		return;
+	}
+	if (Speech == 0)
+	{
+		SetBankDir(0x47);
+		return;
+	}
+	SetBankDir(0x48);
 }
 
 // FUNCTION: SADX 0x004aff60
@@ -1092,9 +1290,41 @@ int dsEVboss(int tone)
 	return 0;
 }
 
-// STUB: SADX 0x004b0050
+// FUNCTION: SADX 0x004b0050
 void dsLoadEVBossSound()
 {
+	switch (slEventBossName)
+	{
+	case 0:
+		if (Speech == 0)
+		{
+			SetBankDir(0x15);
+		}
+		else
+		{
+			SetBankDir(0x16);
+		}
+		break;
+	case 3:
+		if (Speech == 0)
+		{
+			SetBankDir(0x12);
+			break;
+		}
+		else
+		{
+			SetBankDir(0x13);
+			break;
+		}
+	case 6:
+		if (Speech == 0)
+		{
+			SetBankDir(0xf);
+			break;
+			break;
+		}
+		SetBankDir(0x10);
+	}
 }
 
 // FUNCTION: SADX 0x004b00e0
@@ -1179,9 +1409,54 @@ void dsPlay_oneshot_Dolby(int tone, int id, int pri, int volofs, int time, struc
 	gpDolbyTask[local_8g] = pTaskwk;
 }
 
-// STUB: SADX 0x004b02c0
+// FUNCTION: SADX 0x004b02c0
 void dsPlay_Dolby_time(int tone, int id, int pri, int volofs, int time, struct taskwk *pTaskwk)
 {
+	struct _SEcallbuf *local_10;
+	int local_ci;
+	int local_8g;
+
+	local_8g = 0;
+	if (pTaskwk == 0)
+	{
+		return;
+	}
+	local_ci = FUN_004aee80(tone, id);
+	if (local_ci >= 0)
+	{
+		local_8g = sebuf[local_ci].mode & 1;
+	}
+	else
+	{
+		local_ci = dsCheckHandle(pri, tone);
+		if (local_ci < 0)
+		{
+			return;
+		}
+		local_8g |= 1;
+	}
+	local_10 = &sebuf[local_ci];
+	local_10->timer = time + 1;
+	local_10->pri = pri;
+	local_10->id = id;
+	local_10->mode = local_8g | 0x10 | 0x100;
+	if (Get3Dmode() != 0)
+	{
+		local_10->mode |= 0x4000;
+	}
+	else
+	{
+		local_10->mode |= 0x20;
+	}
+	local_10->tone = tone;
+	local_10->angle = 0;
+	local_10->vol = volofs;
+	local_10->volmax = volofs;
+	local_10->pitch = 0;
+	local_10->pos.x = pTaskwk->pos.x;
+	local_10->pos.y = pTaskwk->pos.y;
+	local_10->pos.z = pTaskwk->pos.z;
+	gpDolbyTask[local_ci] = pTaskwk;
 }
 
 // STUB: SADX 0x004b0400
@@ -1189,7 +1464,50 @@ void dsPlay_Dolby_timer_vq(int tone, int id, int pri, int volofs, int timer, flo
 {
 }
 
-// STUB: SADX 0x004b0600
+// FUNCTION: SADX 0x004b0600
 void dsDolbySound()
 {
+	struct NJS_POINT3 pos;
+	struct taskwk *local_18;
+	struct taskwk **local_14;
+	int local_10;
+	unsigned int local_ci;
+	struct taskwk *local_8g;
+
+	local_10 = (long)sebuf;
+	local_14 = gpDolbyTask;
+	if (camera_twp == 0)
+	{
+		return;
+	}
+	for (local_ci = 0; local_ci < 0x14; local_ci++)
+	{
+		if (*(int *)((char *)local_10 + 0xc) == 0 || (*(int *)((char *)local_10 + 0xc) & 0x4000) == 0 || *local_14 == 0)
+		{
+			*local_14 = 0;
+			local_10 += 0x38;
+			local_14++;
+			continue;
+		}
+		local_18 = playertwp[0];
+		local_8g = *local_14;
+		pos.x = local_18->pos.x - local_8g->pos.x;
+		pos.y = local_18->pos.y - local_8g->pos.y;
+		pos.z = local_18->pos.z - local_8g->pos.z;
+		njPushMatrix(0);
+		njUnitMatrix(0);
+		if (-camera_twp->ang.y != 0)
+		{
+			njRotateY(0, (unsigned short)-camera_twp->ang.y);
+		}
+		njCalcPoint(0, &pos, &pos);
+		njPopMatrix(1);
+		pos.x = -pos.x;
+		pos.x /= 10.0f;
+		pos.y /= 10.0f;
+		pos.z /= 10.0f;
+		Set3DPositionPCM(local_ci, pos.x, pos.y, pos.z);
+		local_10 += 0x38;
+		local_14++;
+	}
 }

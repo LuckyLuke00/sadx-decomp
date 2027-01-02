@@ -1,5 +1,6 @@
 #include "decls.h"
 #include "../advertise.h"
+#include <string.h>
 
 extern int BGM_VOLUME;
 extern float DAT_025acd74;
@@ -87,6 +88,60 @@ void wmaend()
 		delete testaudio2;
 		testaudio2 = 0;
 	}
+}
+
+// FUNCTION: SADX 0x004ab660
+long wmaplay(char *filename, int flag)
+{
+	std::string local_30(filename);
+	int local_34g = local_30.size();
+
+	local_30[local_34g - 3] = 'a';
+	local_30[local_34g - 2] = 'd';
+	local_30[local_34g - 1] = 'x';
+	if (g_bUsePreMode)
+	{
+		realBGMHandle = testaudio;
+		realplayflag = playflag;
+		realstat = stat;
+		if (testaudio3)
+		{
+			delete testaudio3;
+		}
+		testaudio3 = new SOCAudio();
+		SOCAudio *local_38 = testaudio;
+		testaudio = testaudio3;
+		testaudio3 = local_38;
+	}
+	if (testaudio)
+	{
+		testaudio->Stop();
+		testaudio->SOCAudio::~SOCAudio();
+		if (!testaudio->Open(local_30))
+		{
+			return 0;
+		}
+		playflag = 1;
+		loopflag = flag;
+		stat = 3;
+		float local_3c = FUN_0092c9e0((float)((BGM_MUTE ? -1000000 : BGM_VOLUME) / 100.0)) * DAT_025acd74;
+		if (strcmp(local_30.c_str(), "SoundData\\BGM\\WMA\\title.adx") == 0)
+		{
+			testaudio->Play(local_3c, 1);
+		}
+		else
+		{
+			testaudio->Play(local_3c, 0);
+		}
+		return 1;
+	}
+	else
+	{
+		return 0;
+		playflag = 0;
+		stat = 0;
+	}
+	pausecount = 0;
 }
 
 // FUNCTION: SADX 0x004ab9d0

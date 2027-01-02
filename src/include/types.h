@@ -202,6 +202,7 @@ struct CtrlActParam;
 struct CUSTOM_OBJ;
 struct CUSTUM_PRINT_NUMBER;
 struct DAT_0044e380_0;
+struct DAT_025da870_0;
 struct DAT_05ab4600_0;
 struct DDlgType;
 struct DEMOPICTUREINFO;
@@ -479,6 +480,7 @@ struct sSonicCtrl;
 struct sStageFuncTbl;
 struct STAFF_DATA;
 struct STAFFROLL_DATA;
+struct StartBgmParam;
 struct stCAMERABACKUPMI;
 struct stcMiMessage;
 struct stcMissionControl;
@@ -9915,6 +9917,14 @@ struct SeqPrmType {
 };
 static_assert(sizeof(SeqPrmType) == 0x4, "sizeof SeqPrmType");
 static_assert(offsetof(SeqPrmType, Sequence) == 0x0, "SeqPrmType::Sequence");
+
+struct StartBgmParam {
+    int bgmId;
+    int timer;
+};
+static_assert(sizeof(StartBgmParam) == 0x8, "sizeof StartBgmParam");
+static_assert(offsetof(StartBgmParam, bgmId) == 0x0, "StartBgmParam::bgmId");
+static_assert(offsetof(StartBgmParam, timer) == 0x4, "StartBgmParam::timer");
 
 // Offsets not checked against the code yet.
 struct SuimenTask {

@@ -1,11 +1,6 @@
 #include "decls.h"
 extern struct taskwk *camera_twp;
-struct StartBgmParam {
-	int bgmId;
-	int timer;
-};
 extern struct TaskInfo StartBgmTaskInfo;
-struct StartBgmParam;
 extern struct task *StartBgmTask_p;
 
 // FUNCTION: SADX 0x0056efd0

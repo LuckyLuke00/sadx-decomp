@@ -584,6 +584,8 @@ extern unsigned short plboss_equ[6][2];
 extern struct SEQ_CLEAR_EQUIV *actionEquivTable[8];
 extern short flgEggCarrierInTheSea[8];
 extern int last_eventlist[16];
+extern unsigned short duration_jp[2049];
+extern unsigned short duration_us[2049];
 extern int ADX_BGM_FLAG;
 extern int ADX_SERIF_FLAG;
 extern int SerifNo;
