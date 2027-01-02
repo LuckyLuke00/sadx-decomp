@@ -1,4 +1,5 @@
 #include "decls.h"
+void StartPlayerPanelJump(struct taskwk *ptwp);
 struct playerwk;
 struct taskwk;
 struct NJS_POINT3;
@@ -97,6 +98,67 @@ long MilesCheckDamage(struct taskwk *twp, struct playerwk *pwp)
 	return (long)0;
 }
 
+// FUNCTION: SADX 0x00538270
+long MilesCheckJump(struct taskwk *twp, struct playerwk *pwp)
+{
+	if (PCheckJump(twp, pwp) == 2)
+	{
+		if (twp->flag & 0x800)
+		{
+			MilesThrowTheObjectOut(twp, pwp);
+		}
+		StartPlayerPanelJump(twp);
+		twp->mode = 0x28;
+		pwp->mj.reqaction = 0x5f;
+		twp->flag &= ~2;
+		pwp->jumptimer = 0;
+		FUN_0053e4f0(twp, 0x11, 0);
+		return 1;
+	}
+	else if (PCheckJump(twp, pwp))
+	{
+		if (twp->flag & 0x800)
+		{
+			long local_8 = PCheckHoldObject(twp);
+			if (local_8 & 0x200)
+			{
+				twp->mode = 0x1d;
+				pwp->spd.y = pwp->p.jmp_y_spd;
+				pwp->mj.reqaction = 0x3e;
+				twp->flag &= ~2;
+				pwp->jumptimer = 0;
+				FUN_0053e4f0(twp, 0x11, 0);
+				return 1;
+			}
+			else
+			{
+				MilesThrowTheObjectOut(twp, pwp);
+			}
+		}
+		twp->mode = 6;
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_c = pwp->ttp->fwp;
+			if (local_c)
+			{
+				SetAccelerationP(twp->counter.b[0], local_c->pos_spd.x, local_c->pos_spd.y, local_c->pos_spd.z);
+			}
+		}
+		pwp->mj.reqaction = 0xe;
+		pwp->work.f = 2.0f;
+		twp->flag &= ~2;
+		twp->flag |= 0x500;
+		pwp->jumptimer = 0;
+		FUN_0053e4f0(twp, 0x11, 0);
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
 // FUNCTION: SADX 0x00538480
 int FUN_00538480(void *param_1, void *param_2)
 {
@@ -115,10 +177,31 @@ int FUN_00538480(void *param_1, void *param_2)
 	}
 }
 
-// STUB: SADX 0x005394e0
+// FUNCTION: SADX 0x005394e0
 long MilesCheckAutoPilot(struct taskwk *twp)
 {
-	return (long)0;
+	struct eventwk *local_8;
+
+	local_8 = twp->ewp;
+	switch (local_8->move.mode)
+	{
+	case 1:
+	case 2:
+	case 3:
+	case 4:
+		twp->flag |= 0x4000;
+		break;
+	case 6:
+		SetAutoPilotForYRotationP(twp->counter.b[0], local_8->move.param.ang.y);
+		break;
+	case 5:
+		SetAutoPilotForYRotationP(twp->counter.b[0], local_8->move.param.ang.y + 0x4000 - twp->ang.y);
+		break;
+	default:
+		twp->flag &= ~0x4000;
+		return 0;
+	}
+	return 1;
 }
 
 // FUNCTION: SADX 0x0053a070

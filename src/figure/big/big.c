@@ -53,10 +53,49 @@ long BigCheckDamage(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 	return (long)0;
 }
 
-// STUB: SADX 0x00509740
+// FUNCTION: SADX 0x00509740
 long BigCheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	return (long)0;
+	if (PCheckJump(twp, pwp))
+	{
+		dsPlay_oneshot(0x51e, 0, 0, 0);
+		if (twp->flag & 0x800)
+		{
+			if (pwp->htp && (pwp->htp->twp->flag & 0x1000))
+			{
+				twp->mode = 0x17;
+				pwp->spd.y = pwp->p.jmp_y_spd;
+				pwp->mj.reqaction = 0x25;
+				twp->flag &= ~2;
+				pwp->jumptimer = 0;
+				dsPlay_oneshot(0x11, 0, 0, 0);
+				return 1;
+			}
+			else
+			{
+				BigThrowTheObjectOut(twp, mwp, pwp);
+			}
+		}
+		twp->mode = 4;
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_8 = pwp->ttp->fwp;
+			if (local_8)
+			{
+				SetAccelerationP(twp->counter.b[0], local_8->pos_spd.x, local_8->pos_spd.y, local_8->pos_spd.z);
+			}
+		}
+		pwp->mj.reqaction = 0xf;
+		twp->flag &= ~2;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // FUNCTION: SADX 0x005098c0

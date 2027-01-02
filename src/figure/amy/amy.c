@@ -1,4 +1,5 @@
 #include "decls.h"
+void StartPlayerPanelJump(struct taskwk *ptwp);
 extern void AmyZanzoBody(struct task *tp);
 extern unsigned long hammer_count;
 extern struct PL_ACTION amy_action[];
@@ -109,6 +110,73 @@ long AmyCheckDamage(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *
 		twp->wtimer = 0x78;
 		VibConvergence(twp->counter.b[0], 7, 0x3b, 6);
 		PFaceChange(0, 8);
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+// FUNCTION: SADX 0x0051c710
+long AmyCheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
+{
+	if (pwp->free.sb[4] == 1)
+	{
+		return 0;
+	}
+	if (PCheckJump(twp, pwp) == 2)
+	{
+		if (twp->flag & 0x800)
+		{
+			AmyThrowTheObjectOut(twp, mwp, pwp);
+		}
+		StartPlayerPanelJump(twp);
+		twp->mode = 0x2a;
+		pwp->mj.reqaction = 0x49;
+		twp->flag &= ~2;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		dsPlay_oneshot(0x4ff, 0, 0, 0);
+		return 1;
+	}
+	else if (PCheckJump(twp, pwp))
+	{
+		if (twp->flag & 0x800)
+		{
+			long local_8 = PCheckHoldObject(twp);
+			if (local_8 & 0x200)
+			{
+				twp->mode = 0x1f;
+				pwp->spd.y = pwp->p.jmp_y_spd;
+				pwp->mj.reqaction = 0x3f;
+				twp->flag &= ~2;
+				pwp->jumptimer = 0;
+				dsPlay_oneshot(0x11, 0, 0, 0);
+				return 1;
+			}
+			else
+			{
+				AmyThrowTheObjectOut(twp, mwp, pwp);
+			}
+		}
+		twp->mode = 5;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_c = pwp->ttp->fwp;
+			if (local_c)
+			{
+				SetAccelerationP(twp->counter.b[0], local_c->pos_spd.x, local_c->pos_spd.y, local_c->pos_spd.z);
+			}
+		}
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		pwp->mj.reqaction = 0xe;
+		pwp->work.f = 1.2f;
+		twp->flag &= ~2;
+		twp->flag |= 0x500;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		dsPlay_oneshot(0x4ff, 0, 0, 0);
 		return 1;
 	}
 	else

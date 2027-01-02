@@ -1,4 +1,5 @@
 #include "decls.h"
+void SE_RDASH_OFF(struct taskwk *twp, struct E102WK *ewk);
 extern signed char timeover_flag;
 extern struct E102WK *e102_work_ptr;
 extern struct obj **___E102_OBJECTS;
@@ -27,10 +28,75 @@ int FUN_00513840(char *param_1, int param_2, int param_3)
 	return (int)0;
 }
 
-// STUB: SADX 0x00513900
+// FUNCTION: SADX 0x00513900
 long E102CheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	return (long)0;
+	long local_8g;
+	struct E102WK *local_cj;
+
+	local_cj = (struct E102WK *)pwp->free.ptr[0];
+	if (PCheckJump(twp, pwp))
+	{
+		if (twp->flag & 0x800)
+		{
+			local_8g = PCheckHoldObject(twp);
+			if (local_8g & 0x200)
+			{
+				if (twp->mode == 0x22)
+				{
+					twp->mode = 0x24;
+				}
+				else
+				{
+					twp->mode = 0x17;
+					pwp->mj.reqaction = 0x29;
+					SE_RDASH_OFF(twp, local_cj);
+				}
+				pwp->spd.y = pwp->p.jmp_y_spd;
+				twp->flag &= ~2;
+				pwp->jumptimer = 0;
+				if (e102_se_flag)
+				{
+					dsPlay_oneshot(0x33c, 0, 0, 0);
+				}
+				return 1;
+			}
+			else
+			{
+				E102ThrowTheObjectOut(twp, mwp, pwp);
+			}
+		}
+		if (twp->mode == 0x21)
+		{
+			twp->mode = 0x23;
+		}
+		else
+		{
+			twp->mode = 4;
+			pwp->mj.reqaction = 6;
+		}
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_10 = pwp->ttp->fwp;
+			if (local_10)
+			{
+				SetAccelerationP(twp->counter.b[0], local_10->pos_spd.x, local_10->pos_spd.y, local_10->pos_spd.z);
+			}
+		}
+		twp->flag &= ~2;
+		pwp->jumptimer = 0;
+		SE_RDASH_OFF(twp, local_cj);
+		if (e102_se_flag)
+		{
+			dsPlay_oneshot(0x33c, 0, 0, 0);
+		}
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // FUNCTION: SADX 0x00513ad0

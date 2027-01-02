@@ -1,4 +1,5 @@
 #include "decls.h"
+void StartPlayerPanelJump(struct taskwk *ptwp);
 long PCheckJump(struct taskwk *twp, struct playerwk *pwp);
 extern "C" double atan2(double v, double u);
 void FUN_00528530(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
@@ -57,6 +58,71 @@ void FUN_00529090(int param_1, int param_2, int param_3)
 int FUN_005290f0(struct taskwk *param_1, int param_2, struct taskwk *param_3)
 {
 	return (int)0;
+}
+
+// FUNCTION: SADX 0x005291b0
+long KnucklesCheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
+{
+	if (PCheckJump(twp, pwp) == 2)
+	{
+		if (twp->flag & 0x800)
+		{
+			SonicThrowTheObjectOut(twp, mwp, pwp);
+		}
+		StartPlayerPanelJump(twp);
+		twp->mode = 0x2e;
+		pwp->mj.reqaction = 0x69;
+		twp->flag &= ~2;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		return 1;
+	}
+	else if (PCheckJump(twp, pwp))
+	{
+		if (twp->flag & 0x800)
+		{
+			long local_8 = PCheckHoldObject(twp);
+			if (local_8 & 0x200)
+			{
+				twp->mode = 0x23;
+				pwp->spd.y = pwp->p.jmp_y_spd;
+				pwp->mj.reqaction = 0x5c;
+				twp->flag &= ~2;
+				pwp->jumptimer = 0;
+				dsPlay_oneshot(0x11, 0, 0, 0);
+				return 1;
+			}
+			else
+			{
+				SonicThrowTheObjectOut(twp, mwp, pwp);
+			}
+		}
+		twp->mode = 6;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_c = pwp->ttp->fwp;
+			if (local_c)
+			{
+				SetAccelerationP(twp->counter.b[0], local_c->pos_spd.x, local_c->pos_spd.y, local_c->pos_spd.z);
+			}
+		}
+		if (pwp->free.sw[5] == 0x78)
+		{
+			return 0;
+		}
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		pwp->mj.reqaction = 0xe;
+		pwp->work.f = 2.0f;
+		twp->flag &= ~2;
+		twp->flag |= 0x500;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // FUNCTION: SADX 0x005293e0

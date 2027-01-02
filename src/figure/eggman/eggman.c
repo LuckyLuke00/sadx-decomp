@@ -14,10 +14,33 @@ void EggmanChangeRunningMotion(struct taskwk *twp, struct motionwk2 *mwp, struct
 {
 }
 
-// STUB: SADX 0x008cb540
+// FUNCTION: SADX 0x008cb540
 long EggmanCheckJump(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
 {
-	return (long)0;
+	if (PCheckJump(twp, pwp))
+	{
+		twp->mode = 5;
+		if (pwp->ttp)
+		{
+			struct forcewk *local_8 = pwp->ttp->fwp;
+			if (local_8)
+			{
+				SetAccelerationP(twp->counter.b[0], local_8->pos_spd.x, local_8->pos_spd.y, local_8->pos_spd.z);
+			}
+		}
+		pwp->spd.y = pwp->p.jmp_y_spd;
+		pwp->mj.reqaction = 9;
+		pwp->work.f = 2.0f;
+		twp->flag &= ~2;
+		twp->flag |= 0x500;
+		pwp->jumptimer = 0;
+		dsPlay_oneshot(0x11, 0, 0, 0);
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // STUB: SADX 0x008cb620

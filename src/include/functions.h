@@ -2012,6 +2012,7 @@ void E102(struct task *tp);
 void FUN_005125a0(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
 void E102ThrowTheObjectOut(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
 void E102ChangeWaitingMotion(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
+void SE_RDASH_OFF(struct taskwk *twp, struct E102WK *ewk);
 void AmyRose(struct task *tp);
 long GetAmyMovableYButton(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp);
 void FUN_0051b800(struct taskwk *param_1, struct motionwk2 *param_2, struct playerwk *param_3);
