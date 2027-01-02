@@ -1574,6 +1574,12 @@ long boolCameraCollision;
 // GLOBAL: SADX 0x025d4f40
 float DAT_025d4f40;
 
+// GLOBAL: SADX 0x025d4f44
+struct NJS_LINE plCollision;
+
+// GLOBAL: SADX 0x025d52f0
+struct NJS_LINE DAT_025d52f0;
+
 // GLOBAL: SADX 0x025d5968
 float DAT_025d5968;
 
@@ -6789,6 +6795,9 @@ int DAT_05b4259c;
 // GLOBAL: SADX 0x05b425a0
 long debug_disp_camera_timer;
 
+// GLOBAL: SADX 0x05b425a4
+struct _OBJ_CAMERAPARAM externCameraParam;
+
 // GLOBAL: SADX 0x05b425c8
 long CameraCurrentRingBuf;
 
@@ -6871,34 +6880,7 @@ struct _OBJ_CAMERAMODE *pObjCameraMode;
 unsigned long cameraTimer;
 
 // GLOBAL: SADX 0x05b429a4
-short DAT_05b429a4;
-
-// GLOBAL: SADX 0x05b429a6
-short DAT_05b429a6;
-
-// GLOBAL: SADX 0x05b429a8
-float DAT_05b429a8;
-
-// GLOBAL: SADX 0x05b429ac
-float DAT_05b429ac;
-
-// GLOBAL: SADX 0x05b429b0
-float DAT_05b429b0;
-
-// GLOBAL: SADX 0x05b429b4
-float DAT_05b429b4;
-
-// GLOBAL: SADX 0x05b429b8
-float DAT_05b429b8;
-
-// GLOBAL: SADX 0x05b429bc
-float DAT_05b429bc;
-
-// GLOBAL: SADX 0x05b429c0
-float DAT_05b429c0;
-
-// GLOBAL: SADX 0x05b429c4
-int DAT_05b429c4;
+struct _OBJ_CAMERAPARAM DAT_05b429a4;
 
 // GLOBAL: SADX 0x05b42a6c
 short ssStage;
@@ -7019,6 +7001,9 @@ volatile unsigned long save_per_onBtn[4];
 
 // GLOBAL: SADX 0x05b934b0
 struct PDS_PERIPHERAL DAT_05b934b0[4];
+
+// GLOBAL: SADX 0x05b93580
+long camera_button;
 
 // GLOBAL: SADX 0x05b93588
 int g_PadReadOnCounter;
@@ -7431,6 +7416,9 @@ struct _OBJ_LANDTABLE *pObjLandTable;
 // GLOBAL: SADX 0x05cb793c
 int DAT_05cb793c;
 
+// GLOBAL: SADX 0x05cb7940
+struct _OBJ_LANDCOLL LandCollList[1024];
+
 // GLOBAL: SADX 0x05cba940
 short numLandCollList;
 
@@ -7604,6 +7592,9 @@ long boolOneShot;
 
 // GLOBAL: SADX 0x05ccc680
 short RecCondObj[9][7];
+
+// GLOBAL: SADX 0x05ccc9cf
+unsigned char DAT_05ccc9cf[1];
 
 // GLOBAL: SADX 0x05ccca0c
 int DAT_05ccca0c;

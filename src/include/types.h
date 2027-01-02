@@ -34,6 +34,7 @@ struct _OBJ_EDITENTRY;
 struct _OBJ_EDITTABLE;
 struct _OBJ_ITEMENTRY;
 struct _OBJ_ITEMTABLE;
+struct _OBJ_LANDCOLL;
 struct _OBJ_LANDENTRY;
 struct _OBJ_LANDTABLE;
 struct _OBJ_MOTLANDENTRY;
@@ -359,6 +360,7 @@ union NJS_COLOR;
 struct NJS_LIGHT;
 struct NJS_LIGHT_ATTR;
 struct NJS_LIGHT_CAL;
+struct NJS_LINE;
 struct NJS_MATERIAL;
 struct NJS_MDATA1;
 struct NJS_MESHSET;
@@ -10005,6 +10007,16 @@ static_assert(offsetof(_D3DLIGHT9, Attenuation1) == 0x58, "_D3DLIGHT9::Attenuati
 static_assert(offsetof(_D3DLIGHT9, Attenuation2) == 0x5c, "_D3DLIGHT9::Attenuation2");
 static_assert(offsetof(_D3DLIGHT9, Theta) == 0x60, "_D3DLIGHT9::Theta");
 static_assert(offsetof(_D3DLIGHT9, Phi) == 0x64, "_D3DLIGHT9::Phi");
+
+struct _OBJ_LANDCOLL {
+    long slAttribute;
+    struct obj *pObject;
+    struct task *pTask;
+};
+static_assert(sizeof(_OBJ_LANDCOLL) == 0xc, "sizeof _OBJ_LANDCOLL");
+static_assert(offsetof(_OBJ_LANDCOLL, slAttribute) == 0x0, "_OBJ_LANDCOLL::slAttribute");
+static_assert(offsetof(_OBJ_LANDCOLL, pObject) == 0x4, "_OBJ_LANDCOLL::pObject");
+static_assert(offsetof(_OBJ_LANDCOLL, pTask) == 0x8, "_OBJ_LANDCOLL::pTask");
 
 struct __HPPOS {
     struct NJS_POINT3 pos;

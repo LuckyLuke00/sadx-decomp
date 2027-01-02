@@ -920,28 +920,6 @@ void FUN_004bac60()
 {
 }
 
-// STUB: SADX 0x004bc280
-void CameraCameraMode(struct taskwk *)
-{
-}
-
-// STUB: SADX 0x004bf3d0
-long CameraAdditionalCollision(struct NJS_POINT3 *pos)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004bf4c0
-long CameraAdditionalPlane(struct NJS_POINT3 *src, struct NJS_POINT3 *pos)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004bfda0
-void CameraFilter()
-{
-}
-
 // STUB: SADX 0x004c0e10
 void FUN_004c0e10(void *)
 {
@@ -1119,6 +1097,11 @@ long GetZxShadowOnFDPolygon(struct zxsdwstr *carry, struct obj *object)
 
 // STUB: SADX 0x004fdb00
 void ListGroundForDrawing()
+{
+}
+
+// STUB: SADX 0x004fe050
+void ListGroundForCollision(float xPosition, float yPosition, float zPosition, float fRadius)
 {
 }
 
