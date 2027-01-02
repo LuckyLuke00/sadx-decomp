@@ -360,6 +360,8 @@ struct NJS_MESHSET;
 struct NJS_MKEY_A;
 struct NJS_MKEY_F;
 struct NJS_MKEY_P;
+struct NJS_MKEY_SA;
+struct NJS_MKEY_SI32;
 struct NJS_MODEL;
 struct NJS_MOTION;
 struct NJS_MOTION_DATA;
@@ -3868,6 +3870,22 @@ struct NJS_MKEY_P {
 static_assert(sizeof(NJS_MKEY_P) == 0x8, "sizeof NJS_MKEY_P");
 static_assert(offsetof(NJS_MKEY_P, keyframe) == 0x0, "NJS_MKEY_P::keyframe");
 static_assert(offsetof(NJS_MKEY_P, key) == 0x4, "NJS_MKEY_P::key");
+
+struct NJS_MKEY_SA {
+    unsigned short keyframe;
+    short key[3];
+};
+static_assert(sizeof(NJS_MKEY_SA) == 0x8, "sizeof NJS_MKEY_SA");
+static_assert(offsetof(NJS_MKEY_SA, keyframe) == 0x0, "NJS_MKEY_SA::keyframe");
+static_assert(offsetof(NJS_MKEY_SA, key) == 0x2, "NJS_MKEY_SA::key");
+
+struct NJS_MKEY_SI32 {
+    unsigned long keyframe;
+    long key;
+};
+static_assert(sizeof(NJS_MKEY_SI32) == 0x8, "sizeof NJS_MKEY_SI32");
+static_assert(offsetof(NJS_MKEY_SI32, keyframe) == 0x0, "NJS_MKEY_SI32::keyframe");
+static_assert(offsetof(NJS_MKEY_SI32, key) == 0x4, "NJS_MKEY_SI32::key");
 
 struct NJS_MODEL {
     struct NJS_POINT3 *points;

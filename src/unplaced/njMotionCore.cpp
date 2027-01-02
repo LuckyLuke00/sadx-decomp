@@ -97,16 +97,40 @@ void _njPushPopMotion(struct obj const *param_1)
 	} while (param_1);
 }
 
-// STUB: SADX 0x00432bd0
+// FUNCTION: SADX 0x00432bd0
 int _njGetMotionFloat3(float * const param_1)
 {
-	return (int)0;
+	void *var1;
+	int var2;
+
+	var2 = *(int *)(_nj_motinfo_ptr_ + 0x1c) * 4;
+	var1 = *(void **)(*(int *)(_nj_motinfo_ptr_ + 0xc) + var2);
+	if (var1 != NULL)
+	{
+		(*(void (**)(void *, int, float, float *))(_nj_motinfo_ptr_ + 0x24))(var1, *(int *)(*(int *)(_nj_motinfo_ptr_ + 0x10) + var2), *(float *)(_nj_motinfo_ptr_ + 0x14), param_1);
+		*(int *)(_nj_motinfo_ptr_ + 0x1c) += 1;
+		return 1;
+	}
+	*(int *)(_nj_motinfo_ptr_ + 0x1c) += 1;
+	return 0;
 }
 
-// STUB: SADX 0x00432c20
+// FUNCTION: SADX 0x00432c20
 int _njGetMotionAngle1(long *param_1)
 {
-	return (int)0;
+	void *var1;
+	int var2;
+
+	var2 = *(int *)(_nj_motinfo_ptr_ + 0x1c) * 4;
+	var1 = *(void **)(*(int *)(_nj_motinfo_ptr_ + 0xc) + var2);
+	if (var1 != NULL)
+	{
+		(*(void (**)(void *, int, float, long *))(_nj_motinfo_ptr_ + 0x2c))(var1, *(int *)(*(int *)(_nj_motinfo_ptr_ + 0x10) + var2), *(float *)(_nj_motinfo_ptr_ + 0x14), param_1);
+		*(int *)(_nj_motinfo_ptr_ + 0x1c) += 1;
+		return 1;
+	}
+	*(int *)(_nj_motinfo_ptr_ + 0x1c) += 1;
+	return 0;
 }
 
 // STUB: SADX 0x00432c70
