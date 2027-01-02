@@ -1949,6 +1949,12 @@ struct NJS_TEXLIST texlist_knu_eff;
 // GLOBAL: SADX 0x025de62c
 struct NJS_TEXLIST texlist_m_sboard_snowboard;
 
+// GLOBAL: SADX 0x025de858
+struct NJS_TEXLIST texlist_sonic;
+
+// GLOBAL: SADX 0x025de8c0
+struct NJS_TEXLIST texlist_metalsonic;
+
 // GLOBAL: SADX 0x025de8d4
 struct NJS_TEXLIST texlist_s_sboard;
 
@@ -3427,6 +3433,9 @@ struct ___stcClip *pClipMap_Chaos07[2];
 
 // GLOBAL: SADX 0x02b0bc38
 struct ___stcFog *pFogTable_Chaos07[2];
+
+// GLOBAL: SADX 0x02b0c66c
+struct NJS_TEXLIST texlist_supersonic;
 
 // GLOBAL: SADX 0x02b0f598
 struct NJS_POINT3 player_pos[1];
@@ -7962,8 +7971,35 @@ struct NJS_MODEL *headmdl_list[3];
 // GLOBAL: SADX 0x05cc6050
 struct PL_ACTION knuckles_action[115];
 
+// GLOBAL: SADX 0x05cc76c8
+struct obj *OldObj;
+
+// GLOBAL: SADX 0x05cc76cc
+unsigned char u8MetalSeRush;
+
+// GLOBAL: SADX 0x05cc76cd
+unsigned char flagSuperSonicMode;
+
+// GLOBAL: SADX 0x05cc76d0
+struct NJS_MODEL *fr_list[4];
+
+// GLOBAL: SADX 0x05cc76e0
+struct PL_JOIN_VERTEX aJvListMetalSonic[8];
+
+// GLOBAL: SADX 0x05cc77a0
+struct NJS_MODEL *fl_list[4];
+
 // GLOBAL: SADX 0x05cc7b38
 struct PL_ACTION sonic_action[147];
+
+// GLOBAL: SADX 0x05cc84c4
+struct NJS_MODEL *head_list[2][2];
+
+// GLOBAL: SADX 0x05cc8658
+int DAT_05cc8658;
+
+// GLOBAL: SADX 0x05cc865c
+int DAT_05cc865c;
 
 // GLOBAL: SADX 0x05cc8660
 struct _OBJ_ITEMTABLE *pObjItemTable;

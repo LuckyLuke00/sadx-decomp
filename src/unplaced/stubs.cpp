@@ -1042,27 +1042,6 @@ void DisplayMilesSnowBoard(struct task *tp)
 {
 }
 
-// STUB: SADX 0x0053e630
-void SonicTheHedgehog(struct task *tp)
-{
-}
-
-// STUB: SADX 0x00547690
-void SonicChangeWaitingMotion(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-}
-
-// STUB: SADX 0x005491d0
-struct taskwk *SonicCheckLSSTargetEnemy(struct taskwk *twp, struct playerwk *pwp)
-{
-	return (struct taskwk *)0;
-}
-
-// STUB: SADX 0x0054e510
-void SonicDirectAhead(struct task *tp)
-{
-}
-
 // STUB: SADX 0x0054ffb0
 void drawEffectKiran2(struct task *tp)
 {
@@ -1283,6 +1262,12 @@ void ExecEventPath(struct taskwk *twp)
 // STUB: SADX 0x005b3390
 void EventObject(struct task *tp)
 {
+}
+
+// STUB: SADX 0x005b37c0
+long ExecutePlayerPanelJump(struct taskwk *ptwp, struct motionwk2 *pmwp, struct playerwk *ppwp)
+{
+	return (long)0;
 }
 
 // STUB: SADX 0x005b5bd0
