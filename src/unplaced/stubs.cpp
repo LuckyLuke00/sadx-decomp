@@ -2760,11 +2760,6 @@ void late_DisplayBalls()
 {
 }
 
-// STUB: SADX 0x0086a350
-void InitInitCasino()
-{
-}
-
 // STUB: SADX 0x0086ca60
 void ObjectCasinoCrashSoniczo(struct task *tp)
 {

@@ -4497,6 +4497,7 @@ void ColliGachapon();
 void GachaponManager(struct task *tp);
 void FUN_00890b20(void);
 void FinalEggSetAppearZERO(long no);
+void Object_finalegg_saku_End(struct task *tp);
 void hane_draw(struct task *task_p);
 void hane_exec(struct task *task_p);
 void DrawAmyDrum(struct taskwk *twp);

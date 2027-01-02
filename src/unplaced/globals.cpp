@@ -5666,6 +5666,9 @@ struct NJS_TEXLIST texlist_unyo;
 // GLOBAL: SADX 0x048a5720
 struct CCL_INFO cinfo_root[1];
 
+// GLOBAL: SADX 0x048a57b8
+struct CCL_INFO object_finalegg_saku_info[3];
+
 // GLOBAL: SADX 0x048a59b4
 struct CCL_INFO standlight_colli_info[1];
 
@@ -10785,11 +10788,32 @@ long RdCasino_JumpAct;
 // GLOBAL: SADX 0x060dbc38
 long KinkaiNum;
 
+// GLOBAL: SADX 0x060dbca0
+unsigned char AmyFourCounter;
+
 // GLOBAL: SADX 0x060dbca1
 unsigned char LineKnucklesCounter;
 
+// GLOBAL: SADX 0x060dbca2
+unsigned char ThreeCardCounter;
+
+// GLOBAL: SADX 0x060dbca3
+unsigned char FullHouseCounter;
+
+// GLOBAL: SADX 0x060dbca4
+unsigned char StraightCounter;
+
+// GLOBAL: SADX 0x060dbca5
+unsigned char CardCounter;
+
+// GLOBAL: SADX 0x060dbca6
+unsigned char BlueChip;
+
 // GLOBAL: SADX 0x060dbca7
 unsigned char PinballCameraMode;
+
+// GLOBAL: SADX 0x060dbca8
+unsigned char CardStack[5];
 
 // GLOBAL: SADX 0x060dbcb0
 unsigned long PinballFlag;
@@ -10850,12 +10874,6 @@ long fakeroot_correct;
 
 // GLOBAL: SADX 0x060dd080
 long appear_flag[16];
-
-// GLOBAL: SADX 0x060dd0c0
-struct taskwk *usobanetwp[20];
-
-// GLOBAL: SADX 0x060dd110
-int nusobaneref;
 
 // GLOBAL: SADX 0x060dd27c
 bool DAT_060dd27c;

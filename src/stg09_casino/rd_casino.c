@@ -1,4 +1,6 @@
 #include "decls.h"
+#include <string.h>
+extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 void late_DisplayBalls();
 extern struct NJS_TEXLIST texlist_balls;
 extern struct NJS_TEXLIST texlist_obj_casino;
@@ -21,6 +23,21 @@ extern struct taskwk *playertwp[8];
 extern int pause_flg;
 extern long RdCasino_JumpAct;
 extern unsigned char OldActNum;
+
+extern long KinkaiNum;
+extern unsigned char OldActNum;
+extern unsigned char AmyFourCounter;
+extern unsigned char LineKnucklesCounter;
+extern unsigned char ThreeCardCounter;
+extern unsigned char FullHouseCounter;
+extern unsigned char StraightCounter;
+extern unsigned char CardStack[5];
+extern unsigned char CardCounter;
+extern unsigned char BallNum;
+extern unsigned char BlueChip;
+extern unsigned char IdeaNum;
+extern unsigned char PinballCameraMode;
+extern unsigned long PinballFlag;
 
 // FUNCTION: SADX 0x00869bc0
 void FUN_00869bc0()
@@ -224,6 +241,25 @@ void SetPlayerPinball(struct task *tp)
 		SetInputP(0, 0x2d);
 		FreeTask(tp);
 	}
+}
+
+// FUNCTION: SADX 0x0086a350
+void InitInitCasino()
+{
+	KinkaiNum = 0;
+	OldActNum = 0xff;
+	AmyFourCounter = 0;
+	LineKnucklesCounter = 0;
+	ThreeCardCounter = 0;
+	FullHouseCounter = 0;
+	StraightCounter = 0;
+	memset(CardStack, 0, sizeof(CardStack));
+	CardCounter = 0;
+	BallNum = 3;
+	BlueChip = 0;
+	IdeaNum = 1;
+	PinballCameraMode = 0;
+	PinballFlag = 0;
 }
 
 // FUNCTION: SADX 0x0086a3b0
