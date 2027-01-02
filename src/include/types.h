@@ -395,6 +395,7 @@ struct NJS_TEXMEMLIST;
 struct NJS_TEXNAME;
 struct NJS_TEXTURE_VTX;
 struct NJS_VERTEX_BUF;
+struct NP_PCHECKDATA;
 struct NpcMessageMemory;
 struct NpcMessageTable;
 struct obj;
@@ -2125,6 +2126,16 @@ static_assert(sizeof(BUBBLE_LIST) == 0x8, "sizeof BUBBLE_LIST");
 static_assert(offsetof(BUBBLE_LIST, id) == 0x0, "BUBBLE_LIST::id");
 static_assert(offsetof(BUBBLE_LIST, num) == 0x2, "BUBBLE_LIST::num");
 static_assert(offsetof(BUBBLE_LIST, pos) == 0x4, "BUBBLE_LIST::pos");
+
+struct BUBBLE_TABLE {
+    unsigned short objnum;
+    struct NJS_POINT3 pos;
+    long ang[3];
+};
+static_assert(sizeof(BUBBLE_TABLE) == 0x1c, "sizeof BUBBLE_TABLE");
+static_assert(offsetof(BUBBLE_TABLE, objnum) == 0x0, "BUBBLE_TABLE::objnum");
+static_assert(offsetof(BUBBLE_TABLE, pos) == 0x4, "BUBBLE_TABLE::pos");
+static_assert(offsetof(BUBBLE_TABLE, ang) == 0x10, "BUBBLE_TABLE::ang");
 
 struct Big_ydata {
     long attr;
@@ -9819,6 +9830,16 @@ static_assert(sizeof(NJS_MDATA1) == 0x8, "sizeof NJS_MDATA1");
 static_assert(offsetof(NJS_MDATA1, p) == 0x0, "NJS_MDATA1::p");
 static_assert(offsetof(NJS_MDATA1, nb) == 0x4, "NJS_MDATA1::nb");
 
+struct NP_PCHECKDATA {
+    signed char md_stand;
+    signed char md_cfue;
+    unsigned short act_cfue;
+};
+static_assert(sizeof(NP_PCHECKDATA) == 0x4, "sizeof NP_PCHECKDATA");
+static_assert(offsetof(NP_PCHECKDATA, md_stand) == 0x0, "NP_PCHECKDATA::md_stand");
+static_assert(offsetof(NP_PCHECKDATA, md_cfue) == 0x1, "NP_PCHECKDATA::md_cfue");
+static_assert(offsetof(NP_PCHECKDATA, act_cfue) == 0x2, "NP_PCHECKDATA::act_cfue");
+
 // Offsets not checked against the code yet.
 struct OBJ_UNIT {
     float mat[16];
@@ -9880,6 +9901,26 @@ static_assert(offsetof(PDS_PERIPHERALINFO, product_name) == 0x14, "PDS_PERIPHERA
 static_assert(offsetof(PDS_PERIPHERALINFO, license) == 0x34, "PDS_PERIPHERALINFO::license");
 static_assert(offsetof(PDS_PERIPHERALINFO, stdby_pow) == 0x74, "PDS_PERIPHERALINFO::stdby_pow");
 static_assert(offsetof(PDS_PERIPHERALINFO, max_pow) == 0x76, "PDS_PERIPHERALINFO::max_pow");
+
+struct PL_LANDPOSI {
+    float x;
+    float y;
+    float z;
+    float r;
+    float d;
+    float h;
+    long angy_dif;
+    long angy_aim;
+};
+static_assert(sizeof(PL_LANDPOSI) == 0x20, "sizeof PL_LANDPOSI");
+static_assert(offsetof(PL_LANDPOSI, x) == 0x0, "PL_LANDPOSI::x");
+static_assert(offsetof(PL_LANDPOSI, y) == 0x4, "PL_LANDPOSI::y");
+static_assert(offsetof(PL_LANDPOSI, z) == 0x8, "PL_LANDPOSI::z");
+static_assert(offsetof(PL_LANDPOSI, r) == 0xc, "PL_LANDPOSI::r");
+static_assert(offsetof(PL_LANDPOSI, d) == 0x10, "PL_LANDPOSI::d");
+static_assert(offsetof(PL_LANDPOSI, h) == 0x14, "PL_LANDPOSI::h");
+static_assert(offsetof(PL_LANDPOSI, angy_dif) == 0x18, "PL_LANDPOSI::angy_dif");
+static_assert(offsetof(PL_LANDPOSI, angy_aim) == 0x1c, "PL_LANDPOSI::angy_aim");
 
 // Offsets not checked against the code yet.
 struct SAlMsgTelop {

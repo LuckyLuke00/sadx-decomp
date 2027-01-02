@@ -936,53 +936,6 @@ long __GetFileSize(const char *fname)
 	return (long)0;
 }
 
-// STUB: SADX 0x004daa00
-void PInitialize(long num, struct task *tp)
-{
-}
-
-// STUB: SADX 0x004dbe50
-void PGetAcceleration(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-}
-
-// STUB: SADX 0x004e0e10
-void PGetBreak(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-}
-
-// STUB: SADX 0x004e19d0
-void PGetRotation(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-}
-
-// STUB: SADX 0x004e4180
-long PSGCollision(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004e9170
-long PSGCollisionPinball(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004ec740
-void PSetMotion(struct mtnjvwk *mjp)
-{
-}
-
-// STUB: SADX 0x004ee340
-void PJoinVertexes(struct taskwk *twp, struct motionwk2 *mwp, struct playerwk *pwp)
-{
-}
-
-// STUB: SADX 0x004ef250
-void PlayerFaceMotionExec(struct task *tp)
-{
-}
-
 // STUB: SADX 0x004ff450
 void ExtraDisplayExecutor(struct task *tp)
 {
@@ -2920,6 +2873,11 @@ void DispExp(struct task *tp)
 
 // STUB: SADX 0x0085bb80
 void EffectColdGeneratorMain(struct task *tp)
+{
+}
+
+// STUB: SADX 0x0085be10
+void SetEffectSnowPiece(unsigned char pno)
 {
 }
 

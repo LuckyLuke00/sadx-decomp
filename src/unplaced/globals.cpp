@@ -1664,6 +1664,12 @@ long advance_button;
 // GLOBAL: SADX 0x025d5a00
 long hold_button;
 
+// GLOBAL: SADX 0x025d5a04
+long gChaofue_button;
+
+// GLOBAL: SADX 0x025d5a08
+long gChaonade_button;
+
 // GLOBAL: SADX 0x025d5a0c
 unsigned char ucInputStatus;
 
@@ -1793,8 +1799,26 @@ signed char DAT_025d9b74[10];
 // GLOBAL: SADX 0x025d9b80
 signed char DAT_025d9b80[1];
 
+// GLOBAL: SADX 0x025d9b90
+struct player_parameter playerwk_default[8];
+
 // GLOBAL: SADX 0x025d9fb0
 struct PL_KILLCOLLI * *KillingCollisionModelsListList[43];
+
+// GLOBAL: SADX 0x025da1e4
+float AMYCENTER;
+
+// GLOBAL: SADX 0x025da2dc
+float AMYRADIUS;
+
+// GLOBAL: SADX 0x025da3a8
+short *plADXNamePlayingAsWaiting[43];
+
+// GLOBAL: SADX 0x025da454
+struct particle_info pi_psand;
+
+// GLOBAL: SADX 0x025da490
+struct _SC_NUMBERS breathcount;
 
 // GLOBAL: SADX 0x025da4b0
 long slSeqRunning;
@@ -7563,6 +7587,9 @@ struct taskwk *DAT_05ba30b0[128];
 // GLOBAL: SADX 0x05ba32b8
 void *pExecSave[8];
 
+// GLOBAL: SADX 0x05ba32d8
+signed char DAT_05ba32d8[1];
+
 // GLOBAL: SADX 0x05ba32e0
 long gMovableY[8];
 
@@ -7572,8 +7599,14 @@ signed char PlayerHoldingItemID[8];
 // GLOBAL: SADX 0x05ba3328
 struct motionwk2 *playermwp[8];
 
+// GLOBAL: SADX 0x05ba3348
+long ang_history[256][8][3];
+
 // GLOBAL: SADX 0x05ba9348
 struct playerwk *playerpwp[8];
+
+// GLOBAL: SADX 0x05ba9368
+struct NJS_POINT3 pos_history[256][8];
 
 // GLOBAL: SADX 0x05baf368
 struct taskwk *playertwp[8];
@@ -7583,6 +7616,24 @@ struct task *playertp[8];
 
 // GLOBAL: SADX 0x05baf3a8
 void *pDispSave[8];
+
+// GLOBAL: SADX 0x05baf3c8
+long wall_check;
+
+// GLOBAL: SADX 0x05baf3cc
+long kaidan;
+
+// GLOBAL: SADX 0x05baf3d0
+NJS_MATRIX DAT_05baf3d0;
+
+// GLOBAL: SADX 0x05baf410
+NJS_MATRIX DAT_05baf410;
+
+// GLOBAL: SADX 0x05baf450
+NJS_MATRIX DAT_05baf450;
+
+// GLOBAL: SADX 0x05baf490
+NJS_MATRIX DAT_05baf490;
 
 // GLOBAL: SADX 0x05baf4d0
 struct task *btp[8];
