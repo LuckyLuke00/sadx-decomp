@@ -5,6 +5,9 @@
 // GLOBAL: SADX 0x00956b1c
 short DAT_00956b1c[13];
 
+// GLOBAL: SADX 0x00956ef8
+float DAT_00956ef8[1025];
+
 // GLOBAL: SADX 0x0095a394
 const unsigned long nbMaxEntry[11] = {};
 

@@ -289,18 +289,6 @@ void pdExitPeripheral(void)
 {
 }
 
-// STUB: SADX 0x00431950
-Float njCos(Angle n)
-{
-	return (Float)0;
-}
-
-// STUB: SADX 0x00431ac0
-Float njSin(Angle n)
-{
-	return (Float)0;
-}
-
 // STUB: SADX 0x00432d10
 void njScaleEx(NJS_VECTOR *v)
 {

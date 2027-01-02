@@ -3,6 +3,7 @@
 #pragma once
 
 extern short DAT_00956b1c[13];
+extern float DAT_00956ef8[1025];
 extern const unsigned long nbMaxEntry[11];
 extern const unsigned long kCrc32Tbl[256];
 extern struct ALK_BWINDOW_TABLE kBaseButton;
