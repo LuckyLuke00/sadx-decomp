@@ -1,9 +1,17 @@
 #include "decls.h"
+#include "../../../../advertise.h"
 struct FUN_00920060_0;
 
-// STUB: SADX 0x0091fa80
-void FUN_0091fa80(int param_1)
+// FUNCTION: SADX 0x0091fa60
+void DeleteRenderDevice(Magic::RenderCore::RenderDevice* param_1)
 {
+	delete param_1;
+}
+
+// FUNCTION: SADX 0x0091fa80
+void DeleteVideoDevice(Magic::RenderCore::VideoDevice* param_1)
+{
+	delete param_1;
 }
 
 // STUB: SADX 0x0091faa0
@@ -58,6 +66,12 @@ int __fastcall FUN_0091fc60(int param_1)
 int __fastcall FUN_0091fc70(int param_1)
 {
 	return *(int *)(param_1 + 0x34);
+}
+
+// STUB: SADX 0x0091fc80
+Magic::RenderCore::VideoDevice* CreateVideoDevice()
+{
+	return 0;
 }
 
 // STUB: SADX 0x0091fd10
@@ -122,8 +136,9 @@ void __fastcall FUN_00920b60(void *param_1)
 }
 
 // STUB: SADX 0x00920e00
-void FUN_00920e00(void *param_1, void *param_2)
+Magic::RenderCore::RenderDevice* CreateRenderDevice(Magic::RenderCore::VideoDevice* param_1, DeviceConfig_t* param_2)
 {
+	return 0;
 }
 
 // FUNCTION: SADX 0x00920f40

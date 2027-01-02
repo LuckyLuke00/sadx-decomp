@@ -53,6 +53,7 @@ void RenderTexture(int param_1, int param_2, int param_3, int param_4, float par
 void RenderLogoTex(Magic::RenderCore::Texture *param_1, int param_2, int param_3, int param_4);
 bool FUN_0041bb70(void);
 void PopDrawTexture(Magic::RenderCore::Texture *param_1);
+void SOCCreateInputLayout(void);
 void RenderFont(int param_1, int param_2, wchar_t *param_3, int param_4, int param_5, int param_6, float param_7, float param_8);
 void GetTextSize(const wchar_t *param_1, int& param_2, int& param_3);
 void LoadSegaLogo(Magic::RenderCore::Texture *param_1);
@@ -4012,7 +4013,8 @@ void ind();
 void Z80_Reset(unsigned char *ram);
 void __fastcall FUN_0091e1c0(int param_1, int param_2);
 void __fastcall FUN_0091e2b0(int param_1, int param_2, int param_3, int param_4);
-void DeleteRenderDevice(Magic::RenderCore::RenderDevice *);
+void DeleteRenderDevice(Magic::RenderCore::RenderDevice* param_1);
+void DeleteVideoDevice(Magic::RenderCore::VideoDevice* param_1);
 void __fastcall FUN_0091faa0(int param_1);
 void __stdcall FUN_0091fb00(int param_1);
 void __stdcall FUN_0091fb10(int param_1);
@@ -4029,6 +4031,7 @@ void __fastcall FUN_0091feb0(int param_1, int param_2, int param_3, int param_4)
 void __fastcall FUN_0091ff40(int param_1, int param_2, int param_3);
 void __fastcall FUN_0091ffb0(int param_1, int param_2);
 void __fastcall FUN_00920b60(void *param_1);
+Magic::RenderCore::RenderDevice* CreateRenderDevice(Magic::RenderCore::VideoDevice* param_1, DeviceConfig_t* param_2);
 int __fastcall FUN_009214b0(int param_1);
 void FUN_00922530(void);
 int FUN_00922d50(int param_1, int param_2);

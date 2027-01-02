@@ -18,11 +18,6 @@ int FUN_00407e30()
 	return (int)0;
 }
 
-// STUB: SADX 0x00419570
-void SOCCreateDevice(void)
-{
-}
-
 // STUB: SADX 0x004211b0
 void _njDirectDrawModel(struct NJS_MODEL *)
 {
@@ -3986,22 +3981,6 @@ extern void FUN_0090ccf0(int, int)
 
 // STUB: SADX 0x0090cd20
 void Z80_Write2(unsigned short, unsigned short)
-{
-}
-
-// STUB: SADX 0x0091fa60
-void DeleteRenderDevice(Magic::RenderCore::RenderDevice *)
-{
-}
-
-// STUB: SADX 0x0091fc80
-Magic::RenderCore::VideoDevice* CreateVideoDevice()
-{
-	return (Magic::RenderCore::VideoDevice*)0;
-}
-
-// STUB: SADX 0x00922530
-void FUN_00922530(void)
 {
 }
 
