@@ -1,4 +1,7 @@
 #include "decls.h"
+#include "../advertise.h"
+#include <string.h>
+extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 extern int lig_curGjPaletteNo___;
 extern "C" void *memcpy(void *param_1, const void *param_2, unsigned int param_3);
 extern unsigned long LSPAL_0[10][512];
@@ -7,6 +10,13 @@ void lig_calcPalette(int no);
 void FUN_00598720(int param_1);
 void FUN_00405380(int param_1);
 void FUN_00598740(int);
+void dsSetLight(float param_1, float param_2, float param_3);
+
+extern struct _D3DLIGHT9 light;
+extern struct NJS_POINT3 CasinoVector;
+extern long c_roty;
+extern long c_rotz;
+void SetLight2();
 
 // STUB: SADX 0x00597ce0
 void lig_setLight(struct NJS_POINT3 *v, float r, float g, float b, float spe, float dif, float amb)
@@ -23,9 +33,10 @@ void dsReScaleLight()
 {
 }
 
-// STUB: SADX 0x00597f60
+// FUNCTION: SADX 0x00597f60
 void lig_setLight4gjpalNo(int c)
 {
+	dsSetLight(ds_pool[0], ds_pool[1], ds_pool[2]);
 }
 
 // FUNCTION: SADX 0x00597f90
@@ -42,6 +53,126 @@ void FUN_00597f90()
 void lig_resetGjPaletteNo(int no)
 {
 	FUN_00598720((no & 0x7f) >> 1);
+}
+
+// FUNCTION: SADX 0x00598310
+void ___dsSetPalette(long param_1)
+{
+	struct LE_LIGHT_ENV *local_24;
+	int local_20;
+	Magic::MATH::Vector3<float> local_1c;
+	int local_10;
+	int local_ci;
+	int local_8g = 0;
+	UNKNOWN_PALETTE_MACRO(param_1 / 2);
+	memset(&light, 0, sizeof(light));
+	get_stg_act(&local_ci, &local_10);
+	light.Type = D3DLIGHT_DIRECTIONAL;
+	le_set_env(local_ci, local_10);
+	if (loop_count != 0)
+	{
+		return;
+	}
+	local_24 = &le_ctrl;
+	switch (param_1)
+	{
+	case 0:
+		for (local_20 = 0; local_20 < 4; local_20++)
+		{
+			int local_2c;
+			struct LE_LIGHT_ENV *local_28g = &le_env[local_20];
+			if (local_28g->flgs & 1)
+			{
+				local_2c = 0;
+				if (local_20 == 0)
+				{
+					local_2c = 0;
+					g_pSOCRender->SetAmbientLight(local_2c);
+					light.Ambient.r = local_28g->ambR;
+					light.Ambient.g = local_28g->ambG;
+					light.Ambient.b = local_28g->ambB;
+					light.Diffuse.r = local_28g->r * local_28g->dif;
+					light.Diffuse.g = local_28g->g * local_28g->dif;
+					light.Diffuse.b = local_28g->b * local_28g->dif;
+					light.Diffuse.a = 1.0f;
+					light.Specular.r = local_28g->spe;
+					light.Specular.g = local_28g->spe;
+					light.Specular.b = local_28g->spe;
+				}
+				else
+				{
+					light.Diffuse.r = local_28g->r * local_28g->dif;
+					light.Diffuse.g = local_28g->g * local_28g->dif;
+					light.Diffuse.b = local_28g->b * local_28g->dif;
+					light.Diffuse.a = 1.0f;
+				}
+				if (ssStageNumber == 9 && ssActNumber == 0)
+				{
+					struct NJS_POINT3 local_48 = local_28g->vec;
+					struct NJS_POINT3 local_3cg;
+					njPushMatrixEx();
+					njUnitMatrix(0);
+					if (c_roty != 0)
+					{
+						njRotateY(0, (unsigned short)c_roty);
+					}
+					if (c_rotz != 0)
+					{
+						njRotateZ(0, (unsigned short)c_rotz);
+					}
+					njCalcVector(0, &local_48, &local_3cg);
+					njPopMatrixEx();
+					CasinoVector = local_3cg;
+					light.Direction.x = CasinoVector.x;
+					light.Direction.y = CasinoVector.y;
+					light.Direction.z = CasinoVector.z;
+				}
+				else
+				{
+					local_1c.x = local_28g->vec.x;
+					local_1c.y = local_28g->vec.y;
+					local_1c.z = local_28g->vec.z;
+					FUN_004272f0()->Vec3Normalize((Magic::MATH::Vector3<float> *)&light.Direction, &local_1c);
+				}
+				g_pSOCRender->SetLight(local_20, &light);
+				g_pSOCRender->LightEnable(local_20, true);
+				g_pSOCRender->SetLightEnable(true);
+				if (local_ci == 19)
+				{
+					g_pSOCRender->SetSpecularEnable(true);
+				}
+				else
+				{
+					g_pSOCRender->SetSpecularEnable(false);
+				}
+				g_pRenderDevice->SetRenderState(7, 1);
+				g_pRenderDevice->SetRenderState(1, 1);
+				g_pSOCRender->SetColorVertexEnable(true);
+			}
+			else
+			{
+				g_pSOCRender->LightEnable(local_20, false);
+				g_pSOCRender->SetLightEnable(false);
+			}
+		}
+		break;
+	case 2:
+		le_set_paenv(local_ci, local_10, 0);
+		SetLight2();
+		break;
+	case 4:
+		le_set_paenv(local_ci, local_10, 6);
+		SetLight2();
+		break;
+	case 6:
+		if (local_ci == 19)
+		{
+			break;
+		}
+		le_set_paenv(local_ci, local_10, 8);
+		SetLight2();
+		break;
+	}
 }
 
 // FUNCTION: SADX 0x00598720

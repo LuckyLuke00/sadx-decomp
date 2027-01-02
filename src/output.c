@@ -59,9 +59,16 @@ void SetVibTask(unsigned long u32Time)
 	}
 }
 
-// STUB: SADX 0x00597b20
+// FUNCTION: SADX 0x00597b20
 void VibTask(struct task *tp)
 {
+	if (tp->awp->work.ul[0]-- == 0)
+	{
+		pdVibMxStop(0);
+		DestroyTask(tp);
+		return;
+	}
+	pdVibMxStart(0, (const PDS_VIBPARAM *)tp->fwp);
 }
 
 // FUNCTION: SADX 0x00597b70

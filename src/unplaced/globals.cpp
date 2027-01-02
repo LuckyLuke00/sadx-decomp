@@ -7458,6 +7458,9 @@ struct SAVE_DATA SAVDAT;
 // GLOBAL: SADX 0x05cd14d4
 int pause_flg;
 
+// GLOBAL: SADX 0x05cd14d8
+int per_disp;
+
 // GLOBAL: SADX 0x05cd14e0
 struct ADVERTISE_WORK AdvertiseWork;
 
@@ -7731,11 +7734,17 @@ struct obj *lure_kind[5];
 // GLOBAL: SADX 0x05cd3014
 struct PDS_VIBPARAM *DAT_05cd3014;
 
+// GLOBAL: SADX 0x05cd4024
+float ds_pool[3];
+
 // GLOBAL: SADX 0x05cd4078
 int lig_curGjPaletteNo___;
 
 // GLOBAL: SADX 0x05cd4080
 unsigned long LSPAL_0[10][512];
+
+// GLOBAL: SADX 0x05cda090
+struct NJS_SCREEN screen;
 
 // GLOBAL: SADX 0x05cda0a4
 char gc_draw_mode;
@@ -9467,6 +9476,9 @@ struct task *pEmblemTask;
 
 // GLOBAL: SADX 0x060dd890
 struct stcWaterSurface gasPoolStat[2];
+
+// GLOBAL: SADX 0x060dd8c8
+struct NJS_TEXTURE_VTX DAT_060dd8c8[2][35][4];
 
 // GLOBAL: SADX 0x060df308
 struct task *tikal_boss_task_p;

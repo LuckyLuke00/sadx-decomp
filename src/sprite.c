@@ -102,9 +102,98 @@ void SpFreeLink(struct sp_link *link)
 	link->sysflag |= 2;
 }
 
-// STUB: SADX 0x005a6590
+// FUNCTION: SADX 0x005a6590
 void SpLoop()
 {
+	struct sp_task *local_28;
+	struct sp_link *local_24;
+	struct sp_info *local_20;
+	struct sp_task *local_1c;
+	struct sp_link *local_18;
+	struct sp_task *local_14;
+	struct sp_link *local_10;
+	float local_ci;
+	float local_8g;
+
+	FUN_005b5aa0();
+	local_24 = 0;
+	local_10 = 0;
+	for (local_18 = DAT_05edbcb8; local_18 != 0; local_18 = local_10)
+	{
+		local_10 = local_18->next;
+		local_20 = local_18->info;
+		if ((local_18->sysflag & 2) != 0)
+		{
+			if (local_18->head == 0)
+			{
+				if (local_24 == 0)
+				{
+					DAT_05edbcb8 = local_10;
+				}
+				else
+				{
+					local_24->next = local_10;
+				}
+				sp_link_number--;
+				Free(local_18);
+				continue;
+			}
+			else
+			{
+				local_24 = local_18;
+			}
+		}
+		else
+		{
+			local_24 = local_18;
+		}
+		local_28 = local_18->head;
+		local_1c = 0;
+		while (local_28 != 0)
+		{
+			local_14 = local_28->next;
+			if (local_28->exec != 0)
+			{
+				local_28->exec(local_28, local_18);
+				local_1c = local_28;
+			}
+			else
+			{
+				if (local_1c == 0)
+				{
+					local_18->head = local_14;
+				}
+				else
+				{
+					local_1c->next = local_14;
+				}
+				local_18->numtask--;
+				local_28->next = DAT_05edbcc0;
+				DAT_05edbcc0 = local_28;
+				sp_free_task_number++;
+			}
+			local_28 = local_14;
+		}
+	}
+	local_ci = pfENDDIF();
+	FUN_005b5aa0();
+	if (loop_count == 0)
+	{
+		SpLoopOnlyDisplay();
+	}
+	local_8g = pfENDDIF();
+	if (per_disp != 0)
+	{
+		njPrintC(0x1e000a, "SPR TASK");
+		njPrintC(0x1e000b, "MAX:");
+		njPrintD(0x23000b, DAT_05edbcc4, 4);
+		njPrintC(0x1e000c, "NUM:");
+		njPrintD(0x23000c, sp_task_drawn_number, 4);
+		njPrintC(0x1e000d, "EXEC:");
+		njPrintD(0x23000d, (int)local_ci, 4);
+		njPrintC(0x1e000e, "DRAW:");
+		njPrintD(0x23000e, (int)local_8g, 4);
+	}
 }
 
 // FUNCTION: SADX 0x005a67c0

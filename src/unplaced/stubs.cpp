@@ -7,11 +7,6 @@ void FUN_00402d00()
 {
 }
 
-// STUB: SADX 0x00404fa0
-void ___SAnjDrawPolygon2D(struct NJS_POINT2COL *p, int n, float pri, unsigned long attr)
-{
-}
-
 // STUB: SADX 0x00407e30
 int FUN_00407e30()
 {
@@ -1495,11 +1490,6 @@ void lig_calcPalette(int)
 {
 }
 
-// STUB: SADX 0x00598310
-extern void ___dsSetPalette(long)
-{
-}
-
 // STUB: SADX 0x00599c00
 long Title()
 {
@@ -1609,11 +1599,6 @@ void ExecEventPath(struct taskwk *twp)
 
 // STUB: SADX 0x005b3390
 void EventObject(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005b4340
-void PGetAngleXZFromNormal(float, float, float, long *, long *)
 {
 }
 
