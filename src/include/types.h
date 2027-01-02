@@ -10,6 +10,7 @@ struct ___stcFogEmu;
 struct __HPPOS;
 struct __MYMEM_DATA;
 struct _al_status;
+struct _AWAINFO;
 struct _camcontwk;
 struct _CameraSystemWork;
 struct _emtnjvwk;
@@ -19,6 +20,7 @@ struct _INPUT;
 struct _KIKANSLOT;
 struct _LIST_DATA;
 struct _MIZUSLOT;
+struct _OBJ_ACTION;
 struct _OBJ_ADJUSTPARAM;
 struct _OBJ_CAMERAADJUST;
 struct _OBJ_CAMERAENTRY;
@@ -61,6 +63,8 @@ struct AL_ENT_MENU_WORK;
 struct al_entry_work;
 struct AL_GENE;
 struct AL_HOLDING_ITEM_INFO;
+struct AL_IMPLESSION;
+struct AL_IMPLESSION2;
 struct AL_ITEM_INFO;
 struct AL_KARATE_PERSONAL_INFO;
 struct AL_KNOWLEDGE_BTL;
@@ -68,10 +72,12 @@ struct AL_KNOWLEDGE_CHAO;
 struct AL_KNOWLEDGE_DX;
 struct AL_KNOWLEDGE_OTHER;
 struct AL_KNOWLEDGE_PLAYER;
+struct al_memory;
 struct al_model;
 struct al_motion_table;
 struct al_object;
 struct AL_PARTS;
+struct al_perception_link;
 struct AL_RACE_INFO;
 struct AL_RACE_PERSONAL_INFO;
 struct AL_RACE_PERSONAL_INFO_DX;
@@ -100,6 +106,7 @@ struct AlrCamFixed;
 struct AlrData;
 struct AlrDiamdlData;
 struct AlrEff;
+struct AlrEffData;
 struct AlrEffUnit;
 struct AlrEntry;
 struct AlrEvent;
@@ -124,6 +131,7 @@ struct AvaStgActT;
 struct bankdata;
 struct bankdatalist;
 struct bbl_small_taskwk;
+struct bbl_small_work;
 struct BEST3_CART;
 struct BEST3_SCORE;
 struct BEST3_TIME;
@@ -181,6 +189,7 @@ struct CPlayableInfo;
 struct CRUSHLIGHT_DATA;
 struct CRUSHLIGHT_WK;
 struct csts;
+struct CtrlActParam;
 struct CUSTOM_OBJ;
 struct CUSTUM_PRINT_NUMBER;
 struct DAT_0044e380_0;
@@ -195,6 +204,7 @@ struct E102WK;
 struct EFFENEMYBOMBINFO;
 struct EFFENEMYBOMBPARAM;
 struct eggmoble_effect;
+struct Egm1BarriPrmT;
 struct Egm1SmokeManWk;
 struct Egm2CarData;
 struct EmblemViewWk;
@@ -207,6 +217,8 @@ struct erctrlstr;
 struct erinflstr;
 struct EV_CAMERA_W;
 struct EVAL_TABLE;
+struct EVBOSS_CAMERA;
+struct EVBOSS_WORK;
 struct EVENT_ACTION_LIST;
 struct EVENT_PATH_LIST;
 struct eventwk;
@@ -221,6 +233,7 @@ struct FileSelWk;
 struct Flicky;
 struct FlickyData;
 struct forcewk;
+struct FrameParam;
 struct FUN_0040edc0_2;
 struct FUN_00420960_0;
 struct FUN_004b2330_0;
@@ -232,6 +245,8 @@ struct FUN_0091fda0_0;
 struct FUN_00920060_0;
 struct FUN_00924ae0_0;
 struct FUN_0092a0e0_0;
+struct gacha_cmd;
+struct gachamotionwk;
 struct GameGear;
 struct GARDEN_ID;
 struct GBA_MANAGER_WORK;
@@ -246,6 +261,7 @@ struct GHSPRITE_ANIM_TABLE;
 struct GHSPRITE_INIT_INFO;
 struct GM_EVENT_TABLE;
 struct GM_START_POSANG;
+struct HamonPower;
 struct hint_subwork;
 struct hint_taskwk;
 struct HintMessageMemory;
@@ -266,12 +282,15 @@ struct LAND_ATTR_INDEX;
 struct LATE_FAR_Z_T;
 struct LATE_LNK;
 struct LATE_MDL_RQ;
+struct LATE_PO2D_RQ;
+struct LATE_PO3D_RQ;
 struct LATE_RQ;
 struct LBOnTexture;
 struct LBTexture;
 struct LE_LIGHT_ENV;
 struct LE_PALIGHT_ENV;
 struct LegModel;
+struct LensFlareParam;
 struct LEV_TIKAL;
 struct LEV_TUBU;
 struct LightInfo;
@@ -281,6 +300,8 @@ struct MDHEADER;
 struct MENU_CURSOR;
 struct MENU_PORT;
 struct MENU_SLOT;
+struct MenuItem;
+struct MenuParam;
 struct mhead;
 struct MID_EXPLOSION_INFO;
 struct MiniGameSelWk;
@@ -291,16 +312,19 @@ struct MIZUIKIINFO;
 struct MJOIN_VERTEX;
 struct MLT_DATA;
 struct MLT_SE;
+struct MOBJ;
 struct ModeSelPrmType;
 struct MOGURA_SCORE;
 struct monitor_taskwk;
 struct MORPHWK;
 struct MOTION_CTRL;
+struct MOTION_INFO;
 struct MOTION_TABLE;
 struct MOTIONDATA_INFO;
 struct motionwk;
 struct motionwk2;
 struct MOUSEMOVEDATA;
+struct MOVE_WORK;
 struct MSGC;
 struct mtnjvwk;
 struct neon_info;
@@ -311,6 +335,7 @@ struct NJS_ARGB;
 struct NJS_BGRA;
 struct NJS_CACTION;
 struct NJS_CAMERA;
+union NJS_CLIP_BUF;
 struct NJS_CNK_MODEL;
 union NJS_COLOR;
 struct NJS_LIGHT;
@@ -344,11 +369,13 @@ struct NpcMessageMemory;
 struct NpcMessageTable;
 struct obj;
 struct OBJ_CONDITION;
+struct OBJ_JOIN_VERTEX;
 struct OBJ_UNIT;
 struct ObjCmnInfo;
 struct OBJECT_ITEMBOX_AIR_DATA;
 struct OBJECT_LEVELUPITEM_DATA;
 struct OBJECT_SAVEPOINT_DATA;
+struct ObjectInfo;
 struct OCMDATA;
 struct ODE_MENU_MASTER_WORK;
 struct OptCsrPrmT;
@@ -443,10 +470,13 @@ struct THahenInfo;
 struct thread;
 struct TitleMenuWk;
 struct TitleNewWk;
+struct TLineInfo;
 struct TModeCtrl;
 struct TMRHandyKeyInfo;
+struct TMyWork;
 struct TREE_SAVE_INFO;
 struct TrialActSelWk;
+struct TTexInfo;
 struct TURARAINFO;
 struct TvSettingWk;
 struct u4s;
@@ -456,6 +486,7 @@ struct WIDELINE_TEXDATA;
 struct WIREMODEL;
 struct xssunit;
 struct xyyzzxsdwstr;
+struct XYZ_SHADOW_WORK;
 union Z80_pair;
 struct Z80_Reg;
 struct zxsdwstr;
@@ -8291,3 +8322,1770 @@ static_assert(offsetof(PLAYER_CONTINUE_DATA, frame) == 0x4, "PLAYER_CONTINUE_DAT
 static_assert(offsetof(PLAYER_CONTINUE_DATA, continue_flag) == 0x8, "PLAYER_CONTINUE_DATA::continue_flag");
 static_assert(offsetof(PLAYER_CONTINUE_DATA, pos) == 0xc, "PLAYER_CONTINUE_DATA::pos");
 static_assert(offsetof(PLAYER_CONTINUE_DATA, ang) == 0x18, "PLAYER_CONTINUE_DATA::ang");
+
+enum AdvaFirstEnum {
+    ADVA_FMD_TITLE = 0,
+    ADVA_FMD_CHSEL = 1,
+    ADVA_FMD_TRIAL = 2,
+    ADVA_FMD_H2P = 3,
+    ADVA_FMD_MAX = 4,
+};
+
+enum Alr_Info {
+    ALR_ID = 0,
+    ALR_PATHPOS = 1,
+    ALR_ST_RUN = 2,
+    ALR_ST_SWIM = 3,
+    ALR_ST_FLY = 4,
+    ALR_ST_POWER = 5,
+    ALR_INFO_MAX = 6,
+};
+
+enum AvaBgmEnum {
+    AVA_BGM_SHORT_TITLE = 0,
+    AVA_BGM_LONG_TITLE = 1,
+    AVA_BGM_OPTION = 2,
+    AVA_BGM_CHARACTR = 3,
+    AVA_BGM_TRIAL = 4,
+    AVA_BGM_MAX = 5,
+};
+
+enum AvaMiniStgAtrEnum {
+    AVA_MINISTGATR_NOTTIME = 0,
+    AVA_MINISTGATR_CART = 1,
+    AVA_MINISTGATR_BOSS = 2,
+    AVA_MINISTGATR_MAX = 3,
+};
+
+enum AvaSerifuChEnum {
+    AVA_SERIFUCH_NORMAL = 0,
+    AVA_SERIFUCH_SONIC = 1,
+    AVA_SERIFUCH_MILES = 2,
+    AVA_SERIFUCH_KNUCKLES = 3,
+    AVA_SERIFUCH_AMY = 4,
+    AVA_SERIFUCH_E_102 = 5,
+    AVA_SERIFUCH_BIG = 6,
+    AVA_SERIFUCH_EGGMAN = 7,
+    AVA_SERIFUCH_TICAL = 8,
+    AVA_SERIFUCH_MAX = 9,
+};
+
+enum AvaSerifuModeEnum {
+    AVA_SERIFUMD_VMSSEL = 0,
+    AVA_SERIFUMD_FILESEL = 1,
+    AVA_SERIFUMD_CHSEL = 2,
+    AVA_SERIFUMD_TRIALACTSEL = 3,
+    AVA_SERIFUMD_MINIGAMESEL = 4,
+    AVA_SERIFUMD_OPTION = 5,
+    AVA_SERIFUMD_SNDTEST = 6,
+    AVA_SERIFUMD_NO_MEM = 7,
+    AVA_SERIFUMD_NOTENOUGH_MEM = 8,
+    AVA_SERIFUMD_MAX = 9,
+};
+
+enum AvaTexLdEnum {
+    TENUM_AVA_BACK = 0,
+    TENUM_ADV_WINDOW = 1,
+    TENUM_AVA_CHSEL = 2,
+    TENUM_AVA_SUUJI = 3,
+    TENUM_AVA_CSR = 4,
+    TENUM_AVA_DLG = 5,
+    TENUM_AVA_FSDLG = 6,
+    TENUM_AVA_FILESEL = 7,
+    TENUM_AVA_FSCMN = 8,
+    TENUM_AVA_SNDTEST = 9,
+    TENUM_AVA_SQUARE = 10,
+    TENUM_AVA_STNAM = 11,
+    TENUM_AVA_TRIALACTSEL = 12,
+    TENUM_AVA_VMSSEL = 13,
+    TENUM_B_CHNAM = 14,
+    TENUM_M_CHNAM = 15,
+    TENUM_TX_CHNAM = 16,
+    TENUM_AVA_GTITLE0 = 17,
+    TENUM_AVA_TITLECMN = 18,
+    TENUM_AVA_TITLE = 19,
+    TENUM_AVA_TITLE_BACK = 20,
+    TENUM_AVA_OPTION = 21,
+    TENUM_AVA_EMBLEM = 22,
+    TENUM_AVA_NEW16NO = 23,
+    TENUM_AVA_SAN = 24,
+    TENUM_AVA_EMBLEMVIEW = 25,
+    TENUM_AVA_INETDEMO = 26,
+    TENUM_TVSETTING = 27,
+    TENUM_METAL = 28,
+    TENUM_AVA_TITLECMN_SMALL = 29,
+    TENUM_AVA_TITLE_DEMO = 30,
+    TENUM_AVA_NEW_MENU = 31,
+    TENUM_AVA_HELP_OPTIONS = 32,
+    TENUM_AVA_HOW2PLAY = 33,
+    TENUM_AVA_LB = 34,
+    TENUM_AVA_NEW_DC = 35,
+    TENUM_NMAX = 36,
+    TENUM_END = 36,
+};
+
+enum CAM_E101R_MODE {
+    CAM_E101R_MODE_NORMAL = 0,
+    CAM_E101R_MODE_REDUCTION = 1,
+    CAM_E101R_MODE_FORCE = 2,
+    CAM_E101R_MODE_FORCE_WEAK = 3,
+    CAM_E101R_MODE_ATTRACT = 4,
+    CAM_E101R_MODE_WAVESHOT_ENEMY = 5,
+    CAM_E101R_MODE_DEATH = 6,
+    CAM_E101R_MODE_DEATH_BOMBEND = 7,
+    CAM_E101R_MODE_MAX = 8,
+};
+
+enum CAM_ROBO_MODE {
+    CAM_ROBO_MODE_NORMAL = 0,
+    CAM_ROBO_MODE_REDUCTION = 1,
+    CAM_ROBO_MODE_FORCE = 2,
+    CAM_ROBO_MODE_FORCE_WEAK = 3,
+    CAM_ROBO_MODE_ROTATE = 4,
+    CAM_ROBO_MODE_DEATH = 5,
+    CAM_ROBO_MODE_DEATH_BOMBEND = 6,
+    CAM_ROBO_MODE_MAX = 7,
+};
+
+enum DiaTypeEnum {
+    DIA_TYPE_FILESEL = 0,
+    DIA_TYPE_FILEDEL = 1,
+    DIA_TYPE_MAINMENU = 2,
+    DIA_TYPE_MAINMENU_NPUTI = 3,
+    DIA_TYPE_TITLEMENU = 4,
+    DIA_TYPE_TRIALACTSEL = 5,
+    DIA_TYPE_MINIGAMESEL = 6,
+    DIA_TYPE_CHARSEL1 = 7,
+    DIA_TYPE_CHARSEL2 = 8,
+    DIA_TYPE_CHARSEL3 = 9,
+    DIA_TYPE_CHARSEL4 = 10,
+    DIA_TYPE_OPT_MONOSTE = 11,
+    DIA_TYPE_OPT_MSG = 12,
+    DIA_TYPE_OPT_VOICE = 13,
+    DIA_TYPE_OPT_TEXT = 14,
+    DIA_TYPE_TVSETTING1 = 15,
+    DIA_TYPE_SNDTEST = 16,
+    DIA_TYPE_VMSNOMEM = 17,
+    DIA_TYPE_OPT_VIBSEL = 18,
+    DIA_TYPE_OPT_SNDOUT = 19,
+    DIA_TYPE_FILE_CRC_ERR = 20,
+    DIA_TYPE_FORMAT = 21,
+    DIA_TYPE_NEW_FILESEL = 22,
+    DIA_TYPE_MAINMENU_SUB_UN = 23,
+    DIA_TYPE_MAINMENU_SUB = 24,
+    DIA_TYPE_MAINMENU_SUB_DL = 25,
+    DIA_TYPE_OPTIONMENU_SUB = 26,
+    DIA_TYPE_HOW_TO_PLAY = 27,
+    DIA_TYPE_LB_MENU = 28,
+    DIA_TYPE_MAINMENU_NDOWNLOAD = 29,
+    DIA_TYPE_MAINMENU_EXIT = 30,
+    DIA_TYPE_MAX = 31,
+};
+
+enum DrawAnchorH {
+    DrawAncorV_Left = -1,
+    DrawAncorV_Center = 0,
+    DrawAncorV_Right = 1,
+};
+
+enum DrawAnchorV {
+    DrawAncorV_Top = -1,
+    DrawAncorV_Middle = 0,
+    DrawAncorV_Bottom = 1,
+};
+
+enum E101R_WAVE_MODE {
+    E101R_WAVE_INIT = 0,
+    E101R_WAVE_ACCUME = 1,
+    E101R_WAVE_SHOT = 2,
+    E101R_WAVE_SHOT_FORWARD = 3,
+    E101R_WAVE_SHOT_IMPACT = 4,
+    E101R_WAVE_MAX = 5,
+};
+
+enum EAlMsgWinStatus {
+    eAlMsgWinStatus_Idle = 0,
+    eAlMsgWinStatus_Run = 1,
+    eAlMsgWinStatus__end = 2,
+};
+
+enum EChaoModuleEntry {
+    CHAO_MODULE_HEAD = 0,
+    CHAO_MODULE_STAGE = 1,
+    CHAO_MODULE_LAND = 2,
+    CHAO_MODULE_ETC = 3,
+    MAX_CHAO_MODULE = 4,
+};
+
+enum EGbaStatus {
+    eGbaStatus_Busy = 0,
+    eGbaStatus_Succ = 1,
+    eGbaStatus_Fail = 2,
+    eGbaStatus__end = 3,
+};
+
+enum EMISSION_MODE {
+    EMISSION_MODE_NOP = 0,
+    EMISSION_MODE_ON = 1,
+    EMISSION_MODE_HARF_ON = 2,
+    EMISSION_MODE_OFF = 3,
+    EMISSION_MODE_MAX = 4,
+};
+
+enum EMenuPurpose {
+    MenuPurpose_KARATE1P = 0,
+    MenuPurpose_KARATE2P = 1,
+    MenuPurpose_RACE1P = 2,
+    MenuPurpose_RACE2P = 3,
+    MenuPurpose_HIKKOSHI = 4,
+};
+
+enum Egm1JetCmdEnum {
+    CHG_JET_NONE = 0,
+    CHG_JET_NORM = 1,
+    CHG_JET_LARGE = 2,
+    CHG_JET_MAX = 3,
+};
+
+enum Event_Id {
+    ALR_EV_ID_VOID = 0,
+    ALR_EV_ID_USETOY = 1,
+    ALR_EV_ID_EATCOCO = 2,
+    ALR_EV_ID_SWING = 3,
+    ALR_EV_ID_GOCOCO = 4,
+    ALR_EV_ID_PUSHBALL = 5,
+    ALR_EV_ID_MAX = 6,
+};
+
+enum GBAPortKind {
+    GBA_PORT_KIND_NONE = 0,
+    GBA_PORT_KIND_NOTCHAO = 1,
+    GBA_PORT_KIND_WAITRES = 2,
+    GBA_PORT_KIND_CHAO = 3,
+};
+
+enum HAND_NUM {
+    HAND_R = 0,
+    HAND_L = 1,
+    HAND_RL = 2,
+};
+
+enum IAM {
+    I_AM_SS_CHAO = 0,
+    I_AM_EC_CHAO = 1,
+    I_AM_MR_CHAO = 2,
+    I_AM_VMS_CHAO = 3,
+    I_AM_CPU_CHAO = 4,
+    I_AM_MAX = 5,
+};
+
+enum NOZZLE_MODE {
+    NOZZLE_NORMAL = 0,
+    NOZZLE_START = 1,
+    NOZZLE_END = 2,
+    NOZZLE_JET_ON = 3,
+    NOZZLE_MAX = 4,
+};
+
+enum OdeMenuStage {
+    ODE_MENU_STAGE_MAINMENU = 0,
+    ODE_MENU_STAGE_ODEKAKE = 1,
+    ODE_MENU_STAGE_TORIDASU = 2,
+    ODE_MENU_STAGE_NAZUKEYA = 3,
+    ODE_MENU_STAGE_SAYOUNARA = 4,
+    ODE_MENU_STAGE_QUIT = 5,
+};
+
+enum P_LEVEL {
+    P_LEVEL_0 = 0,
+    P_LEVEL_1 = 1,
+    P_LEVEL_2 = 2,
+    P_LEVEL_MAX = 3,
+};
+
+enum ROBO_BEAM_MODE {
+    ROBO_BEAM_MODE_INIT = 0,
+    ROBO_BEAM_MODE_START = 1,
+    ROBO_BEAM_MODE_END = 2,
+    ROBO_BEAM_MODE_NOP = 3,
+    ROBO_BEAM_MODE_CHASE = 4,
+    ROBO_BEAM_MODE_MAX = 5,
+};
+
+enum TexId_e102time {
+    TEXID_E102TIME_DIGIT0 = 0,
+    TEXID_E102TIME_DIGIT1 = 1,
+    TEXID_E102TIME_DIGIT2 = 2,
+    TEXID_E102TIME_DIGIT3 = 3,
+    TEXID_E102TIME_DIGIT4 = 4,
+    TEXID_E102TIME_DIGIT5 = 5,
+    TEXID_E102TIME_DIGIT6 = 6,
+    TEXID_E102TIME_DIGIT7 = 7,
+    TEXID_E102TIME_DIGIT8 = 8,
+    TEXID_E102TIME_DIGIT9 = 9,
+    TEXID_E102TIME_COLON = 10,
+    TEXID_E102TIME_E102_GETSECBG = 11,
+    TEXID_E102TIME_E102_LOCKON0 = 12,
+    TEXID_E102TIME_E102LASTSEC = 13,
+    TEXID_E102TIME_END = 14,
+};
+
+enum TvSettingSbMdEnum {
+    TVSETTING_SMD_INIT = 0,
+    TVSETTING_SMD_STAY = 1,
+    TVSETTING_SMD_DECIDE = 2,
+    TVSETTING_SMD_TEST_INIT = 3,
+    TVSETTING_SMD_TEST = 4,
+    TVSETTING_SMD_NWAIT = 5,
+    TVSETTING_SMD_MAX = 6,
+};
+
+enum TypeFanFan {
+    FANFAN_CHANCE = 0,
+    FANFAN_ACCIDENT = 1,
+    FANFAN_TYPE_MAX = 2,
+};
+
+enum Voice_Mode {
+    SILENT_VOICE = 0,
+    WAIWAI_VOICE = 1,
+    SPOT_VOICE = 2,
+    VOICE_MODE_MAX = 3,
+};
+
+enum bubble_mode {
+    BUBBLE_MODE_SMALL = 0,
+    BUBBLE_MODE_LARGE = 1,
+    BUBBLE_MODE_MAX = 2,
+};
+
+enum dummytarget_status {
+    ENUM_TARGET_CRUSH_PRE = 0,
+    ENUM_TARGET_CRUSH_NOW = 1,
+    ENUM_TARGET_CRUSH_FINISH = 2,
+    ENUM_TARGET_CRUSH_END = 3,
+};
+
+enum eAL_EYE_NUM {
+    AL_EYE_NUM_NORMAL = 0,
+    AL_EYE_NUM_KYA = 1,
+    AL_EYE_NUM_NAMU = 2,
+    AL_EYE_NUM_TOHOHO = 3,
+    AL_EYE_NUM_NIKO = 4,
+    AL_EYE_NUM_BIKKURI = 5,
+    AL_EYE_NUM_GURUGURU = 6,
+    AL_EYE_NUM_SUYASUYA = 7,
+    AL_EYE_NUM_SHIROME = 8,
+    AL_EYE_NUM_TRON = 9,
+    AL_EYE_NUM_ANGER = 10,
+    AL_EYE_NUM_NCHAOS = 11,
+    AL_EYE_NUM_HCHAOS = 12,
+    AL_EYE_NUM_DCHAOS = 13,
+    AL_EYE_NUM_END = 14,
+};
+
+enum eAL_MOUTH_NUM {
+    AL_MOUTH_NUM_NONE = 0,
+    AL_MOUTH_NUM_SHARK = 1,
+    AL_MOUTH_NUM_HOYO = 2,
+    AL_MOUTH_NUM_NIKO = 3,
+    AL_MOUTH_NUM_MUSU = 4,
+    AL_MOUTH_NUM_WAAI = 5,
+    AL_MOUTH_NUM_UEEN = 6,
+    AL_MOUTH_NUM_NEE = 7,
+    AL_MOUTH_NUM_KOIKE = 8,
+    AL_MOUTH_NUM_GEE = 9,
+    AL_MOUTH_NUM_MUU = 10,
+    AL_MOUTH_NUM_UWAAN = 11,
+    AL_MOUTH_NUM_INO = 12,
+    AL_MOUTH_NUM_END = 13,
+};
+
+enum eCHAO_STAGE_NUMBER {
+    CHAO_STG_NONE = 0,
+    CHAO_STG_RACE = 1,
+    CHAO_STG_ENTRANCE = 2,
+    CHAO_STG_ODEKAKE = 3,
+    CHAO_STG_SS = 4,
+    CHAO_STG_EC = 5,
+    CHAO_STG_MR = 6,
+    CHAO_STG_BLACKMARKET = 7,
+    CHAO_STG_QUIT = 8,
+};
+
+enum eCourseNumDX {
+    DX_COURSE_PEARL = 0,
+    DX_COURSE_AMETHYST = 1,
+    DX_COURSE_SAPPHIRE = 2,
+    DX_COURSE_RUBY = 3,
+    DX_COURSE_EMERALD = 4,
+    NB_DX_COURSE = 5,
+};
+
+enum eHEAD_PARTS {
+    OBAKE_HEAD_PARTS_NONE = 0,
+    OBAKE_HEAD_PARTS_PUMPKIN = 1,
+    OBAKE_HEAD_PARTS_SKULL = 2,
+    OBAKE_HEAD_PARTS_APPLE = 3,
+    OBAKE_HEAD_PARTS_BUCKET = 4,
+    OBAKE_HEAD_PARTS_CAN = 5,
+    OBAKE_HEAD_PARTS_CDBOX = 6,
+    OBAKE_HEAD_PARTS_FLOWERPOT = 7,
+    OBAKE_HEAD_PARTS_PAPERBAG = 8,
+    OBAKE_HEAD_PARTS_STEWPAN = 9,
+    OBAKE_HEAD_PARTS_STUMP = 10,
+    OBAKE_HEAD_PARTS_WMELON = 11,
+    OBAKE_HEAD_PARTS_WOOL_A = 12,
+    OBAKE_HEAD_PARTS_WOOL_B = 13,
+    OBAKE_HEAD_PARTS_WOOL_C = 14,
+    OBAKE_HEAD_PARTS_TEETHINGRING = 15,
+    OBAKE_HEAD_PARTS_EGG = 16,
+    OBAKE_HEAD_PARTS_EGG_Yellow = 17,
+    OBAKE_HEAD_PARTS_EGG_White = 18,
+    OBAKE_HEAD_PARTS_EGG_Brown = 19,
+    OBAKE_HEAD_PARTS_EGG_SkyBlue = 20,
+    OBAKE_HEAD_PARTS_EGG_Pink = 21,
+    OBAKE_HEAD_PARTS_EGG_Blue = 22,
+    OBAKE_HEAD_PARTS_EGG_Gray = 23,
+    OBAKE_HEAD_PARTS_EGG_Green = 24,
+    OBAKE_HEAD_PARTS_EGG_Red = 25,
+    OBAKE_HEAD_PARTS_EGG_AppleGreen = 26,
+    OBAKE_HEAD_PARTS_EGG_Purple = 27,
+    OBAKE_HEAD_PARTS_EGG_Orange = 28,
+    OBAKE_HEAD_PARTS_EGG_Black = 29,
+    OBAKE_HEAD_PARTS_EGG_BlendYellow = 30,
+    OBAKE_HEAD_PARTS_EGG_BlendWhite = 31,
+    OBAKE_HEAD_PARTS_EGG_BlendBrown = 32,
+    OBAKE_HEAD_PARTS_EGG_BlendSkyBlue = 33,
+    OBAKE_HEAD_PARTS_EGG_BlendPink = 34,
+    OBAKE_HEAD_PARTS_EGG_BlendBlue = 35,
+    OBAKE_HEAD_PARTS_EGG_BlendGray = 36,
+    OBAKE_HEAD_PARTS_EGG_BlendGreen = 37,
+    OBAKE_HEAD_PARTS_EGG_BlendRed = 38,
+    OBAKE_HEAD_PARTS_EGG_BlendAppleGreen = 39,
+    OBAKE_HEAD_PARTS_EGG_BlendPurple = 40,
+    OBAKE_HEAD_PARTS_EGG_BlendOrange = 41,
+    OBAKE_HEAD_PARTS_EGG_BlendBlack = 42,
+    OBAKE_HEAD_PARTS_EGG_ShinyNormal = 43,
+    OBAKE_HEAD_PARTS_EGG_ShinyYellow = 44,
+    OBAKE_HEAD_PARTS_EGG_ShinyWhite = 45,
+    OBAKE_HEAD_PARTS_EGG_ShinyBrown = 46,
+    OBAKE_HEAD_PARTS_EGG_ShinySkyBlue = 47,
+    OBAKE_HEAD_PARTS_EGG_ShinyPink = 48,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlue = 49,
+    OBAKE_HEAD_PARTS_EGG_ShinyGray = 50,
+    OBAKE_HEAD_PARTS_EGG_ShinyGreen = 51,
+    OBAKE_HEAD_PARTS_EGG_ShinyRed = 52,
+    OBAKE_HEAD_PARTS_EGG_ShinyAppleGreen = 53,
+    OBAKE_HEAD_PARTS_EGG_ShinyPurple = 54,
+    OBAKE_HEAD_PARTS_EGG_ShinyOrange = 55,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlack = 56,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendYellow = 57,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendWhite = 58,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendBrown = 59,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendSkyBlue = 60,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendPink = 61,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendBlue = 62,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendGray = 63,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendGreen = 64,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendRed = 65,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendAppleGreen = 66,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendPurple = 67,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendOrange = 68,
+    OBAKE_HEAD_PARTS_EGG_ShinyBlendBlack = 69,
+    OBAKE_HEAD_PARTS_EGG_Gold = 70,
+    OBAKE_HEAD_PARTS_EGG_Silver = 71,
+    OBAKE_HEAD_PARTS_EGG_Ruby = 72,
+    OBAKE_HEAD_PARTS_EGG_Sapphire = 73,
+    OBAKE_HEAD_PARTS_EGG_Emerald = 74,
+    OBAKE_HEAD_PARTS_EGG_Amethyst = 75,
+    OBAKE_HEAD_PARTS_EGG_Aquamarine = 76,
+    OBAKE_HEAD_PARTS_EGG_Garnet = 77,
+    OBAKE_HEAD_PARTS_EGG_Onyx = 78,
+    OBAKE_HEAD_PARTS_EGG_Peridot = 79,
+    OBAKE_HEAD_PARTS_EGG_Topaz = 80,
+    OBAKE_HEAD_PARTS_EGG_Pearl = 81,
+    OBAKE_HEAD_PARTS_EGG_Env0 = 82,
+    OBAKE_HEAD_PARTS_EGG_Env1 = 83,
+    OBAKE_HEAD_PARTS_EGG_Env2 = 84,
+    OBAKE_HEAD_PARTS_END = 85,
+};
+
+enum eLANDMARK_ATTR {
+    LMA_NONE = 0,
+    LMA_GROUND1 = 1,
+    LMA_GROUND2 = 2,
+    LMA_GROUND3 = 3,
+    LMA_SPECIAL1 = 4,
+    LMA_SPECIAL2 = 5,
+    LMA_BRIDGE = 6,
+    LMA_NONE7 = 7,
+    LMA_WG = 8,
+    LMA_WATER = 9,
+};
+
+enum eLayerNum {
+    ENT_MENU_LAYER_RACE_SELECT = 0,
+    ENT_MENU_LAYER_CHAO_SELECT = 1,
+    ENT_MENU_LAYER_COURSE_SELECT = 2,
+    NB_ENT_MENU_STAGE = 3,
+};
+
+enum eRACE_ACTIVE_FLAG {
+    RACE_ACTIVE_FLAG_NONE = 0,
+    RACE_ACTIVE_FLAG_OPEN = 1,
+    RACE_ACTIVE_FLAG_NEW = 2,
+    RACE_ACTIVE_FLAG_PLAY = 3,
+};
+
+enum eRaceNum {
+    RACE_BEGINNER = 0,
+    RACE_JEWEL = 1,
+    RACE_MULTI = 2,
+    NB_RACE = 3,
+    RACE_QUIT = 4,
+};
+
+enum enumClearStatus {
+    MI_CLEARSTATUS_WAIT = 0,
+    MI_CLEARSTATUS_INIT = 1,
+    MI_CLEARSTATUS_MAIN = 2,
+    MI_CLEARSTATUS_END = 3,
+    MI_CLEARSTATUS_MAX = 4,
+};
+
+enum pastpmotion_type {
+    ENUM_PASTPMOTION_START = 0,
+    ENUM_PASTPMOTION_WAIT_START = 0,
+    ENUM_PASTPMOTION_WAIT_END = 0,
+    ENUM_PASTPMOTION_TALK_START = 1,
+    ENUM_PASTPMOTION_TALK1 = 1,
+    ENUM_PASTPMOTION_TALK_END = 1,
+    ENUM_PASTPMOTION_WALK = 2,
+    ENUM_PASTPMOTION_DAMAGE = 3,
+    ENUM_PASTPMOTION_MAX = 4,
+};
+
+enum sspmotion_type {
+    ENUM_SSPMOTION_START = 0,
+    ENUM_SSPMOTION_WAIT_START = 0,
+    ENUM_SSPMOTION_WAIT1 = 0,
+    ENUM_SSPMOTION_WAIT2 = 1,
+    ENUM_SSPMOTION_WAIT3 = 2,
+    ENUM_SSPMOTION_WAIT_END = 2,
+    ENUM_SSPMOTION_TALK_START = 3,
+    ENUM_SSPMOTION_TALK1 = 3,
+    ENUM_SSPMOTION_TALK2 = 4,
+    ENUM_SSPMOTION_TALK_END = 4,
+    ENUM_SSPMOTION_WALK = 5,
+    ENUM_SSPMOTION_DAMAGE = 6,
+    ENUM_SSPMOTION_MAX = 7,
+};
+
+enum tasklevel {
+    LEV_0 = 0,
+    LEV_1 = 1,
+    LEV_2 = 2,
+    LEV_3 = 3,
+    LEV_4 = 4,
+    LEV_5 = 5,
+    LEV_6 = 6,
+    LEV_C = 7,
+    LEV_M = 8,
+};
+
+// Offsets not checked against the code yet.
+struct ALERT_TASK_WORK {
+    unsigned char mode;
+    unsigned char flag;
+    float scale;
+    float scalespd;
+    struct ALERT_PARAM param;
+    struct MSGC msgc;
+    struct NJS_TEXTURE_VTX vtx[4];
+};
+static_assert(sizeof(ALERT_TASK_WORK) == 0xd4, "sizeof ALERT_TASK_WORK");
+static_assert(offsetof(ALERT_TASK_WORK, mode) == 0x0, "ALERT_TASK_WORK::mode");
+static_assert(offsetof(ALERT_TASK_WORK, flag) == 0x1, "ALERT_TASK_WORK::flag");
+static_assert(offsetof(ALERT_TASK_WORK, scale) == 0x4, "ALERT_TASK_WORK::scale");
+static_assert(offsetof(ALERT_TASK_WORK, scalespd) == 0x8, "ALERT_TASK_WORK::scalespd");
+static_assert(offsetof(ALERT_TASK_WORK, param) == 0xc, "ALERT_TASK_WORK::param");
+static_assert(offsetof(ALERT_TASK_WORK, msgc) == 0x2c, "ALERT_TASK_WORK::msgc");
+static_assert(offsetof(ALERT_TASK_WORK, vtx) == 0x74, "ALERT_TASK_WORK::vtx");
+
+// Offsets not checked against the code yet.
+struct AL_IMPLESSION {
+    signed char like;
+    unsigned char meet;
+};
+static_assert(sizeof(AL_IMPLESSION) == 0x2, "sizeof AL_IMPLESSION");
+static_assert(offsetof(AL_IMPLESSION, like) == 0x0, "AL_IMPLESSION::like");
+static_assert(offsetof(AL_IMPLESSION, meet) == 0x1, "AL_IMPLESSION::meet");
+
+// Offsets not checked against the code yet.
+struct AL_IMPLESSION2 {
+    unsigned long id;
+    unsigned char like;
+    unsigned char meet;
+};
+static_assert(sizeof(AL_IMPLESSION2) == 0x8, "sizeof AL_IMPLESSION2");
+static_assert(offsetof(AL_IMPLESSION2, id) == 0x0, "AL_IMPLESSION2::id");
+static_assert(offsetof(AL_IMPLESSION2, like) == 0x4, "AL_IMPLESSION2::like");
+static_assert(offsetof(AL_IMPLESSION2, meet) == 0x5, "AL_IMPLESSION2::meet");
+
+// Offsets not checked against the code yet.
+struct al_perception_link {
+    short info[4];
+    float dist;
+    long InSightFlag;
+    long HearFlag;
+    long SmellFlag;
+    struct al_entry_work *pEntry;
+};
+static_assert(sizeof(al_perception_link) == 0x1c, "sizeof al_perception_link");
+static_assert(offsetof(al_perception_link, info) == 0x0, "al_perception_link::info");
+static_assert(offsetof(al_perception_link, dist) == 0x8, "al_perception_link::dist");
+static_assert(offsetof(al_perception_link, InSightFlag) == 0xc, "al_perception_link::InSightFlag");
+static_assert(offsetof(al_perception_link, HearFlag) == 0x10, "al_perception_link::HearFlag");
+static_assert(offsetof(al_perception_link, SmellFlag) == 0x14, "al_perception_link::SmellFlag");
+static_assert(offsetof(al_perception_link, pEntry) == 0x18, "al_perception_link::pEntry");
+
+// Offsets not checked against the code yet.
+struct AlrEffData {
+    struct NJS_TEXLIST *texlist;
+    struct NJS_TEXANIM *anim;
+    float scale;
+    unsigned char frame_inc_time_max;
+    unsigned char anim_num;
+    unsigned char unit_num;
+    unsigned char tmp;
+};
+static_assert(sizeof(AlrEffData) == 0x10, "sizeof AlrEffData");
+static_assert(offsetof(AlrEffData, texlist) == 0x0, "AlrEffData::texlist");
+static_assert(offsetof(AlrEffData, anim) == 0x4, "AlrEffData::anim");
+static_assert(offsetof(AlrEffData, scale) == 0x8, "AlrEffData::scale");
+static_assert(offsetof(AlrEffData, frame_inc_time_max) == 0xc, "AlrEffData::frame_inc_time_max");
+static_assert(offsetof(AlrEffData, anim_num) == 0xd, "AlrEffData::anim_num");
+static_assert(offsetof(AlrEffData, unit_num) == 0xe, "AlrEffData::unit_num");
+static_assert(offsetof(AlrEffData, tmp) == 0xf, "AlrEffData::tmp");
+
+struct CRUSHLIGHT_WK {
+    int flag;
+    int width;
+    int nLife;
+    float fWidthRate;
+    float fLengthRate;
+    float fLengthGrowRate;
+    struct NJS_POINT3 *pPos;
+    struct Angle3 ang;
+    struct Angle3 angSpd;
+    struct Angle3 angAcc;
+    long angMaxSpd;
+    float fWidth[2];
+    union NJS_COLOR color[2];
+    float fLength;
+};
+static_assert(sizeof(CRUSHLIGHT_WK) == 0x58, "sizeof CRUSHLIGHT_WK");
+static_assert(offsetof(CRUSHLIGHT_WK, flag) == 0x0, "CRUSHLIGHT_WK::flag");
+static_assert(offsetof(CRUSHLIGHT_WK, width) == 0x4, "CRUSHLIGHT_WK::width");
+static_assert(offsetof(CRUSHLIGHT_WK, nLife) == 0x8, "CRUSHLIGHT_WK::nLife");
+static_assert(offsetof(CRUSHLIGHT_WK, fWidthRate) == 0xc, "CRUSHLIGHT_WK::fWidthRate");
+static_assert(offsetof(CRUSHLIGHT_WK, fLengthRate) == 0x10, "CRUSHLIGHT_WK::fLengthRate");
+static_assert(offsetof(CRUSHLIGHT_WK, fLengthGrowRate) == 0x14, "CRUSHLIGHT_WK::fLengthGrowRate");
+static_assert(offsetof(CRUSHLIGHT_WK, pPos) == 0x18, "CRUSHLIGHT_WK::pPos");
+static_assert(offsetof(CRUSHLIGHT_WK, ang) == 0x1c, "CRUSHLIGHT_WK::ang");
+static_assert(offsetof(CRUSHLIGHT_WK, angSpd) == 0x28, "CRUSHLIGHT_WK::angSpd");
+static_assert(offsetof(CRUSHLIGHT_WK, angAcc) == 0x34, "CRUSHLIGHT_WK::angAcc");
+static_assert(offsetof(CRUSHLIGHT_WK, angMaxSpd) == 0x40, "CRUSHLIGHT_WK::angMaxSpd");
+static_assert(offsetof(CRUSHLIGHT_WK, fWidth) == 0x44, "CRUSHLIGHT_WK::fWidth");
+static_assert(offsetof(CRUSHLIGHT_WK, color) == 0x4c, "CRUSHLIGHT_WK::color");
+static_assert(offsetof(CRUSHLIGHT_WK, fLength) == 0x54, "CRUSHLIGHT_WK::fLength");
+
+// Offsets not checked against the code yet.
+struct CharMdlWk {
+    struct task *PlTskPtrs[7];
+    struct task *CamTskPtr;
+    float LocX;
+    float LocY;
+    float Scale;
+    signed char MdlDspCnt;
+    signed char MotCnts[7];
+    unsigned char SelFlg;
+};
+static_assert(sizeof(CharMdlWk) == 0x38, "sizeof CharMdlWk");
+static_assert(offsetof(CharMdlWk, PlTskPtrs) == 0x0, "CharMdlWk::PlTskPtrs");
+static_assert(offsetof(CharMdlWk, CamTskPtr) == 0x1c, "CharMdlWk::CamTskPtr");
+static_assert(offsetof(CharMdlWk, LocX) == 0x20, "CharMdlWk::LocX");
+static_assert(offsetof(CharMdlWk, LocY) == 0x24, "CharMdlWk::LocY");
+static_assert(offsetof(CharMdlWk, Scale) == 0x28, "CharMdlWk::Scale");
+static_assert(offsetof(CharMdlWk, MdlDspCnt) == 0x2c, "CharMdlWk::MdlDspCnt");
+static_assert(offsetof(CharMdlWk, MotCnts) == 0x2d, "CharMdlWk::MotCnts");
+static_assert(offsetof(CharMdlWk, SelFlg) == 0x34, "CharMdlWk::SelFlg");
+
+// Offsets not checked against the code yet.
+struct CtrlActParam {
+    short xPos;
+    short yPos;
+};
+static_assert(sizeof(CtrlActParam) == 0x4, "sizeof CtrlActParam");
+static_assert(offsetof(CtrlActParam, xPos) == 0x0, "CtrlActParam::xPos");
+static_assert(offsetof(CtrlActParam, yPos) == 0x2, "CtrlActParam::yPos");
+
+// Offsets not checked against the code yet.
+struct EVBOSS_CAMERA {
+    signed char mode;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 inter;
+    struct NJS_POINT3 offset;
+    struct Angle3 ang;
+    struct Angle3 w;
+    struct Angle3 maxw;
+    struct NJS_POINT3 old_pos;
+    struct Angle3 old_ang;
+    struct task *bctp;
+    struct taskwk *ptwp;
+    struct taskwk *btwp;
+};
+static_assert(sizeof(EVBOSS_CAMERA) == 0x70, "sizeof EVBOSS_CAMERA");
+static_assert(offsetof(EVBOSS_CAMERA, mode) == 0x0, "EVBOSS_CAMERA::mode");
+static_assert(offsetof(EVBOSS_CAMERA, pos) == 0x4, "EVBOSS_CAMERA::pos");
+static_assert(offsetof(EVBOSS_CAMERA, inter) == 0x10, "EVBOSS_CAMERA::inter");
+static_assert(offsetof(EVBOSS_CAMERA, offset) == 0x1c, "EVBOSS_CAMERA::offset");
+static_assert(offsetof(EVBOSS_CAMERA, ang) == 0x28, "EVBOSS_CAMERA::ang");
+static_assert(offsetof(EVBOSS_CAMERA, w) == 0x34, "EVBOSS_CAMERA::w");
+static_assert(offsetof(EVBOSS_CAMERA, maxw) == 0x40, "EVBOSS_CAMERA::maxw");
+static_assert(offsetof(EVBOSS_CAMERA, old_pos) == 0x4c, "EVBOSS_CAMERA::old_pos");
+static_assert(offsetof(EVBOSS_CAMERA, old_ang) == 0x58, "EVBOSS_CAMERA::old_ang");
+static_assert(offsetof(EVBOSS_CAMERA, bctp) == 0x64, "EVBOSS_CAMERA::bctp");
+static_assert(offsetof(EVBOSS_CAMERA, ptwp) == 0x68, "EVBOSS_CAMERA::ptwp");
+static_assert(offsetof(EVBOSS_CAMERA, btwp) == 0x6c, "EVBOSS_CAMERA::btwp");
+
+struct EVBOSS_WORK {
+    signed char mode;
+    signed char smode;
+    signed char type;
+    signed char attackmode;
+    short timer;
+    short count;
+    signed char *attackmodetbl;
+    long flag;
+    void (*exec)(struct task *);
+    void (*exit)(struct task *);
+    struct NJS_POINT3 targetpos;
+    unsigned long old_ang;
+    float homing_dist;
+    long ana_ang;
+    float ana_str;
+    float dist;
+    float distxz;
+    unsigned long btn_on;
+    unsigned long btn_press;
+    struct task *stp;
+    struct taskwk *stwp;
+    struct motionwk2 *smwp;
+    struct playerwk *spwp;
+    struct task *dtp;
+    struct taskwk *dtwp;
+    struct motionwk2 *dmwp;
+    struct playerwk *dpwp;
+    struct task *ltp;
+    struct task *ring_tp;
+    struct task *wall_tp;
+    float fpara[4];
+    short spara[8];
+    struct NJS_POINT3 init_pos;
+};
+static_assert(sizeof(EVBOSS_WORK) == 0x9c, "sizeof EVBOSS_WORK");
+static_assert(offsetof(EVBOSS_WORK, mode) == 0x0, "EVBOSS_WORK::mode");
+static_assert(offsetof(EVBOSS_WORK, smode) == 0x1, "EVBOSS_WORK::smode");
+static_assert(offsetof(EVBOSS_WORK, type) == 0x2, "EVBOSS_WORK::type");
+static_assert(offsetof(EVBOSS_WORK, attackmode) == 0x3, "EVBOSS_WORK::attackmode");
+static_assert(offsetof(EVBOSS_WORK, timer) == 0x4, "EVBOSS_WORK::timer");
+static_assert(offsetof(EVBOSS_WORK, count) == 0x6, "EVBOSS_WORK::count");
+static_assert(offsetof(EVBOSS_WORK, attackmodetbl) == 0x8, "EVBOSS_WORK::attackmodetbl");
+static_assert(offsetof(EVBOSS_WORK, flag) == 0xc, "EVBOSS_WORK::flag");
+static_assert(offsetof(EVBOSS_WORK, exec) == 0x10, "EVBOSS_WORK::exec");
+static_assert(offsetof(EVBOSS_WORK, exit) == 0x14, "EVBOSS_WORK::exit");
+static_assert(offsetof(EVBOSS_WORK, targetpos) == 0x18, "EVBOSS_WORK::targetpos");
+static_assert(offsetof(EVBOSS_WORK, old_ang) == 0x24, "EVBOSS_WORK::old_ang");
+static_assert(offsetof(EVBOSS_WORK, homing_dist) == 0x28, "EVBOSS_WORK::homing_dist");
+static_assert(offsetof(EVBOSS_WORK, ana_ang) == 0x2c, "EVBOSS_WORK::ana_ang");
+static_assert(offsetof(EVBOSS_WORK, ana_str) == 0x30, "EVBOSS_WORK::ana_str");
+static_assert(offsetof(EVBOSS_WORK, dist) == 0x34, "EVBOSS_WORK::dist");
+static_assert(offsetof(EVBOSS_WORK, distxz) == 0x38, "EVBOSS_WORK::distxz");
+static_assert(offsetof(EVBOSS_WORK, btn_on) == 0x3c, "EVBOSS_WORK::btn_on");
+static_assert(offsetof(EVBOSS_WORK, btn_press) == 0x40, "EVBOSS_WORK::btn_press");
+static_assert(offsetof(EVBOSS_WORK, stp) == 0x44, "EVBOSS_WORK::stp");
+static_assert(offsetof(EVBOSS_WORK, stwp) == 0x48, "EVBOSS_WORK::stwp");
+static_assert(offsetof(EVBOSS_WORK, smwp) == 0x4c, "EVBOSS_WORK::smwp");
+static_assert(offsetof(EVBOSS_WORK, spwp) == 0x50, "EVBOSS_WORK::spwp");
+static_assert(offsetof(EVBOSS_WORK, dtp) == 0x54, "EVBOSS_WORK::dtp");
+static_assert(offsetof(EVBOSS_WORK, dtwp) == 0x58, "EVBOSS_WORK::dtwp");
+static_assert(offsetof(EVBOSS_WORK, dmwp) == 0x5c, "EVBOSS_WORK::dmwp");
+static_assert(offsetof(EVBOSS_WORK, dpwp) == 0x60, "EVBOSS_WORK::dpwp");
+static_assert(offsetof(EVBOSS_WORK, ltp) == 0x64, "EVBOSS_WORK::ltp");
+static_assert(offsetof(EVBOSS_WORK, ring_tp) == 0x68, "EVBOSS_WORK::ring_tp");
+static_assert(offsetof(EVBOSS_WORK, wall_tp) == 0x6c, "EVBOSS_WORK::wall_tp");
+static_assert(offsetof(EVBOSS_WORK, fpara) == 0x70, "EVBOSS_WORK::fpara");
+static_assert(offsetof(EVBOSS_WORK, spara) == 0x80, "EVBOSS_WORK::spara");
+static_assert(offsetof(EVBOSS_WORK, init_pos) == 0x90, "EVBOSS_WORK::init_pos");
+
+struct EVENT_PATH_LIST {
+    unsigned char mode;
+    struct EPATHTAG *path;
+    float speed;
+    struct EVENT_PATH_LIST *next;
+};
+static_assert(sizeof(EVENT_PATH_LIST) == 0x10, "sizeof EVENT_PATH_LIST");
+static_assert(offsetof(EVENT_PATH_LIST, mode) == 0x0, "EVENT_PATH_LIST::mode");
+static_assert(offsetof(EVENT_PATH_LIST, path) == 0x4, "EVENT_PATH_LIST::path");
+static_assert(offsetof(EVENT_PATH_LIST, speed) == 0x8, "EVENT_PATH_LIST::speed");
+static_assert(offsetof(EVENT_PATH_LIST, next) == 0xc, "EVENT_PATH_LIST::next");
+
+// Offsets not checked against the code yet.
+struct Egm1BarriPrmT {
+    struct task *BossTp;
+    float OfsAlpha;
+    float GenFrame;
+    float Progress;
+    long TexChgFrame;
+    long TexChgFrameMax;
+    unsigned long PatNum;
+    unsigned char Stat;
+    unsigned char Req;
+};
+static_assert(sizeof(Egm1BarriPrmT) == 0x20, "sizeof Egm1BarriPrmT");
+static_assert(offsetof(Egm1BarriPrmT, BossTp) == 0x0, "Egm1BarriPrmT::BossTp");
+static_assert(offsetof(Egm1BarriPrmT, OfsAlpha) == 0x4, "Egm1BarriPrmT::OfsAlpha");
+static_assert(offsetof(Egm1BarriPrmT, GenFrame) == 0x8, "Egm1BarriPrmT::GenFrame");
+static_assert(offsetof(Egm1BarriPrmT, Progress) == 0xc, "Egm1BarriPrmT::Progress");
+static_assert(offsetof(Egm1BarriPrmT, TexChgFrame) == 0x10, "Egm1BarriPrmT::TexChgFrame");
+static_assert(offsetof(Egm1BarriPrmT, TexChgFrameMax) == 0x14, "Egm1BarriPrmT::TexChgFrameMax");
+static_assert(offsetof(Egm1BarriPrmT, PatNum) == 0x18, "Egm1BarriPrmT::PatNum");
+static_assert(offsetof(Egm1BarriPrmT, Stat) == 0x1c, "Egm1BarriPrmT::Stat");
+static_assert(offsetof(Egm1BarriPrmT, Req) == 0x1d, "Egm1BarriPrmT::Req");
+
+// Offsets not checked against the code yet.
+struct FrameParam {
+    struct obj *obj_p;
+};
+static_assert(sizeof(FrameParam) == 0x4, "sizeof FrameParam");
+static_assert(offsetof(FrameParam, obj_p) == 0x0, "FrameParam::obj_p");
+
+// Offsets not checked against the code yet.
+struct GHPARTICLE_UNIT {
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 vec;
+    float fScale;
+    float fOffsetZ;
+};
+static_assert(sizeof(GHPARTICLE_UNIT) == 0x20, "sizeof GHPARTICLE_UNIT");
+static_assert(offsetof(GHPARTICLE_UNIT, pos) == 0x0, "GHPARTICLE_UNIT::pos");
+static_assert(offsetof(GHPARTICLE_UNIT, vec) == 0xc, "GHPARTICLE_UNIT::vec");
+static_assert(offsetof(GHPARTICLE_UNIT, fScale) == 0x18, "GHPARTICLE_UNIT::fScale");
+static_assert(offsetof(GHPARTICLE_UNIT, fOffsetZ) == 0x1c, "GHPARTICLE_UNIT::fOffsetZ");
+
+struct GHSPRITE_ANIM {
+    float fFrame;
+    float fFrameRate;
+    int nTableIndex;
+    int nLoopCount;
+};
+static_assert(sizeof(GHSPRITE_ANIM) == 0x10, "sizeof GHSPRITE_ANIM");
+static_assert(offsetof(GHSPRITE_ANIM, fFrame) == 0x0, "GHSPRITE_ANIM::fFrame");
+static_assert(offsetof(GHSPRITE_ANIM, fFrameRate) == 0x4, "GHSPRITE_ANIM::fFrameRate");
+static_assert(offsetof(GHSPRITE_ANIM, nTableIndex) == 0x8, "GHSPRITE_ANIM::nTableIndex");
+static_assert(offsetof(GHSPRITE_ANIM, nLoopCount) == 0xc, "GHSPRITE_ANIM::nLoopCount");
+
+// Offsets not checked against the code yet.
+struct GHPARTICLE {
+    struct GHPARTICLE_UNIT part;
+    struct GHSPRITE_ANIM anim;
+};
+static_assert(sizeof(GHPARTICLE) == 0x30, "sizeof GHPARTICLE");
+static_assert(offsetof(GHPARTICLE, part) == 0x0, "GHPARTICLE::part");
+static_assert(offsetof(GHPARTICLE, anim) == 0x20, "GHPARTICLE::anim");
+
+struct GHPARTICLE_INFO {
+    float fFriction;
+    float fGravity;
+};
+static_assert(sizeof(GHPARTICLE_INFO) == 0x8, "sizeof GHPARTICLE_INFO");
+static_assert(offsetof(GHPARTICLE_INFO, fFriction) == 0x0, "GHPARTICLE_INFO::fFriction");
+static_assert(offsetof(GHPARTICLE_INFO, fGravity) == 0x4, "GHPARTICLE_INFO::fGravity");
+
+// Offsets not checked against the code yet.
+struct GHSPRITE {
+    int (*exec)(struct GHSPRITE *);
+    struct NJS_POINT3 *pPos;
+    struct GHPARTICLE_UNIT part;
+    struct GHPARTICLE_INFO part_info;
+    struct GHSPRITE_ANIM_TABLE *pAnimTable;
+    struct GHSPRITE_ANIM anim;
+};
+static_assert(sizeof(GHSPRITE) == 0x44, "sizeof GHSPRITE");
+static_assert(offsetof(GHSPRITE, exec) == 0x0, "GHSPRITE::exec");
+static_assert(offsetof(GHSPRITE, pPos) == 0x4, "GHSPRITE::pPos");
+static_assert(offsetof(GHSPRITE, part) == 0x8, "GHSPRITE::part");
+static_assert(offsetof(GHSPRITE, part_info) == 0x28, "GHSPRITE::part_info");
+static_assert(offsetof(GHSPRITE, pAnimTable) == 0x30, "GHSPRITE::pAnimTable");
+static_assert(offsetof(GHSPRITE, anim) == 0x34, "GHSPRITE::anim");
+
+// Offsets not checked against the code yet.
+struct GHSPRITE_INIT_INFO {
+    int (*exec)(struct GHSPRITE *);
+    struct NJS_POINT3 vec;
+    float fScale;
+    float fOffsetZ;
+    float fFriction;
+    float fGravity;
+    struct GHSPRITE_ANIM_TABLE *pAnimTable;
+    float fFrameRate;
+};
+static_assert(sizeof(GHSPRITE_INIT_INFO) == 0x28, "sizeof GHSPRITE_INIT_INFO");
+static_assert(offsetof(GHSPRITE_INIT_INFO, exec) == 0x0, "GHSPRITE_INIT_INFO::exec");
+static_assert(offsetof(GHSPRITE_INIT_INFO, vec) == 0x4, "GHSPRITE_INIT_INFO::vec");
+static_assert(offsetof(GHSPRITE_INIT_INFO, fScale) == 0x10, "GHSPRITE_INIT_INFO::fScale");
+static_assert(offsetof(GHSPRITE_INIT_INFO, fOffsetZ) == 0x14, "GHSPRITE_INIT_INFO::fOffsetZ");
+static_assert(offsetof(GHSPRITE_INIT_INFO, fFriction) == 0x18, "GHSPRITE_INIT_INFO::fFriction");
+static_assert(offsetof(GHSPRITE_INIT_INFO, fGravity) == 0x1c, "GHSPRITE_INIT_INFO::fGravity");
+static_assert(offsetof(GHSPRITE_INIT_INFO, pAnimTable) == 0x20, "GHSPRITE_INIT_INFO::pAnimTable");
+static_assert(offsetof(GHSPRITE_INIT_INFO, fFrameRate) == 0x24, "GHSPRITE_INIT_INFO::fFrameRate");
+
+// Offsets not checked against the code yet.
+struct HamonPower {
+    struct NJS_POINT3 pos;
+    float distance;
+    float power;
+};
+static_assert(sizeof(HamonPower) == 0x14, "sizeof HamonPower");
+static_assert(offsetof(HamonPower, pos) == 0x0, "HamonPower::pos");
+static_assert(offsetof(HamonPower, distance) == 0xc, "HamonPower::distance");
+static_assert(offsetof(HamonPower, power) == 0x10, "HamonPower::power");
+
+struct LATE_LNK {
+    struct LATE_LNK *lnk;
+    struct LATE_LNK *last;
+};
+static_assert(sizeof(LATE_LNK) == 0x8, "sizeof LATE_LNK");
+static_assert(offsetof(LATE_LNK, lnk) == 0x0, "LATE_LNK::lnk");
+static_assert(offsetof(LATE_LNK, last) == 0x4, "LATE_LNK::last");
+
+// Offsets not checked against the code yet.
+struct LATE_PO2D_RQ {
+    struct LATE_RQ cmn;
+    struct NJS_POINT2COL p2c;
+    float mtx[16];
+    unsigned long atr;
+    long texNum;
+    float pri;
+};
+static_assert(sizeof(LATE_PO2D_RQ) == 0x8c, "sizeof LATE_PO2D_RQ");
+static_assert(offsetof(LATE_PO2D_RQ, cmn) == 0x0, "LATE_PO2D_RQ::cmn");
+static_assert(offsetof(LATE_PO2D_RQ, p2c) == 0x30, "LATE_PO2D_RQ::p2c");
+static_assert(offsetof(LATE_PO2D_RQ, mtx) == 0x40, "LATE_PO2D_RQ::mtx");
+static_assert(offsetof(LATE_PO2D_RQ, atr) == 0x80, "LATE_PO2D_RQ::atr");
+static_assert(offsetof(LATE_PO2D_RQ, texNum) == 0x84, "LATE_PO2D_RQ::texNum");
+static_assert(offsetof(LATE_PO2D_RQ, pri) == 0x88, "LATE_PO2D_RQ::pri");
+
+struct LATE_PO3D_RQ {
+    struct LATE_RQ cmn;
+    struct NJS_POINT3COL p3c;
+    float mtx[16];
+    unsigned long atr;
+    long texNum;
+};
+static_assert(sizeof(LATE_PO3D_RQ) == 0x88, "sizeof LATE_PO3D_RQ");
+static_assert(offsetof(LATE_PO3D_RQ, cmn) == 0x0, "LATE_PO3D_RQ::cmn");
+static_assert(offsetof(LATE_PO3D_RQ, p3c) == 0x30, "LATE_PO3D_RQ::p3c");
+static_assert(offsetof(LATE_PO3D_RQ, mtx) == 0x40, "LATE_PO3D_RQ::mtx");
+static_assert(offsetof(LATE_PO3D_RQ, atr) == 0x80, "LATE_PO3D_RQ::atr");
+static_assert(offsetof(LATE_PO3D_RQ, texNum) == 0x84, "LATE_PO3D_RQ::texNum");
+
+// Offsets not checked against the code yet.
+struct LegModel {
+    float position[3];
+    long angle[3];
+    float scale[3];
+    struct NJS_MODEL *model;
+    struct LegModel *child;
+    struct LegModel *sibling;
+};
+static_assert(sizeof(LegModel) == 0x30, "sizeof LegModel");
+static_assert(offsetof(LegModel, position) == 0x0, "LegModel::position");
+static_assert(offsetof(LegModel, angle) == 0xc, "LegModel::angle");
+static_assert(offsetof(LegModel, scale) == 0x18, "LegModel::scale");
+static_assert(offsetof(LegModel, model) == 0x24, "LegModel::model");
+static_assert(offsetof(LegModel, child) == 0x28, "LegModel::child");
+static_assert(offsetof(LegModel, sibling) == 0x2c, "LegModel::sibling");
+
+// Offsets not checked against the code yet.
+struct LensFlareParam {
+    struct NJS_POINT3 pos;
+};
+static_assert(sizeof(LensFlareParam) == 0xc, "sizeof LensFlareParam");
+static_assert(offsetof(LensFlareParam, pos) == 0x0, "LensFlareParam::pos");
+
+// Offsets not checked against the code yet.
+struct MORPHWK {
+    signed char mode;
+    short objNum;
+    float t;
+    struct MOBJ *objlist;
+    float puru_a0;
+    float puru_dec0;
+    struct Angle3 puru_ang0;
+    struct Angle3 puru_angadd0;
+};
+static_assert(sizeof(MORPHWK) == 0x2c, "sizeof MORPHWK");
+static_assert(offsetof(MORPHWK, mode) == 0x0, "MORPHWK::mode");
+static_assert(offsetof(MORPHWK, objNum) == 0x2, "MORPHWK::objNum");
+static_assert(offsetof(MORPHWK, t) == 0x4, "MORPHWK::t");
+static_assert(offsetof(MORPHWK, objlist) == 0x8, "MORPHWK::objlist");
+static_assert(offsetof(MORPHWK, puru_a0) == 0xc, "MORPHWK::puru_a0");
+static_assert(offsetof(MORPHWK, puru_dec0) == 0x10, "MORPHWK::puru_dec0");
+static_assert(offsetof(MORPHWK, puru_ang0) == 0x14, "MORPHWK::puru_ang0");
+static_assert(offsetof(MORPHWK, puru_angadd0) == 0x20, "MORPHWK::puru_angadd0");
+
+// Offsets not checked against the code yet.
+struct MOTION_INFO {
+    unsigned short mode;
+    float frame;
+    float start;
+    float end;
+    float spd;
+    struct NJS_MOTION *pMotion;
+};
+static_assert(sizeof(MOTION_INFO) == 0x18, "sizeof MOTION_INFO");
+static_assert(offsetof(MOTION_INFO, mode) == 0x0, "MOTION_INFO::mode");
+static_assert(offsetof(MOTION_INFO, frame) == 0x4, "MOTION_INFO::frame");
+static_assert(offsetof(MOTION_INFO, start) == 0x8, "MOTION_INFO::start");
+static_assert(offsetof(MOTION_INFO, end) == 0xc, "MOTION_INFO::end");
+static_assert(offsetof(MOTION_INFO, spd) == 0x10, "MOTION_INFO::spd");
+static_assert(offsetof(MOTION_INFO, pMotion) == 0x14, "MOTION_INFO::pMotion");
+
+// Offsets not checked against the code yet.
+struct MOTION_CTRL {
+    unsigned short flag;
+    unsigned short posture;
+    long curr_num;
+    long next_num;
+    float multi_spd;
+    float link_spd;
+    float ratio;
+    struct MOTION_INFO minfo[2];
+    struct MOTION_TABLE *table;
+};
+static_assert(sizeof(MOTION_CTRL) == 0x4c, "sizeof MOTION_CTRL");
+static_assert(offsetof(MOTION_CTRL, flag) == 0x0, "MOTION_CTRL::flag");
+static_assert(offsetof(MOTION_CTRL, posture) == 0x2, "MOTION_CTRL::posture");
+static_assert(offsetof(MOTION_CTRL, curr_num) == 0x4, "MOTION_CTRL::curr_num");
+static_assert(offsetof(MOTION_CTRL, next_num) == 0x8, "MOTION_CTRL::next_num");
+static_assert(offsetof(MOTION_CTRL, multi_spd) == 0xc, "MOTION_CTRL::multi_spd");
+static_assert(offsetof(MOTION_CTRL, link_spd) == 0x10, "MOTION_CTRL::link_spd");
+static_assert(offsetof(MOTION_CTRL, ratio) == 0x14, "MOTION_CTRL::ratio");
+static_assert(offsetof(MOTION_CTRL, minfo) == 0x18, "MOTION_CTRL::minfo");
+static_assert(offsetof(MOTION_CTRL, table) == 0x48, "MOTION_CTRL::table");
+
+// Offsets not checked against the code yet.
+struct XYZ_SHADOW_WORK {
+    struct NJS_POINT3 pos;
+    struct xssunit hit[6];
+    struct xssunit pre_hit[6];
+};
+static_assert(sizeof(XYZ_SHADOW_WORK) == 0x18c, "sizeof XYZ_SHADOW_WORK");
+static_assert(offsetof(XYZ_SHADOW_WORK, pos) == 0x0, "XYZ_SHADOW_WORK::pos");
+static_assert(offsetof(XYZ_SHADOW_WORK, hit) == 0xc, "XYZ_SHADOW_WORK::hit");
+static_assert(offsetof(XYZ_SHADOW_WORK, pre_hit) == 0xcc, "XYZ_SHADOW_WORK::pre_hit");
+
+// Offsets not checked against the code yet.
+struct MOVE_WORK {
+    union {
+        signed char b[4];
+        short w[2];
+        long l;
+        float f;
+        void *ptr;
+    } work;
+    struct NJS_POINT3 Velo;
+    struct NJS_POINT3 Acc;
+    struct Angle3 AimAng;
+    struct Angle3 RotSpd;
+    float rad;
+    float height;
+    float weight;
+    unsigned short Flag;
+    unsigned short Timer;
+    float Spd;
+    float Gravity;
+    long ViewAngle;
+    float ViewRange;
+    struct NJS_POINT3 AimPos;
+    struct NJS_POINT3 PrePos;
+    struct NJS_POINT3 HomePos;
+    struct Angle3 HomeAng;
+    struct Angle3 Phase;
+    struct NJS_LINE FrontWall;
+    struct NJS_POINT3 Offset;
+    float Top;
+    float Side;
+    float Bottom;
+    float CliffHeight;
+    float BoundSide;
+    float BoundFloor;
+    float BoundCeiling;
+    float BoundFriction;
+    float TopY;
+    float BottomY;
+    float WaterY;
+    struct XYZ_SHADOW_WORK Shadow;
+};
+static_assert(sizeof(MOVE_WORK) == 0x26c, "sizeof MOVE_WORK");
+static_assert(offsetof(MOVE_WORK, work) == 0x0, "MOVE_WORK::work");
+static_assert(offsetof(MOVE_WORK, Velo) == 0x4, "MOVE_WORK::Velo");
+static_assert(offsetof(MOVE_WORK, Acc) == 0x10, "MOVE_WORK::Acc");
+static_assert(offsetof(MOVE_WORK, AimAng) == 0x1c, "MOVE_WORK::AimAng");
+static_assert(offsetof(MOVE_WORK, RotSpd) == 0x28, "MOVE_WORK::RotSpd");
+static_assert(offsetof(MOVE_WORK, rad) == 0x34, "MOVE_WORK::rad");
+static_assert(offsetof(MOVE_WORK, height) == 0x38, "MOVE_WORK::height");
+static_assert(offsetof(MOVE_WORK, weight) == 0x3c, "MOVE_WORK::weight");
+static_assert(offsetof(MOVE_WORK, Flag) == 0x40, "MOVE_WORK::Flag");
+static_assert(offsetof(MOVE_WORK, Timer) == 0x42, "MOVE_WORK::Timer");
+static_assert(offsetof(MOVE_WORK, Spd) == 0x44, "MOVE_WORK::Spd");
+static_assert(offsetof(MOVE_WORK, Gravity) == 0x48, "MOVE_WORK::Gravity");
+static_assert(offsetof(MOVE_WORK, ViewAngle) == 0x4c, "MOVE_WORK::ViewAngle");
+static_assert(offsetof(MOVE_WORK, ViewRange) == 0x50, "MOVE_WORK::ViewRange");
+static_assert(offsetof(MOVE_WORK, AimPos) == 0x54, "MOVE_WORK::AimPos");
+static_assert(offsetof(MOVE_WORK, PrePos) == 0x60, "MOVE_WORK::PrePos");
+static_assert(offsetof(MOVE_WORK, HomePos) == 0x6c, "MOVE_WORK::HomePos");
+static_assert(offsetof(MOVE_WORK, HomeAng) == 0x78, "MOVE_WORK::HomeAng");
+static_assert(offsetof(MOVE_WORK, Phase) == 0x84, "MOVE_WORK::Phase");
+static_assert(offsetof(MOVE_WORK, FrontWall) == 0x90, "MOVE_WORK::FrontWall");
+static_assert(offsetof(MOVE_WORK, Offset) == 0xa8, "MOVE_WORK::Offset");
+static_assert(offsetof(MOVE_WORK, Top) == 0xb4, "MOVE_WORK::Top");
+static_assert(offsetof(MOVE_WORK, Side) == 0xb8, "MOVE_WORK::Side");
+static_assert(offsetof(MOVE_WORK, Bottom) == 0xbc, "MOVE_WORK::Bottom");
+static_assert(offsetof(MOVE_WORK, CliffHeight) == 0xc0, "MOVE_WORK::CliffHeight");
+static_assert(offsetof(MOVE_WORK, BoundSide) == 0xc4, "MOVE_WORK::BoundSide");
+static_assert(offsetof(MOVE_WORK, BoundFloor) == 0xc8, "MOVE_WORK::BoundFloor");
+static_assert(offsetof(MOVE_WORK, BoundCeiling) == 0xcc, "MOVE_WORK::BoundCeiling");
+static_assert(offsetof(MOVE_WORK, BoundFriction) == 0xd0, "MOVE_WORK::BoundFriction");
+static_assert(offsetof(MOVE_WORK, TopY) == 0xd4, "MOVE_WORK::TopY");
+static_assert(offsetof(MOVE_WORK, BottomY) == 0xd8, "MOVE_WORK::BottomY");
+static_assert(offsetof(MOVE_WORK, WaterY) == 0xdc, "MOVE_WORK::WaterY");
+static_assert(offsetof(MOVE_WORK, Shadow) == 0xe0, "MOVE_WORK::Shadow");
+
+// Offsets not checked against the code yet.
+struct MenuParam {
+    short xPos;
+    short yPos;
+    const struct MenuItem *item_t;
+};
+static_assert(sizeof(MenuParam) == 0x8, "sizeof MenuParam");
+static_assert(offsetof(MenuParam, xPos) == 0x0, "MenuParam::xPos");
+static_assert(offsetof(MenuParam, yPos) == 0x2, "MenuParam::yPos");
+static_assert(offsetof(MenuParam, item_t) == 0x4, "MenuParam::item_t");
+
+struct ModeSelPrmType {
+    enum AdvaModeEnum PrevMode;
+    enum AdvaModeEnum NextMode;
+    enum AdvaModeEnum NextModeSub;
+};
+static_assert(sizeof(ModeSelPrmType) == 0xc, "sizeof ModeSelPrmType");
+static_assert(offsetof(ModeSelPrmType, PrevMode) == 0x0, "ModeSelPrmType::PrevMode");
+static_assert(offsetof(ModeSelPrmType, NextMode) == 0x4, "ModeSelPrmType::NextMode");
+static_assert(offsetof(ModeSelPrmType, NextModeSub) == 0x8, "ModeSelPrmType::NextModeSub");
+
+// Offsets not checked against the code yet.
+struct OBJ_UNIT {
+    float mat[16];
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 spd;
+    struct Angle3 angSpd;
+    int timer;
+};
+static_assert(sizeof(OBJ_UNIT) == 0x68, "sizeof OBJ_UNIT");
+static_assert(offsetof(OBJ_UNIT, mat) == 0x0, "OBJ_UNIT::mat");
+static_assert(offsetof(OBJ_UNIT, pos) == 0x40, "OBJ_UNIT::pos");
+static_assert(offsetof(OBJ_UNIT, spd) == 0x4c, "OBJ_UNIT::spd");
+static_assert(offsetof(OBJ_UNIT, angSpd) == 0x58, "OBJ_UNIT::angSpd");
+static_assert(offsetof(OBJ_UNIT, timer) == 0x64, "OBJ_UNIT::timer");
+
+// Offsets not checked against the code yet.
+struct ObjectInfo {
+    struct CCL_INFO *colli_t;
+    unsigned int colliNumb;
+    float colliRange;
+};
+static_assert(sizeof(ObjectInfo) == 0xc, "sizeof ObjectInfo");
+static_assert(offsetof(ObjectInfo, colli_t) == 0x0, "ObjectInfo::colli_t");
+static_assert(offsetof(ObjectInfo, colliNumb) == 0x4, "ObjectInfo::colliNumb");
+static_assert(offsetof(ObjectInfo, colliRange) == 0x8, "ObjectInfo::colliRange");
+
+// Offsets not checked against the code yet.
+struct PDS_KEYBOARDINFO {
+    unsigned char lang;
+    unsigned char type;
+    unsigned char led;
+    unsigned char led_ctrl;
+};
+static_assert(sizeof(PDS_KEYBOARDINFO) == 0x4, "sizeof PDS_KEYBOARDINFO");
+static_assert(offsetof(PDS_KEYBOARDINFO, lang) == 0x0, "PDS_KEYBOARDINFO::lang");
+static_assert(offsetof(PDS_KEYBOARDINFO, type) == 0x1, "PDS_KEYBOARDINFO::type");
+static_assert(offsetof(PDS_KEYBOARDINFO, led) == 0x2, "PDS_KEYBOARDINFO::led");
+static_assert(offsetof(PDS_KEYBOARDINFO, led_ctrl) == 0x3, "PDS_KEYBOARDINFO::led_ctrl");
+
+// Offsets not checked against the code yet.
+struct PDS_PERIPHERALINFO {
+    unsigned long type;
+    unsigned long reserved[3];
+    unsigned char is_root;
+    unsigned char area_code;
+    unsigned char connector_dir[2];
+    char product_name[32];
+    char license[64];
+    unsigned short stdby_pow;
+    unsigned short max_pow;
+};
+static_assert(sizeof(PDS_PERIPHERALINFO) == 0x78, "sizeof PDS_PERIPHERALINFO");
+static_assert(offsetof(PDS_PERIPHERALINFO, type) == 0x0, "PDS_PERIPHERALINFO::type");
+static_assert(offsetof(PDS_PERIPHERALINFO, reserved) == 0x4, "PDS_PERIPHERALINFO::reserved");
+static_assert(offsetof(PDS_PERIPHERALINFO, is_root) == 0x10, "PDS_PERIPHERALINFO::is_root");
+static_assert(offsetof(PDS_PERIPHERALINFO, area_code) == 0x11, "PDS_PERIPHERALINFO::area_code");
+static_assert(offsetof(PDS_PERIPHERALINFO, connector_dir) == 0x12, "PDS_PERIPHERALINFO::connector_dir");
+static_assert(offsetof(PDS_PERIPHERALINFO, product_name) == 0x14, "PDS_PERIPHERALINFO::product_name");
+static_assert(offsetof(PDS_PERIPHERALINFO, license) == 0x34, "PDS_PERIPHERALINFO::license");
+static_assert(offsetof(PDS_PERIPHERALINFO, stdby_pow) == 0x74, "PDS_PERIPHERALINFO::stdby_pow");
+static_assert(offsetof(PDS_PERIPHERALINFO, max_pow) == 0x76, "PDS_PERIPHERALINFO::max_pow");
+
+// Offsets not checked against the code yet.
+struct SAlMsgTelop {
+    float mPosX;
+    float mPosY;
+    float mPosZ;
+    float mSizeX;
+    float mSizeY;
+    struct SAlMsgFontStr * *mStrArray;
+    short mStrNum;
+    short mStrIndex;
+    float mSpeed;
+    float mScroll;
+};
+static_assert(sizeof(SAlMsgTelop) == 0x24, "sizeof SAlMsgTelop");
+static_assert(offsetof(SAlMsgTelop, mPosX) == 0x0, "SAlMsgTelop::mPosX");
+static_assert(offsetof(SAlMsgTelop, mPosY) == 0x4, "SAlMsgTelop::mPosY");
+static_assert(offsetof(SAlMsgTelop, mPosZ) == 0x8, "SAlMsgTelop::mPosZ");
+static_assert(offsetof(SAlMsgTelop, mSizeX) == 0xc, "SAlMsgTelop::mSizeX");
+static_assert(offsetof(SAlMsgTelop, mSizeY) == 0x10, "SAlMsgTelop::mSizeY");
+static_assert(offsetof(SAlMsgTelop, mStrArray) == 0x14, "SAlMsgTelop::mStrArray");
+static_assert(offsetof(SAlMsgTelop, mStrNum) == 0x18, "SAlMsgTelop::mStrNum");
+static_assert(offsetof(SAlMsgTelop, mStrIndex) == 0x1a, "SAlMsgTelop::mStrIndex");
+static_assert(offsetof(SAlMsgTelop, mSpeed) == 0x1c, "SAlMsgTelop::mSpeed");
+static_assert(offsetof(SAlMsgTelop, mScroll) == 0x20, "SAlMsgTelop::mScroll");
+
+struct SeqPrmType {
+    enum AdvaFirstEnum Sequence;
+};
+static_assert(sizeof(SeqPrmType) == 0x4, "sizeof SeqPrmType");
+static_assert(offsetof(SeqPrmType, Sequence) == 0x0, "SeqPrmType::Sequence");
+
+// Offsets not checked against the code yet.
+struct SuimenTask {
+    struct obj *numa;
+    struct obj *for_disp;
+    struct HamonPower hamon[16];
+    struct NJS_POINT3 offset;
+    struct NJS_ARGB argb;
+    float *speed_vert;
+    float *offset_vert;
+    float *base_vert;
+};
+static_assert(sizeof(SuimenTask) == 0x170, "sizeof SuimenTask");
+static_assert(offsetof(SuimenTask, numa) == 0x0, "SuimenTask::numa");
+static_assert(offsetof(SuimenTask, for_disp) == 0x4, "SuimenTask::for_disp");
+static_assert(offsetof(SuimenTask, hamon) == 0x8, "SuimenTask::hamon");
+static_assert(offsetof(SuimenTask, offset) == 0x148, "SuimenTask::offset");
+static_assert(offsetof(SuimenTask, argb) == 0x154, "SuimenTask::argb");
+static_assert(offsetof(SuimenTask, speed_vert) == 0x164, "SuimenTask::speed_vert");
+static_assert(offsetof(SuimenTask, offset_vert) == 0x168, "SuimenTask::offset_vert");
+static_assert(offsetof(SuimenTask, base_vert) == 0x16c, "SuimenTask::base_vert");
+
+// Offsets not checked against the code yet.
+struct TLineInfo {
+    struct NJS_POINT3 Pos1;
+    struct NJS_POINT3 Pos2;
+    float Width1;
+    float Width2;
+    unsigned short LateCnt;
+    struct TLineInfo *Next;
+};
+static_assert(sizeof(TLineInfo) == 0x28, "sizeof TLineInfo");
+static_assert(offsetof(TLineInfo, Pos1) == 0x0, "TLineInfo::Pos1");
+static_assert(offsetof(TLineInfo, Pos2) == 0xc, "TLineInfo::Pos2");
+static_assert(offsetof(TLineInfo, Width1) == 0x18, "TLineInfo::Width1");
+static_assert(offsetof(TLineInfo, Width2) == 0x1c, "TLineInfo::Width2");
+static_assert(offsetof(TLineInfo, LateCnt) == 0x20, "TLineInfo::LateCnt");
+static_assert(offsetof(TLineInfo, Next) == 0x24, "TLineInfo::Next");
+
+// Offsets not checked against the code yet.
+struct TTexInfo {
+    struct NJS_POINT3 Pos;
+    struct Angle3 Ang;
+    unsigned short LateCnt;
+    unsigned short LifeCnt;
+    struct TTexInfo *Next;
+};
+static_assert(sizeof(TTexInfo) == 0x20, "sizeof TTexInfo");
+static_assert(offsetof(TTexInfo, Pos) == 0x0, "TTexInfo::Pos");
+static_assert(offsetof(TTexInfo, Ang) == 0xc, "TTexInfo::Ang");
+static_assert(offsetof(TTexInfo, LateCnt) == 0x18, "TTexInfo::LateCnt");
+static_assert(offsetof(TTexInfo, LifeCnt) == 0x1a, "TTexInfo::LifeCnt");
+static_assert(offsetof(TTexInfo, Next) == 0x1c, "TTexInfo::Next");
+
+// Offsets not checked against the code yet.
+struct TMyWork {
+    struct TLineInfo *LineUseTop;
+    struct TLineInfo *LineRestTop;
+    struct TLineInfo LineInfo[50];
+    struct TTexInfo *TexUseTop;
+    struct TTexInfo *TexRestTop;
+    struct TTexInfo TexInfo[15];
+};
+static_assert(sizeof(TMyWork) == 0x9c0, "sizeof TMyWork");
+static_assert(offsetof(TMyWork, LineUseTop) == 0x0, "TMyWork::LineUseTop");
+static_assert(offsetof(TMyWork, LineRestTop) == 0x4, "TMyWork::LineRestTop");
+static_assert(offsetof(TMyWork, LineInfo) == 0x8, "TMyWork::LineInfo");
+static_assert(offsetof(TMyWork, TexUseTop) == 0x7d8, "TMyWork::TexUseTop");
+static_assert(offsetof(TMyWork, TexRestTop) == 0x7dc, "TMyWork::TexRestTop");
+static_assert(offsetof(TMyWork, TexInfo) == 0x7e0, "TMyWork::TexInfo");
+
+struct TvSettingWk {
+    enum AdvaStatEnum Stat;
+    enum AdvaModeEnum PrevMode;
+    enum AdvaModeEnum NextMode;
+    float BaseZ;
+    float T;
+    unsigned long BaseCol;
+    enum TvSettingSbMdEnum SubMode;
+    unsigned long CsrCol;
+    float CsrScale;
+    long CsrAniAng;
+    unsigned char CsrAlpha;
+    unsigned char DefCsr;
+    unsigned long nowsoniccount;
+    unsigned long nowsonictimer;
+    signed char NewTvMode;
+};
+static_assert(sizeof(TvSettingWk) == 0x38, "sizeof TvSettingWk");
+static_assert(offsetof(TvSettingWk, Stat) == 0x0, "TvSettingWk::Stat");
+static_assert(offsetof(TvSettingWk, PrevMode) == 0x4, "TvSettingWk::PrevMode");
+static_assert(offsetof(TvSettingWk, NextMode) == 0x8, "TvSettingWk::NextMode");
+static_assert(offsetof(TvSettingWk, BaseZ) == 0xc, "TvSettingWk::BaseZ");
+static_assert(offsetof(TvSettingWk, T) == 0x10, "TvSettingWk::T");
+static_assert(offsetof(TvSettingWk, BaseCol) == 0x14, "TvSettingWk::BaseCol");
+static_assert(offsetof(TvSettingWk, SubMode) == 0x18, "TvSettingWk::SubMode");
+static_assert(offsetof(TvSettingWk, CsrCol) == 0x1c, "TvSettingWk::CsrCol");
+static_assert(offsetof(TvSettingWk, CsrScale) == 0x20, "TvSettingWk::CsrScale");
+static_assert(offsetof(TvSettingWk, CsrAniAng) == 0x24, "TvSettingWk::CsrAniAng");
+static_assert(offsetof(TvSettingWk, CsrAlpha) == 0x28, "TvSettingWk::CsrAlpha");
+static_assert(offsetof(TvSettingWk, DefCsr) == 0x29, "TvSettingWk::DefCsr");
+static_assert(offsetof(TvSettingWk, nowsoniccount) == 0x2c, "TvSettingWk::nowsoniccount");
+static_assert(offsetof(TvSettingWk, nowsonictimer) == 0x30, "TvSettingWk::nowsonictimer");
+static_assert(offsetof(TvSettingWk, NewTvMode) == 0x34, "TvSettingWk::NewTvMode");
+
+// Offsets not checked against the code yet.
+struct _AWAINFO {
+    float suimenpos;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 vec;
+    short angRot;
+    short angRotSpd;
+    float yugami;
+    float nowscl;
+    float sclmax;
+    struct _AWAINFO *pprev;
+    struct _AWAINFO *pnext;
+};
+static_assert(sizeof(_AWAINFO) == 0x34, "sizeof _AWAINFO");
+static_assert(offsetof(_AWAINFO, suimenpos) == 0x0, "_AWAINFO::suimenpos");
+static_assert(offsetof(_AWAINFO, pos) == 0x4, "_AWAINFO::pos");
+static_assert(offsetof(_AWAINFO, vec) == 0x10, "_AWAINFO::vec");
+static_assert(offsetof(_AWAINFO, angRot) == 0x1c, "_AWAINFO::angRot");
+static_assert(offsetof(_AWAINFO, angRotSpd) == 0x1e, "_AWAINFO::angRotSpd");
+static_assert(offsetof(_AWAINFO, yugami) == 0x20, "_AWAINFO::yugami");
+static_assert(offsetof(_AWAINFO, nowscl) == 0x24, "_AWAINFO::nowscl");
+static_assert(offsetof(_AWAINFO, sclmax) == 0x28, "_AWAINFO::sclmax");
+static_assert(offsetof(_AWAINFO, pprev) == 0x2c, "_AWAINFO::pprev");
+static_assert(offsetof(_AWAINFO, pnext) == 0x30, "_AWAINFO::pnext");
+
+struct __HPPOS {
+    struct NJS_POINT3 pos;
+    int hp;
+};
+static_assert(sizeof(__HPPOS) == 0x10, "sizeof __HPPOS");
+static_assert(offsetof(__HPPOS, pos) == 0x0, "__HPPOS::pos");
+static_assert(offsetof(__HPPOS, hp) == 0xc, "__HPPOS::hp");
+
+struct __MYMEM_DATA {
+    void *heap;
+    int count;
+};
+static_assert(sizeof(__MYMEM_DATA) == 0x8, "sizeof __MYMEM_DATA");
+static_assert(offsetof(__MYMEM_DATA, heap) == 0x0, "__MYMEM_DATA::heap");
+static_assert(offsetof(__MYMEM_DATA, count) == 0x4, "__MYMEM_DATA::count");
+
+// Offsets not checked against the code yet.
+struct al_memory {
+    struct AL_IMPLESSION player[6];
+    struct AL_IMPLESSION2 chao[32];
+};
+static_assert(sizeof(al_memory) == 0x10c, "sizeof al_memory");
+static_assert(offsetof(al_memory, player) == 0x0, "al_memory::player");
+static_assert(offsetof(al_memory, chao) == 0xc, "al_memory::chao");
+
+// Offsets not checked against the code yet.
+struct _al_status {
+    unsigned char type;
+    unsigned char garden_num;
+    signed char like;
+    unsigned char key1;
+    unsigned char name[8];
+    unsigned short swim;
+    unsigned short fly;
+    unsigned short run;
+    unsigned short power;
+    unsigned short health;
+    unsigned short health_max;
+    unsigned char fruit_kind[8];
+    float h_pos;
+    float v_pos;
+    float growth;
+    unsigned short intimate;
+    unsigned short life;
+    unsigned short old;
+    unsigned short get_minimal;
+    unsigned char win;
+    unsigned char key2;
+    unsigned short flag;
+    struct NJS_POINT3 pos;
+    unsigned long age;
+    unsigned long id;
+    signed char animal_part_num[7];
+    unsigned char key3;
+    unsigned short pt_swim;
+    unsigned short pt_fly;
+    unsigned short pt_run;
+    unsigned short pt_power;
+    signed char kindness;
+    signed char aggressive;
+    signed char curiosity;
+    unsigned char charm;
+    unsigned char breed;
+    unsigned char sleep;
+    unsigned char hunger;
+    unsigned char tedious;
+    unsigned char tire;
+    unsigned char stress;
+    unsigned char narrow;
+    unsigned char pleasure;
+    unsigned char anger;
+    unsigned char sorrow;
+    unsigned char fear;
+    unsigned char lonely;
+    struct al_memory memory;
+    unsigned char nbSucceed;
+    signed char key4;
+    signed char exist;
+    unsigned short mayu_timer;
+    unsigned char race_time[20];
+    unsigned char extra_num;
+    unsigned char dummy[107];
+};
+static_assert(sizeof(_al_status) == 0x200, "sizeof _al_status");
+static_assert(offsetof(_al_status, type) == 0x0, "_al_status::type");
+static_assert(offsetof(_al_status, garden_num) == 0x1, "_al_status::garden_num");
+static_assert(offsetof(_al_status, like) == 0x2, "_al_status::like");
+static_assert(offsetof(_al_status, key1) == 0x3, "_al_status::key1");
+static_assert(offsetof(_al_status, name) == 0x4, "_al_status::name");
+static_assert(offsetof(_al_status, swim) == 0xc, "_al_status::swim");
+static_assert(offsetof(_al_status, fly) == 0xe, "_al_status::fly");
+static_assert(offsetof(_al_status, run) == 0x10, "_al_status::run");
+static_assert(offsetof(_al_status, power) == 0x12, "_al_status::power");
+static_assert(offsetof(_al_status, health) == 0x14, "_al_status::health");
+static_assert(offsetof(_al_status, health_max) == 0x16, "_al_status::health_max");
+static_assert(offsetof(_al_status, fruit_kind) == 0x18, "_al_status::fruit_kind");
+static_assert(offsetof(_al_status, h_pos) == 0x20, "_al_status::h_pos");
+static_assert(offsetof(_al_status, v_pos) == 0x24, "_al_status::v_pos");
+static_assert(offsetof(_al_status, growth) == 0x28, "_al_status::growth");
+static_assert(offsetof(_al_status, intimate) == 0x2c, "_al_status::intimate");
+static_assert(offsetof(_al_status, life) == 0x2e, "_al_status::life");
+static_assert(offsetof(_al_status, old) == 0x30, "_al_status::old");
+static_assert(offsetof(_al_status, get_minimal) == 0x32, "_al_status::get_minimal");
+static_assert(offsetof(_al_status, win) == 0x34, "_al_status::win");
+static_assert(offsetof(_al_status, key2) == 0x35, "_al_status::key2");
+static_assert(offsetof(_al_status, flag) == 0x36, "_al_status::flag");
+static_assert(offsetof(_al_status, pos) == 0x38, "_al_status::pos");
+static_assert(offsetof(_al_status, age) == 0x44, "_al_status::age");
+static_assert(offsetof(_al_status, id) == 0x48, "_al_status::id");
+static_assert(offsetof(_al_status, animal_part_num) == 0x4c, "_al_status::animal_part_num");
+static_assert(offsetof(_al_status, key3) == 0x53, "_al_status::key3");
+static_assert(offsetof(_al_status, pt_swim) == 0x54, "_al_status::pt_swim");
+static_assert(offsetof(_al_status, pt_fly) == 0x56, "_al_status::pt_fly");
+static_assert(offsetof(_al_status, pt_run) == 0x58, "_al_status::pt_run");
+static_assert(offsetof(_al_status, pt_power) == 0x5a, "_al_status::pt_power");
+static_assert(offsetof(_al_status, kindness) == 0x5c, "_al_status::kindness");
+static_assert(offsetof(_al_status, aggressive) == 0x5d, "_al_status::aggressive");
+static_assert(offsetof(_al_status, curiosity) == 0x5e, "_al_status::curiosity");
+static_assert(offsetof(_al_status, charm) == 0x5f, "_al_status::charm");
+static_assert(offsetof(_al_status, breed) == 0x60, "_al_status::breed");
+static_assert(offsetof(_al_status, sleep) == 0x61, "_al_status::sleep");
+static_assert(offsetof(_al_status, hunger) == 0x62, "_al_status::hunger");
+static_assert(offsetof(_al_status, tedious) == 0x63, "_al_status::tedious");
+static_assert(offsetof(_al_status, tire) == 0x64, "_al_status::tire");
+static_assert(offsetof(_al_status, stress) == 0x65, "_al_status::stress");
+static_assert(offsetof(_al_status, narrow) == 0x66, "_al_status::narrow");
+static_assert(offsetof(_al_status, pleasure) == 0x67, "_al_status::pleasure");
+static_assert(offsetof(_al_status, anger) == 0x68, "_al_status::anger");
+static_assert(offsetof(_al_status, sorrow) == 0x69, "_al_status::sorrow");
+static_assert(offsetof(_al_status, fear) == 0x6a, "_al_status::fear");
+static_assert(offsetof(_al_status, lonely) == 0x6b, "_al_status::lonely");
+static_assert(offsetof(_al_status, memory) == 0x6c, "_al_status::memory");
+static_assert(offsetof(_al_status, nbSucceed) == 0x178, "_al_status::nbSucceed");
+static_assert(offsetof(_al_status, key4) == 0x179, "_al_status::key4");
+static_assert(offsetof(_al_status, exist) == 0x17a, "_al_status::exist");
+static_assert(offsetof(_al_status, mayu_timer) == 0x17c, "_al_status::mayu_timer");
+static_assert(offsetof(_al_status, race_time) == 0x17e, "_al_status::race_time");
+static_assert(offsetof(_al_status, extra_num) == 0x192, "_al_status::extra_num");
+static_assert(offsetof(_al_status, dummy) == 0x193, "_al_status::dummy");
+
+// Offsets not checked against the code yet.
+struct _emtnjvwk {
+    short mtnmode;
+    short jvmode;
+    unsigned short reqaction;
+    unsigned short action;
+    unsigned short lastaction;
+    unsigned short nextaction;
+    unsigned short acttimer;
+    short flag;
+    float nframe;
+    float start_frame;
+    struct _OBJ_ACTION *objactptr;
+    struct OBJ_JOIN_VERTEX *objjvptr;
+    struct NJS_ACTION *actwkptr;
+};
+static_assert(sizeof(_emtnjvwk) == 0x24, "sizeof _emtnjvwk");
+static_assert(offsetof(_emtnjvwk, mtnmode) == 0x0, "_emtnjvwk::mtnmode");
+static_assert(offsetof(_emtnjvwk, jvmode) == 0x2, "_emtnjvwk::jvmode");
+static_assert(offsetof(_emtnjvwk, reqaction) == 0x4, "_emtnjvwk::reqaction");
+static_assert(offsetof(_emtnjvwk, action) == 0x6, "_emtnjvwk::action");
+static_assert(offsetof(_emtnjvwk, lastaction) == 0x8, "_emtnjvwk::lastaction");
+static_assert(offsetof(_emtnjvwk, nextaction) == 0xa, "_emtnjvwk::nextaction");
+static_assert(offsetof(_emtnjvwk, acttimer) == 0xc, "_emtnjvwk::acttimer");
+static_assert(offsetof(_emtnjvwk, flag) == 0xe, "_emtnjvwk::flag");
+static_assert(offsetof(_emtnjvwk, nframe) == 0x10, "_emtnjvwk::nframe");
+static_assert(offsetof(_emtnjvwk, start_frame) == 0x14, "_emtnjvwk::start_frame");
+static_assert(offsetof(_emtnjvwk, objactptr) == 0x18, "_emtnjvwk::objactptr");
+static_assert(offsetof(_emtnjvwk, objjvptr) == 0x1c, "_emtnjvwk::objjvptr");
+static_assert(offsetof(_emtnjvwk, actwkptr) == 0x20, "_emtnjvwk::actwkptr");
+
+// Offsets not checked against the code yet.
+struct _eventobjwk {
+    struct _emtnjvwk emj;
+    union {
+        signed char b[4];
+        short w[2];
+        long l;
+        float f;
+        void *ptr;
+    } work;
+};
+static_assert(sizeof(_eventobjwk) == 0x28, "sizeof _eventobjwk");
+static_assert(offsetof(_eventobjwk, emj) == 0x0, "_eventobjwk::emj");
+static_assert(offsetof(_eventobjwk, work) == 0x24, "_eventobjwk::work");
+
+// Offsets not checked against the code yet.
+struct al_motion_table {
+    struct NJS_MOTION *motion;
+    short mode;
+    short next;
+    float start_frame;
+    float end_frame;
+    float frame_spd;
+    float link_spd;
+};
+static_assert(sizeof(al_motion_table) == 0x18, "sizeof al_motion_table");
+static_assert(offsetof(al_motion_table, motion) == 0x0, "al_motion_table::motion");
+static_assert(offsetof(al_motion_table, mode) == 0x4, "al_motion_table::mode");
+static_assert(offsetof(al_motion_table, next) == 0x6, "al_motion_table::next");
+static_assert(offsetof(al_motion_table, start_frame) == 0x8, "al_motion_table::start_frame");
+static_assert(offsetof(al_motion_table, end_frame) == 0xc, "al_motion_table::end_frame");
+static_assert(offsetof(al_motion_table, frame_spd) == 0x10, "al_motion_table::frame_spd");
+static_assert(offsetof(al_motion_table, link_spd) == 0x14, "al_motion_table::link_spd");
+
+struct bbl_small_taskwk {
+    signed char free1;
+    signed char turn;
+    unsigned char id;
+    unsigned char free2;
+    short flag;
+    short bbls_count;
+    struct bbl_small_work *bbls_work_p;
+    struct bbl_small_work *free_list_p;
+    struct bbl_small_work *top_list_p;
+    struct Angle3 ang;
+    struct NJS_POINT3 pos;
+    float radius;
+    float freq;
+    float bbl_max;
+    struct colliwk *cwp;
+    struct eventwk *ewp;
+};
+static_assert(sizeof(bbl_small_taskwk) == 0x40, "sizeof bbl_small_taskwk");
+static_assert(offsetof(bbl_small_taskwk, free1) == 0x0, "bbl_small_taskwk::free1");
+static_assert(offsetof(bbl_small_taskwk, turn) == 0x1, "bbl_small_taskwk::turn");
+static_assert(offsetof(bbl_small_taskwk, id) == 0x2, "bbl_small_taskwk::id");
+static_assert(offsetof(bbl_small_taskwk, free2) == 0x3, "bbl_small_taskwk::free2");
+static_assert(offsetof(bbl_small_taskwk, flag) == 0x4, "bbl_small_taskwk::flag");
+static_assert(offsetof(bbl_small_taskwk, bbls_count) == 0x6, "bbl_small_taskwk::bbls_count");
+static_assert(offsetof(bbl_small_taskwk, bbls_work_p) == 0x8, "bbl_small_taskwk::bbls_work_p");
+static_assert(offsetof(bbl_small_taskwk, free_list_p) == 0xc, "bbl_small_taskwk::free_list_p");
+static_assert(offsetof(bbl_small_taskwk, top_list_p) == 0x10, "bbl_small_taskwk::top_list_p");
+static_assert(offsetof(bbl_small_taskwk, ang) == 0x14, "bbl_small_taskwk::ang");
+static_assert(offsetof(bbl_small_taskwk, pos) == 0x20, "bbl_small_taskwk::pos");
+static_assert(offsetof(bbl_small_taskwk, radius) == 0x2c, "bbl_small_taskwk::radius");
+static_assert(offsetof(bbl_small_taskwk, freq) == 0x30, "bbl_small_taskwk::freq");
+static_assert(offsetof(bbl_small_taskwk, bbl_max) == 0x34, "bbl_small_taskwk::bbl_max");
+static_assert(offsetof(bbl_small_taskwk, cwp) == 0x38, "bbl_small_taskwk::cwp");
+static_assert(offsetof(bbl_small_taskwk, ewp) == 0x3c, "bbl_small_taskwk::ewp");
+
+struct bbl_small_work {
+    struct NJS_POINT3 pos;
+    float radius;
+    float ceil;
+    long life;
+    float yuragi_x;
+    float yuragi_z;
+    float yuragi_r;
+    float y_spd;
+    long yuragi_ang;
+    struct bbl_small_work *prev;
+    struct bbl_small_work *next;
+};
+static_assert(sizeof(bbl_small_work) == 0x34, "sizeof bbl_small_work");
+static_assert(offsetof(bbl_small_work, pos) == 0x0, "bbl_small_work::pos");
+static_assert(offsetof(bbl_small_work, radius) == 0xc, "bbl_small_work::radius");
+static_assert(offsetof(bbl_small_work, ceil) == 0x10, "bbl_small_work::ceil");
+static_assert(offsetof(bbl_small_work, life) == 0x14, "bbl_small_work::life");
+static_assert(offsetof(bbl_small_work, yuragi_x) == 0x18, "bbl_small_work::yuragi_x");
+static_assert(offsetof(bbl_small_work, yuragi_z) == 0x1c, "bbl_small_work::yuragi_z");
+static_assert(offsetof(bbl_small_work, yuragi_r) == 0x20, "bbl_small_work::yuragi_r");
+static_assert(offsetof(bbl_small_work, y_spd) == 0x24, "bbl_small_work::y_spd");
+static_assert(offsetof(bbl_small_work, yuragi_ang) == 0x28, "bbl_small_work::yuragi_ang");
+static_assert(offsetof(bbl_small_work, prev) == 0x2c, "bbl_small_work::prev");
+static_assert(offsetof(bbl_small_work, next) == 0x30, "bbl_small_work::next");
+
+// Offsets not checked against the code yet.
+struct dummy_crushwk {
+    struct NJS_MODEL *model;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 spd;
+    struct Angle3 ang;
+    long ang_spd;
+    enum dummytarget_status crush_status;
+    long crush_frame;
+};
+static_assert(sizeof(dummy_crushwk) == 0x34, "sizeof dummy_crushwk");
+static_assert(offsetof(dummy_crushwk, model) == 0x0, "dummy_crushwk::model");
+static_assert(offsetof(dummy_crushwk, pos) == 0x4, "dummy_crushwk::pos");
+static_assert(offsetof(dummy_crushwk, spd) == 0x10, "dummy_crushwk::spd");
+static_assert(offsetof(dummy_crushwk, ang) == 0x1c, "dummy_crushwk::ang");
+static_assert(offsetof(dummy_crushwk, ang_spd) == 0x28, "dummy_crushwk::ang_spd");
+static_assert(offsetof(dummy_crushwk, crush_status) == 0x2c, "dummy_crushwk::crush_status");
+static_assert(offsetof(dummy_crushwk, crush_frame) == 0x30, "dummy_crushwk::crush_frame");
+
+// Offsets not checked against the code yet.
+struct gacha_cmd {
+    long command;
+    struct NJS_POINT3 pos;
+    struct NJS_POINT3 vec;
+    long ang;
+    float floor;
+};
+static_assert(sizeof(gacha_cmd) == 0x24, "sizeof gacha_cmd");
+static_assert(offsetof(gacha_cmd, command) == 0x0, "gacha_cmd::command");
+static_assert(offsetof(gacha_cmd, pos) == 0x4, "gacha_cmd::pos");
+static_assert(offsetof(gacha_cmd, vec) == 0x10, "gacha_cmd::vec");
+static_assert(offsetof(gacha_cmd, ang) == 0x1c, "gacha_cmd::ang");
+static_assert(offsetof(gacha_cmd, floor) == 0x20, "gacha_cmd::floor");
+
+// Offsets not checked against the code yet.
+struct gachamotionwk {
+    struct NJS_POINT3 spd;
+    struct NJS_POINT3 acc;
+    struct Angle3 ang_aim;
+    struct Angle3 ang_spd;
+    float rad;
+    float height;
+    float weight;
+    float frame;
+    float framespd;
+    float thrust;
+    long etimer;
+    long playerang;
+    long playerangdiff;
+    float playerdist;
+    long prio;
+};
+static_assert(sizeof(gachamotionwk) == 0x5c, "sizeof gachamotionwk");
+static_assert(offsetof(gachamotionwk, spd) == 0x0, "gachamotionwk::spd");
+static_assert(offsetof(gachamotionwk, acc) == 0xc, "gachamotionwk::acc");
+static_assert(offsetof(gachamotionwk, ang_aim) == 0x18, "gachamotionwk::ang_aim");
+static_assert(offsetof(gachamotionwk, ang_spd) == 0x24, "gachamotionwk::ang_spd");
+static_assert(offsetof(gachamotionwk, rad) == 0x30, "gachamotionwk::rad");
+static_assert(offsetof(gachamotionwk, height) == 0x34, "gachamotionwk::height");
+static_assert(offsetof(gachamotionwk, weight) == 0x38, "gachamotionwk::weight");
+static_assert(offsetof(gachamotionwk, frame) == 0x3c, "gachamotionwk::frame");
+static_assert(offsetof(gachamotionwk, framespd) == 0x40, "gachamotionwk::framespd");
+static_assert(offsetof(gachamotionwk, thrust) == 0x44, "gachamotionwk::thrust");
+static_assert(offsetof(gachamotionwk, etimer) == 0x48, "gachamotionwk::etimer");
+static_assert(offsetof(gachamotionwk, playerang) == 0x4c, "gachamotionwk::playerang");
+static_assert(offsetof(gachamotionwk, playerangdiff) == 0x50, "gachamotionwk::playerangdiff");
+static_assert(offsetof(gachamotionwk, playerdist) == 0x54, "gachamotionwk::playerdist");
+static_assert(offsetof(gachamotionwk, prio) == 0x58, "gachamotionwk::prio");
+
+// Offsets not checked against the code yet.
+struct sMobleCtrl {
+    struct NJS_POINT3 now_path_pos;
+    struct NJS_POINT3 tgt_path_pos;
+    struct NJS_POINT3 speed;
+    long ang_y_vib;
+    float spd_y_vib;
+};
+static_assert(sizeof(sMobleCtrl) == 0x2c, "sizeof sMobleCtrl");
+static_assert(offsetof(sMobleCtrl, now_path_pos) == 0x0, "sMobleCtrl::now_path_pos");
+static_assert(offsetof(sMobleCtrl, tgt_path_pos) == 0xc, "sMobleCtrl::tgt_path_pos");
+static_assert(offsetof(sMobleCtrl, speed) == 0x18, "sMobleCtrl::speed");
+static_assert(offsetof(sMobleCtrl, ang_y_vib) == 0x24, "sMobleCtrl::ang_y_vib");
+static_assert(offsetof(sMobleCtrl, spd_y_vib) == 0x28, "sMobleCtrl::spd_y_vib");
+
+union NJS_CLIP_BUF
+{
+	unsigned long work;
+	unsigned long clip;
+};
+
+struct NJS_VERTEX_BUF
+{
+	union NJS_CLIP_BUF a;
+	float sx;
+	float sy;
+	float oow;
+	struct NJS_POINT3 point;
+	unsigned long reserve;
+	float u;
+	float v;
+	float inten[2];
+	struct NJS_POINT3 vector;
+	unsigned long flag;
+};

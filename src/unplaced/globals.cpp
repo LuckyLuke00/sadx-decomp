@@ -9185,7 +9185,7 @@ class IModule *bosschaos0;
 char DAT_060ee900[260];
 
 // GLOBAL: SADX 0x060eea04
-struct NJS_SPRITE HR_NJS_SPRITE[9];
+struct NJS_SPRITE HR_NJS_SPRITE[1];
 
 // GLOBAL: SADX 0x060eea50
 struct obj **___AMY_OBJECTS;

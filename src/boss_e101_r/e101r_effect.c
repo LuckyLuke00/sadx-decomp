@@ -9,10 +9,6 @@ void nozzleListDisp(struct task *pTask);
 void CreateBomb(struct NJS_POINT3 *, float);
 extern "C" int rand(void);
 static void exec_Lightning(struct task *pTask);
-struct GHPARTICLE_INFO {
-	float fFriction;
-	float fGravity;
-};
 void nozzleListDisp(struct task *pTask);
 extern struct task *pFlickPartControlTask;
 void nozzleListDisp(struct task *pTask);

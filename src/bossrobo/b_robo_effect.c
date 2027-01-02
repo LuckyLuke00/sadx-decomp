@@ -17,8 +17,6 @@ void *MAlloc(unsigned int size);
 void exec_ElectSegment(struct task *pTask);
 void disp_Emission(struct task *pTask);
 extern struct NJS_TEXLIST texlist_erobo;
-struct GHSPRITE_INIT_INFO {
-};
 void FUN_006dd200(void *param_1);
 extern struct task *pTask_HandSpark;
 void FreeTask(struct task *tp);
