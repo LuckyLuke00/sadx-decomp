@@ -254,6 +254,15 @@ struct NJS_TEXANIM DAT_00996db0;
 // GLOBAL: SADX 0x00996dd0
 const struct CCL_INFO rocket_colli_info[1] = {};
 
+// GLOBAL: SADX 0x00996e00
+const struct NJS_POINT3 CRT_PlayerHand[8] = {};
+
+// GLOBAL: SADX 0x00996e60
+const struct NJS_POINT3 CRT_PlayerHoldH[8] = {};
+
+// GLOBAL: SADX 0x00996ec0
+const struct NJS_POINT3 CRT_PlayerHoldV[8] = {};
+
 // GLOBAL: SADX 0x00997a48
 struct NJS_TEXANIM DAT_00997a48;
 
@@ -5813,6 +5822,12 @@ struct NJS_MODEL *DAT_05a86a68;
 
 // GLOBAL: SADX 0x05a86ed4
 struct NJS_MODEL DAT_05a86ed4;
+
+// GLOBAL: SADX 0x05a8abb0
+int DAT_05a8abb0;
+
+// GLOBAL: SADX 0x05a8b074
+int DAT_05a8b074;
 
 // GLOBAL: SADX 0x05a8b514
 int DAT_05a8b514;

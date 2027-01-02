@@ -1264,23 +1264,6 @@ void CPlayable_Exec(struct task *)
 {
 }
 
-// STUB: SADX 0x005b8930
-long Rocket_Move_Pl(struct task *tp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x005b8b10
-long Rocket_Open(struct task *tp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x005b90d0
-void Move_Rocket(struct task *tp)
-{
-}
-
 // STUB: SADX 0x005b9e40
 void E102AddSecTotalNew(struct task *)
 {
