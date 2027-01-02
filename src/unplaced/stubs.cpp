@@ -23,11 +23,6 @@ void FUN_00422560(int)
 {
 }
 
-// STUB: SADX 0x00423f70
-void njPrintD(Int param_1, Int param_2, Int param_3)
-{
-}
-
 // STUB: SADX 0x00424240
 void njSetCamera(NJS_CAMERA *param_1)
 {
@@ -55,61 +50,6 @@ void FUN_00426820(void)
 
 // STUB: SADX 0x00426a60
 void stDrawPlist(short *)
-{
-}
-
-// STUB: SADX 0x004303f0
-void _gjRender2DSet(void)
-{
-}
-
-// STUB: SADX 0x00430480
-void _gjRender2DReset(void)
-{
-}
-
-// STUB: SADX 0x004304b0
-void _gjRender3DSet(void)
-{
-}
-
-// STUB: SADX 0x004304e0
-void _gjBeforeRender(void)
-{
-}
-
-// STUB: SADX 0x004305c0
-void _gjDoneRender(void)
-{
-}
-
-// STUB: SADX 0x00430680
-void _gjSwapBuffers(void)
-{
-}
-
-// STUB: SADX 0x004306b0
-void _gjRenderClear(void)
-{
-}
-
-// STUB: SADX 0x00430710
-void _gjExecServer(void)
-{
-}
-
-// STUB: SADX 0x004307f0
-void _gjBlendInit(void)
-{
-}
-
-// STUB: SADX 0x004308a0
-void _gjTrans2D(int)
-{
-}
-
-// STUB: SADX 0x004308e0
-void _gjTrans3D(enum GJ_DEV_BLEND)
 {
 }
 

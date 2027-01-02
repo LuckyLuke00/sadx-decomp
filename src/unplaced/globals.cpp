@@ -470,6 +470,9 @@ char DAT_01c6ee60[1];
 // GLOBAL: SADX 0x01c6eea0
 Uint32 _sg_pad_port_tbl_[4];
 
+// GLOBAL: SADX 0x01c6eeb0
+Uint16 DAT_01c6eeb0[1];
+
 // GLOBAL: SADX 0x01c76eb0
 struct NJS_TEXLIST DAT_01c76eb0;
 
@@ -5439,6 +5442,9 @@ void *DAT_05ad95e8;
 // GLOBAL: SADX 0x05ad95ec
 int DAT_05ad95ec;
 
+// GLOBAL: SADX 0x05ad95f4
+struct NJS_POINT2COL _nj_system_bg_p2c_;
+
 // GLOBAL: SADX 0x05ad9604
 unsigned long DAT_05ad9604;
 
@@ -6653,6 +6659,9 @@ struct GH_FONT_INFO *DAT_05b9d828;
 
 // GLOBAL: SADX 0x05b9d82c
 float DAT_05b9d82c;
+
+// GLOBAL: SADX 0x05b9d830
+bool g_bUseFILTER_POINT;
 
 // GLOBAL: SADX 0x05b9d834
 int loop_const;
