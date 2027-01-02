@@ -962,6 +962,54 @@ struct obj object_casinoobj_casinoji_casinoji[1];
 // GLOBAL: SADX 0x01cd8c54
 struct obj object_sssikake_cajinobutton_cajinobutton[1];
 
+// GLOBAL: SADX 0x01d8e2f8
+struct _OBJ_LANDTABLE objLandTable1800;
+
+// GLOBAL: SADX 0x01d8ecf8
+struct _OBJ_LANDTABLE objLandTable1801;
+
+// GLOBAL: SADX 0x01defa64
+struct obj object_z_c6kncl_s_adomf_s_adomf[1];
+
+// GLOBAL: SADX 0x01defbec
+struct obj object_z_c6kncl_s_adomg_s_adomg[1];
+
+// GLOBAL: SADX 0x01df022c
+struct obj object_z_c6kncl_s_adomh_s_adomh[1];
+
+// GLOBAL: SADX 0x01df03b4
+struct obj object_z_c6kncl_s_adomi_s_adomi[1];
+
+// GLOBAL: SADX 0x01df0f50
+struct _OBJ_LANDTABLE objLandTable2400;
+
+// GLOBAL: SADX 0x01e1e8c4
+struct obj object_z_c6son_s_adomf_s_adomf_e101r[1];
+
+// GLOBAL: SADX 0x01e1ebfc
+struct obj object_z_c6son_s_adomg_s_adomg_e101r[1];
+
+// GLOBAL: SADX 0x01e1f23c
+struct obj object_z_c6son_s_adomh_s_adomh_e101r[1];
+
+// GLOBAL: SADX 0x01e1f574
+struct obj object_z_c6son_s_adomi_s_adomi_e101r[1];
+
+// GLOBAL: SADX 0x01e2302c
+struct _OBJ_LANDTABLE objLandTableRobo;
+
+// GLOBAL: SADX 0x01e510bc
+struct obj object_z_c6son_s_adomf_s_adomf[1];
+
+// GLOBAL: SADX 0x01e513f4
+struct obj object_z_c6son_s_adomg_s_adomg[1];
+
+// GLOBAL: SADX 0x01e51a34
+struct obj object_z_c6son_s_adomh_s_adomh[1];
+
+// GLOBAL: SADX 0x01e51d6c
+struct obj object_z_c6son_s_adomi_s_adomi[1];
+
 // GLOBAL: SADX 0x01e55450
 long TexBankList[6][3];
 
@@ -1265,8 +1313,35 @@ struct NJS_TEXLIST texlist_tuto_cmn;
 // GLOBAL: SADX 0x0234f908
 struct NJS_TEXLIST *TutorialBgTexlistTbl[7];
 
+// GLOBAL: SADX 0x02350ac8
+struct _OBJ_LANDTABLE objLandTable1002;
+
+// GLOBAL: SADX 0x023b0b74
+struct obj object_zzlv2_grassbipes_a_grassbipes_a[1];
+
+// GLOBAL: SADX 0x023b27c8
+struct obj object_zzlv2_grassbipes_b_grassbipes_b[1];
+
+// GLOBAL: SADX 0x023b378c
+struct obj object_zzlv2_round_grass_round_grass[1];
+
 // GLOBAL: SADX 0x023b4928
 struct _OBJ_LANDENTRY objLandEntry[582];
+
+// GLOBAL: SADX 0x02569574
+struct obj object_zsea01_nc_hotelc_nc_hotelc[1];
+
+// GLOBAL: SADX 0x02577cf0
+struct obj object_zzsea3_nc_toudaihead_nc_toudaihead[1];
+
+// GLOBAL: SADX 0x0257b8dc
+struct obj object_zsea01_nc_hotelc1_nc_hotelc1[1];
+
+// GLOBAL: SADX 0x0257b910
+struct obj object_zsea01_nc_hotelc2_nc_hotelc2[1];
+
+// GLOBAL: SADX 0x0257b944
+struct obj object_zsea01_nc_hotelc3_nc_hotelc3[1];
 
 // GLOBAL: SADX 0x0257cfe4
 struct NJS_TEXLIST texlist_kariobj;

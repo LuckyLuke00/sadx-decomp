@@ -28,26 +28,6 @@ void stDrawPlist(short *)
 {
 }
 
-// STUB: SADX 0x00436d70
-void SetClip_BossChaos6A(int ClipLevel)
-{
-}
-
-// STUB: SADX 0x00436e50
-void SetClip_BossChaos6B(int ClipLevel)
-{
-}
-
-// STUB: SADX 0x00436f30
-void SetClip_BossChaosE101R(int ClipLevel)
-{
-}
-
-// STUB: SADX 0x00437010
-void SetClip_BossRobo(int ClipLevel)
-{
-}
-
 // STUB: SADX 0x00438140
 long AL_IsOnScreen3(struct task *tp, float radius, float HalfHeight, float OffsetY)
 {
@@ -827,16 +807,6 @@ void TutorialTask(struct task *tp)
 long TutorialInit(void *Param)
 {
 	return (long)0;
-}
-
-// STUB: SADX 0x00497160
-void SetClip_1002(int ClipLevel)
-{
-}
-
-// STUB: SADX 0x00497240
-void SetClip_0100(int ClipLevel)
-{
 }
 
 // STUB: SADX 0x00497e40
