@@ -5208,6 +5208,12 @@ bool DAT_05ab42ba;
 // GLOBAL: SADX 0x05ab4300
 bool DAT_05ab4300;
 
+// GLOBAL: SADX 0x05ab4320
+float _st_fog_density_end_;
+
+// GLOBAL: SADX 0x05ab4324
+int _st_fog_range_start_;
+
 // GLOBAL: SADX 0x05ab433c
 unsigned long _st_texture_last_globalindex_;
 
@@ -5220,14 +5226,29 @@ int _st_texture_last_bankid_;
 // GLOBAL: SADX 0x05ab45e0
 int _st_d3d_quad_color_;
 
+// GLOBAL: SADX 0x05ab45f8
+float _st_fog_density_start_;
+
+// GLOBAL: SADX 0x05ab45fc
+unsigned long _st_fog_color_;
+
 // GLOBAL: SADX 0x05ab4600
 struct DAT_05ab4600_0 _st_d3d_cache_;
 
 // GLOBAL: SADX 0x05ab4640
 struct HWND__ *hWindow;
 
+// GLOBAL: SADX 0x05ab4644
+float _st_fog_emu_depth_;
+
+// GLOBAL: SADX 0x05ab4648
+int _st_fog_support_;
+
 // GLOBAL: SADX 0x05ab464c
 void*_st_d3d_vertexbuff_local_;
+
+// GLOBAL: SADX 0x05ab4650
+int _st_fog_range_end_;
 
 // GLOBAL: SADX 0x05ab4660
 struct HINSTANCE__ *DAT_05ab4660;
@@ -5240,6 +5261,9 @@ int _st_texture_palette_[384];
 
 // GLOBAL: SADX 0x05ab6e20
 struct _SOCViewport _st_d3d_viewport_;
+
+// GLOBAL: SADX 0x05ab6e40
+int _st_fog_enable_;
 
 // GLOBAL: SADX 0x05ab6e60
 int _st_texture_flag_;
@@ -5255,6 +5279,12 @@ int _st_d3d_vertexbuff_num_;
 
 // GLOBAL: SADX 0x05ab7c20
 struct NJS_TEXMEMLIST *_st_texture_cache_;
+
+// GLOBAL: SADX 0x05ab7c40
+float _st_fog_range_base_[128];
+
+// GLOBAL: SADX 0x05ab7e40
+float _st_fog_range_[128];
 
 // GLOBAL: SADX 0x05ab8060
 class Magic::RenderCore::RenderDevice *g_pRenderDevice;
@@ -5435,6 +5465,9 @@ int _nj_motion_flag_;
 
 // GLOBAL: SADX 0x05ada218
 void (*DAT_05ada218)(struct cnkobj const *);
+
+// GLOBAL: SADX 0x05ada238
+struct _D3DLIGHT9 _gj_light_[5];
 
 // GLOBAL: SADX 0x05ada440
 int DAT_05ada440;

@@ -156,36 +156,6 @@ extern void pdMouseExit(void)
 {
 }
 
-// STUB: SADX 0x00434360
-void gjLightInit(void)
-{
-}
-
-// STUB: SADX 0x00434580
-void stFogEnable(void)
-{
-}
-
-// STUB: SADX 0x004345b0
-void stFogDisable(void)
-{
-}
-
-// STUB: SADX 0x004345e0
-void stFogColor(unsigned long)
-{
-}
-
-// STUB: SADX 0x00434ad0
-void stSetFogTable(float *)
-{
-}
-
-// STUB: SADX 0x00434b50
-void stFogInit(void)
-{
-}
-
 // STUB: SADX 0x00434fd0
 void _gjTextureInit(void)
 {
@@ -198,11 +168,6 @@ void njSetTextureInfo(NJS_TEXINFO *info, Uint16 *tex, Sint32 Type, Sint32 nWidth
 
 // STUB: SADX 0x00435b00
 void njSetTextureName(NJS_TEXNAME *texname, void *addr, Uint32 globalIndex, Uint32 attr)
-{
-}
-
-// STUB: SADX 0x00435b60
-void njGenerateFogTable3(NJS_FOG_TABLE param_1, Float param_2, Float param_3)
 {
 }
 
@@ -1631,11 +1596,6 @@ long CalcMMMatrix(float (*)[16], struct NJS_ACTION *, float, unsigned long, floa
 
 // STUB: SADX 0x00572210
 void MirenObjEditDrawCollision(const struct colliwk *)
-{
-}
-
-// STUB: SADX 0x00573280
-void FUN_00573280(int)
 {
 }
 
