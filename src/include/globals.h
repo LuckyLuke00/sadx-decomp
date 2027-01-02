@@ -1954,6 +1954,7 @@ extern struct NJS_TEXLIST DAT_05a79098;
 extern struct NJS_MODEL DAT_05a7989c;
 extern struct NJS_MODEL DAT_05a79e44;
 extern struct NJS_MODEL model_obj_ring_ring[];
+extern int DAT_05a7bb54;
 extern int DAT_05a7c4c8;
 extern int DAT_05a7c91c;
 extern struct NJS_MODEL DAT_05a7ca14;

@@ -5829,6 +5829,9 @@ struct NJS_MODEL DAT_05a79e44;
 // GLOBAL: SADX 0x05a7b20c
 struct NJS_MODEL model_obj_ring_ring[1];
 
+// GLOBAL: SADX 0x05a7bb54
+int DAT_05a7bb54;
+
 // GLOBAL: SADX 0x05a7c4c8
 int DAT_05a7c4c8;
 

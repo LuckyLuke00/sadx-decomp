@@ -1333,11 +1333,6 @@ void SetRingForPlayerBossStage(struct task *tp, struct BOSSPLAYER_CREATE_PARAM *
 {
 }
 
-// STUB: SADX 0x005e30b0
-void EnemyCheckWall(struct taskwk *twp, struct enemywk *ewp)
-{
-}
-
 // STUB: SADX 0x005e58e0
 void E102LockOnCursor_dis_Disp(struct task *tp)
 {
