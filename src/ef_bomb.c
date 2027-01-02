@@ -22,7 +22,23 @@ void CreateBomb(struct NJS_POINT3 *pos, float scl)
 	}
 }
 
-// STUB: SADX 0x0060d600
+// FUNCTION: SADX 0x0060d600
 static void EffectBomb(struct sp_task *tp, struct sp_link *lp)
 {
+	void *local_8;
+
+	local_8 = (void *)tp->work[0].l;
+	tp->no = (short)tp->frame;
+	if (tp->no >= (short)lp->info->animnum)
+	{
+		tp->no = (short)lp->info->animnum - 1;
+		SpFreeTask(tp);
+		return;
+	}
+	if (tp->frame < 15.0f)
+	{
+		tp->frame += *(float *)((char *)local_8 + 8);
+		return;
+	}
+	tp->frame = *(float *)((char *)local_8 + 8) * 2.0f + tp->frame;
 }

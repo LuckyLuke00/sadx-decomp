@@ -2375,6 +2375,12 @@ struct particle_info default_snow;
 // GLOBAL: SADX 0x0263dc30
 struct particle_entry particle_snow;
 
+// GLOBAL: SADX 0x0263dc40
+struct NJS_TEXLIST texlist_tbarrier[9];
+
+// GLOBAL: SADX 0x0263dc88
+struct NJS_TEXLIST texlist_tbarrier_cup[4];
+
 // GLOBAL: SADX 0x0263dca8
 struct NJS_TEXLIST texlist_barrier_cup[2];
 
@@ -2383,6 +2389,12 @@ struct NJS_TEXLIST texlist_muteki[8];
 
 // GLOBAL: SADX 0x0263dd60
 struct NJS_TEXLIST texlist_muteki_sphere[1];
+
+// GLOBAL: SADX 0x0263dd68
+struct NJS_POINT3 tp4[4];
+
+// GLOBAL: SADX 0x0263dd98
+union NJS_COLOR tc4[4];
 
 // GLOBAL: SADX 0x0263ddb0
 struct SEQ_SECTIONTBL seqSectionSonic[16];
@@ -2776,6 +2788,9 @@ struct particle_info default_bomb;
 
 // GLOBAL: SADX 0x02684a60
 long o_hit_spd1;
+
+// GLOBAL: SADX 0x02684a8c
+struct NJS_POINT3COL spark_point3col[1];
 
 // GLOBAL: SADX 0x026868ac
 struct obj object_eggrob_a_er_ra6[1];
@@ -5612,6 +5627,18 @@ int *DAT_05a43644;
 
 // GLOBAL: SADX 0x05a43694
 int DAT_05a43694;
+
+// GLOBAL: SADX 0x05a53104
+struct obj DAT_05a53104;
+
+// GLOBAL: SADX 0x05a580cc
+struct obj DAT_05a580cc;
+
+// GLOBAL: SADX 0x05a5d094
+struct obj DAT_05a5d094;
+
+// GLOBAL: SADX 0x05a6005c
+struct NJS_MODEL DAT_05a6005c;
 
 // GLOBAL: SADX 0x05a6401c
 struct NJS_MODEL DAT_05a6401c;
@@ -9062,6 +9089,18 @@ struct task *TrialActSelTp;
 
 // GLOBAL: SADX 0x05edd9c4
 struct task *ChSelTp;
+
+// GLOBAL: SADX 0x05eddb60
+struct NJS_POINT3 l_point[2];
+
+// GLOBAL: SADX 0x05ede3f8
+struct NJS_POINT3 points_expoly[128];
+
+// GLOBAL: SADX 0x05ede9f8
+short meshes_expoly[152];
+
+// GLOBAL: SADX 0x05edeb28
+int DAT_05edeb28;
 
 // GLOBAL: SADX 0x05edecac
 struct NJS_POINT3 DAT_05edecac;

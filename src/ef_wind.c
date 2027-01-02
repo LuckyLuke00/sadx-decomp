@@ -1,7 +1,6 @@
 #include "decls.h"
 void BlowingWind(struct task *tp);
 extern "C" int rand(void);
-float GetFloatMod(float dividend, float divisor);
 void StopBlowingWind(struct task *tp);
 extern struct task *windtp;
 
@@ -84,29 +83,30 @@ void BlowingWind(struct task *tp)
 // FUNCTION: SADX 0x005daab0
 long GetWindStatus(struct NJS_POINT3 *pos, struct NJS_POINT3 *vec)
 {
-	struct taskwk *local_cj;
-	long local_8g;
 	float local_10;
+	struct taskwk *local_ci;
+	long local_8g;
+
 	if (windtp == 0)
 	{
 		return 0;
 	}
 	if (vec != 0)
 	{
-		local_cj = windtp->twp;
-		vec->x = pos->x - local_cj->pos.x;
-		vec->y = pos->y - local_cj->pos.y;
-		vec->z = pos->z - local_cj->pos.z;
-		local_8g = (long)(GetFloatMod(njScalor(vec), local_cj->scl.z) * 65536.0);
-		local_10 = (njSin(local_8g + local_cj->ang.x) + 1.0) * 0.5;
+		local_ci = windtp->twp;
+		vec->x = pos->x - local_ci->pos.x;
+		vec->y = pos->y - local_ci->pos.y;
+		vec->z = pos->z - local_ci->pos.z;
+		local_8g = (long)(GetFloatMod(njScalor(vec), local_ci->scl.z) * 65536.0);
+		local_10 = (njSin(local_8g + local_ci->ang.x) + 1.0f) * 0.5f;
 		if (local_10 > 0.7f)
 		{
 			local_10 = 0.7f;
 		}
-		local_10 *= local_cj->scl.x;
-		vec->x = njSin(local_cj->ang.y) * local_10;
+		local_10 *= local_ci->scl.x;
+		vec->x = njSin(local_ci->ang.y) * local_10;
 		vec->y = 0.0f;
-		vec->z = njCos(local_cj->ang.y) * local_10;
+		vec->z = njCos(local_ci->ang.y) * local_10;
 	}
 	return 1;
 }

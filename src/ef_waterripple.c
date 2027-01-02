@@ -1,4 +1,6 @@
 #include "decls.h"
+
+extern struct obj DAT_05a53104;
 static void ObjectWaterripple(struct task *tp);
 void ObjectWaterripple(struct task *tp);
 static void Disp(struct task *tp);
@@ -65,7 +67,44 @@ void _Exec(struct task *tp)
 	Disp(tp);
 }
 
-// STUB: SADX 0x00570a90
+// FUNCTION: SADX 0x00570a90
 static void Disp(struct task *tp)
 {
+	struct NJS_ARGB local_1c;
+	struct taskwk *local_8g;
+
+	local_8g = tp->twp;
+	if (loop_count != 0)
+	{
+		return;
+	}
+	SetRegularTexture();
+	njPushMatrix(0);
+	njTranslateV(0, &local_8g->pos);
+	if (local_8g->counter.f > 0.0f)
+	{
+		local_1c.b = local_8g->counter.f;
+		local_1c.g = local_1c.b;
+		local_1c.r = local_1c.g;
+	}
+	else
+	{
+		local_1c.b = -local_8g->counter.f;
+		local_1c.g = local_1c.b;
+		local_1c.r = local_1c.g;
+	}
+	SaveConstantAttr();
+	OnConstantAttr(0, 0x100000);
+	SetMaterial(0.0f, local_1c.r, local_1c.g, local_1c.b);
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 0xa);
+	FUN_0067d2d0(0, local_8g->scl.x, 1.0f, local_8g->scl.x);
+	late_z_ofs___ = -17952.0f;
+	late_DrawObject(&DAT_05a53104, 0);
+	late_z_ofs___ = 0.0f;
+	ResetMaterial();
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 6);
+	LoadConstantAttr();
+	njPopMatrix(1);
 }

@@ -1332,11 +1332,6 @@ void EventObject(struct task *tp)
 {
 }
 
-// STUB: SADX 0x005b4c90
-void TBarrier(struct task *tp)
-{
-}
-
 // STUB: SADX 0x005b5bd0
 void CPlayable_Exec(struct task *)
 {
