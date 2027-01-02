@@ -156,11 +156,6 @@ extern void pdMouseExit(void)
 {
 }
 
-// STUB: SADX 0x00432d90
-void njRotateEx(Angle *ang, Sint32 lv)
-{
-}
-
 // STUB: SADX 0x00434360
 void gjLightInit(void)
 {
@@ -2287,16 +2282,6 @@ int FUN_00634f10()
 
 // STUB: SADX 0x0067ced0
 void chDrawBillboardColorRectangle(union NJS_COLOR,float,float,float,float,float)
-{
-}
-
-// STUB: SADX 0x0067d5a0
-void njRotateXYZ(NJS_MATRIX *m, Angle angx, Angle angy, Angle angz)
-{
-}
-
-// STUB: SADX 0x0067e600
-void njRotateZXY(NJS_MATRIX *m, Angle angx, Angle angy, Angle angz)
 {
 }
 
