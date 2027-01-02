@@ -1829,8 +1829,8 @@ int sonic_snowboard_design;
 // GLOBAL: SADX 0x025deb04
 struct particle_entry particle_kiran;
 
-// GLOBAL: SADX 0x025deb14
-long boolCheckRangeIn;
+// GLOBAL: SADX 0x025deb18
+unsigned long IsRecCondObj[1];
 
 // GLOBAL: SADX 0x025dec18
 struct particle_entry particle_smoke;
@@ -1867,6 +1867,9 @@ struct _SC_NUMBERS score_sc;
 
 // GLOBAL: SADX 0x026014e8
 struct _SC_NUMBERS score_sc_time;
+
+// GLOBAL: SADX 0x02601568
+long clear_time_table[4][13];
 
 // GLOBAL: SADX 0x02601828
 struct NJS_SPRITE sprite_score_mole[4];
@@ -2122,6 +2125,9 @@ struct NJS_TEXLIST texlist_ring;
 
 // GLOBAL: SADX 0x02639c38
 struct NJS_TEXANIM anim_ring[1];
+
+// GLOBAL: SADX 0x0263c750
+struct pathgrp pathgrp_tbl[22];
 
 // GLOBAL: SADX 0x0263c890
 struct NJS_TEXLIST texlist_MRaceDisp[1];
@@ -2443,6 +2449,9 @@ struct CCL_INFO itembox_colli_info1[2];
 
 // GLOBAL: SADX 0x02678a70
 struct ITEM_INFOMATION item_info[1];
+
+// GLOBAL: SADX 0x02678f38
+struct PATHCAMERA1WORK *pathcamera1works[11];
 
 // GLOBAL: SADX 0x02678f88
 struct NJS_TEXLIST texlist_lensflare;
@@ -7590,14 +7599,11 @@ unsigned long *pNumEditEntry;
 // GLOBAL: SADX 0x05cc8674
 struct _OBJ_EDITENTRY *___objEditEntry;
 
-// GLOBAL: SADX 0x05cc867a
-short DAT_05cc867a[256];
+// GLOBAL: SADX 0x05cc8678
+struct OBJ_CONDITION objStatusEntry[1024];
 
 // GLOBAL: SADX 0x05ccc678
 long boolStageAdvanced;
-
-// GLOBAL: SADX 0x05ccc67c
-long boolOneShot;
 
 // GLOBAL: SADX 0x05ccc680
 short RecCondObj[9][7];

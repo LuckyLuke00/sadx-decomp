@@ -414,6 +414,7 @@ struct particle_entry;
 struct particle_info;
 struct pastpc_data;
 struct PATHCAMERA1WORK;
+struct pathgrp;
 struct pathinfo;
 struct pathtag;
 struct pathtbl;
@@ -473,6 +474,7 @@ struct sp_info;
 struct sp_link;
 struct sp_task;
 struct sParabola;
+struct SPLINE_DATA;
 struct sSonicCtrl;
 struct sStageFuncTbl;
 struct STAFF_DATA;
@@ -4789,6 +4791,24 @@ static_assert(offsetof(_OBJ_EDITENTRY, xscl) == 0x14, "_OBJ_EDITENTRY::xscl");
 static_assert(offsetof(_OBJ_EDITENTRY, yscl) == 0x18, "_OBJ_EDITENTRY::yscl");
 static_assert(offsetof(_OBJ_EDITENTRY, zscl) == 0x1c, "_OBJ_EDITENTRY::zscl");
 
+struct _OBJ_ITEMENTRY {
+    unsigned char ucInitMode;
+    unsigned char ucLevel;
+    short ssAttribute;
+    float fRange;
+    void *ptr;
+    void (*fnExec)(struct task *);
+    char *strObjName;
+};
+static_assert(sizeof(_OBJ_ITEMENTRY) == 0x14, "sizeof _OBJ_ITEMENTRY");
+static_assert(offsetof(_OBJ_ITEMENTRY, ucInitMode) == 0x0, "_OBJ_ITEMENTRY::ucInitMode");
+static_assert(offsetof(_OBJ_ITEMENTRY, ucLevel) == 0x1, "_OBJ_ITEMENTRY::ucLevel");
+static_assert(offsetof(_OBJ_ITEMENTRY, ssAttribute) == 0x2, "_OBJ_ITEMENTRY::ssAttribute");
+static_assert(offsetof(_OBJ_ITEMENTRY, fRange) == 0x4, "_OBJ_ITEMENTRY::fRange");
+static_assert(offsetof(_OBJ_ITEMENTRY, ptr) == 0x8, "_OBJ_ITEMENTRY::ptr");
+static_assert(offsetof(_OBJ_ITEMENTRY, fnExec) == 0xc, "_OBJ_ITEMENTRY::fnExec");
+static_assert(offsetof(_OBJ_ITEMENTRY, strObjName) == 0x10, "_OBJ_ITEMENTRY::strObjName");
+
 struct _OBJ_ITEMTABLE {
     short ssCount;
     short ssAttribute;
@@ -5971,6 +5991,14 @@ static_assert(offsetof(pastpc_data, act_p) == 0x8, "pastpc_data::act_p");
 static_assert(offsetof(pastpc_data, center) == 0xc, "pastpc_data::center");
 static_assert(offsetof(pastpc_data, eye_height) == 0x10, "pastpc_data::eye_height");
 static_assert(offsetof(pastpc_data, colli) == 0x14, "pastpc_data::colli");
+
+struct pathgrp {
+    unsigned long wanmb;
+    struct pathtag **tags;
+};
+static_assert(sizeof(pathgrp) == 0x8, "sizeof pathgrp");
+static_assert(offsetof(pathgrp, wanmb) == 0x0, "pathgrp::wanmb");
+static_assert(offsetof(pathgrp, tags) == 0x4, "pathgrp::tags");
 
 struct pathtag {
     unsigned char pathtype;
@@ -9863,6 +9891,24 @@ struct SONIC_INPUT {
 static_assert(sizeof(SONIC_INPUT) == 0x8, "sizeof SONIC_INPUT");
 static_assert(offsetof(SONIC_INPUT, angle) == 0x0, "SONIC_INPUT::angle");
 static_assert(offsetof(SONIC_INPUT, stroke) == 0x4, "SONIC_INPUT::stroke");
+
+struct SPLINE_DATA {
+    void *src;
+    long data_size;
+    char *fmt;
+    float rate;
+    void *dst;
+    long spline_type;
+    long variety;
+};
+static_assert(sizeof(SPLINE_DATA) == 0x1c, "sizeof SPLINE_DATA");
+static_assert(offsetof(SPLINE_DATA, src) == 0x0, "SPLINE_DATA::src");
+static_assert(offsetof(SPLINE_DATA, data_size) == 0x4, "SPLINE_DATA::data_size");
+static_assert(offsetof(SPLINE_DATA, fmt) == 0x8, "SPLINE_DATA::fmt");
+static_assert(offsetof(SPLINE_DATA, rate) == 0xc, "SPLINE_DATA::rate");
+static_assert(offsetof(SPLINE_DATA, dst) == 0x10, "SPLINE_DATA::dst");
+static_assert(offsetof(SPLINE_DATA, spline_type) == 0x14, "SPLINE_DATA::spline_type");
+static_assert(offsetof(SPLINE_DATA, variety) == 0x18, "SPLINE_DATA::variety");
 
 struct SeqPrmType {
     enum AdvaFirstEnum Sequence;

@@ -1095,6 +1095,12 @@ long CL_ColPolBeamHit(struct beamhitstr *bhsp)
 	return (long)0;
 }
 
+// STUB: SADX 0x004fb260
+float DistanceP2SegL(struct NJS_POINT3 *p, struct NJS_POINT3 *sl0, struct NJS_POINT3 *sl1, struct NJS_POINT3 *cp)
+{
+	return (float)0;
+}
+
 // STUB: SADX 0x004fc6b0
 long GetZxShadowOnFDPolygon(struct zxsdwstr *carry, struct obj *object)
 {
@@ -1240,16 +1246,6 @@ void SonicDirectAhead(struct task *tp)
 
 // STUB: SADX 0x0054ffb0
 void drawEffectKiran2(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005502c0
-void ProcessStatusTable2P()
-{
-}
-
-// STUB: SADX 0x00550800
-void ProcessStatusTable1P()
 {
 }
 
@@ -1684,16 +1680,6 @@ void BSetMotion(struct taskwk *twp, struct bosswk *bwp)
 
 // STUB: SADX 0x005dd6c0
 void ObjectItemBox(struct task *)
-{
-}
-
-// STUB: SADX 0x005ded90
-void PathworkGoWithHangingDownFromBars(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005df820
-void InitPathworkCamera(struct task *tp)
 {
 }
 
