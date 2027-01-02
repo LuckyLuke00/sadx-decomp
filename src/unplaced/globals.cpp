@@ -7212,6 +7212,9 @@ long IsChaoGarden;
 // GLOBAL: SADX 0x05b9e0bc
 unsigned short ael_num0;
 
+// GLOBAL: SADX 0x05b9e0c0
+struct taskwk *DAT_05b9e0c0[256];
+
 // GLOBAL: SADX 0x05b9e4c0
 long GrvDir;
 
@@ -7230,11 +7233,17 @@ struct colaround around_ring_list_p1[385];
 // GLOBAL: SADX 0x05b9ecd8
 struct taskwk *DAT_05b9ecd8[16];
 
+// GLOBAL: SADX 0x05b9f0d8
+struct taskwk *enemy_entry_list[128];
+
 // GLOBAL: SADX 0x05b9f2d8
 unsigned short ael_num1;
 
 // GLOBAL: SADX 0x05b9f2dc
 unsigned short DAT_05b9f2dc;
+
+// GLOBAL: SADX 0x05b9f2e0
+struct taskwk *DAT_05b9f2e0[16];
 
 // GLOBAL: SADX 0x05b9f320
 unsigned short DAT_05b9f320;
@@ -7242,14 +7251,23 @@ unsigned short DAT_05b9f320;
 // GLOBAL: SADX 0x05b9f324
 unsigned short arl_num0;
 
+// GLOBAL: SADX 0x05b9f328
+struct colliwk *enemy_colli_list[128];
+
 // GLOBAL: SADX 0x05b9f528
 struct colaround around_enemy_list_p1[657];
+
+// GLOBAL: SADX 0x05ba09b0
+struct taskwk *enemy2_entry_list[128];
 
 // GLOBAL: SADX 0x05ba0bb0
 struct taskwk *DAT_05ba0bb0[16];
 
 // GLOBAL: SADX 0x05ba0bf0
 struct colaround around_enemy_list_p0[657];
+
+// GLOBAL: SADX 0x05ba2078
+struct colliwk *enemy_colli_list2[256];
 
 // GLOBAL: SADX 0x05ba2478
 struct CCL_SEARCH Search;
@@ -7283,6 +7301,12 @@ unsigned short enemy2_entry_num_pre;
 
 // GLOBAL: SADX 0x05ba2eac
 unsigned short enemy2_entry_num;
+
+// GLOBAL: SADX 0x05ba2eb0
+struct taskwk *DAT_05ba2eb0[128];
+
+// GLOBAL: SADX 0x05ba30b0
+struct taskwk *DAT_05ba30b0[128];
 
 // GLOBAL: SADX 0x05ba32b8
 void *pExecSave[8];
@@ -7410,8 +7434,35 @@ unsigned char JinglePlayingFlag;
 // GLOBAL: SADX 0x05bb00c0
 struct task *ADXtaskP;
 
+// GLOBAL: SADX 0x05bb00c8
+long cl_piplistn_nmb;
+
+// GLOBAL: SADX 0x05bb00cc
+int DAT_05bb00cc;
+
+// GLOBAL: SADX 0x05bb00d0
+float xelen;
+
+// GLOBAL: SADX 0x05bb00d4
+int DAT_05bb00d4;
+
 // GLOBAL: SADX 0x05bb00d8
 struct CL_ObjInfo cl_oblist[256];
+
+// GLOBAL: SADX 0x05bb40d8
+struct coliparapool colihitdat[16];
+
+// GLOBAL: SADX 0x05bb4658
+float zelen;
+
+// GLOBAL: SADX 0x05bb465c
+float obj_cz;
+
+// GLOBAL: SADX 0x05bb4660
+struct tpolyunit cl_tpulist[19];
+
+// GLOBAL: SADX 0x05bb5220
+struct CL_PolyInfo *ds_zsort_list[256];
 
 // GLOBAL: SADX 0x05bb5620
 struct CL_PolyInfo cl_pilistr[16384];
@@ -7889,6 +7940,9 @@ unsigned char gu8GGFlag;
 
 // GLOBAL: SADX 0x05cced10
 unsigned long matctr;
+
+// GLOBAL: SADX 0x05cced14
+int DAT_05cced14;
 
 // GLOBAL: SADX 0x05cced18
 NJS_MATRIX DAT_05cced18[0x80];

@@ -191,6 +191,7 @@ struct CMoviePolyWork;
 struct CNK_VN_VERTEX;
 struct cnkobj;
 struct colaround;
+struct coliparapool;
 struct colliwk;
 struct cpathtag;
 struct cpathtbl;
@@ -253,7 +254,6 @@ struct FUN_00412290_0;
 struct FUN_00420960_0;
 struct FUN_004353b0_0;
 struct FUN_004b2330_0;
-struct FUN_004fbd10_0;
 struct FUN_0091fda0_0;
 struct FUN_00924ae0_0;
 struct FUN_0092a0e0_0;
@@ -321,6 +321,7 @@ struct MenuItem;
 struct MenuParam;
 struct mhead;
 struct MID_EXPLOSION_INFO;
+struct minicsts;
 struct MiniGameSelWk;
 struct MirrorInfo;
 struct MirrorPlane;
@@ -465,6 +466,7 @@ struct SeqPrmType;
 struct SEQUENCE;
 struct shadowwk;
 struct SHAPEDATA_INFO;
+struct SMMparams;
 struct sMobleCtrl;
 struct sMRacePath;
 struct SNAKE_PARTS;
@@ -488,6 +490,7 @@ struct stcMissionNumDisplay;
 struct stcWaterSurface;
 struct strCamCartData;
 struct SuimenTask;
+struct SVPparams;
 struct SWork;
 struct tagRECT;
 struct task;
@@ -513,6 +516,7 @@ struct TLineInfo;
 struct TModeCtrl;
 struct TMRHandyKeyInfo;
 struct TMyWork;
+struct tpolyunit;
 struct TREE_SAVE_INFO;
 struct TrialActSelWk;
 struct TTexInfo;
@@ -528,6 +532,7 @@ struct xyyzzxsdwstr;
 struct XYZ_SHADOW_WORK;
 union Z80_pair;
 struct Z80_Reg;
+struct zxnsdwstr;
 struct zxsdwstr;
 
 enum AdvDlgSelEnum : int {
@@ -9886,6 +9891,21 @@ static_assert(offsetof(SHAPEDATA_INFO, frame) == 0x4, "SHAPEDATA_INFO::frame");
 static_assert(offsetof(SHAPEDATA_INFO, nbframes) == 0x8, "SHAPEDATA_INFO::nbframes");
 static_assert(offsetof(SHAPEDATA_INFO, mtrx) == 0xc, "SHAPEDATA_INFO::mtrx");
 
+// Offsets not checked against the code yet.
+struct SMMparams {
+    void *mot;
+    float (*mbp)[16];
+    long type;
+    long motfrm;
+    float frm;
+};
+static_assert(sizeof(SMMparams) == 0x14, "sizeof SMMparams");
+static_assert(offsetof(SMMparams, mot) == 0x0, "SMMparams::mot");
+static_assert(offsetof(SMMparams, mbp) == 0x4, "SMMparams::mbp");
+static_assert(offsetof(SMMparams, type) == 0x8, "SMMparams::type");
+static_assert(offsetof(SMMparams, motfrm) == 0xc, "SMMparams::motfrm");
+static_assert(offsetof(SMMparams, frm) == 0x10, "SMMparams::frm");
+
 struct SONIC_INPUT {
     long angle;
     float stroke;
@@ -9911,6 +9931,21 @@ static_assert(offsetof(SPLINE_DATA, rate) == 0xc, "SPLINE_DATA::rate");
 static_assert(offsetof(SPLINE_DATA, dst) == 0x10, "SPLINE_DATA::dst");
 static_assert(offsetof(SPLINE_DATA, spline_type) == 0x14, "SPLINE_DATA::spline_type");
 static_assert(offsetof(SPLINE_DATA, variety) == 0x18, "SPLINE_DATA::variety");
+
+// Offsets not checked against the code yet.
+struct SVPparams {
+    long meshset;
+    long angle_nb;
+    short *vertnbp;
+    struct NJS_MODEL *tmpmdlp;
+    struct NJS_POINT3 vtx_pos[1024];
+};
+static_assert(sizeof(SVPparams) == 0x3010, "sizeof SVPparams");
+static_assert(offsetof(SVPparams, meshset) == 0x0, "SVPparams::meshset");
+static_assert(offsetof(SVPparams, angle_nb) == 0x4, "SVPparams::angle_nb");
+static_assert(offsetof(SVPparams, vertnbp) == 0x8, "SVPparams::vertnbp");
+static_assert(offsetof(SVPparams, tmpmdlp) == 0xc, "SVPparams::tmpmdlp");
+static_assert(offsetof(SVPparams, vtx_pos) == 0x10, "SVPparams::vtx_pos");
 
 struct SeqPrmType {
     enum AdvaFirstEnum Sequence;
@@ -10400,6 +10435,36 @@ static_assert(offsetof(beamhitstr, dist) == 0x1c, "beamhitstr::dist");
 static_assert(offsetof(beamhitstr, hitpos) == 0x20, "beamhitstr::hitpos");
 static_assert(offsetof(beamhitstr, hitinfo) == 0x2c, "beamhitstr::hitinfo");
 
+struct minicsts {
+    long angx;
+    long angz;
+    struct NJS_POINT3 normal;
+    struct NJS_POINT3 normal2;
+    struct NJS_POINT3 onpoly;
+    struct NJS_POINT3 pshbk;
+    struct NJS_POINT3 anaspdh;
+    struct NJS_POINT3 anaspdv;
+};
+static_assert(sizeof(minicsts) == 0x50, "sizeof minicsts");
+static_assert(offsetof(minicsts, angx) == 0x0, "minicsts::angx");
+static_assert(offsetof(minicsts, angz) == 0x4, "minicsts::angz");
+static_assert(offsetof(minicsts, normal) == 0x8, "minicsts::normal");
+static_assert(offsetof(minicsts, normal2) == 0x14, "minicsts::normal2");
+static_assert(offsetof(minicsts, onpoly) == 0x20, "minicsts::onpoly");
+static_assert(offsetof(minicsts, pshbk) == 0x2c, "minicsts::pshbk");
+static_assert(offsetof(minicsts, anaspdh) == 0x38, "minicsts::anaspdh");
+static_assert(offsetof(minicsts, anaspdv) == 0x44, "minicsts::anaspdv");
+
+struct coliparapool {
+    struct minicsts paras;
+    float distchk;
+    float distnxt;
+};
+static_assert(sizeof(coliparapool) == 0x58, "sizeof coliparapool");
+static_assert(offsetof(coliparapool, paras) == 0x0, "coliparapool::paras");
+static_assert(offsetof(coliparapool, distchk) == 0x50, "coliparapool::distchk");
+static_assert(offsetof(coliparapool, distnxt) == 0x54, "coliparapool::distnxt");
+
 // Offsets not checked against the code yet.
 struct dummy_crushwk {
     struct NJS_MODEL *model;
@@ -10511,6 +10576,25 @@ static_assert(offsetof(sMobleCtrl, tgt_path_pos) == 0xc, "sMobleCtrl::tgt_path_p
 static_assert(offsetof(sMobleCtrl, speed) == 0x18, "sMobleCtrl::speed");
 static_assert(offsetof(sMobleCtrl, ang_y_vib) == 0x24, "sMobleCtrl::ang_y_vib");
 static_assert(offsetof(sMobleCtrl, spd_y_vib) == 0x28, "sMobleCtrl::spd_y_vib");
+
+// Offsets not checked against the code yet.
+struct tpolyunit {
+    unsigned long objatt;
+    struct CL_PolyInfo pi;
+    struct coliparapool cpp;
+};
+static_assert(sizeof(tpolyunit) == 0x9c, "sizeof tpolyunit");
+static_assert(offsetof(tpolyunit, objatt) == 0x0, "tpolyunit::objatt");
+static_assert(offsetof(tpolyunit, pi) == 0x4, "tpolyunit::pi");
+static_assert(offsetof(tpolyunit, cpp) == 0x44, "tpolyunit::cpp");
+
+struct zxnsdwstr {
+    struct NJS_POINT3 pos;
+    struct xssunit zxnear;
+};
+static_assert(sizeof(zxnsdwstr) == 0x2c, "sizeof zxnsdwstr");
+static_assert(offsetof(zxnsdwstr, pos) == 0x0, "zxnsdwstr::pos");
+static_assert(offsetof(zxnsdwstr, zxnear) == 0xc, "zxnsdwstr::zxnear");
 
 struct MOTLNK_INFO {
     void *mdata;

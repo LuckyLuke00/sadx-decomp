@@ -984,47 +984,6 @@ long __GetFileSize(const char *fname)
 	return (long)0;
 }
 
-// STUB: SADX 0x004d55a0
-float FUN_004d55a0(struct taskwk *, struct CCL_INFO *, struct taskwk *, struct CCL_INFO *)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x004d5a50
-float FUN_004d5a50(struct taskwk *, struct CCL_INFO *, struct taskwk *, struct CCL_INFO *)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x004d60d0
-void FUN_004d60d0(struct taskwk *, struct CCL_INFO *, struct taskwk *, struct CCL_INFO *)
-{
-}
-
-// STUB: SADX 0x004d6810
-float FUN_004d6810(struct taskwk *, struct CCL_INFO *, struct taskwk *, struct CCL_INFO *)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x004d6f00
-float FUN_004d6f00(struct taskwk *, struct CCL_INFO *, struct taskwk *, struct CCL_INFO *)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x004d9130
-signed char _GetColliFaceNormalPO(struct taskwk *twp1, struct NJS_POINT3 *v)
-{
-	return (signed char)0;
-}
-
-// STUB: SADX 0x004da580
-long EntryColliList(struct taskwk *)
-{
-	return (long)0;
-}
-
 // STUB: SADX 0x004daa00
 void PInitialize(long num, struct task *tp)
 {
@@ -1072,36 +1031,6 @@ void PlayerFaceMotionExec(struct task *tp)
 {
 }
 
-// STUB: SADX 0x004f6fe0
-long CL_ColPolListUpRangeIn()
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004f7920
-long CL_ListUpPolygonsInObject(struct obj *obp, unsigned long ulattr, struct CL_ObjInfo *oip)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004fa6e0
-long CL_ColPolBeamHit(struct beamhitstr *bhsp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x004fb260
-float DistanceP2SegL(struct NJS_POINT3 *p, struct NJS_POINT3 *sl0, struct NJS_POINT3 *sl1, struct NJS_POINT3 *cp)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x004fc6b0
-long GetZxShadowOnFDPolygon(struct zxsdwstr *carry, struct obj *object)
-{
-	return (long)0;
-}
-
 // STUB: SADX 0x004fdb00
 void ListGroundForDrawing()
 {
@@ -1109,6 +1038,11 @@ void ListGroundForDrawing()
 
 // STUB: SADX 0x004fe050
 void ListGroundForCollision(float xPosition, float yPosition, float zPosition, float fRadius)
+{
+}
+
+// STUB: SADX 0x004fe3d0
+void MakeLandCollLandEntryRangeIn()
 {
 }
 
@@ -1335,12 +1269,6 @@ void CalcEventCameraAng()
 // STUB: SADX 0x0056dd30
 void disp_npc_message_wait(const char * *message_p)
 {
-}
-
-// STUB: SADX 0x00570bf0
-long CalcMMMatrix(float (*)[16], struct NJS_ACTION *, float, unsigned long, float (*)[16])
-{
-	return (long)0;
 }
 
 // STUB: SADX 0x00572210
