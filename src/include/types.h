@@ -455,6 +455,7 @@ struct SAVE_DATA;
 struct SAVE_DATA_CRC;
 struct SC_BOSS_TRIAL;
 struct SCache;
+struct SCORE_TIME;
 struct SD_STAGE_TABLE;
 struct sDemoChk;
 struct sDemoData;
@@ -9904,6 +9905,20 @@ static_assert(offsetof(SAlMsgTelop, mStrNum) == 0x18, "SAlMsgTelop::mStrNum");
 static_assert(offsetof(SAlMsgTelop, mStrIndex) == 0x1a, "SAlMsgTelop::mStrIndex");
 static_assert(offsetof(SAlMsgTelop, mSpeed) == 0x1c, "SAlMsgTelop::mSpeed");
 static_assert(offsetof(SAlMsgTelop, mScroll) == 0x20, "SAlMsgTelop::mScroll");
+
+struct SCORE_TIME {
+    unsigned long min;
+    unsigned long sec;
+    unsigned long point;
+    float h;
+    float v;
+};
+static_assert(sizeof(SCORE_TIME) == 0x14, "sizeof SCORE_TIME");
+static_assert(offsetof(SCORE_TIME, min) == 0x0, "SCORE_TIME::min");
+static_assert(offsetof(SCORE_TIME, sec) == 0x4, "SCORE_TIME::sec");
+static_assert(offsetof(SCORE_TIME, point) == 0x8, "SCORE_TIME::point");
+static_assert(offsetof(SCORE_TIME, h) == 0xc, "SCORE_TIME::h");
+static_assert(offsetof(SCORE_TIME, v) == 0x10, "SCORE_TIME::v");
 
 // Offsets not checked against the code yet.
 struct SHAPEDATA_INFO {

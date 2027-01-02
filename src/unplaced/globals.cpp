@@ -1892,17 +1892,35 @@ long bWake;
 // GLOBAL: SADX 0x02601144
 struct NJS_TEXLIST texlist_score;
 
-// GLOBAL: SADX 0x026014c8
-struct _SC_NUMBERS score_sc;
+// GLOBAL: SADX 0x02601160
+struct NJS_TEXANIM anim_score[25];
+
+// GLOBAL: SADX 0x02601408
+struct NJS_SPRITE sprite_score;
+
+// GLOBAL: SADX 0x02601428
+struct NJS_SPRITE sprite_score_result[4];
+
+// GLOBAL: SADX 0x026014a8
+struct NJS_SPRITE sprRing;
 
 // GLOBAL: SADX 0x026014e8
 struct _SC_NUMBERS score_sc_time;
+
+// GLOBAL: SADX 0x02601508
+struct NJS_TEXANIM anim_score_back[4];
+
+// GLOBAL: SADX 0x02601558
+unsigned short sc_stage_table[8];
 
 // GLOBAL: SADX 0x02601568
 long clear_time_table[4][13];
 
 // GLOBAL: SADX 0x02601828
 struct NJS_SPRITE sprite_score_mole[4];
+
+// GLOBAL: SADX 0x02601938
+struct NJS_SPRITE sprite_score_act[7];
 
 // GLOBAL: SADX 0x02601a68
 struct NJS_SPRITE sprite_score_board[4];
@@ -1954,6 +1972,15 @@ struct NJS_TEXLIST texlist_con_regular;
 
 // GLOBAL: SADX 0x02604ab8
 struct NJS_TEXLIST texlist_gameover;
+
+// GLOBAL: SADX 0x02604ac8
+struct NJS_TEXLIST texlist_score_act;
+
+// GLOBAL: SADX 0x02604ad0
+struct NJS_TEXLIST texlist_score_back;
+
+// GLOBAL: SADX 0x02604af8
+struct NJS_TEXLIST texlist_score_result;
 
 // GLOBAL: SADX 0x02604c3c
 struct particle_entry particle_water;
@@ -7778,6 +7805,12 @@ struct MOGURA_SCORE MoguraScore[3];
 
 // GLOBAL: SADX 0x05ccdab8
 long slComboTimer;
+
+// GLOBAL: SADX 0x05ccdabc
+int DAT_05ccdabc;
+
+// GLOBAL: SADX 0x05ccdac0
+signed char DAT_05ccdac0;
 
 // GLOBAL: SADX 0x05ccdac8
 struct hook_list *hook_list_p;

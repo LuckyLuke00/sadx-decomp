@@ -1153,18 +1153,28 @@ void drawEffectKiran2(struct task *tp)
 {
 }
 
-// STUB: SADX 0x00554db0
-void DisplayScoreAction()
+// STUB: SADX 0x00556410
+void CalcTotalScoreBT(struct task *tp)
 {
 }
 
-// STUB: SADX 0x005579a0
-void dispScoreBack(float, float, float, float)
+// STUB: SADX 0x00558980
+void CalcTotalScoreHH(struct task *tp)
 {
 }
 
-// STUB: SADX 0x0055de60
-void FUN_0055de60(struct _SC_NUMBERS *)
+// STUB: SADX 0x0055b9f0
+void CalcTotalScoreSB(struct task *tp)
+{
+}
+
+// STUB: SADX 0x0055c850
+void CalcTotalScoreSC(struct task *tp)
+{
+}
+
+// STUB: SADX 0x0055d000
+void CalcTotalScoreTC(struct task *tp)
 {
 }
 
