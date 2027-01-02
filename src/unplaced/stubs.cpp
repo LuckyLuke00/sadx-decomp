@@ -1219,11 +1219,6 @@ void MirenObjEditDrawCollision(const struct colliwk *)
 {
 }
 
-// STUB: SADX 0x00576220
-void dialog_exec(struct task *tp)
-{
-}
-
 // STUB: SADX 0x0057ac80
 signed char PauseNext(signed char sel)
 {

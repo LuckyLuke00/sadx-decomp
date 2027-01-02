@@ -137,6 +137,15 @@ struct NJS_ARGB DAT_0098bf28[4];
 // GLOBAL: SADX 0x0098c030
 char DAT_0098c030[11];
 
+// GLOBAL: SADX 0x0098c200
+const struct NJS_POINT2 WarpSclDataBorn[16] = {};
+
+// GLOBAL: SADX 0x0098c280
+const struct NJS_POINT2 WarpSclDataVanish[16] = {};
+
+// GLOBAL: SADX 0x0098c300
+const unsigned long StyleBtn[6][2] = {};
+
 // GLOBAL: SADX 0x0098fa18
 const int DAT_0098fa18[17] = {};
 
@@ -172,6 +181,12 @@ const int AdvaCharSelSerifuTbl[8] = {};
 
 // GLOBAL: SADX 0x00990f88
 const int AdvaSerifuTbl[9][9] = {};
+
+// GLOBAL: SADX 0x009917a8
+struct PanelPrmType DAT_009917a8[1];
+
+// GLOBAL: SADX 0x009917cc
+struct PanelPrmType DAT_009917cc[1];
 
 // GLOBAL: SADX 0x009919e0
 struct DialogPrmType DAT_009919e0[31];

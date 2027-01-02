@@ -4234,6 +4234,16 @@ static_assert(sizeof(PL_KILLCOLLI) == 0x8, "sizeof PL_KILLCOLLI");
 static_assert(offsetof(PL_KILLCOLLI, character) == 0x0, "PL_KILLCOLLI::character");
 static_assert(offsetof(PL_KILLCOLLI, object) == 0x4, "PL_KILLCOLLI::object");
 
+struct PanelPrmType {
+    float OfsX;
+    float OfsY;
+    unsigned char PvrIdx;
+};
+static_assert(sizeof(PanelPrmType) == 0xc, "sizeof PanelPrmType");
+static_assert(offsetof(PanelPrmType, OfsX) == 0x0, "PanelPrmType::OfsX");
+static_assert(offsetof(PanelPrmType, OfsY) == 0x4, "PanelPrmType::OfsY");
+static_assert(offsetof(PanelPrmType, PvrIdx) == 0x8, "PanelPrmType::PvrIdx");
+
 struct RAINEFF {
     int num;
     float len_base;
