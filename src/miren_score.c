@@ -9,7 +9,7 @@ extern struct NJS_TEXANIM DAT_00997a5c;
 extern struct NJS_TEXANIM DAT_00997a48;
 
 // FUNCTION: SADX 0x005db280
-void FUN_005db280(long param_1)
+void MirenScoreDisplayScore(int score)
 {
 	float local_cj;
 	float local_10m;
@@ -26,7 +26,7 @@ void FUN_005db280(long param_1)
 	___njSetConstantMaterial(&DAT_00a0ac90);
 	local_cj = 127.0f;
 	local_10m = 43.0f;
-	local_8g = param_1;
+	local_8g = score;
 	if (local_8g > 99999)
 	{
 		local_8g = 99999;
@@ -93,7 +93,7 @@ void MirenScoreDisplayScoreTitle()
 }
 
 // FUNCTION: SADX 0x005db530
-long FUN_005db530()
+long MirenScoreCheckDisplayScore()
 {
 	long local_cj = 0;
 	int local_8g = ssStageNumber << 8 | ssActNumber;

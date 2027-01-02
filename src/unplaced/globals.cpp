@@ -167,15 +167,6 @@ void (*DAT_0099613c[4])(struct task *);
 // GLOBAL: SADX 0x00996dd0
 const struct CCL_INFO rocket_colli_info[1] = {};
 
-// GLOBAL: SADX 0x00997a18
-struct BEST3_SCORE DAT_00997a18;
-
-// GLOBAL: SADX 0x00997a24
-struct BEST3_SCORE DAT_00997a24;
-
-// GLOBAL: SADX 0x00997a30
-struct BEST3_CART DAT_00997a30;
-
 // GLOBAL: SADX 0x00997a48
 struct NJS_TEXANIM DAT_00997a48;
 

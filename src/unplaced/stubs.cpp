@@ -3235,16 +3235,16 @@ void endCheckSeq(struct task *tp)
 }
 
 // STUB: SADX 0x007e4bd0
-struct FUN_005daf70_0 FUN_007e4bd0(signed char)
+struct CartDispTime CartDataGetSubTotalTime(signed char lap)
 {
-	struct FUN_005daf70_0 r = {};
+	struct CartDispTime r = {};
 	return r;
 }
 
 // STUB: SADX 0x007e4c90
-struct FUN_005daf70_0 FUN_007e4c90()
+struct CartDispTime CartDataGetTotalTime()
 {
-	struct FUN_005daf70_0 r = {};
+	struct CartDispTime r = {};
 	return r;
 }
 

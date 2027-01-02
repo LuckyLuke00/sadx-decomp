@@ -153,6 +153,7 @@ struct c_colli_hit_info;
 struct CAM_ANYPARAM;
 struct camtaskwk;
 struct CART_PLAYER_PARAMETER;
+struct CartDispTime;
 struct CCL_INFO;
 struct CCL_SEARCH;
 struct chao_colliwk;
@@ -238,7 +239,6 @@ struct FUN_0040edc0_2;
 struct FUN_00420960_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;
-struct FUN_005daf70_0;
 struct FUN_0091e260_0;
 struct FUN_0091f110_0;
 struct FUN_0091fda0_0;
@@ -8579,6 +8579,14 @@ enum IAM {
     I_AM_MAX = 5,
 };
 
+enum MiniGameRank {
+    MINI_GAME_RANK_1 = 0,
+    MINI_GAME_RANK_2 = 1,
+    MINI_GAME_RANK_3 = 2,
+    MINI_GAME_RANK_ERROR = 3,
+    MINI_GAME_RANK_END = 3,
+};
+
 enum NOZZLE_MODE {
     NOZZLE_NORMAL = 0,
     NOZZLE_START = 1,
@@ -9000,6 +9008,19 @@ static_assert(offsetof(CRUSHLIGHT_WK, angMaxSpd) == 0x40, "CRUSHLIGHT_WK::angMax
 static_assert(offsetof(CRUSHLIGHT_WK, fWidth) == 0x44, "CRUSHLIGHT_WK::fWidth");
 static_assert(offsetof(CRUSHLIGHT_WK, color) == 0x4c, "CRUSHLIGHT_WK::color");
 static_assert(offsetof(CRUSHLIGHT_WK, fLength) == 0x54, "CRUSHLIGHT_WK::fLength");
+
+// Offsets not checked against the code yet.
+struct CartDispTime {
+    signed char sign;
+    signed char min;
+    signed char sec;
+    signed char sec100;
+};
+static_assert(sizeof(CartDispTime) == 0x4, "sizeof CartDispTime");
+static_assert(offsetof(CartDispTime, sign) == 0x0, "CartDispTime::sign");
+static_assert(offsetof(CartDispTime, min) == 0x1, "CartDispTime::min");
+static_assert(offsetof(CartDispTime, sec) == 0x2, "CartDispTime::sec");
+static_assert(offsetof(CartDispTime, sec100) == 0x3, "CartDispTime::sec100");
 
 // Offsets not checked against the code yet.
 struct CharMdlWk {

@@ -1,67 +1,76 @@
 #include "decls.h"
-extern struct BEST3_SCORE DAT_00997a18;
-extern struct BEST3_SCORE DAT_00997a24;
-extern struct BEST3_CART DAT_00997a30;
-extern struct BEST3_CART DAT_02675ba8[5][6];
 long FUN_005db1a0();
 unsigned char FUN_005db230(void);
-struct BEST3_CART *FUN_005db120();
-struct FUN_005daf70_0 FUN_007e4bd0(signed char param_1);
-struct FUN_005daf70_0 FUN_007e4c90();
-extern short ssStageNumber;
-extern short ssActNumber;
+struct BEST3_CART *getCartData();
+extern struct BEST3_CART DAT_02675ba8[5][6];
+
+// GLOBAL: SADX 0x00997a18
+static const struct BEST3_SCORE DAT_00997a18 = { { 9000, 6000, 3000 } };
+// GLOBAL: SADX 0x00997a24
+static const struct BEST3_SCORE DAT_00997a24 = { { 10000, 6000, 3000 } };
+// GLOBAL: SADX 0x00997a30
+static const struct BEST3_CART DAT_00997a30 = { { { 10, 0, 0 }, { 15, 0, 0 }, { 20, 0, 0 } }, { { 4, 0, 0 }, { 7, 0, 0 } } };
 
 // FUNCTION: SADX 0x005dabd0
-void FUN_005dabd0(struct SAVE_DATA *param_1)
+void MirenSaveDataInitSnowboardData(struct SAVE_DATA *saveData_p)
 {
 	int local_8g;
 	struct BEST3_SCORE *local_cg;
-	for (local_8g = 0, local_cg = param_1->miniSnowBoard; local_8g < 2; local_8g++, local_cg++)
+
+	for (local_8g = 0, local_cg = saveData_p->miniSnowBoard; local_8g < 2; local_8g++, local_cg++)
 	{
 		*local_cg = DAT_00997a18;
 	}
 }
 
 // FUNCTION: SADX 0x005dac30
-void FUN_005dac30(struct SAVE_DATA *param_1)
+void MetalSaveDataInitSnowboardData(struct SAVE_DATA *saveData_p)
 {
-	struct BEST3_SCORE *local_8 = &param_1->M_miniSnowBoard;
+	struct BEST3_SCORE *local_8;
+
+	local_8 = &saveData_p->M_miniSnowBoard;
 	*local_8 = DAT_00997a18;
 }
 
 // FUNCTION: SADX 0x005dac60
-void FUN_005dac60(struct SAVE_DATA *param_1)
+void MirenSaveDataInitSandboardData(struct SAVE_DATA *saveData_p)
 {
 	int local_8g;
 	struct BEST3_SCORE *local_cg;
-	for (local_8g = 0, local_cg = param_1->miniSandBoard; local_8g < 2; local_8g++, local_cg++)
+
+	for (local_8g = 0, local_cg = saveData_p->miniSandBoard; local_8g < 2; local_8g++, local_cg++)
 	{
 		*local_cg = DAT_00997a24;
 	}
 }
 
 // FUNCTION: SADX 0x005dacc0
-void FUN_005dacc0(struct SAVE_DATA *param_1)
+void MetalSaveDataInitSandboardData(struct SAVE_DATA *saveData_p)
 {
-	struct BEST3_SCORE *local_8 = &param_1->M_miniSandBoard;
+	struct BEST3_SCORE *local_8;
+
+	local_8 = &saveData_p->M_miniSandBoard;
 	*local_8 = DAT_00997a24;
 }
 
 // FUNCTION: SADX 0x005dacf0
-void FUN_005dacf0(struct SAVE_DATA *param_1)
+void MirenSaveDataInitCartData(struct SAVE_DATA *saveData_p)
 {
-	int local_8;
-	struct BEST3_CART *local_c;
-	for (local_8 = 0, local_c = param_1->miniCart; local_8 < 6; local_8++, local_c++)
+	struct BEST3_CART *local_8g;
+	int local_cg;
+
+	for (local_cg = 0, local_8g = saveData_p->miniCart; local_cg < 6; local_cg++, local_8g++)
 	{
-		*local_c = DAT_00997a30;
+		*local_8g = DAT_00997a30;
 	}
 }
 
 // FUNCTION: SADX 0x005dad60
-void FUN_005dad60(struct SAVE_DATA *param_1)
+void MetalSaveDataInitCartData(struct SAVE_DATA *saveData_p)
 {
-	struct BEST3_CART *local_8 = &param_1->M_miniCart;
+	struct BEST3_CART *local_8;
+
+	local_8 = &saveData_p->M_miniCart;
 	*local_8 = DAT_00997a30;
 }
 
@@ -148,11 +157,11 @@ long FUN_005dae90()
 }
 
 // FUNCTION: SADX 0x005daf70
-long FUN_005daf70()
+enum MiniGameRank MirenSaveDataSaveCartData()
 {
-	struct FUN_005daf70_0 local_18t = FUN_007e4c90();
-	long local_14 = local_18t.field_0x3 + (local_18t.field_0x1 * 60 + local_18t.field_0x2) * 100;
-	struct BEST3_CART *local_8g = FUN_005db120();
+	struct CartDispTime local_18t = CartDataGetTotalTime();
+	long local_14 = local_18t.sec100 + (local_18t.min * 60 + local_18t.sec) * 100;
+	struct BEST3_CART *local_8g = getCartData();
 	struct CLEAR_TIME *local_10m = local_8g->time;
 	long local_cj;
 	int local_1cs;
@@ -174,23 +183,23 @@ long FUN_005daf70()
 		{
 			*local_2cg = local_2cg[-1];
 		}
-		local_2cg->m = local_18t.field_0x1;
-		local_2cg->s = local_18t.field_0x2;
-		local_2cg->f = local_18t.field_0x3;
+		local_2cg->m = local_18t.min;
+		local_2cg->s = local_18t.sec;
+		local_2cg->f = local_18t.sec100;
 		if (local_cj == 0)
 		{
 			signed char local_2d;
 			struct CLEAR_TIME *local_34l;
 			for (local_2d = 0, local_34l = local_8g->lap; local_2d < 2; local_2d++, local_34l++)
 			{
-				struct FUN_005daf70_0 local_38 = FUN_007e4bd0(local_2d);
-				local_34l->m = local_38.field_0x1;
-				local_34l->s = local_38.field_0x2;
-				local_34l->f = local_38.field_0x3;
+				struct CartDispTime local_38 = CartDataGetSubTotalTime(local_2d);
+				local_34l->m = local_38.min;
+				local_34l->s = local_38.sec;
+				local_34l->f = local_38.sec100;
 			}
 		}
 	}
-	return local_cj;
+	return (enum MiniGameRank)local_cj;
 }
 
 // FUNCTION: SADX 0x005db0e0
@@ -199,13 +208,13 @@ void MirenSaveDataLoadCartData(struct BEST3_CART *cartData_p)
 	struct BEST3_CART *local_8;
 	if (cartData_p != 0)
 	{
-		local_8 = FUN_005db120();
+		local_8 = getCartData();
 		*cartData_p = *local_8;
 	}
 }
 
 // FUNCTION: SADX 0x005db120
-struct BEST3_CART *FUN_005db120()
+struct BEST3_CART *getCartData()
 {
 	long local_cg;
 	unsigned char local_d;
@@ -230,51 +239,4 @@ struct BEST3_CART *FUN_005db120()
 		break;
 	}
 	return local_8g;
-}
-
-// FUNCTION: SADX 0x005db1a0
-long FUN_005db1a0()
-{
-	long local_cg;
-	long local_8g;
-
-	local_8g = GetPlayerNumber();
-	switch (local_8g)
-	{
-	case 0:
-		local_cg = 0;
-		break;
-	case 2:
-		local_cg = 1;
-		break;
-	case 3:
-		local_cg = 2;
-		break;
-	case 5:
-		local_cg = 3;
-		break;
-	case 6:
-		local_cg = 4;
-		break;
-	case 7:
-		local_cg = 5;
-		break;
-	default:
-		local_cg = 6;
-		break;
-	}
-	return local_cg;
-}
-
-// FUNCTION: SADX 0x005db230
-unsigned char FUN_005db230(void)
-{
-	int local_8g;
-	unsigned char local_9;
-
-	local_8g = ((int)ssStageNumber << 8) | (int)ssActNumber;
-	local_9 = (unsigned char)(local_8g & 0xff);
-	if (local_9 <= 0 || local_9 >= 6)
-		local_9 = 0;
-	return local_9;
 }
