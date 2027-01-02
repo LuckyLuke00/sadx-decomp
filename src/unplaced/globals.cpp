@@ -2693,11 +2693,50 @@ struct NJS_TEXLIST texlist_air_signal;
 // GLOBAL: SADX 0x02661a88
 struct NJS_TEXLIST texlist_e_saru;
 
+// GLOBAL: SADX 0x02664a38
+struct obj object_saru_robo_chn2_chn2[1];
+
+// GLOBAL: SADX 0x02665f14
+struct NJS_ACTION action_saru_robo_grad1_chn2[1];
+
+// GLOBAL: SADX 0x02666e8c
+struct NJS_ACTION action_saru_robo_grad2_chn2[1];
+
+// GLOBAL: SADX 0x02668004
+struct NJS_ACTION action_saru_robo_move_chn2[1];
+
+// GLOBAL: SADX 0x02668e4c
+struct NJS_ACTION action_saru_robo_nage_chn2[1];
+
+// GLOBAL: SADX 0x02669dc4
+struct NJS_ACTION action_saru_robo_wait_chn2[1];
+
+// GLOBAL: SADX 0x0266a96c
+struct NJS_ACTION action_saru_robo_wait2_chn2[1];
+
+// GLOBAL: SADX 0x0266a98c
+struct NJS_TEXLIST texlist_bomb_bmerge1;
+
+// GLOBAL: SADX 0x0266ab64
+struct NJS_MODEL model_bomb_bmerge1_fuse[1];
+
+// GLOBAL: SADX 0x0266b104
+struct NJS_MODEL model_bomb_bmerge1_bmerge1[1];
+
+// GLOBAL: SADX 0x0266b130
+struct obj object_bomb_bmerge1_bmerge1[1];
+
 // GLOBAL: SADX 0x0266b17c
 struct NJS_TEXLIST texlist_togeball_togeball;
 
 // GLOBAL: SADX 0x0266bedc
 struct obj object_togeball_togeball_togeball[1];
+
+// GLOBAL: SADX 0x0266bf10
+struct CCL_INFO saru_info[1];
+
+// GLOBAL: SADX 0x0266bf40
+struct CCL_INFO bomb1_info[3];
 
 // GLOBAL: SADX 0x0266c000
 struct NJS_MODEL *saru_model[9];

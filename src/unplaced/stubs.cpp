@@ -1262,21 +1262,6 @@ void AirDraw(struct taskwk *, struct enemywk *)
 {
 }
 
-// STUB: SADX 0x005c69d0
-void SaruWait(struct taskwk *twp, struct enemywk *ewp)
-{
-}
-
-// STUB: SADX 0x005c90d0
-void SaruBombDraw(struct taskwk *twp, struct enemywk *ewp)
-{
-}
-
-// STUB: SADX 0x005c94b0
-void SaruBombExplosion(struct task *tp)
-{
-}
-
 // STUB: SADX 0x005d07a0
 void PoliceMoveToHome(struct taskwk *twp, struct enemywk *ewp)
 {
