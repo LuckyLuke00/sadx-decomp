@@ -197,9 +197,12 @@ def check_scan_needs_src() -> list[str]:
 
 def check_proven_forms() -> list[str]:
     """A volatile global that data/proven-forms.csv names is no trick in a scan; another one still is. An unused_local
-    hit goes only for the function and the local a row names. A row with no evidence stops the run."""
+    address_pun or lone_conditional hit goes only for the function and the local or line a row names. A row with no
+    evidence stops the run."""
     header = "kind,function,name,evidence\n"
     rows = "volatile_global,,g_tick,the code copies it before each use\nunused_local,0x00401000,y,the frame has it\n"
+    rows += "address_pun,0x00401000,*p = *(struct V *)&line.vx;,the code copies all three at once\n"
+    rows += "lone_conditional,0x00401000,x ? (y = 1) : (y = 2);,the code keeps the unused result\n"
     source = "\n".join(["extern volatile int g_tick;", "extern volatile int g_rate;",
                         *function(0x401000, "\tx = g_tick;"), *function(0x401010, "\tx = g_rate;")])
     failures = []
@@ -213,8 +216,10 @@ def check_proven_forms() -> list[str]:
         if found != {0x401010: "volatile global g_rate"}:
             failures.append(f"a scan with a proven volatile global gives {found}, not only g_rate")
         proven = fakematch.proven_forms(root)
-        hits = [("unused_local", "y"), ("unused_local", "z"), ("empty_block", "{")]
-        for address, wanted in ((0x401000, hits[1:]), (0x401010, hits)):
+        hits = [("unused_local", "y"), ("address_pun", "*p = *(struct V *)&line.vx;"),
+                ("lone_conditional", "x ? (y = 1) : (y = 2);"),
+                ("unused_local", "z"), ("address_pun", "*(int *)&x = 1;"), ("lone_conditional", "x ? f(x) : 0;")]
+        for address, wanted in ((0x401000, hits[3:]), (0x401010, hits)):
             left = fakematch.without_proven(hits, function(address, "\tint y;"), proven)
             if left != wanted:
                 failures.append(f"without_proven for 0x{address:08x} leaves {left}, not {wanted}")

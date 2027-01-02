@@ -33,7 +33,7 @@ The kinds:
                    the code a delete compiles to
   unused_local     a local that is declared and never used again: it only fills the frame
   self_assignment  a variable set to itself, such as x = x;: it does nothing
-  unused_label     a label that no goto names
+  unused_label     a label that no goto names, and no jump of an __asm block
   address_number   the address of a DAT_ that is not a multiple of 4 cast to an integer, such as (int)&DAT_04000002:
                    such a number is nearly always a flag or a count, not the address of a global. Also the address of
                    an element of a tree global that is one bit, such as (long)&vertex_al_hrp_reg_l[112] for 0x2100000:
@@ -43,7 +43,8 @@ The kinds:
 
 In a function that builds with /Od (Tree.is_debug), self_assignment is plain C: x = x; loads and stores there. So is
 forced_call: /Od stores the pointer and calls through it. So is
-the empty body of an if, for or while: /Od keeps the test and the jump, so the code shows it. An
+the empty body of an if, for or while: /Od keeps the test and the jump, so the code shows it. So is
+do { ... } while (0) with a break of its own (leaves_early): /Od keeps the test, and the break needs the loop. An
 unused_local still counts at /Od: it gets a stack slot, but the code cannot show that the source declared it, so it only
 fills the frame. One with a start value, such as float x = 0.0f;, does not count there: /Od keeps the store, so the
 code shows it. A float literal in arithmetic or a comparison compiles to a qword
@@ -53,7 +54,7 @@ llm.py --refuse-fakematch refuses a 100% try with one of them. A function at 100
 through a trick: checker gives tools/tricks.py the kinds. Standard library only.
 
 data/proven-forms.csv lists the forms that look like a trick and that the game's code proves the source had
-(proven_forms). checker leaves out an unused_local that a row names.
+(proven_forms). checker leaves out an unused_local, an address_pun or a lone_conditional that a row names.
 """
 
 import csv
@@ -68,12 +69,13 @@ import pe
 import progress
 
 PROVEN_FORMS = Path("data") / "proven-forms.csv"  # under the tree's root
-PROVEN_KINDS = ("unused_local", "volatile_global")
+PROVEN_KINDS = ("unused_local", "volatile_global", "address_pun", "lone_conditional")
 KEYWORDS = {"return", "goto", "else", "case", "default", "break", "continue", "do", "if", "while", "for", "switch",
             "sizeof", "delete", "new", "throw"}
 QUALIFIER = r"(?:(?:const|unsigned|signed|struct|union|enum|volatile|register)\s+)*"
 TYPE_NAME = r"(?:[\w\s]|::|<(?:[^<>]|<[^<>]*>)*>)+"  # a type's words, maybe qualified (A::B) or a template (A<B>)
 DECLARATOR = re.compile(r"\s*((?:\*\s*)*)([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)(?:=.*)?$", re.S)
+STRUCT_BODY = re.compile(r"(?:(?:static|const|volatile|typedef)\s+)*(?:struct|union|class|enum)\b[^;=()]*\{$")
 DECLARATION = re.compile(rf"^\s*({QUALIFIER}[A-Za-z_]\w*)\b\s*(\*?[\s*]*[A-Za-z_].*);\s*$")
 PATTERNS = {
     # A cast right before the address, a pointer cast on a sum in parentheses that holds it, a pointer cast on a value
@@ -131,6 +133,7 @@ OFFSET_START = set("([{,;?:=<>&|^!")  # what an offset before an address starts 
 ADDED_TO = re.compile(r"(?<![\w.])([A-Za-z_]\w*)\s*\)?\s*[-+]\s*$")  # a name, maybe in parentheses, then + or -
 NUMBER = re.compile(r"(?<![\w.])(0[xX][0-9a-fA-F]+|[1-9]\d*|0)[uUlL]*(?![\w.])")  # an integer, not part of a float
 LABEL = re.compile(r"^\s*([A-Za-z_]\w*)\s*:\s*;?\s*$")
+GOTO = r"\b(?:goto|j[a-z]{1,4}|loop[a-z]{0,2})\s+"  # a goto, or a jump of an __asm block
 HEAD = re.compile(r"\s*(if|for|while)\s*\(")
 CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")  # a name then (: a call, unless the name is one of KEYWORDS
 EMPTY_BLOCK = re.compile(r"\{\s*\}")
@@ -239,6 +242,30 @@ def plain_empty(head: tuple[str, str, str] | None, debug: bool) -> bool:
     return debug or endless or (keyword != "if" and any(m[1] not in KEYWORDS for m in CALL.finditer(inside)))
 
 
+def leaves_early(lines: list[str], end: int) -> bool:
+    """Whether LINES[END], blanked like the lines before it, is the `} while (0);` of a do block that a break or a
+    return leaves. A break in a loop or a switch inside the block leaves that one, a return leaves them all."""
+    if not re.match(r"\s*\}\s*while\s*\(\s*0\s*\)", lines[end]):
+        return False
+    blocks, prior = [], ""  # [whether a break leaves the block, whether a break or a return does] of the open blocks
+    for m in re.finditer(r"[{}]|[^{}\n]+", "\n".join(lines[:end])):
+        if m[0] == "{":
+            blocks.append([bool(re.match(r"\s*(?:do|for|while|switch)\b", prior)), False])
+        elif m[0] == "}":
+            blocks.pop()
+        elif re.search(r"\bbreak\s*;", m[0]):
+            for block in reversed(blocks):
+                if block[0]:
+                    block[1] = True
+                    break
+        elif re.search(r"\breturn\b", m[0]):
+            for block in blocks:
+                block[1] = True
+        if m[0].strip():
+            prior = m[0]
+    return bool(blocks) and blocks[-1][1]
+
+
 def lone_conditional(line: str) -> bool:
     """Whether LINE, a blanked line, is a statement that is a ?: as a whole: a ? outside brackets with no assignment
     before it, in a line that does not return it."""
@@ -337,15 +364,21 @@ def statements(lines: list[str], start: int) -> list[tuple[str, int]]:
 def variable_types(func_lines: list[str], at: int) -> tuple[dict[str, str], list[tuple[str, int]]]:
     """name: type of each parameter and local of the function whose signature is FUNC_LINES[AT], and the locals as
     (name, index of the line its statement starts on). A line can declare several, as in `int x; int y;`, and a
-    declaration can run over lines."""
+    declaration can run over lines. The fields of a struct that the body defines are no locals."""
     sig = func_lines[at]
     params = sig[sig.index("(") + 1:sig.rindex(")")]
     types = {}
     for p in split_top(params):
         for name, kind in declared(p.strip() + ";"):
             types[name] = kind
-    locals_ = []
+    locals_, depth = [], 0  # depth: how many struct bodies are open
     for statement, i in statements(func_lines, at + 1):
+        if STRUCT_BODY.match(statement):
+            depth += 1
+        elif depth and statement.startswith("}"):
+            depth -= 1
+        if depth:
+            continue
         for name, kind in declared(statement + ";"):
             types[name] = kind
             locals_.append((name, i))
@@ -519,7 +552,8 @@ def found(func: list[str], at: int, in_image: Callable[[int], bool], tree: Tree)
             for m in pattern.finditer(line):
                 if kind != "raw_address" or (in_image(int(m[m.lastindex], 16))
                                              and not added_to_pointer(line[:m.start(m.lastindex)], variables, tree)):
-                    hits.append((kind, source))
+                    if kind != "constant_test" or not (debug and leaves_early(clean, i)):
+                        hits.append((kind, source))
         if any(m[3] not in variables and past_bytes(m, line, tree) for m in CAST_ADDRESS.finditer(line)):
             hits.append(("neighbor_address", source))
         if any(m[1] not in variables and past_last(m, line, tree) for m in ELEMENT_ADDRESS.finditer(line)):
@@ -551,7 +585,7 @@ def found(func: list[str], at: int, in_image: Callable[[int], bool], tree: Tree)
         if lone_conditional(line):
             hits.append(("lone_conditional", source))
         label = LABEL.match(line)
-        if label and label[1] != "default" and not re.search(rf"\bgoto\s+{label[1]}\b", text):
+        if label and label[1] != "default" and not re.search(rf"{GOTO}{label[1]}\b", text):
             hits.append(("unused_label", source))
     hits += [("forced_call", func[at + 1 + i].strip()) for i in forced_calls(clean[at + 1:], clean[at], tree)]
     for name, _ in locals_:
@@ -614,9 +648,9 @@ def read_tree(root: Path) -> Tree:
 
 def proven_forms(root: Path) -> set[tuple[str, int | None, str]]:
     """(kind, function address, name) of each row of ROOT's data/proven-forms.csv: a form that the checks count as a
-    trick and that the game's code proves the source had. An `unused_local` row names the function and the local. A
-    `volatile_global` row names the global and no function. A tree without the file has none. A row of another kind
-    or with no evidence stops the run."""
+    trick and that the game's code proves the source had. An `unused_local` row names the function and the local, an
+    `address_pun` or `lone_conditional` row the function and the whole line. A `volatile_global` row names the global
+    and no function. A tree without the file has none. A row of another kind or with no evidence stops the run."""
     path = root / PROVEN_FORMS
     if not path.exists():
         return set()

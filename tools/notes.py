@@ -12,7 +12,7 @@ FRAME_NOTE = "// DIFF: frame: the original frame has {} more bytes; their source
 FOLD_NOTE = "// FOLD: the game's link folded this copy into the one of {} ({})."
 TAG = re.compile(r"^\s*// (?:DIFF|FOLD|PLACEHOLDER):")
 DIFF_FORM = re.compile(r"// DIFF: (?:code|type): [a-z0-9_][^\n]*\.")
-PLACEHOLDER_FORM = re.compile(r"// PLACEHOLDER: ([A-Za-z_]\w*): [a-z0-9_][^\n]*\.")
+PLACEHOLDER_FORM = re.compile(r"\s*// PLACEHOLDER: ([A-Za-z_]\w*): [a-z0-9_][^\n]*\.")
 ANNOTATION = re.compile(r"^// (?:FUNCTION|STUB|LIBRARY|TEMPLATE|SYNTHETIC|GLOBAL|VTABLE|STRING|LINE): ")
 FUNCTION_ANNOTATION = re.compile(r"^// (?:FUNCTION|STUB): \w+ (0x[0-9a-fA-F]+)\s*$")
 DEFINITION = re.compile(r"[A-Za-z_][^;=]*\([^;]*$")  # the first line of a function definition
@@ -61,7 +61,7 @@ def tagged_problem(line, target, below):
     if not placeholder:
         return "a note not in one of the exact forms"
     name = placeholder.group(1)
-    defines_it = re.match(rf"#define {name}\b|static __inline [^;(]*\b{name}\([^;]*$", target)
+    defines_it = re.match(rf"#define {name}\b|\s*(?:template <[^>]*> )?[A-Za-z_][^;=(]*\b{name}\([^;]*$", target)
     annotates_it = ANNOTATION.match(target) and re.search(rf"\b{name}\b", below)
     if defines_it or annotates_it:
         return None

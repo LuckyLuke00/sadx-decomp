@@ -611,10 +611,16 @@ def check_fakematch_kinds() -> list[str]:
              ("unused_local", ["\tint *y = p->y;", "\treturn x;"], "y", ["\tint *y = p->y;", "\treturn *y;"]),
              ("unused_local", ["\tint y; int z;", "\treturn z;"], "y", ["\tint y; int z;", "\treturn y + z;"]),
              ("unused_local", ["\tint y;", "\treturn x;"], "y", ["\tgx = x;"]),
+             ("unused_local", ["\tint y;", "\tstatic const struct", "\t{", "\t\tint a;", "\t} s[] = {", "\t\t{ 1 },",
+                               "\t};", "\treturn s[x].a;"], "y",
+              ["\tstatic const struct", "\t{", "\t\tint a;", "\t\tfloat b;", "\t} s[] = {", "\t\t{ 1, 2.0f },", "\t};",
+               "\treturn s[x].a;"]),
              ("self_assignment", ["\tp[0] = p[0];"], "p[0] = p[0];", ["\tp[0] = p[1];"]),
              ("self_assignment", ["\tq->a.b = q->a.b;"], "q->a.b = q->a.b;", ["\tq->a.b = q->a.b + 1;"]),
              ("unused_label", ["\tfld:", "\treturn x;"], "fld:",
               ["\tfld:", "\tif (x--)", "\t\tgoto fld;", "\treturn x;"]),
+             ("unused_label", ["\tend:", "\treturn x;"], "end:",
+              ["\t__asm", "\t{", "\t\tor edx, edx", "\t\tje end", "\t\tnop", "\tend:", "\t}"]),
              ("unused_label", ["\tdone:", "\treturn x;"], "done:",
               ["\tswitch (x)", "\t{", "\tdefault:", "\t\treturn 1;", "\t}", "\treturn x;"]),
              ("forced_call", ["\tvoid (*f)(int) = Bar;", "\tf(x);"], "void (*f)(int) = Bar;",
@@ -641,14 +647,17 @@ def check_fakematch_kinds() -> list[str]:
 
 
 def check_note_places() -> list[str]:
-    """notes.tagged_problems accepts a FOLD note above any function definition, and a PLACEHOLDER note above the #define
-    or the inline function that it names, and nothing else."""
+    """notes.tagged_problems accepts a FOLD note above any function definition, and a PLACEHOLDER note above the #define,
+    the inline function, the template or the class method that it names, and nothing else."""
     fold, holder = notes.FOLD_NOTE.format("b.c", "0x00500000"), "// PLACEHOLDER: UNKNOWN_X: likely a macro."
     cases = [([fold, "static void Mine(int a)", "{"], []), ([fold, "struct s *Mine(int a, int b)", "{"], []),
              ([fold, "void Mine(int a);"], [1]), ([fold, "static int DAT_00500000;"], [1]),
              ([fold, "// FUNCTION: SADX 0x00401000", "void Mine(int a)"], [1]),
              ([holder, "#define UNKNOWN_X(a) (a)"], []), ([holder, "static __inline int UNKNOWN_X(int a)", "{"], []),
-             ([holder, "static __inline int UNKNOWN_X(int a);"], [1]),
+             ([holder, "inline struct s *UNKNOWN_X()", "{"], []),
+             ([holder, "template <class T> inline T UNKNOWN_X(T a)", "{"], []),
+             (["\t" + holder, "\tint UNKNOWN_X(const int& a) const", "\t{"], []),
+             ([holder, "static __inline int UNKNOWN_X(int a);"], [1]), ([holder, "\ta = UNKNOWN_X(b);"], [1]),
              ([holder, "static __inline int Mine(int a)"], [1]),
              ([holder, "int UNKNOWN_X;"], [1])]
     failures = []
@@ -662,11 +671,21 @@ def check_note_places() -> list[str]:
 def check_debug_kinds() -> list[str]:
     """In a function that builds with /Od, a self-assignment is plain C: x = x; loads and stores. An unused local
     still counts there, as do the other kinds. One with a start value does not: /Od keeps its store. Nor does the
-    empty body of an if, for or while: /Od keeps the test and the jump. A lone ; and an empty block with no head still
-    count. fakematch.debug_test reads the /Od flag of the function's codegen group."""
+    empty body of an if, for or while: /Od keeps the test and the jump. Nor does do { ... } while (0) with a break or
+    a return of its own. A lone ; and an empty block with no head still count. fakematch.debug_test reads the
+    /Od flag of the function's codegen group."""
     cases = [(["\tp[0] = p[0];"], []), (["\tint y;", "\treturn x;"], [("unused_local", "y")]),
              (["\tfloat y = 0.0f;", "\treturn x;"], []), (["\tint y; int z = x;", "\treturn x;"], [("unused_local", "y")]),
              (["\tif (0) x = 1;"], [("constant_test", "if (0) x = 1;")]),
+             (["\tdo", "\t{", "\t\tif (x)", "\t\t{", "\t\t\tbreak;", "\t\t}", "\t\tx = 1;", "\t} while (0);"], []),
+             (["\tdo", "\t{", "\t\tif (x) break;", "\t\twhile (x)", "\t\t{", "\t\t\tx--;", "\t\t}",
+               "\t} while (0);"], []),
+             (["\tdo", "\t{", "\t\tif (x)", "\t\t{", "\t\t\treturn 0;", "\t\t}", "\t} while (0);"], []),
+             (["\tif (x) return 0;", "\tdo", "\t{", "\t\tx = 1;", "\t} while (0);"],
+              [("constant_test", "} while (0);")]),
+             (["\tdo", "\t{", "\t\tx = 1;", "\t} while (0);"], [("constant_test", "} while (0);")]),
+             (["\tdo", "\t{", "\t\tfor (;;)", "\t\t{", "\t\t\tif (x)", "\t\t\t{", "\t\t\t\tbreak;", "\t\t\t}", "\t\t}",
+               "\t} while (0);"], [("constant_test", "} while (0);")]),
              (["\tint (*f)() = Bar;", "\treturn f();"], []),
              (["\tif (x)", "\t{", "\t}", "\tif (x) {}", "\twhile (x) ;", "\tfor (x = 0; x < 4; x++)", "\t{}"], []),
              (["\tx = 1;", "\t;"], [("empty_statement", ";")]),
