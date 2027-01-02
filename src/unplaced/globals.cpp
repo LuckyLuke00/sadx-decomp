@@ -9787,8 +9787,14 @@ struct NJS_SCREEN _nj_screen_high_;
 // GLOBAL: SADX 0x0629c718
 int _nj_current_texture_bank;
 
+// GLOBAL: SADX 0x0629c71c
+NJS_MATRIX *_nj_base_matrix_ptr_;
+
 // GLOBAL: SADX 0x0629c724
 struct NJS_TEXLIST *_nj_current_texlist;
+
+// GLOBAL: SADX 0x0629c728
+int _nj_max_stack_size_;
 
 // GLOBAL: SADX 0x0629c72c
 int _nj_stack_size_;

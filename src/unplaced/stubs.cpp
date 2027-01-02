@@ -60,11 +60,6 @@ void njMotionLinkTransformEx(struct obj const *)
 {
 }
 
-// STUB: SADX 0x00425990
-void njInitMatrix(NJS_MATRIX *m, Sint32 n, Int flag)
-{
-}
-
 // STUB: SADX 0x004259f0
 void njInitCamera(NJS_CAMERA *c)
 {
@@ -145,12 +140,6 @@ void _gjTrans3D(enum GJ_DEV_BLEND)
 {
 }
 
-// STUB: SADX 0x00430b70
-Bool njPushMatrix(NJS_MATRIX *m)
-{
-	return (Bool)0;
-}
-
 // STUB: SADX 0x00431270
 Sint32 gdFsInit(Sint32 max_open, void *gdfs_work, Sint32 max_dirent, void *dirbuf)
 {
@@ -167,20 +156,9 @@ extern void pdMouseExit(void)
 {
 }
 
-// STUB: SADX 0x00432d10
-void njScaleEx(NJS_VECTOR *v)
-{
-}
-
 // STUB: SADX 0x00432d90
 void njRotateEx(Angle *ang, Sint32 lv)
 {
-}
-
-// STUB: SADX 0x00433770
-Bool njPushMatrixEx(void)
-{
-	return (Bool)0;
 }
 
 // STUB: SADX 0x00434360
@@ -231,17 +209,6 @@ void njSetTextureName(NJS_TEXNAME *texname, void *addr, Uint32 globalIndex, Uint
 // STUB: SADX 0x00435b60
 void njGenerateFogTable3(NJS_FOG_TABLE param_1, Float param_2, Float param_3)
 {
-}
-
-// STUB: SADX 0x00436240
-void njMultiMatrix(NJS_MATRIX *md, NJS_MATRIX *ms)
-{
-}
-
-// STUB: SADX 0x004364a0
-Bool njInvertMatrix(NJS_MATRIX *m)
-{
-	return (Bool)0;
 }
 
 // STUB: SADX 0x00436d70
@@ -2323,18 +2290,8 @@ void chDrawBillboardColorRectangle(union NJS_COLOR,float,float,float,float,float
 {
 }
 
-// STUB: SADX 0x0067d190
-void njProjectScreen(NJS_MATRIX *m, NJS_POINT3 *p3, NJS_POINT2 *p2)
-{
-}
-
 // STUB: SADX 0x0067d5a0
 void njRotateXYZ(NJS_MATRIX *m, Angle angx, Angle angy, Angle angz)
-{
-}
-
-// STUB: SADX 0x0067d9e0
-void njUnitMatrix(NJS_MATRIX *m)
 {
 }
 
