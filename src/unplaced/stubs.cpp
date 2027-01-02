@@ -28,18 +28,6 @@ void FUN_00422560(int)
 {
 }
 
-// STUB: SADX 0x00423b40
-Sint32 njLoadTexture(NJS_TEXLIST *param_1)
-{
-	return (Sint32)0;
-}
-
-// STUB: SADX 0x00423c50
-Sint32 njLoadTexturePvmMemory(Uint8 *param_1, NJS_TEXLIST *param_2)
-{
-	return (Sint32)0;
-}
-
 // STUB: SADX 0x00423f70
 void njPrintD(Int param_1, Int param_2, Int param_3)
 {
@@ -137,21 +125,6 @@ void _gjTrans2D(int)
 
 // STUB: SADX 0x004308e0
 void _gjTrans3D(enum GJ_DEV_BLEND)
-{
-}
-
-// STUB: SADX 0x00434fd0
-void _gjTextureInit(void)
-{
-}
-
-// STUB: SADX 0x00435ad0
-void njSetTextureInfo(NJS_TEXINFO *info, Uint16 *tex, Sint32 Type, Sint32 nWidth, Sint32 nHeight)
-{
-}
-
-// STUB: SADX 0x00435b00
-void njSetTextureName(NJS_TEXNAME *texname, void *addr, Uint32 globalIndex, Uint32 attr)
 {
 }
 

@@ -377,6 +377,8 @@ struct NJS_SCREEN;
 struct NJS_SPRITE;
 struct NJS_TEX;
 struct NJS_TEXANIM;
+struct NJS_TEXERRSTAT;
+struct NJS_TEXINFO;
 struct NJS_TEXLIST;
 struct NJS_TEXMEMLIST;
 struct NJS_TEXNAME;
@@ -10340,6 +10342,18 @@ struct _SOCViewport
 	unsigned long Height;
 	float MinZ;
 	float MaxZ;
+};
+
+struct NJS_TEXERRSTAT
+{
+	unsigned long n;
+	unsigned long globalIndex;
+	long texerr;
+	long gdstat;
+	long gderr;
+	long reserved0;
+	long reserved1;
+	long reserved2;
 };
 
 union NJS_CLIP_BUF

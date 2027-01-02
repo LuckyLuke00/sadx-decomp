@@ -437,6 +437,9 @@ unsigned int DAT_01c6e4b4;
 // GLOBAL: SADX 0x01c6e7a0
 float _st_d3d_camerainv_[16];
 
+// GLOBAL: SADX 0x01c6e7e0
+float _st_d3d_camera_[16];
+
 // GLOBAL: SADX 0x01c6e850
 const char *DAT_01c6e850 = 0;
 
@@ -469,6 +472,12 @@ void *_nj_objmotinfo_ptr_;
 
 // GLOBAL: SADX 0x01c774e0
 void (*DAT_01c774e0[19])(int);
+
+// GLOBAL: SADX 0x01c77618
+float DAT_01c77618[16];
+
+// GLOBAL: SADX 0x01c77658
+float DAT_01c77658[16];
 
 // GLOBAL: SADX 0x01c7e3ec
 struct obj object_sscasinosikake_hnakagen_hnakagen[1];
@@ -5289,6 +5298,9 @@ float _st_fog_range_[128];
 // GLOBAL: SADX 0x05ab8060
 class Magic::RenderCore::RenderDevice *g_pRenderDevice;
 
+// GLOBAL: SADX 0x05ab80a0
+float _st_d3d_perspective_[16];
+
 // GLOBAL: SADX 0x05ab80e0
 float _st_d3d_projection_[16];
 
@@ -5354,6 +5366,9 @@ Uint8 DAT_05ab96e8[1];
 
 // GLOBAL: SADX 0x05ac5708
 Uint8 DAT_05ac5708[1];
+
+// GLOBAL: SADX 0x05acd198
+long _ne_palette_bank_[256];
 
 // GLOBAL: SADX 0x05acd598
 Uint8 DAT_05acd598[1];
@@ -9743,28 +9758,7 @@ void (*_nj_eor_function2_)(void);
 int _nj_matrix_flag_;
 
 // GLOBAL: SADX 0x0629c4c0
-int _nj_tex_err_surface;
-
-// GLOBAL: SADX 0x0629c4c4
-int DAT_0629c4c4;
-
-// GLOBAL: SADX 0x0629c4c8
-int DAT_0629c4c8;
-
-// GLOBAL: SADX 0x0629c4cc
-int DAT_0629c4cc;
-
-// GLOBAL: SADX 0x0629c4d0
-int DAT_0629c4d0;
-
-// GLOBAL: SADX 0x0629c4d4
-int DAT_0629c4d4;
-
-// GLOBAL: SADX 0x0629c4d8
-int DAT_0629c4d8;
-
-// GLOBAL: SADX 0x0629c4dc
-int DAT_0629c4dc;
+struct NJS_TEXERRSTAT _nj_tex_err_surface;
 
 // GLOBAL: SADX 0x0629c4e8
 GDFS_WORK *_sg_gd_gdfs_work_;
@@ -9779,13 +9773,16 @@ float _nj_scr_aspect_x_;
 float _nj_near_clip_;
 
 // GLOBAL: SADX 0x0629c50c
-struct NJS_TEXMEMLIST * _nj_texmemsize;
+unsigned long _nj_texmemsize;
 
 // GLOBAL: SADX 0x0629c510
 unsigned long _nj_texture_buffer_max_size;
 
 // GLOBAL: SADX 0x0629c518
 int _nj_current_matrix_ptr_;
+
+// GLOBAL: SADX 0x0629c530
+int _nj_tex_count;
 
 // GLOBAL: SADX 0x0629c53c
 signed char *_nj_texture_buffer_st;
@@ -9794,7 +9791,13 @@ signed char *_nj_texture_buffer_st;
 unsigned long _nj_constant_attr_and_;
 
 // GLOBAL: SADX 0x0629c544
-struct NJS_TEXMEMLIST * _nj_texmemlist;
+struct NJS_TEXMEMLIST *_nj_texmemlist;
+
+// GLOBAL: SADX 0x0629c560
+signed char _nj_current_texture_path[256];
+
+// GLOBAL: SADX 0x0629c660
+int _nj_loadtexreq_i_;
 
 // GLOBAL: SADX 0x0629c668
 float _nj_far_clip_;
@@ -9813,6 +9816,9 @@ struct NJS_SCREEN _nj_screen_;
 
 // GLOBAL: SADX 0x0629c700
 struct NJS_SCREEN _nj_screen_high_;
+
+// GLOBAL: SADX 0x0629c714
+int _nj_loadtexreq_mode_;
 
 // GLOBAL: SADX 0x0629c718
 int _nj_current_texture_bank;
