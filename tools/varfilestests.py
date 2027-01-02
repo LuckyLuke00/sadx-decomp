@@ -127,9 +127,10 @@ def check_match_run_time_statics() -> list[str]:
     return [] if found == wanted else [failure("match_own_files", found, given, wanted)]
 
 
-def check_match_library_statics() -> list[str]:
-    """A library.csv row pairs with the one function static of its name. A name that two rows or two statics share,
-    a GLOBAL annotation and a variable that is no function static stay unpaired, and a pair stays as it was."""
+def check_match_lone_statics() -> list[str]:
+    """A library.csv row and a GLOBAL annotation in a header each pair with the one function static of their name. A
+    name that two rows or two statics share, a GLOBAL annotation in a source file and a variable that is no function
+    static stay unpaired, and a pair stays as it was."""
     db = EntityDb()
     db.bulk_insert(ImageId.ORIG, [(0x800100, {"type": EntityType.DATA, "name": "outmsg"}),
                                   (0x800200, {"type": EntityType.DATA, "name": "first_time"}),
@@ -138,7 +139,9 @@ def check_match_library_statics() -> list[str]:
                                               "annotation_file": SOURCES + "src/a.c"}),
                                   (0x800500, {"type": EntityType.DATA, "name": "_iob"}),
                                   (0x800600, {"type": EntityType.DATA, "name": "nomem"}),
-                                  (0x800700, {"type": EntityType.DATA, "name": "_names"})])
+                                  (0x800700, {"type": EntityType.DATA, "name": "_names"}),
+                                  (0x800800, {"type": EntityType.DATA, "name": "settings",
+                                              "annotation_file": SOURCES + "src/settings.h"})])
     static = {"type": EntityType.DATA, "static_var": True}
     db.bulk_insert(ImageId.RECOMP, [(0x403100, {**static, "name": "outmsg"}),
                                     (0x403200, {**static, "name": "first_time"}),
@@ -147,14 +150,15 @@ def check_match_library_statics() -> list[str]:
                                     (0x403500, {**static, "name": "nomem"}),
                                     (0x403600, {**static, "name": "nomem"}),
                                     (0x403700, {**static, "name": "_names"}),
-                                    (0x403800, {**static, "name": "_names"})])
+                                    (0x403800, {**static, "name": "_names"}),
+                                    (0x403900, {**static, "name": "settings"})])
     with db.batch() as batch:
         batch.match(0x800700, 0x403800)
-    varfiles.match_library_statics(db)
+    varfiles.match_lone_statics(db)
     found = {match.orig_addr: match.recomp_addr for match in db.get_matches()}
-    wanted = {0x800100: 0x403100, 0x800700: 0x403800}
-    given = "a row, a name of two rows, an annotation, no static, a name of two statics and a pair"
-    return [] if found == wanted else [failure("match_library_statics", found, given, wanted)]
+    wanted = {0x800100: 0x403100, 0x800700: 0x403800, 0x800800: 0x403900}
+    given = "a row, a name of two rows, two annotations, no static, a name of two statics and a pair"
+    return [] if found == wanted else [failure("match_lone_statics", found, given, wanted)]
 
 
 def check_own_lines() -> list[str]:
@@ -172,6 +176,6 @@ def run() -> list[str]:
     """Every check of the variable pairing, in order: the failures of all."""
     failures = []
     for check in (check_object_source, check_mark_objects, check_mark_files, check_match_own_files,
-                  check_match_run_time_statics, check_match_library_statics, check_own_lines):
+                  check_match_run_time_statics, check_match_lone_statics, check_own_lines):
         failures += check()
     return failures

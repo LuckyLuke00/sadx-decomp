@@ -26,10 +26,12 @@ static_var with its parent_function, and pairs it only with a game entity that
 has the same marks, which a src/library.csv row can't carry. So the runtime
 library's statics, such as outmsg in _NMSG_WRITE, stay unpaired, and an operand
 inside one gets a name on our side only: _NMSG_WRITE scored 98.65%.
-match_library_statics() runs after reccmp's pass and pairs each unpaired
+match_lone_statics() runs after reccmp's pass and pairs each unpaired
 library.csv global with the one unpaired static of its name, where no other
-unpaired global has that name. A GLOBAL annotation is left out: its file's
-variable or reccmp's pass pairs it.
+unpaired global has that name. A GLOBAL annotation in a source file is left
+out: its file's variable or reccmp's pass pairs it. One in a header is not: an
+inline function that the compiler always expands has no annotation of its own,
+so reccmp can't tell whose static it is.
 
 reccmp finds the function of an annotation by its source file and line. It takes
 a library's source for one of ours where the ends of their paths agree, and the
@@ -38,7 +40,7 @@ no function, as one of the runtime library starts in the same lines. OwnLines
 takes the lines of the project's own files only.
 
 install() makes each Compare made after it use OwnLines, mark what
-match_own_files() needs, run it before reccmp's pass and match_library_statics()
+match_own_files() needs, run it before reccmp's pass and match_lone_statics()
 after it.
 mark_objects() gives each variable of our build the source of its object file,
 from the section contributions and module list of our PDB. mark_files() gives
@@ -153,17 +155,18 @@ def match_own_files(db) -> None:
                 batch.match(annotations[0], address)
 
 
-def match_library_statics(db) -> None:
-    """Pair each unmatched game variable in DB that is no GLOBAL annotation and no function's static, a library.csv
-    row, with the one unmatched function static of our build of its name, where no other such variable has the
-    name."""
+def match_lone_statics(db) -> None:
+    """Pair each unmatched game variable in DB that is a library.csv row or a GLOBAL annotation in a header, and no
+    annotated function's static, with the one unmatched function static of our build of its name, where no other such
+    variable has the name."""
     statics = {}
     for entity in db.unmatched(ImageId.RECOMP):
         if entity.get("static_var") and entity.get("name"):
             statics.setdefault(entity.get("name"), []).append(entity.recomp_addr)
     rows = {}
     for entity in db.unmatched(ImageId.ORIG):
-        if is_annotation(entity) and not entity.get("annotation_file"):
+        file = entity.get("annotation_file")
+        if is_annotation(entity) and (not file or file.endswith(".h")):
             rows.setdefault(entity.get("name"), []).append(entity.orig_addr)
     with db.batch() as batch:
         for name, addresses in rows.items():
@@ -173,7 +176,7 @@ def match_library_statics(db) -> None:
 
 
 def install() -> None:
-    """Mark what match_own_files() needs and run it before reccmp's variable pass, and match_library_statics() after
+    """Mark what match_own_files() needs and run it before reccmp's variable pass, and match_lone_statics() after
     it, in each Compare made from now on. Installing it again changes nothing."""
     by_name = core.match_variables
     if getattr(by_name, "varfiles", False):
@@ -194,7 +197,7 @@ def install() -> None:
     def own_files_then_by_name(db, report):
         match_own_files(db)
         by_name(db, report)
-        match_library_statics(db)
+        match_lone_statics(db)
 
     own_files_then_by_name.varfiles = True
     core.Cvdump = ModulesCvdump

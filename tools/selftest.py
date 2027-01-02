@@ -288,8 +288,8 @@ def check_foreign_repository() -> list[str]:
 
 
 def check_misplaced_annotations() -> list[str]:
-    """A STUB may start any function, such as a library function that game code calls. Any other function annotation
-    must start a game function."""
+    """A STUB or a SYNTHETIC may start any function, such as a library function that game code calls or an exit function
+    that the compiler makes. Any other function annotation must start a game function."""
     game, library = 0x401000, 0x402000
     annotations = [(game, "FUNCTION at a game function", False), (library, "STUB at a library function", True),
                    (library, "FUNCTION at a library function", False), (library + 1, "STUB inside a function", True)]

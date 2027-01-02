@@ -348,8 +348,8 @@ def conclude(results: dict[str, int]) -> int:
 
 def lint() -> int:
     """reccmp's annotation linter: bad addresses, duplicates, misplaced markers.
-    Then each function annotation must start a function in data/functions.csv, a game function unless it is a STUB,
-    and each FUNCTION or STUB definition must end in a lone } line before the next one."""
+    Then each function annotation must start a function in data/functions.csv, a game function unless it is a STUB
+    or a SYNTHETIC, and each FUNCTION or STUB definition must end in a lone } line before the next one."""
     lint_command = [project.VENV_SCRIPTS / "reccmp-decomplint.exe", "src", "--module", project.game_config().target,
                     "--warnfail"]
     result = subprocess.run(lint_command, cwd=ROOT, capture_output=True, text=True, errors="replace")

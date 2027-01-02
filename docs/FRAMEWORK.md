@@ -139,7 +139,7 @@ Do not change the code to get past a detection. The next definitions update can 
 - The register-argument search of `check.py groups` finds the call from `Total` to `Mix`, which only `/GL` makes, and no other call.
 - The totals leave the stub out of the decompiled count, and a library function out of the game total.
 - The history skips stubs. On copies of the expected scores, an added or removed stub changes no score and adds no history row. Each commit that changes the totals adds one, also two commits on one day. A commit that undoes the one before adds one too. The working tree adds one only when it changed the totals. The git reader of `progress.py` reads each file of a throwaway repository, including when two files share one blob.
-- The annotation lint lets a `STUB` start a library function. It flags a `FUNCTION` there, and a `STUB` inside a function. It flags a definition with no line holding only `}` before the next `FUNCTION` or `STUB`.
+- The annotation lint lets a `STUB` start a library function. It lets a `SYNTHETIC` start one too, such as the exit function that the compiler makes for a static object. It flags a `FUNCTION` there, and a `STUB` inside a function. It flags a definition with no line holding only `}` before the next `FUNCTION` or `STUB`.
 - `tools/link.py` links `SELFTEST.exe` back from its own bytes, and again with `original.cpp`'s object in place of its functions. Both match the original byte for byte.
 
 A new compiler needs a new pinned hash and new expected scores.

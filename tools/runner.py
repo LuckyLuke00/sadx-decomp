@@ -203,17 +203,20 @@ def unmatched_library_rows(functions: dict[int, dict], game: Path) -> dict[int, 
 
 
 def function_annotations() -> list[tuple[int, str, bool]]:
-    """The FUNCTION, STUB, LIBRARY, TEMPLATE and SYNTHETIC annotations in src/, as (address, where, is a STUB)."""
+    """The FUNCTION, STUB, LIBRARY, TEMPLATE and SYNTHETIC annotations in src/, as (address, where, may start any
+    function: a STUB or a SYNTHETIC)."""
     # reccmp is in .venv, which the first run of this script makes after this module loads.
     from reccmp.dir import source_code_search
     from reccmp.formats import TextFile
     from reccmp.parser import DecompCodebase
+    from reccmp.parser.marker import MarkerType
 
     codebase = DecompCodebase(TextFile.from_files(source_code_search(project.ROOT / "src")),
                               project.game_config().target)
     annotated = [*codebase.iter_line_functions(), *codebase.iter_name_functions()]
     return [(symbol.offset, f"0x{symbol.offset:08x}: {Path(symbol.filename).relative_to(project.ROOT).as_posix()} "
-                            f"line {symbol.line_number}", symbol.should_skip()) for symbol in annotated]
+                            f"line {symbol.line_number}", symbol.should_skip() or symbol.type == MarkerType.SYNTHETIC)
+            for symbol in annotated]
 
 
 def unmatched_annotations(functions: dict[int, dict]) -> list[str]:
@@ -229,17 +232,19 @@ def misplaced_annotations() -> list[str]:
 
     Any other annotation must start a game function: reccmp scores it on whatever bytes are there, and the totals
     count it as game code. A STUB may start any function, such as a library function that game code calls: the
-    totals skip stubs.
+    totals skip stubs. So may a SYNTHETIC, such as the exit function that the compiler makes for a static object: the
+    totals count only the functions of the game ranges.
     """
     functions = progress.load_functions()
     starts = {function["address"] for function in functions}
-    return [f"{where}: not the start of a {'' if stub else 'game '}function in data/functions.csv"
-            for _, where, stub in misplaced(function_annotations(), starts, progress.game_addresses(functions))]
+    return [f"{where}: not the start of a {'' if anywhere else 'game '}function in data/functions.csv"
+            for _, where, anywhere in misplaced(function_annotations(), starts, progress.game_addresses(functions))]
 
 
 def misplaced(annotations: list[tuple[int, str, bool]], starts: set[int],
               game: set[int]) -> list[tuple[int, str, bool]]:
-    """The annotations of function_annotations() whose address is not in starts for a STUB, or in game otherwise."""
+    """The annotations of function_annotations() whose address is not in starts if they may start any function, or in
+    game otherwise."""
     return [annotation for annotation in annotations if annotation[0] not in (starts if annotation[2] else game)]
 
 
