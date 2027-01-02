@@ -19,6 +19,43 @@ set_source_files_properties(src/unplaced/sg_sd.cpp PROPERTIES COMPILE_OPTIONS "/
 # The shared declarations that every source file includes as "decls.h".
 target_include_directories(game PRIVATE "${CMAKE_SOURCE_DIR}/src/include")
 
+# The game takes its matrix functions from d3dx9_43.dll. That DLL's import library comes only with the DirectX SDK, so
+# lib.exe makes one here. The object gives it the decorated stdcall names, the .def file the names in the DLL.
+set(D3DX "${CMAKE_BINARY_DIR}/imports/d3dx9_43")
+set(D3DX_STUBS "")
+set(D3DX_NAMES "")
+foreach(ENTRY IN ITEMS "D3DXMatrixMultiply:int, int, int" "D3DXMatrixInverse:int, int, int"
+                       "D3DXMatrixPerspectiveFovLH:int, int, int, int, int" "D3DXVec4Transform:int, int, int")
+    string(REPLACE ":" ";" ENTRY "${ENTRY}")
+    list(GET ENTRY 0 NAME)
+    list(GET ENTRY 1 PARAMETERS)
+    string(APPEND D3DX_STUBS "extern \"C\" int __stdcall ${NAME}(${PARAMETERS}) { return 0; }\n")
+    string(APPEND D3DX_NAMES "${NAME}\n")
+endforeach()
+file(WRITE "${D3DX}.cpp" "${D3DX_STUBS}")
+file(WRITE "${D3DX}.def" "LIBRARY d3dx9_43\nEXPORTS\n${D3DX_NAMES}")
+execute_process(COMMAND "${CMAKE_CXX_COMPILER}" /nologo /c /Zl "/Fo${D3DX}.obj" "${D3DX}.cpp"
+                OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND "${CMAKE_AR}" /nologo /machine:x86 "/def:${D3DX}.def" "/out:${D3DX}.lib" "${D3DX}.obj"
+                OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+target_link_libraries(game PRIVATE "${D3DX}.lib")
+
+# The game's start-up code calls plain functions of steam_api.dll. This import library serves them without the SDK.
+set(STEAM_API "${CMAKE_BINARY_DIR}/imports/steam_api")
+set(STEAM_API_STUBS "")
+set(STEAM_API_NAMES "")
+foreach(NAME IN ITEMS SteamAPI_RestartAppIfNecessary SteamAPI_RunCallbacks SteamAPI_Shutdown)
+    string(APPEND STEAM_API_STUBS "extern \"C\" int __cdecl ${NAME}() { return 0; }\n")
+    string(APPEND STEAM_API_NAMES "${NAME}\n")
+endforeach()
+file(WRITE "${STEAM_API}.cpp" "${STEAM_API_STUBS}")
+file(WRITE "${STEAM_API}.def" "LIBRARY steam_api\nEXPORTS\n${STEAM_API_NAMES}")
+execute_process(COMMAND "${CMAKE_CXX_COMPILER}" /nologo /c /Zl "/Fo${STEAM_API}.obj" "${STEAM_API}.cpp"
+                OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND "${CMAKE_AR}" /nologo /machine:x86 "/def:${STEAM_API}.def" "/out:${STEAM_API}.lib" "${STEAM_API}.obj"
+                OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+target_link_libraries(game PRIVATE "${STEAM_API}.lib" gdiplus.lib)
+
 # Steamworks SDK v1.26a, the one with the game's steam_api.dll. Its license
 # allows local use only, so it is never committed: extract it to
 # .toolchain/steamworks-126a. Without it, src/steam/ is left out of the build.
