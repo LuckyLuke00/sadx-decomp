@@ -7704,6 +7704,9 @@ short RecCondObj[9][7];
 // GLOBAL: SADX 0x05ccc9cf
 unsigned char DAT_05ccc9cf[1];
 
+// GLOBAL: SADX 0x05ccc9d0
+unsigned char DAT_05ccc9d0[60];
+
 // GLOBAL: SADX 0x05ccca0c
 int DAT_05ccca0c;
 

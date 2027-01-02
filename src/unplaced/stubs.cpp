@@ -1158,21 +1158,6 @@ void drawEffectKiran2(struct task *tp)
 {
 }
 
-// STUB: SADX 0x00553be0
-void CreateInitData()
-{
-}
-
-// STUB: SADX 0x00554090
-void CreateSaveData()
-{
-}
-
-// STUB: SADX 0x00554220
-void ExtractLoadData()
-{
-}
-
 // STUB: SADX 0x00554db0
 void DisplayScoreAction()
 {

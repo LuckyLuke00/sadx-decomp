@@ -2590,6 +2590,7 @@ extern struct OBJ_CONDITION objStatusEntry[1024];
 extern long boolStageAdvanced;
 extern short RecCondObj[9][7];
 extern unsigned char DAT_05ccc9cf[];
+extern unsigned char DAT_05ccc9d0[60];
 extern int DAT_05ccca0c;
 extern long DAT_05ccca10;
 extern struct SAVE_DATA SaveData[3];

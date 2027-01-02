@@ -1,4 +1,7 @@
 #include "decls.h"
+#include <string.h>
+#include "advertise.h"
+extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 extern struct BEST3_SCORE DAT_0098aca4;
 extern struct BEST3_SCORE DAT_0098acb0;
 extern struct BEST3_SCORE DAT_0098acbc;
@@ -10,6 +13,100 @@ extern signed char scPlayableFlag[8];
 extern unsigned char seqVars[512];
 extern struct SEQUENCE seqTable[];
 extern char flgCompletedActionStage[8][43];
+void FUN_00553f00(struct SAVE_DATA *param_1);
+void FUN_00553fa0(struct SAVE_DATA *param_1);
+void FUN_00554000(struct SAVE_DATA *param_1);
+void FUN_00554060(struct SAVE_DATA *param_1);
+void FUN_00554370(struct SAVE_DATA *param_1);
+void FUN_00554430(struct SAVE_DATA *param_1);
+void FUN_005544e0(struct SAVE_DATA *param_1);
+void FUN_00554590(struct SAVE_DATA *param_1);
+void FUN_005545d0(struct SAVE_DATA *param_1);
+void FUN_00554690(struct SAVE_DATA *param_1);
+void FUN_00554770(struct SAVE_DATA *param_1);
+void FUN_005547f0(struct SAVE_DATA *param_1);
+void FUN_00554870(struct SAVE_DATA *param_1);
+void FUN_005548b0(struct SAVE_DATA *param_1);
+void FUN_00554920(struct SAVE_DATA *param_1);
+extern int DAT_05ccca0c;
+extern long DAT_05ccca10;
+extern unsigned char DAT_05ccc9d0[60];
+
+// GLOBAL: SADX 0x026010e8
+int plconv[8] = { 0, 0, 1, 2, 0, 3, 4, 5 };
+
+// FUNCTION: SADX 0x00553be0
+void CreateInitData()
+{
+	int local_598k;
+	int local_594o;
+	int local_590s;
+	struct SAVE_DATA sd;
+	int local_8g;
+
+	memset(&sd, 0, sizeof(sd));
+	sd.totalTime = 0;
+	for (local_8g = 0; local_8g < 32; local_8g++)
+	{
+		sd.bestScore[local_8g] = 0;
+	}
+	for (local_8g = 0; local_8g < 23; local_8g++)
+	{
+		sd.bestTime[local_8g].m = 99;
+		sd.bestTime[local_8g].s = 59;
+		sd.bestTime[local_8g].f = 59;
+	}
+	for (local_8g = 23; local_8g < 28; local_8g++)
+	{
+		sd.bestTime[local_8g].m = 0;
+		sd.bestTime[local_8g].s = 0;
+		sd.bestTime[local_8g].f = 0;
+	}
+	MirenSaveDataInitSnowboardData(&sd);
+	MirenSaveDataInitSandboardData(&sd);
+	MirenSaveDataInitCartData(&sd);
+	FUN_00553f00(&sd);
+	FUN_00553fa0(&sd);
+	FUN_00554000(&sd);
+	for (local_8g = 0; local_8g < 7; local_8g++)
+	{
+		sd.charenge[local_8g] = 4;
+	}
+	local_590s = 65;
+	local_598k = local_590s / 8;
+	local_594o = 1 << local_590s % 8;
+	sd.seqVars[local_598k] |= local_594o;
+	sd.seqTable[0].stage = 0x1a00;
+	sd.lastStage = 100;
+	sd.vibration = 1;
+	for (local_8g = 0; local_8g < 60; local_8g++)
+	{
+		sd.MissionData[local_8g] = 0;
+	}
+	sd.u32TotalRing = 0;
+	for (local_8g = 0; local_8g < 10; local_8g++)
+	{
+		sd.M_bestScore[local_8g] = 0;
+	}
+	for (local_8g = 0; local_8g < 10; local_8g++)
+	{
+		sd.M_bestTime[local_8g].m = 99;
+		sd.M_bestTime[local_8g].s = 59;
+		sd.M_bestTime[local_8g].f = 59;
+	}
+	for (local_8g = 0; local_8g < 10; local_8g++)
+	{
+		sd.M_bestRing[local_8g] = 0;
+	}
+	MetalSaveDataInitSnowboardData(&sd);
+	MetalSaveDataInitSandboardData(&sd);
+	MetalSaveDataInitCartData(&sd);
+	FUN_00554060(&sd);
+	sd.M_emblem = 0;
+	FUN_00554370(&sd);
+	SaveData[0] = sd;
+	ResetNumRing();
+}
 
 // FUNCTION: SADX 0x00553f00
 void FUN_00553f00(struct SAVE_DATA *param_1)
@@ -53,6 +150,91 @@ void FUN_00554060(struct SAVE_DATA *param_1)
 {
 	struct BEST3_TIME *local_8 = &param_1->M_bossGame;
 	*local_8 = DAT_0098ad00;
+}
+
+// FUNCTION: SADX 0x00554090
+void CreateSaveData()
+{
+	unsigned char local_58dg;
+	struct SAVE_DATA sd;
+	unsigned char local_5i;
+
+	sd = SaveData[0];
+	sd.totalTime = ulGlobalTimer;
+	if (gu8flgPlayingMetalSonic != 0)
+	{
+		sd.charenge[6] = scNumPlayer;
+	}
+	else
+	{
+		SetDefaultNumPlayer();
+		sd.charenge[plconv[GetPlayerNumber()]] = scNumPlayer;
+	}
+	local_58dg = GetPlayerNumber();
+	if (local_58dg == 0)
+	{
+		if (gu8flgPlayingMetalSonic != 0)
+		{
+			local_58dg = 8;
+		}
+		else if (flgPlayingSuperSonic != 0)
+		{
+			local_58dg = 9;
+		}
+	}
+	sd.lastPlayer = local_58dg;
+	sd.lastStage = (short)DAT_05ccca0c;
+	FUN_00554430(&sd);
+	FUN_005544e0(&sd);
+	FUN_00554590(&sd);
+	FUN_00554690(&sd);
+	FUN_005545d0(&sd);
+	for (local_5i = 0; local_5i < 60; local_5i++)
+	{
+		sd.MissionData[local_5i] = DAT_05ccc9d0[local_5i];
+	}
+	sd.u32TotalRing = DAT_05ccca10;
+	sd.vibration = gu8Vibration;
+	FUN_00554370(&sd);
+	SaveData[0] = sd;
+}
+
+// FUNCTION: SADX 0x00554220
+void ExtractLoadData()
+{
+	struct SAVE_DATA sd;
+	unsigned char local_5i;
+
+	sd = SaveData[0];
+	ulGlobalTimer = sd.totalTime;
+	if (gu8flgPlayingMetalSonic != 0)
+	{
+		scNumPlayer = sd.charenge[6];
+	}
+	else
+	{
+		if (sd.lastPlayer > 7)
+		{
+			SetPlayerNumber(0);
+		}
+		else
+		{
+			SetPlayerNumber(sd.lastPlayer);
+		}
+		scNumPlayer = sd.charenge[plconv[GetPlayerNumber()]];
+	}
+	DAT_05ccca0c = sd.lastStage;
+	FUN_00554770(&sd);
+	FUN_005547f0(&sd);
+	FUN_00554870(&sd);
+	FUN_00554920(&sd);
+	FUN_005548b0(&sd);
+	for (local_5i = 0; local_5i < 60; local_5i++)
+	{
+		DAT_05ccc9d0[local_5i] = sd.MissionData[local_5i];
+	}
+	DAT_05ccca10 = sd.u32TotalRing;
+	gu8Vibration = sd.vibration;
 }
 
 // FUNCTION: SADX 0x00554370
