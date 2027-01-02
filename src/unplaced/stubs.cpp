@@ -3144,11 +3144,6 @@ long StaffRollInit(void *Param)
 	return (long)0;
 }
 
-// STUB: SADX 0x008bc650
-void displayToge(struct taskwk *twp)
-{
-}
-
 // STUB: SADX 0x008c24c0
 void DrawWideLine3D(struct NJS_POINT3 *pPos, struct Angle3 *pAng, float *pWidthTable, union NJS_COLOR *pColor, float fLength)
 {
