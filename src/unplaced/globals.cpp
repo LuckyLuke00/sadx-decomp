@@ -4136,6 +4136,12 @@ struct obj object_seaobj_rock2_rock2[1];
 // GLOBAL: SADX 0x03a0c380
 struct CCL_INFO object_seki_info[2];
 
+// GLOBAL: SADX 0x03a0caf8
+struct PATHCAMERAWORK pathparam_umicam;
+
+// GLOBAL: SADX 0x03a0cb2c
+struct PATHCAMERAWORK pathparam_umicam_hosomiti;
+
 // GLOBAL: SADX 0x03a0cb98
 struct CCL_INFO hasi_a0_info[1];
 
@@ -4493,6 +4499,21 @@ struct CCL_INFO gls_colli[1];
 // GLOBAL: SADX 0x03e72490
 struct NJS_TEXLIST texlist_fountain[4];
 
+// GLOBAL: SADX 0x03e7264c
+struct PATHCAMERAWORK pathparam_curve1;
+
+// GLOBAL: SADX 0x03e72680
+struct PATHCAMERAWORK pathparam_tube1;
+
+// GLOBAL: SADX 0x03e726b4
+struct PATHCAMERAWORK pathparam_spiral1;
+
+// GLOBAL: SADX 0x03e726e8
+struct PATHCAMERAWORK pathparam_hw14;
+
+// GLOBAL: SADX 0x03e7271c
+struct PATHCAMERAWORK pathparam_hw15;
+
 // GLOBAL: SADX 0x03e728dc
 struct NJS_POINT3 *pScale_Stg05[3];
 
@@ -4831,6 +4852,9 @@ struct particle_info ruin_fire;
 
 // GLOBAL: SADX 0x043ac64c
 struct CCL_INFO tap_c_info[1];
+
+// GLOBAL: SADX 0x043ad578
+struct PATHCAMERAWORK pathparam_ruinpcam;
 
 // GLOBAL: SADX 0x043adfcc
 struct NJS_TEXLIST texlist_piece[1];
@@ -5386,6 +5410,9 @@ struct obj *object_name[4];
 
 // GLOBAL: SADX 0x0480cfe0
 void *InitialTable2[6][3];
+
+// GLOBAL: SADX 0x0480d8d4
+struct PATHCAMERAWORK pathparam_casicam;
 
 // GLOBAL: SADX 0x0480e444
 struct NJS_POINT3 *DAT_0480e444[1];

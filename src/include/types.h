@@ -418,6 +418,7 @@ struct particle_entry;
 struct particle_info;
 struct pastpc_data;
 struct PATHCAMERA1WORK;
+struct PATHCAMERAWORK;
 struct pathgrp;
 struct pathinfo;
 struct pathtag;
@@ -4204,6 +4205,40 @@ static_assert(offsetof(PATHCAMERA1WORK, vecPathOfs) == 0x50, "PATHCAMERA1WORK::v
 static_assert(offsetof(PATHCAMERA1WORK, angCamRot) == 0x5c, "PATHCAMERA1WORK::angCamRot");
 static_assert(offsetof(PATHCAMERA1WORK, angMaxCamSpd) == 0x68, "PATHCAMERA1WORK::angMaxCamSpd");
 static_assert(offsetof(PATHCAMERA1WORK, angCamSpdMul) == 0x6c, "PATHCAMERA1WORK::angCamSpdMul");
+
+struct PATHCAMERAWORK {
+    int modeflag;
+    float fForwardPathDist;
+    float fBackPathDist;
+    float fForwardPathMul;
+    float fBackPathMul;
+    float fSonicSize;
+    float fCamRotMul;
+    float fCamMovMul;
+    short nChangeFrame;
+    unsigned char ucAdjustType;
+    unsigned char ucAdjustTypeAfter;
+    float fPathCameraRangeIn;
+    float fPathCameraRangeOut;
+    int nTopPathGap;
+    int nBottomPathGap;
+};
+static_assert(sizeof(PATHCAMERAWORK) == 0x34, "sizeof PATHCAMERAWORK");
+static_assert(offsetof(PATHCAMERAWORK, modeflag) == 0x0, "PATHCAMERAWORK::modeflag");
+static_assert(offsetof(PATHCAMERAWORK, fForwardPathDist) == 0x4, "PATHCAMERAWORK::fForwardPathDist");
+static_assert(offsetof(PATHCAMERAWORK, fBackPathDist) == 0x8, "PATHCAMERAWORK::fBackPathDist");
+static_assert(offsetof(PATHCAMERAWORK, fForwardPathMul) == 0xc, "PATHCAMERAWORK::fForwardPathMul");
+static_assert(offsetof(PATHCAMERAWORK, fBackPathMul) == 0x10, "PATHCAMERAWORK::fBackPathMul");
+static_assert(offsetof(PATHCAMERAWORK, fSonicSize) == 0x14, "PATHCAMERAWORK::fSonicSize");
+static_assert(offsetof(PATHCAMERAWORK, fCamRotMul) == 0x18, "PATHCAMERAWORK::fCamRotMul");
+static_assert(offsetof(PATHCAMERAWORK, fCamMovMul) == 0x1c, "PATHCAMERAWORK::fCamMovMul");
+static_assert(offsetof(PATHCAMERAWORK, nChangeFrame) == 0x20, "PATHCAMERAWORK::nChangeFrame");
+static_assert(offsetof(PATHCAMERAWORK, ucAdjustType) == 0x22, "PATHCAMERAWORK::ucAdjustType");
+static_assert(offsetof(PATHCAMERAWORK, ucAdjustTypeAfter) == 0x23, "PATHCAMERAWORK::ucAdjustTypeAfter");
+static_assert(offsetof(PATHCAMERAWORK, fPathCameraRangeIn) == 0x24, "PATHCAMERAWORK::fPathCameraRangeIn");
+static_assert(offsetof(PATHCAMERAWORK, fPathCameraRangeOut) == 0x28, "PATHCAMERAWORK::fPathCameraRangeOut");
+static_assert(offsetof(PATHCAMERAWORK, nTopPathGap) == 0x2c, "PATHCAMERAWORK::nTopPathGap");
+static_assert(offsetof(PATHCAMERAWORK, nBottomPathGap) == 0x30, "PATHCAMERAWORK::nBottomPathGap");
 
 struct PL_ACTION {
     struct NJS_ACTION *actptr;
