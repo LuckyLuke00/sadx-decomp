@@ -245,6 +245,12 @@ char DAT_009960fc[1];
 // GLOBAL: SADX 0x0099613c
 void (*DAT_0099613c[4])(struct task *);
 
+// GLOBAL: SADX 0x00996d98
+struct NJS_TEXANIM DAT_00996d98;
+
+// GLOBAL: SADX 0x00996db0
+struct NJS_TEXANIM DAT_00996db0;
+
 // GLOBAL: SADX 0x00996dd0
 const struct CCL_INFO rocket_colli_info[1] = {};
 
@@ -253,6 +259,9 @@ struct NJS_TEXANIM DAT_00997a48;
 
 // GLOBAL: SADX 0x00997a5c
 struct NJS_TEXANIM DAT_00997a5c;
+
+// GLOBAL: SADX 0x00997a70
+short DAT_00997a70[1];
 
 // GLOBAL: SADX 0x00997b60
 const long seq_item_flag[18] = {};
@@ -2453,8 +2462,14 @@ struct CPlayableInfo gPlayableInfo[1];
 // GLOBAL: SADX 0x0263e9b8
 struct _OBJ_LANDTABLE *objLandTable[43][8];
 
+// GLOBAL: SADX 0x0263ef18
+struct CCL_INFO cci_itembox_air[1];
+
 // GLOBAL: SADX 0x0263ef48
 struct CUSTOM_OBJ panel_model[2];
+
+// GLOBAL: SADX 0x0263ef70
+int DAT_0263ef70[1];
 
 // GLOBAL: SADX 0x0263f00c
 struct NJS_SPRITE sprite_panjet;
@@ -2691,7 +2706,10 @@ struct CCL_INFO itembox_colli_info0[1];
 struct CCL_INFO itembox_colli_info1[2];
 
 // GLOBAL: SADX 0x02678a70
-struct ITEM_INFOMATION item_info[1];
+struct ITEM_INFOMATION item_info[9];
+
+// GLOBAL: SADX 0x02678ab8
+unsigned long levelup_texture[8];
 
 // GLOBAL: SADX 0x02678f38
 struct PATHCAMERA1WORK *pathcamera1works[11];
@@ -5676,6 +5694,9 @@ struct NJS_MODEL DAT_05a6005c;
 // GLOBAL: SADX 0x05a6401c
 struct NJS_MODEL DAT_05a6401c;
 
+// GLOBAL: SADX 0x05a79098
+struct NJS_TEXLIST DAT_05a79098;
+
 // GLOBAL: SADX 0x05a7989c
 struct NJS_MODEL DAT_05a7989c;
 
@@ -5702,6 +5723,27 @@ void *DAT_05a8167c;
 
 // GLOBAL: SADX 0x05a83f08
 struct obj DAT_05a83f08;
+
+// GLOBAL: SADX 0x05a84164
+struct NJS_MODEL DAT_05a84164;
+
+// GLOBAL: SADX 0x05a84444
+struct NJS_MODEL DAT_05a84444;
+
+// GLOBAL: SADX 0x05a8478c
+struct NJS_MODEL DAT_05a8478c;
+
+// GLOBAL: SADX 0x05a848bc
+struct NJS_MODEL DAT_05a848bc;
+
+// GLOBAL: SADX 0x05a851bc
+struct NJS_MODEL DAT_05a851bc;
+
+// GLOBAL: SADX 0x05a852d4
+struct NJS_MODEL DAT_05a852d4;
+
+// GLOBAL: SADX 0x05a859e8
+struct NJS_MODEL DAT_05a859e8;
 
 // GLOBAL: SADX 0x05a85e0c
 struct NJS_MODEL DAT_05a85e0c;
@@ -8932,13 +8974,7 @@ struct OBJECT_ITEMBOX_AIR_DATA *itembox_air_data;
 struct ITEM_MANAGER manager_data;
 
 // GLOBAL: SADX 0x05edbfd4
-float DAT_05edbfd4;
-
-// GLOBAL: SADX 0x05edbfd8
-float DAT_05edbfd8;
-
-// GLOBAL: SADX 0x05edbfdc
-float DAT_05edbfdc;
+struct NJS_POINT3 DAT_05edbfd4;
 
 // GLOBAL: SADX 0x05edbfe0
 long RandomRingNum;

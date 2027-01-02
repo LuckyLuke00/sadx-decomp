@@ -1275,11 +1275,6 @@ void CPlayable_Exec(struct task *)
 {
 }
 
-// STUB: SADX 0x005b5e40
-void ObjectItemboxAir(struct task *tp)
-{
-}
-
 // STUB: SADX 0x005b8930
 long Rocket_Move_Pl(struct task *tp)
 {
@@ -1399,11 +1394,6 @@ void dispKnuEffectChargeScl(struct task *)
 
 // STUB: SADX 0x005db720
 void BSetMotion(struct taskwk *twp, struct bosswk *bwp)
-{
-}
-
-// STUB: SADX 0x005dd6c0
-void ObjectItemBox(struct task *)
 {
 }
 
