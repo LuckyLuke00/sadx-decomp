@@ -39,6 +39,9 @@ char *FUN_00413e90(int param_1, int *param_2, int param_3, struct _GUID param_4,
 void __stdcall FUN_00415a10(int param_1);
 void FUN_004160c0(char *param_1, int param_2, char *param_3, char *param_4);
 void FUN_00418a70(void);
+void FUN_00419240(int param_1);
+void FUN_004192a0(int param_1);
+void FUN_004192f0(int param_1);
 void FUN_00419350(const std::string& param_1, Magic::Base::FileTree_t* param_2);
 int FUN_00419470(const std::string& param_1);
 bool FUN_004194f0(const std::string& param_1);
