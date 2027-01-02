@@ -524,20 +524,19 @@ unsigned long ghGetColor2Color(long mode, unsigned long sc, unsigned long dc, fl
 	long local_44;
 	float local_40;
 	unsigned long local_3cl;
-	struct NJS_POINT3 local_38i;
-	struct NJS_POINT3 local_2c;
-	struct NJS_POINT3 local_20r;
-	struct NJS_POINT3 local_14;
+	float local_38i[4];
+	float local_28h[4];
+	float local_18[4];
 
-	FUN_00575050(sc, &local_38i.x);
-	FUN_00575050(dc, &local_2c.y);
+	FUN_00575050(sc, local_38i);
+	FUN_00575050(dc, local_28h);
 	local_40 = 1.0f - rate;
 	local_44 = mode;
-	local_20r.z = local_38i.x * local_40 + local_2c.y * rate;
-	local_14.x = local_38i.y * local_40 + local_2c.z * rate;
-	local_14.y = local_38i.z * local_40 + local_20r.x * rate;
-	local_14.z = local_2c.x * local_40 + local_20r.y * rate;
-	local_3cl = FUN_005750b0(&local_20r.z);
+	local_18[0] = local_38i[0] * local_40 + local_28h[0] * rate;
+	local_18[1] = local_38i[1] * local_40 + local_28h[1] * rate;
+	local_18[2] = local_38i[2] * local_40 + local_28h[2] * rate;
+	local_18[3] = local_38i[3] * local_40 + local_28h[3] * rate;
+	local_3cl = FUN_005750b0(local_18);
 	return local_3cl;
 }
 

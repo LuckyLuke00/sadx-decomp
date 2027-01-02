@@ -99,15 +99,9 @@ void ObjectSpring(struct task *tp)
 // FUNCTION: SADX 0x008beb70
 void VacumePlayer(struct task *tp, unsigned char flag)
 {
-	long local_74;
-	long local_70;
-	long local_6c;
-	long local_68;
-	long local_64;
-	long local_60;
-	long local_5cl;
-	long local_58h;
-	long local_54l;
+	long local_74[3];
+	long local_68[3];
+	long local_5cl[3];
 	struct NJS_POINT3 local_50x;
 	float local_44g;
 	struct taskwk *local_40l;
@@ -172,9 +166,9 @@ void VacumePlayer(struct task *tp, unsigned char flag)
 			}
 			else
 			{
-				local_5cl = local_40l->ang.x;
-				local_58h = local_40l->ang.y;
-				local_54l = local_40l->ang.z;
+				local_5cl[0] = local_40l->ang.x;
+				local_5cl[1] = local_40l->ang.y;
+				local_5cl[2] = local_40l->ang.z;
 				local_20h->pos.x = local_50x.x;
 				local_20h->pos.y = local_14m.y * 0.8f + local_40l->pos.y;
 				local_20h->pos.z = local_50x.z;
@@ -182,7 +176,7 @@ void VacumePlayer(struct task *tp, unsigned char flag)
 				{
 					local_40l->scl.x = 0.0f;
 				}
-				SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, &local_5cl, (long)local_40l->scl.x);
+				SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, local_5cl, (long)local_40l->scl.x);
 			}
 			local_40l->mode = 1;
 		}
@@ -194,9 +188,9 @@ void VacumePlayer(struct task *tp, unsigned char flag)
 			}
 			else
 			{
-				local_68 = local_40l->ang.x;
-				local_64 = local_40l->ang.y;
-				local_60 = local_40l->ang.z;
+				local_68[0] = local_40l->ang.x;
+				local_68[1] = local_40l->ang.y;
+				local_68[2] = local_40l->ang.z;
 				local_20h->pos.x = local_50x.x;
 				local_20h->pos.y = local_14m.y * 0.8f + local_40l->pos.y;
 				local_20h->pos.z = local_50x.z;
@@ -204,7 +198,7 @@ void VacumePlayer(struct task *tp, unsigned char flag)
 				{
 					local_40l->scl.x = 0.0f;
 				}
-				SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, &local_68, (long)local_40l->scl.x);
+				SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, local_68, (long)local_40l->scl.x);
 			}
 			local_40l->mode = 1;
 		}
@@ -220,14 +214,14 @@ void VacumePlayer(struct task *tp, unsigned char flag)
 		}
 		else
 		{
-			local_74 = local_40l->ang.x;
-			local_70 = local_40l->ang.y;
-			local_6c = local_40l->ang.z;
+			local_74[0] = local_40l->ang.x;
+			local_74[1] = local_40l->ang.y;
+			local_74[2] = local_40l->ang.z;
 			if (local_40l->scl.x <= 0.0f)
 			{
 				local_40l->scl.x = 0.0f;
 			}
-			SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, &local_74, (long)local_40l->scl.x);
+			SetVelocityYAndRotationAndNoconTimeP(local_39p, local_40l->scl.y + 5.0f, local_74, (long)local_40l->scl.x);
 		}
 		local_40l->mode = 1;
 	}

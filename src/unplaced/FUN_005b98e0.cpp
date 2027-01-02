@@ -18,13 +18,12 @@ void E102Hit_Init(void)
 // FUNCTION: SADX 0x005b9900
 void FUN_005b9900(void)
 {
-	float local_cg;
-	float local_8g;
+	struct GHPARTICLE_INFO local_c;
 	if (pTask_Particle == 0)
 	{
 		ghSpriteAnimTableInit(&texlist_e102hit, &animtable_part[0], 0);
-		local_cg = 0.03f;
-		local_8g = 0.0f;
-		pTask_Particle = ghParticleControlSet(0x28, (struct GHPARTICLE_INFO *)&local_cg, &animtable_part[0], 0);
+		local_c.fFriction = 0.03f;
+		local_c.fGravity = 0.0f;
+		pTask_Particle = ghParticleControlSet(0x28, &local_c, &animtable_part[0], 0);
 	}
 }
