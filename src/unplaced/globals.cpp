@@ -5736,6 +5736,9 @@ struct NJS_ACTION action_run_ene_s_amb_root[1];
 // GLOBAL: SADX 0x04c6639c
 struct NJS_ACTION action_walk_ene_s_amb_root[1];
 
+// GLOBAL: SADX 0x04c663a8
+struct CCL_INFO pond_info[2];
+
 // GLOBAL: SADX 0x04c66408
 struct NJS_MODEL *pond_model[12];
 
@@ -5760,6 +5763,12 @@ struct obj object_rhino[1];
 // GLOBAL: SADX 0x04c69a14
 struct NJS_ACTION action_rhino[1];
 
+// GLOBAL: SADX 0x04c69a20
+struct NJS_MKEY_F pos_rhino_attack_rhino[16];
+
+// GLOBAL: SADX 0x04c69b20
+struct NJS_MKEY_A rot_rhino_attack_rhino[16];
+
 // GLOBAL: SADX 0x04c69ffc
 struct NJS_ACTION action_rhino_attack[1];
 
@@ -5771,6 +5780,9 @@ struct obj object_rhino_jet[1];
 
 // GLOBAL: SADX 0x04c6a368
 struct NJS_TEXLIST texlist_jet2;
+
+// GLOBAL: SADX 0x04c6a370
+struct NJS_TEXANIM anim_jet2[3];
 
 // GLOBAL: SADX 0x04c6a430
 struct NJS_MODEL *sai_model[13];
@@ -10761,6 +10773,9 @@ long checkGoodLuck;
 
 // GLOBAL: SADX 0x060e0178
 struct NJS_POINT3 DAT_060e0178;
+
+// GLOBAL: SADX 0x060e2948
+struct NJS_SPRITE sprite_jet2;
 
 // GLOBAL: SADX 0x060e2978
 struct NJS_ARGB DAT_060e2978;

@@ -3126,11 +3126,6 @@ long OpenCartSplineData(void *src_adr, long size)
 	return (long)0;
 }
 
-// STUB: SADX 0x008d69e0
-void FUN_008d69e0(struct taskwk *, struct enemywk *)
-{
-}
-
 // STUB: SADX 0x008db920
 void BridgeCrash(struct taskwk *twp)
 {
