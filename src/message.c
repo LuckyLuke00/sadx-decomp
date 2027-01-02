@@ -1,4 +1,5 @@
 #include "decls.h"
+#include "advertise.h"
 extern int msgc_texcnt;
 extern struct NJS_TEXNAME msgc_texname[32];
 extern struct NJS_TEXLIST msgc_texlist[32];
@@ -33,15 +34,32 @@ int FUN_004c1800(const unsigned char *param_1);
 void MSG_Putc(struct MSGC *msgc, int c);
 
 extern char mainMessageFlag;
+int FPpCalcProp(const unsigned char *patt);
+void *MSG_Font(int c);
 // GLOBAL: SADX 0x05b42e20
 char EventMsgBuf[0x50000] = {0};
 
 // GLOBAL: SADX 0x05b92e20
 struct MSGC *pMsgDVD = 0;
 
-// STUB: SADX 0x004c16c0
+// FUNCTION: SADX 0x004c16c0
 void FontInitialLoading()
 {
+	int local_8;
+
+	LoadFileWithMalloc("fontdata0.bin", (void **)&kanji24_fnt);
+	LoadFileWithMalloc("fontdata1.bin", (void **)&ascii24_fntE);
+	LoadFileWithMalloc("SOC_fontdata0.bin", (void **)&pSOC_kanji24_fnt);
+	LoadFileWithMalloc("SOC_fontdata1.bin", (void **)&pSOC_ascii24_fntE);
+	for (local_8 = 0; local_8 < 6; local_8++)
+	{
+		DAT_025d5978[local_8].sbmpdata = (const char *)kanji24_fnt;
+		DAT_025d5978[local_8].bmpdata = (const char *)ascii24_fntE;
+	}
+	for (local_8 = 0; local_8 < 0xe0; local_8++)
+	{
+		ascii24_pE[local_8] = FPpCalcProp((unsigned char *)MSG_Font(local_8 + 0x20));
+	}
 }
 
 // FUNCTION: SADX 0x004c1790
@@ -320,6 +338,103 @@ void MSG_Disp(struct MSGC *msgc)
 	msgdispcnt = msgdispcnt + 1;
 }
 
+// DIFF: code: the original has one more statement without code of its own, and its place is unknown.
+// FUNCTION: SADX 0x004c1dc0
+void MSG_Disp2()
+{
+	struct NJS_TEXANIM *local_44;
+	struct MSGC *local_40;
+	struct NJS_ARGB local_3cl;
+	struct NJS_SPRITE local_2c;
+	int local_8g;
+
+	g_pSOCRender->FUN_007f25a0(1);
+	perspective_value = ds_GetPerspective();
+	FUN_00422560(7);
+	njSetZUpdateMode(0);
+	___njSetPerspective(0x31c7);
+	for (local_8g = msgdispcnt - 1; local_8g >= 0; local_8g--)
+	{
+		local_40 = msgdispflag[local_8g];
+		if (local_40 == 0)
+		{
+			break;
+		}
+		if (local_40->kind == 2)
+		{
+			ghDefaultBlendingMode();
+		}
+		else
+		{
+			___njColorBlendingMode(0, 8);
+			___njColorBlendingMode(1, 6);
+		}
+		if (local_40->bc.argb.a != 0)
+		{
+			if (local_40->kind == 2)
+			{
+				ghSetPvrTexVertexColor(local_40->bc.color, local_40->bc.color, local_40->bc.color, local_40->bc.color);
+				DrawShadowWindow((local_40->x), (local_40->y), 10.0f, (local_40->width + 4) * local_40->scale, (local_40->height + 4) * local_40->scale);
+			}
+			else if (local_40->kind == 3)
+			{
+				ds_DrawBoxFill2D(0.0f * ScreenRaitoX, (local_40->y - 4) * ScreenRaitoY, (float)(local_40->scale * 640.0f) * ScreenRaitoX, (float)(local_40->y + (local_40->height + 4) * local_40->scale) * ScreenRaitoY, -1.2f, local_40->bc.color);
+			}
+			else
+			{
+				ds_DrawBoxFill2D(0.0f * ScreenRaitoX, (local_40->y - 4) * ScreenRaitoY, (float)(local_40->scale * 640.0f) * ScreenRaitoX, (float)(local_40->y + (local_40->height + 4) * local_40->scale) * ScreenRaitoY, -1.2f, local_40->bc.color);
+			}
+		}
+		if ((local_40->msgc_flag & 2) != 0)
+		{
+			MSG_LoadTexture2(local_40);
+		}
+		if (local_40->texlist.textures != 0)
+		{
+			local_44 = (struct NJS_TEXANIM *)late_alloca(0x14);
+			local_44->texid = 0;
+			local_44->cx = 0;
+			local_44->cy = 0;
+			local_44->sy = local_40->buf_height;
+			local_44->sx = local_40->buf_width;
+			local_44->u1 = 0;
+			local_44->v1 = 0;
+			local_44->u2 = 0xff;
+			local_44->v2 = 0xff;
+			local_44->attr = 0;
+			local_2c.tanim = local_44;
+			local_2c.p.x = local_40->x;
+			local_2c.p.y = local_40->y;
+			local_2c.sx = local_40->scale;
+			local_2c.sy = local_40->scale;
+			local_2c.tlist = &local_40->texlist;
+			local_3cl.a = local_40->fc.argb.a / 255.0f;
+			local_3cl.r = local_40->fc.argb.r / 255.0f;
+			local_3cl.g = local_40->fc.argb.g / 255.0f;
+			local_3cl.b = local_40->fc.argb.b / 255.0f;
+			___njSetConstantMaterial(&local_3cl);
+			CalcScreenRaito_SPR2D_CR(&local_2c);
+			HR_NJS_SPRITE[0].sx = local_2c.sx * ScreenRaitoX;
+			HR_NJS_SPRITE[0].sy = local_2c.sy * ScreenRaitoY;
+			late_DrawSprite2D(HR_NJS_SPRITE, 0, 22046.9f, 0x22, 0);
+			local_3cl.a = 0.0f;
+			local_3cl.r = 0.0f;
+			local_3cl.g = 0.0f;
+			local_3cl.b = 0.0f;
+			___njSetConstantMaterial(&local_3cl);
+		}
+	}
+	if (perspective_value != 0)
+	{
+		___njSetPerspective(perspective_value);
+	}
+	FUN_00422560(1);
+	njSetZUpdateMode(1);
+	msgdispcnt = 0;
+	DialogJimakuEnd();
+	g_pSOCRender->FUN_007f25a0(0);
+}
+
 // FUNCTION: SADX 0x004c22f0
 void MSG_Cls(struct MSGC *msgc)
 {
@@ -343,10 +458,56 @@ void MSG_Cls(struct MSGC *msgc)
 	pause_flg = 0;
 }
 
-// STUB: SADX 0x004c2390
+// FUNCTION: SADX 0x004c2390
 void *MSG_Font(int c)
 {
-	return (void *)0;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_ci = DAT_025d5978[Language].shifton & 0xff;
+	local_8g = DAT_025d5978[Language].shiftoff & 0xff;
+	if (c < 0x100)
+	{
+		if (c > local_8g)
+		{
+			c -= local_8g - local_ci;
+		}
+		c -= 0x20;
+		if (c < 0)
+		{
+			c = 0;
+		}
+		if (DAT_025d5978[Language].transtable != 0)
+		{
+			c = DAT_025d5978[Language].transtable[c] - 0x20;
+		}
+		return (void *)(&DAT_025d5978[Language].bmpdata[c * 0x58 + 0xb10]);
+	}
+	else
+	{
+		if (DAT_025d5978[Language].sbmpdata != 0)
+		{
+			local_10 = ((c >> 8) & 0xff);
+			local_14 = (int)(c & 0xff);
+			local_10 = local_10 - 0x81;
+			if (local_14 <= 0x7e)
+			{
+				local_14 -= 0x40;
+			}
+			else
+			{
+				local_14 = local_14 - 0x41;
+			}
+			c = local_10 * 0xbc + local_14;
+			return (void *)(&DAT_025d5978[Language].sbmpdata[c * 0x58 + 0x10]);
+		}
+		else
+		{
+			return (void *)DAT_025d5978[Language].bmpdata;
+		}
+	}
 }
 
 // FUNCTION: SADX 0x004c24e0

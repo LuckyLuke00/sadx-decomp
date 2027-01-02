@@ -490,6 +490,7 @@ struct stcMissionNumDisplay;
 struct stcWaterSurface;
 struct strCamCartData;
 struct SuimenTask;
+struct SUMMARY_TASK_PARAM;
 struct SVPparams;
 struct SWork;
 struct tagRECT;
@@ -9957,6 +9958,25 @@ static_assert(offsetof(SPLINE_DATA, rate) == 0xc, "SPLINE_DATA::rate");
 static_assert(offsetof(SPLINE_DATA, dst) == 0x10, "SPLINE_DATA::dst");
 static_assert(offsetof(SPLINE_DATA, spline_type) == 0x14, "SPLINE_DATA::spline_type");
 static_assert(offsetof(SPLINE_DATA, variety) == 0x18, "SPLINE_DATA::variety");
+
+// Offsets not checked against the code yet.
+struct SUMMARY_TASK_PARAM {
+    int task_level;
+    void (*init_callback)();
+    void (*main_callback)();
+    void (*exit_callback)();
+    int chara_no;
+    int event_flag;
+    int msg_no;
+};
+static_assert(sizeof(SUMMARY_TASK_PARAM) == 0x1c, "sizeof SUMMARY_TASK_PARAM");
+static_assert(offsetof(SUMMARY_TASK_PARAM, task_level) == 0x0, "SUMMARY_TASK_PARAM::task_level");
+static_assert(offsetof(SUMMARY_TASK_PARAM, init_callback) == 0x4, "SUMMARY_TASK_PARAM::init_callback");
+static_assert(offsetof(SUMMARY_TASK_PARAM, main_callback) == 0x8, "SUMMARY_TASK_PARAM::main_callback");
+static_assert(offsetof(SUMMARY_TASK_PARAM, exit_callback) == 0xc, "SUMMARY_TASK_PARAM::exit_callback");
+static_assert(offsetof(SUMMARY_TASK_PARAM, chara_no) == 0x10, "SUMMARY_TASK_PARAM::chara_no");
+static_assert(offsetof(SUMMARY_TASK_PARAM, event_flag) == 0x14, "SUMMARY_TASK_PARAM::event_flag");
+static_assert(offsetof(SUMMARY_TASK_PARAM, msg_no) == 0x18, "SUMMARY_TASK_PARAM::msg_no");
 
 // Offsets not checked against the code yet.
 struct SVPparams {

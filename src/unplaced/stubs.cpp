@@ -791,10 +791,10 @@ long SummaryInit(void *Param)
 	return (long)0;
 }
 
-// STUB: SADX 0x00494de0
-long SummaryLoop(void *Param)
+// STUB: SADX 0x00494cb0
+struct task *CreateSummaryTask(struct SUMMARY_TASK_PARAM *Param)
 {
-	return (long)0;
+	return (struct task *)0;
 }
 
 // STUB: SADX 0x00496190
@@ -922,11 +922,6 @@ void FUN_004bac60()
 
 // STUB: SADX 0x004c0e10
 void FUN_004c0e10(void *)
-{
-}
-
-// STUB: SADX 0x004c1dc0
-void MSG_Disp2()
 {
 }
 
@@ -1219,12 +1214,6 @@ void MirenObjEditDrawCollision(const struct colliwk *)
 {
 }
 
-// STUB: SADX 0x0057ac80
-signed char PauseNext(signed char sel)
-{
-	return (signed char)0;
-}
-
 // STUB: SADX 0x00587810
 void FUN_00587810()
 {
@@ -1284,11 +1273,6 @@ void lig_calcPalette(int)
 long Title()
 {
 	return (long)0;
-}
-
-// STUB: SADX 0x0059c040
-void SelectPlayerManager(struct task *tp)
-{
 }
 
 // STUB: SADX 0x0059d540

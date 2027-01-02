@@ -2003,8 +2003,20 @@ struct ButtonInfo DAT_026052a8[17];
 // GLOBAL: SADX 0x026053b8
 struct ButtonInfo DAT_026053b8[17];
 
+// GLOBAL: SADX 0x02605548
+struct NJS_TEXNAME texname_mission[51];
+
+// GLOBAL: SADX 0x026057ac
+struct NJS_TEXANIM DAT_026057ac;
+
+// GLOBAL: SADX 0x026057c0
+struct NJS_TEXNAME DAT_026057c0[1];
+
 // GLOBAL: SADX 0x02605a24
 unsigned int PicAlphaGame;
+
+// GLOBAL: SADX 0x02605a28
+struct NJS_TEXANIM DAT_02605a28;
 
 // GLOBAL: SADX 0x02605a3c
 struct NJS_TEXLIST texlist_pause;
@@ -2098,6 +2110,18 @@ struct NJS_TEXANIM anim_hint2[6];
 
 // GLOBAL: SADX 0x02609828
 char character_name[6][10];
+
+// GLOBAL: SADX 0x02618908
+unsigned short nset_player[6];
+
+// GLOBAL: SADX 0x02618914
+char *nset_player_name[6];
+
+// GLOBAL: SADX 0x02618978
+struct NJS_TEXLIST texlist_selectplayer;
+
+// GLOBAL: SADX 0x02618980
+struct NJS_TEXANIM anim_selectplayer[6];
 
 // GLOBAL: SADX 0x02618a68
 void (*DAT_02618a68[1])(void);
@@ -6225,8 +6249,14 @@ int DAT_05b360bc;
 // GLOBAL: SADX 0x05b360c0
 int DAT_05b360c0;
 
+// GLOBAL: SADX 0x05b360c4
+int SummaryMode;
+
 // GLOBAL: SADX 0x05b360c8
 int SummaryFlag;
+
+// GLOBAL: SADX 0x05b360cc
+float DAT_05b360cc;
 
 // GLOBAL: SADX 0x05b360d4
 bool g_bNotBuildMipMap;
@@ -6966,11 +6996,17 @@ bool blMetalSonicChk;
 // GLOBAL: SADX 0x05b42a98
 struct NJS_TEXNAME msgc_texname[32];
 
+// GLOBAL: SADX 0x05b42c18
+const unsigned long *kanji24_fnt = 0;
+
 // GLOBAL: SADX 0x05b42c1c
 char evMessageOn;
 
 // GLOBAL: SADX 0x05b42c1d
 char mainMessageFlag;
+
+// GLOBAL: SADX 0x05b42c20
+const long *ascii24_fntE = 0;
 
 // GLOBAL: SADX 0x05b42c24
 struct MSGC *msgdispflag[4];
@@ -6983,6 +7019,9 @@ unsigned char *pSOC_kanji24_fnt;
 
 // GLOBAL: SADX 0x05b42c40
 struct NJS_TEXLIST msgc_texlist[32];
+
+// GLOBAL: SADX 0x05b42d40
+char ascii24_pE[224];
 
 // GLOBAL: SADX 0x05b92e24
 int msgc_texcnt;
@@ -8408,6 +8447,12 @@ long DemoStage;
 
 // GLOBAL: SADX 0x05cda178
 struct sDemoData *DemoDataPtr;
+
+// GLOBAL: SADX 0x05cda17c
+unsigned char ucSelectedStage;
+
+// GLOBAL: SADX 0x05cda17d
+signed char DAT_05cda17d;
 
 // GLOBAL: SADX 0x05cda184
 short PlayableCharacterNumber;

@@ -1,4 +1,5 @@
 #include "decls.h"
+#include "../int.h"
 #include "../advertise.h"
 extern bool g_bWaitForEnterGame;
 extern unsigned char DAT_05cd14ec;

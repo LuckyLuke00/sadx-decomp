@@ -4,6 +4,8 @@
 #include <windows.h>
 #include "advertise.h"
 extern struct taskwk *gpCharTwp;
+// GLOBAL: SADX 0x05cd2804
+static std::string DAT_05cd2804;
 extern unsigned long gu32GameCnt;
 extern struct NJS_TEXLIST texlist_map_icon;
 extern Angle DAT_05cd2858;
@@ -11,10 +13,22 @@ extern struct NJS_TEXLIST texlist_pause;
 extern struct NJS_TEXANIM anim_pause[];
 extern float ScreenRaitoY;
 extern long ulGlobalMode;
-void late_DrawMap(void *arg);
-void FUN_0057cd30();
+void FUN_0057cd30(void *param_1);
+void late_DrawMap();
 long InitMap();
 void FUN_0057cf20();
+extern struct NJS_TEXANIM DAT_02605a28;
+void dsDrawSprite2D(NJS_SPRITE *sp, int n, float pri, unsigned long atr);
+long LoadMapSS(unsigned short act);
+long LoadMapEC(unsigned short act);
+long LoadMapECH(unsigned short act);
+long LoadMapMR(unsigned short act);
+long LoadMapPAST(unsigned short act);
+void DestroyMapSS(unsigned short act);
+void DestroyMapEC(unsigned short act);
+void DestroyMapECH(unsigned short act);
+void DestroyMapMR(unsigned short act);
+void DestroyMapPAST(unsigned short act);
 void late_SetFunc(void (*fnc)(void *), void *arg, float zprio, int flgs);
 void PopDrawTexture(Magic::RenderCore::Texture *param_1);
 int dsPlay_oneshot(int tone, int id, int pri, int volofs);
@@ -36,9 +50,13 @@ extern unsigned int PicAlphaGame;
 extern unsigned int BackAlphaGame;
 extern int DAT_05b42a90;
 extern int BGM_MUTE;
+extern struct NJS_TEXNAME DAT_026057c0[];
 std::wstring trim2(const std::wstring& param_1);
 std::vector<std::wstring, std::allocator<std::wstring> > FUN_005ebc40(const std::wstring& param_1, const std::wstring& param_2, bool param_3);
 void FUN_004b23e0(Magic::RenderCore::Texture**, char*, unsigned long, const char*, int);
+long getMissionID(long cno, long stg);
+void displayMission(struct task *tp);
+void endDisplayMission(struct task *tp);
 
 // GLOBAL: SADX 0x05cd2834
 std::vector<std::wstring>::iterator DAT_05cd2834;
@@ -57,6 +75,12 @@ static bool blclPictimeOn = true;
 static unsigned char LBOnChange = 2;
 // GLOBAL: SADX 0x0260553f
 static unsigned char LBOnSLRnk = 1;
+
+extern struct NJS_TEXNAME texname_mission[];
+long getMissionID(long cno, long stg);
+void endDisplayMission(struct task *tp);
+
+extern struct NJS_TEXANIM DAT_026057ac;
 
 // FUNCTION: SADX 0x00577e40
 int InitStaff2()
@@ -211,14 +235,398 @@ void FinalizeStaff2(struct MSGC *pMsgc, int *pSmode, int *pSel)
 	SpLoopOnlyDisplay();
 }
 
-// STUB: SADX 0x00579ab0
+// FUNCTION: SADX 0x00579ab0
 void late_displayMission(struct task *tp)
 {
+	float local_40;
+	struct NJS_ARGB argb;
+	struct taskwk *local_2ci;
+	struct NJS_SPRITE spr;
+
+	local_2ci = tp->twp;
+	if (score_display < 0)
+	{
+		return;
+	}
+	if (local_2ci == 0)
+	{
+		return;
+	}
+	if (gu32loop_count > 6)
+	{
+		gu32loop_count = 6;
+	}
+	switch (local_2ci->mode)
+	{
+	case 0:
+		local_2ci->scl.x = 0.0f;
+		local_2ci->scl.y = 0.0f;
+		local_2ci->scl.z = 1.0f;
+		local_2ci->mode = 1;
+		break;
+	case 1:
+		local_2ci->scl.x = gu32loop_count * 0.05f + local_2ci->scl.x;
+		if (local_2ci->scl.x > 1.0f)
+		{
+			local_2ci->scl.x = 1.0f;
+		}
+		if (local_2ci->scl.x >= 1.0f)
+		{
+			local_2ci->scl.x = 1.0f;
+			local_2ci->mode = 2;
+		}
+		break;
+	case 2:
+		local_2ci->scl.y = gu32loop_count * 0.05f + local_2ci->scl.y;
+		if (local_2ci->scl.y > 1.0f)
+		{
+			local_2ci->scl.y = 1.0f;
+		}
+		if (local_2ci->scl.y >= 1.0f)
+		{
+			local_2ci->scl.y = 1.0f;
+			local_2ci->mode = 3;
+		}
+		break;
+	case 3:
+		if (tp->twp->wtimer < gu32loop_count)
+		{
+			tp->twp->wtimer = 0;
+		}
+		else
+		{
+			tp->twp->wtimer = tp->twp->wtimer - gu32loop_count;
+		}
+		if (tp->twp->wtimer == 0)
+		{
+			tp->twp->mode = 4;
+		}
+		break;
+	case 4:
+		local_2ci->scl.z -= gu32loop_count * 0.025f;
+		if (local_2ci->scl.z < 0.0f)
+		{
+			local_2ci->scl.z = 0.0f;
+		}
+		if (local_2ci->scl.z <= 0.0f)
+		{
+			FreeTask(tp);
+			return;
+		}
+	}
+	if (loop_count != 0)
+	{
+		return;
+	}
+	___njSetPerspective(0x31c7);
+	spr.tlist = &texlist_mission;
+	spr.tanim = &DAT_026057ac;
+	spr.sx = local_2ci->scl.x * ScreenRaitoX;
+	spr.sy = local_2ci->scl.y * ScreenRaitoY;
+	spr.p.x = local_2ci->pos.x * ScreenRaitoX;
+	spr.p.y = local_2ci->pos.y * ScreenRaitoY;
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 6);
+	___njSetTexture(&texlist_mission);
+	argb.a = local_2ci->scl.z;
+	argb.r = 1.0f;
+	argb.g = 1.0f;
+	argb.b = 1.0f;
+	___njSetConstantMaterial(&argb);
+	local_40 = -1.0f;
+	if (local_40 >= -3.0f && local_40 < 12048.0f)
+	{
+		local_40 += 22048.0f;
+	}
+	late_DrawSprite2D(&spr, 0, local_40, 0x22, 4);
+	argb.a = 0.0f;
+	argb.r = 0.0f;
+	argb.g = 0.0f;
+	argb.b = 0.0f;
+	___njSetConstantMaterial(&argb);
+	___njSetPerspective(perspective_value);
 }
 
-// STUB: SADX 0x00579e00
+// FUNCTION: SADX 0x00579e00
 void InitDisplayStart()
 {
+	long local_14;
+	long local_10;
+	struct task *local_ci;
+	int local_8g;
+
+	local_8g = (ssStageNumber << 8 | ssActNumber) >> 8;
+	local_10 = GetPlayerNumber();
+	___njFogDisable();
+	if (local_8g > 0 && local_8g <= 0xe && (local_8g != 8 || ulGlobalMode != 9 || DAT_05cd14e1 != 1) && (local_8g != 5 || local_10 != 2) && (local_8g != 1 || local_10 != 2))
+	{
+		local_14 = getMissionID(local_10, local_8g);
+		if (local_14 < 0)
+		{
+			return;
+		}
+		if (Language == 0)
+		{
+			texlist_mission.textures = &texname_mission[local_14];
+		}
+		else
+		{
+			texlist_mission.textures = &DAT_026057c0[local_14];
+		}
+		texlist_mission.nbTexture = 1;
+		NeonuLoadTexture(&texlist_mission);
+		local_ci = CreateElementalTask(2, 6, displayMission);
+		local_ci->twp->mode = 0;
+		local_ci->twp->counter.b[1] = local_10;
+		local_ci->twp->wtimer = 0x78;
+		local_ci->twp->pos.x = 320.0f;
+		local_ci->twp->pos.y = 360.0;
+		local_ci->dest = endDisplayMission;
+	}
+}
+
+// FUNCTION: SADX 0x00579f50
+long getMissionID(long cno, long stg)
+{
+	int local_8;
+
+	if (CheckEmblemofStageClear(SaveData, cno, stg, 0) != 0)
+	{
+		local_8 = -1;
+		return local_8;
+	}
+	switch (cno)
+	{
+	default:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			switch (stg)
+			{
+			case 1:
+				local_8 = 0x2b;
+				break;
+			case 6:
+			case 9:
+				local_8 = 0x2f;
+				break;
+			case 8:
+				local_8 = 0x2d;
+				break;
+			case 4:
+				local_8 = 0x2c;
+				break;
+			case 7:
+			case 0xa:
+				local_8 = 0x2e;
+				break;
+			default:
+				local_8 = 2;
+			}
+		}
+		else if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			local_8 = 1;
+		}
+		else
+		{
+			if (gu8flgPlayingMetalSonic != 0)
+			{
+				local_8 = 0;
+				break;
+			}
+			switch (stg)
+			{
+			case 1:
+				local_8 = 0x15;
+				break;
+			case 2:
+				local_8 = 0x12;
+				break;
+			case 5:
+				local_8 = 0x16;
+				break;
+			case 7:
+				local_8 = 0x17;
+				break;
+			case 8:
+				local_8 = 0x14;
+				break;
+			case 9:
+				local_8 = 0x13;
+				break;
+			case 0xa:
+				local_8 = 0x18;
+				break;
+			default:
+				local_8 = 0;
+			}
+		}
+		break;
+	case 2:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			switch (stg)
+			{
+			case 4:
+				local_8 = 0x1e;
+				break;
+			default:
+				local_8 = 5;
+			}
+		}
+		else if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			switch (stg)
+			{
+			case 4:
+				local_8 = 0x1d;
+				break;
+			default:
+				local_8 = 4;
+			}
+		}
+		else
+		{
+			switch (stg)
+			{
+			case 2:
+				local_8 = 0x19;
+				break;
+			case 9:
+				local_8 = 0x1a;
+				break;
+			case 8:
+				local_8 = 0x1b;
+				break;
+			case 4:
+				local_8 = 0x1c;
+				break;
+			default:
+				local_8 = 3;
+			}
+		}
+		break;
+	case 3:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			switch (stg)
+			{
+			case 6:
+				local_8 = 0x30;
+				break;
+			default:
+				local_8 = 8;
+			}
+		}
+		else if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			local_8 = 7;
+		}
+		else
+		{
+			local_8 = 6;
+		}
+		break;
+	case 5:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			switch (stg)
+			{
+			case 0xc:
+				local_8 = 0x31;
+				break;
+			case 0xa:
+				local_8 = 0x32;
+				break;
+			default:
+				local_8 = 0xb;
+			}
+		}
+		else if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			local_8 = 0xa;
+		}
+		else
+		{
+			local_8 = 9;
+		}
+		break;
+	case 6:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			switch (stg)
+			{
+			case 0xa:
+				local_8 = 0x21;
+				break;
+			case 1:
+				local_8 = 0x24;
+				break;
+			case 5:
+				local_8 = 0x27;
+				break;
+			case 0xc:
+				local_8 = 0x2a;
+				break;
+			default:
+				local_8 = 0xe;
+			}
+		}
+		else if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			switch (stg)
+			{
+			case 0xa:
+				local_8 = 0x20;
+				break;
+			case 1:
+				local_8 = 0x23;
+				break;
+			case 5:
+				local_8 = 0x26;
+				break;
+			case 0xc:
+				local_8 = 0x29;
+				break;
+			default:
+				local_8 = 0xd;
+			}
+		}
+		else
+		{
+			switch (stg)
+			{
+			case 0xa:
+				local_8 = 0x1f;
+				break;
+			case 1:
+				local_8 = 0x22;
+				break;
+			case 5:
+				local_8 = 0x25;
+				break;
+			case 0xc:
+				local_8 = 0x28;
+				break;
+			default:
+				local_8 = 0xc;
+			}
+		}
+		break;
+	case 7:
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 1) != 0)
+		{
+			local_8 = 0x11;
+			break;
+		}
+		if (CheckEmblemofStageClear(SaveData, cno, stg, 2) != 0)
+		{
+			local_8 = 0x10;
+			break;
+		}
+		local_8 = 0xf;
+	}
+	return local_8;
 }
 
 // FUNCTION: SADX 0x0057a4e0
@@ -235,9 +643,41 @@ void endDisplayMission(struct task *tp)
 	late_ReleaseTexture(&texlist_mission);
 }
 
-// STUB: SADX 0x0057a530
+// FUNCTION: SADX 0x0057a530
 void InitDisplayResult()
 {
+	long local_14;
+	long local_10;
+	struct task *local_ci;
+	int local_8g;
+
+	local_8g = (ssStageNumber << 8 | ssActNumber) >> 8;
+	local_10 = GetPlayerNumber();
+	if (local_8g != 0 && local_8g <= 0xe)
+	{
+		local_14 = getMissionID(local_10, local_8g);
+		if (local_14 < 0)
+		{
+			return;
+		}
+		if (Language == 0)
+		{
+			texlist_mission.textures = &texname_mission[local_14];
+		}
+		else
+		{
+			texlist_mission.textures = &DAT_026057c0[local_14];
+		}
+		texlist_mission.nbTexture = 1;
+		NeonuLoadTexture(&texlist_mission);
+		local_ci = CreateElementalTask(2, 6, late_displayMission);
+		local_ci->twp->mode = 0;
+		local_ci->twp->counter.b[1] = (signed char)local_10;
+		local_ci->twp->wtimer = (unsigned short)(gu32loop_count * 72.0f);
+		local_ci->twp->pos.x = 320.0f;
+		local_ci->twp->pos.y = 240.0f;
+		local_ci->dest = endDisplayMission;
+	}
 }
 
 // FUNCTION: SADX 0x0057a660
@@ -252,9 +692,67 @@ void DisplayPress(struct task *tp)
 	late_SetFunc((void (*)(void *))late_DisplayPress, tp, 22047.998f, 1);
 }
 
-// STUB: SADX 0x0057a6a0
+// FUNCTION: SADX 0x0057a6a0
 void late_DisplayPress(struct task *tp)
 {
+	struct NJS_ARGB local_3c;
+	struct NJS_SPRITE local_2c;
+	struct taskwk *local_8g;
+
+	local_8g = tp->twp;
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if (local_8g == 0)
+	{
+		return;
+	}
+	if (texlist_pressstart.textures->texaddr == 0)
+	{
+		return;
+	}
+	___njSetPerspective(0x31c7);
+	local_2c.tlist = &texlist_pressstart;
+	local_2c.tanim = &DAT_02605a28;
+	local_2c.sy = 1.0f;
+	if ((unsigned char)FUN_0040ae00() != 0)
+	{
+		local_2c.sx = 1.0f;
+		local_2c.p.x = 471.0f;
+	}
+	else if (Language == 0)
+	{
+		local_2c.sx = 1.5f;
+		local_2c.p.x = 481.0f;
+	}
+	else
+	{
+		local_2c.sx = 1.0f;
+		local_2c.p.x = 461.0f;
+	}
+	local_2c.p.y = 63.0f;
+	local_2c.p.x *= ScreenRaitoX;
+	local_2c.p.y *= ScreenRaitoX;
+	local_2c.sx *= ScreenRaitoX;
+	local_2c.sy *= ScreenRaitoX;
+	local_8g->wtimer += 0x400;
+	local_8g->scl.z = njSin(local_8g->wtimer) * 0.5f + 0.5f;
+	___njSetTexture(&texlist_pressstart);
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 6);
+	local_3c.a = local_8g->scl.z;
+	local_3c.r = 1.0f;
+	local_3c.g = 1.0f;
+	local_3c.b = 1.0f;
+	___njSetConstantMaterial(&local_3c);
+	dsDrawSprite2D(&local_2c, 0, -1.0f, 0x22);
+	local_3c.a = 0.0f;
+	local_3c.r = 0.0f;
+	local_3c.g = 0.0f;
+	local_3c.b = 0.0f;
+	___njSetConstantMaterial(&local_3c);
+	___njSetPerspective(perspective_value);
 }
 
 // FUNCTION: SADX 0x0057a860
@@ -389,6 +887,32 @@ extern struct ButtonInfo DAT_02605198[17];
 extern struct ButtonInfo DAT_026052a8[17];
 extern struct ButtonInfo DAT_026053b8[17];
 
+// FUNCTION: SADX 0x0057ac80
+signed char PauseNext(signed char sel)
+{
+	unsigned short bAct;
+
+	bAct = 0;
+	DAT_05cd2804 += " ";
+	GetPauseMenuActive(&bAct);
+	while (sel++ < 8)
+	{
+		if ((bAct & 1 << sel) != 0)
+		{
+			return sel;
+		}
+	}
+	sel = -1;
+	while (sel++ < 8)
+	{
+		if ((bAct & 1 << sel) != 0)
+		{
+			return sel;
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: SADX 0x0057ad20
 unsigned char GetPauseMenuActive(unsigned short *menu)
 {
@@ -420,10 +944,29 @@ unsigned char GetPauseMenuActive(unsigned short *menu)
 	return local_5i;
 }
 
-// STUB: SADX 0x0057ae10
+// FUNCTION: SADX 0x0057ae10
 signed char PausePrev(signed char sel)
 {
-	return (signed char)0;
+	unsigned short bAct;
+
+	bAct = 0;
+	GetPauseMenuActive(&bAct);
+	while (sel-- >= 0)
+	{
+		if ((bAct & 1 << sel) != 0)
+		{
+			return sel;
+		}
+	}
+	sel = 8;
+	while (sel-- >= 0)
+	{
+		if ((bAct & 1 << sel) != 0)
+		{
+			return sel;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: SADX 0x0057ae90
@@ -808,10 +1351,55 @@ void DisplayPauseMenu(unsigned short sel)
 	DrawButtonACBB();
 }
 
-// STUB: SADX 0x0057cc20
+// FUNCTION: SADX 0x0057cc20
 int FUN_0057cc20()
 {
-	return (int)0;
+	unsigned short local_cg;
+	unsigned short local_8g;
+
+	local_8g = ssStageNumber << 8 | ssActNumber;
+	local_cg = local_8g & 0xff;
+	local_8g = (local_8g & 0xff00) >> 8;
+	switch (local_8g)
+	{
+	case 0x21:
+		if (local_cg > 2)
+		{
+			return 0;
+		}
+		break;
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+		if (local_cg > 5)
+		{
+			return 0;
+		}
+		break;
+	case 0x22:
+		if (local_cg > 1)
+		{
+			return 0;
+		}
+		break;
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+		if (local_cg > 5)
+		{
+			return 0;
+		}
+		break;
+	case 0x20:
+		if (local_cg > 5)
+		{
+			return 0;
+		}
+		break;
+	default:
+		return 0;
+	}
+	return 1;
 }
 
 // FUNCTION: SADX 0x0057cd00
@@ -923,9 +1511,10 @@ void DrawButtonAVXCBB();
 void DrawTexture(int, int, int, int, float, Magic::RenderCore::Texture*, float, float, float, float, int);
 void RenderTexture(int, int, int, int, float, Magic::RenderCore::Texture*, float, float, float, float, int);
 
-// STUB: SADX 0x0057cd30
-void FUN_0057cd30()
+// FUNCTION: SADX 0x0057cd30
+void FUN_0057cd30(void *param_1)
 {
+	late_DrawMap();
 }
 
 // FUNCTION: SADX 0x0057cd40
@@ -949,7 +1538,7 @@ int DisplayMap()
 		MapMode = 2;
 		break;
 	case 2:
-		late_SetFunc((void (__cdecl *)(void *))FUN_0057cd30, NULL, 22047.998f, 1);
+		late_SetFunc(FUN_0057cd30, NULL, 22047.998f, 1);
 		break;
 	case 3:
 		FUN_0057cf20();
@@ -959,19 +1548,98 @@ int DisplayMap()
 	return 1;
 }
 
-// STUB: SADX 0x0057ce00
+// FUNCTION: SADX 0x0057ce00
 long InitMap()
 {
-	return (long)0;
+	unsigned short local_cg;
+	unsigned short local_8g;
+
+	ghInitPvrTexture();
+	FUN_007d21b0(3);
+	local_8g = ssStageNumber << 8 | ssActNumber;
+	local_cg = local_8g & 0xff;
+	local_8g = (local_8g & 0xff00) >> 8;
+	switch (local_8g)
+	{
+	case 0x21:
+		if (LoadMapMR(local_cg) == 0)
+		{
+			return 0;
+		}
+		break;
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+		if (LoadMapSS(local_cg) == 0)
+		{
+			return 0;
+		}
+		break;
+	case 0x22:
+		if (LoadMapPAST(local_cg) == 0)
+		{
+			return 0;
+		}
+		break;
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+		if (LoadMapEC(local_cg) == 0)
+		{
+			return 0;
+		}
+		break;
+	case 0x20:
+		if (LoadMapECH(local_cg) == 0)
+		{
+			return 0;
+		}
+		break;
+	default:
+		return 0;
+	}
+	texLoadTexturePvmFile("map_icon", &texlist_map_icon);
+	return 1;
 }
 
-// STUB: SADX 0x0057cf20
+// FUNCTION: SADX 0x0057cf20
 void FUN_0057cf20()
 {
+	unsigned short local_cg;
+	unsigned short local_8g;
+
+	local_8g = ssStageNumber << 8 | ssActNumber;
+	local_cg = local_8g & 0xff;
+	local_8g = (local_8g & 0xff00) >> 8;
+	switch (local_8g)
+	{
+	case 0x21:
+		DestroyMapMR(local_cg);
+		break;
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+		DestroyMapSS(local_cg);
+		break;
+	case 0x22:
+		DestroyMapPAST(local_cg);
+		break;
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+		DestroyMapEC(local_cg);
+		break;
+	case 0x20:
+		DestroyMapECH(local_cg);
+		break;
+	default:
+		return;
+	}
+	late_ReleaseTexture(&texlist_map_icon);
 }
 
 // FUNCTION: SADX 0x0057d000
-void late_DrawMap(void *arg)
+void late_DrawMap()
 {
 	unsigned short local_8g;
 	unsigned short local_cg;
