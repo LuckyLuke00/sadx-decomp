@@ -5,6 +5,12 @@
 // GLOBAL: SADX 0x00956b1c
 short DAT_00956b1c[13];
 
+// GLOBAL: SADX 0x00956d88
+unsigned long wraps[4];
+
+// GLOBAL: SADX 0x00956d98
+unsigned long blendfct[8];
+
 // GLOBAL: SADX 0x00956ef8
 float DAT_00956ef8[1025];
 
@@ -449,8 +455,8 @@ int DAT_01c6e85c;
 // GLOBAL: SADX 0x01c6e868
 short DAT_01c6e868[13];
 
-// GLOBAL: SADX 0x01c6ed3c
-void *DAT_01c6ed3c[16];
+// GLOBAL: SADX 0x01c6ed40
+int DAT_01c6ed40[10][2];
 
 // GLOBAL: SADX 0x01c6ede0
 float _nj_unit_matrix_[16];
@@ -5456,6 +5462,24 @@ unsigned int _nj_system_vsync_func_num_;
 
 // GLOBAL: SADX 0x05ad9a9c
 void *_nj_material_callback_;
+
+// GLOBAL: SADX 0x05ad9aa0
+bool g_buvTOvu;
+
+// GLOBAL: SADX 0x05ad9aa4
+unsigned long _nj_basic_constant_color_;
+
+// GLOBAL: SADX 0x05ad9aa8
+unsigned long _nj_basic_color_;
+
+// GLOBAL: SADX 0x05ad9aac
+enum _D3DCULL _nj_basic_cull_;
+
+// GLOBAL: SADX 0x05ad9ab0
+unsigned long _nj_basic_diff_;
+
+// GLOBAL: SADX 0x05ad9ab4
+unsigned long _nj_basic_attr_;
 
 // GLOBAL: SADX 0x05ad9abc
 int DAT_05ad9abc;

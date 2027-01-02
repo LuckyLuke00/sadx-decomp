@@ -3,6 +3,8 @@
 #pragma once
 
 extern short DAT_00956b1c[13];
+extern unsigned long wraps[4];
+extern unsigned long blendfct[8];
 extern float DAT_00956ef8[1025];
 extern const unsigned long nbMaxEntry[11];
 extern const unsigned long kCrc32Tbl[256];
@@ -155,7 +157,9 @@ extern const char *DAT_01c6e850;
 extern int DAT_01c6e85c;
 extern short DAT_01c6e868[13];
 extern Uint32 DAT_01c6eb84[];
-extern void *DAT_01c6ed3c[16];
+extern void (**_nj_basic_df_[])(struct NJS_MESHSET *, struct NJS_POINT3 *, struct NJS_POINT3 *);
+extern void (**_nj_basic_df_cm_[])(struct NJS_MESHSET *, struct NJS_POINT3 *, struct NJS_POINT3 *);
+extern int DAT_01c6ed40[10][2];
 extern float _nj_unit_matrix_[16];
 extern char DAT_01c6ee20[];
 extern char DAT_01c6ee60[];
@@ -1833,6 +1837,12 @@ extern struct _GUID DAT_05ad9654;
 extern unsigned int _nj_system_vsync_func_num_;
 extern Magic::Base::Singleton<Magic::MEDIA::MC_AudioSystemFactory> DAT_05ad9670;
 extern void *_nj_material_callback_;
+extern bool g_buvTOvu;
+extern unsigned long _nj_basic_constant_color_;
+extern unsigned long _nj_basic_color_;
+extern enum _D3DCULL _nj_basic_cull_;
+extern unsigned long _nj_basic_diff_;
+extern unsigned long _nj_basic_attr_;
 extern int DAT_05ad9abc;
 extern int DAT_05ad9ac0;
 extern int DAT_05ad9ac4;

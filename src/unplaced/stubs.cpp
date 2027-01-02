@@ -18,11 +18,6 @@ int FUN_00407e30()
 	return (int)0;
 }
 
-// STUB: SADX 0x004211b0
-void _njDirectDrawModel(struct NJS_MODEL *)
-{
-}
-
 // STUB: SADX 0x00422560
 void FUN_00422560(int)
 {
@@ -60,16 +55,6 @@ void FUN_00426820(void)
 
 // STUB: SADX 0x00426a60
 void stDrawPlist(short *)
-{
-}
-
-// STUB: SADX 0x0042b670
-void _njBeginModel(void)
-{
-}
-
-// STUB: SADX 0x0042bcb0
-void _njDrawModel(struct NJS_MODEL *)
 {
 }
 

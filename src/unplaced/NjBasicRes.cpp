@@ -1,19 +1,6 @@
 #include "decls.h"
+#include "../advertise.h"
 extern int DAT_05ada440;
-
-struct FUN_004350b0_1
-{
-	struct FUN_004350b0_1 *field_0x0;
-	struct FUN_004350b0_1 *field_0x4;
-	struct NJS_MESHSET *field_0x8;
-};
-
-struct FUN_004350b0_2
-{
-	struct NJS_MESHSET *field_0x0;
-	struct FUN_004350b0_1 *field_0x4;
-	char field_0x8[0x20];
-};
 
 // GLOBAL: SADX 0x01c77698
 static struct FUN_004350b0_1 DAT_01c77698 = { &DAT_01c77698 };
