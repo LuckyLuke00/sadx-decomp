@@ -339,6 +339,7 @@ struct MOTIONDATA_INFO;
 struct motionwk;
 struct motionwk2;
 struct MOTLNK_INFO;
+struct MOUSECONFIG;
 struct MOUSEMOVEDATA;
 struct MOVE_WORK;
 struct MSGC;
@@ -414,6 +415,8 @@ struct pathtag;
 struct pathtbl;
 struct PDS_KEYBOARD;
 struct PDS_KEYBOARDINFO;
+struct PDS_MOUSE_AXIS;
+struct PDS_MOUSE_BUTTON;
 struct PDS_PERIPHERAL;
 struct PDS_PERIPHERALINFO;
 struct PDS_VIBPARAM;
@@ -460,6 +463,7 @@ struct sMRacePath;
 struct SNAKE_PARTS;
 struct SNAPSHOT_DATA;
 struct SndTestWk;
+struct SONIC_INPUT;
 struct sp_info;
 struct sp_link;
 struct sp_task;
@@ -3637,6 +3641,14 @@ static_assert(offsetof(MOTION_TABLE, link_step) == 0xc, "MOTION_TABLE::link_step
 static_assert(offsetof(MOTION_TABLE, start) == 0x10, "MOTION_TABLE::start");
 static_assert(offsetof(MOTION_TABLE, end) == 0x14, "MOTION_TABLE::end");
 static_assert(offsetof(MOTION_TABLE, spd) == 0x18, "MOTION_TABLE::spd");
+
+struct MOUSECONFIG {
+    unsigned short button;
+    unsigned short action;
+};
+static_assert(sizeof(MOUSECONFIG) == 0x4, "sizeof MOUSECONFIG");
+static_assert(offsetof(MOUSECONFIG, button) == 0x0, "MOUSECONFIG::button");
+static_assert(offsetof(MOUSECONFIG, action) == 0x2, "MOUSECONFIG::action");
 
 struct NJS_TEXLIST {
     struct NJS_TEXNAME *textures;
@@ -9789,6 +9801,14 @@ static_assert(offsetof(SHAPEDATA_INFO, mdata) == 0x0, "SHAPEDATA_INFO::mdata");
 static_assert(offsetof(SHAPEDATA_INFO, frame) == 0x4, "SHAPEDATA_INFO::frame");
 static_assert(offsetof(SHAPEDATA_INFO, nbframes) == 0x8, "SHAPEDATA_INFO::nbframes");
 static_assert(offsetof(SHAPEDATA_INFO, mtrx) == 0xc, "SHAPEDATA_INFO::mtrx");
+
+struct SONIC_INPUT {
+    long angle;
+    float stroke;
+};
+static_assert(sizeof(SONIC_INPUT) == 0x8, "sizeof SONIC_INPUT");
+static_assert(offsetof(SONIC_INPUT, angle) == 0x0, "SONIC_INPUT::angle");
+static_assert(offsetof(SONIC_INPUT, stroke) == 0x4, "SONIC_INPUT::stroke");
 
 struct SeqPrmType {
     enum AdvaFirstEnum Sequence;

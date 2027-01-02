@@ -987,21 +987,6 @@ void MSG_Putc(struct MSGC *, int)
 {
 }
 
-// STUB: SADX 0x004c3d70
-void GetSwitchData()
-{
-}
-
-// STUB: SADX 0x004c42e0
-void input_reset()
-{
-}
-
-// STUB: SADX 0x004c43d0
-void input_padUpdate()
-{
-}
-
 // STUB: SADX 0x004c5390
 short Action()
 {

@@ -95,6 +95,12 @@ struct _OBJ_ADJUSTPARAM *pObjAdjustParam;
 // GLOBAL: SADX 0x00987278
 int DAT_00987278[6];
 
+// GLOBAL: SADX 0x00987320
+PDS_MOUSE_AXIS DAT_00987320;
+
+// GLOBAL: SADX 0x00987334
+PDS_MOUSE_BUTTON DAT_00987334;
+
 // GLOBAL: SADX 0x0098aca4
 struct BEST3_SCORE DAT_0098aca4;
 
@@ -1231,6 +1237,27 @@ unsigned char ucInputStatus;
 
 // GLOBAL: SADX 0x025d5a10
 unsigned char ucInputStatusForEachPlayer[2];
+
+// GLOBAL: SADX 0x025d5a14
+struct MOUSECONFIG mouseminicart[4];
+
+// GLOBAL: SADX 0x025d5a24
+int mouseminicartnum;
+
+// GLOBAL: SADX 0x025d5a28
+int DAT_025d5a28[1];
+
+// GLOBAL: SADX 0x025d5a48
+int DAT_025d5a48[1];
+
+// GLOBAL: SADX 0x025d5a5c
+int DAT_025d5a5c[1];
+
+// GLOBAL: SADX 0x025d5a64
+int DAT_025d5a64[1];
+
+// GLOBAL: SADX 0x025d5a68
+int DAT_025d5a68[1];
 
 // GLOBAL: SADX 0x025d5a70
 struct GM_EVENT_TABLE starteventtable[1];
@@ -6564,17 +6591,41 @@ int msgc_texcnt;
 // GLOBAL: SADX 0x05b92e28
 int msgdispcnt;
 
+// GLOBAL: SADX 0x05b92e34
+unsigned long input_rept[4];
+
 // GLOBAL: SADX 0x05b92e44
 unsigned long SWDATAE[4];
+
+// GLOBAL: SADX 0x05b92e58
+struct SONIC_INPUT input_data[8];
+
+// GLOBAL: SADX 0x05b92e98
+int DAT_05b92e98[1];
 
 // GLOBAL: SADX 0x05b92ea0
 signed char DAT_05b92ea0;
 
+// GLOBAL: SADX 0x05b92ea8
+long SW_REP[4];
+
 // GLOBAL: SADX 0x05b92eb8
 unsigned long swdatae[4];
 
+// GLOBAL: SADX 0x05b931c8
+struct MOUSECONFIG mouseconfig[32];
+
 // GLOBAL: SADX 0x05b93248
 unsigned long per0on_mirror;
+
+// GLOBAL: SADX 0x05b9324c
+const struct PDS_MOUSE_AXIS *maxis = 0;
+
+// GLOBAL: SADX 0x05b93250
+int DAT_05b93250[1];
+
+// GLOBAL: SADX 0x05b93260
+const struct PDS_MOUSE_BUTTON *mbutton = 0;
 
 // GLOBAL: SADX 0x05b93264
 struct PDS_PERIPHERAL *per[8];
@@ -6582,8 +6633,23 @@ struct PDS_PERIPHERAL *per[8];
 // GLOBAL: SADX 0x05b93284
 struct MOUSEMOVEDATA mousemovedata;
 
+// GLOBAL: SADX 0x05b93298
+struct SONIC_INPUT input_dataG[8];
+
+// GLOBAL: SADX 0x05b932d8
+int DAT_05b932d8[1];
+
 // GLOBAL: SADX 0x05b932e8
 struct PDS_PERIPHERAL perG[8];
+
+// GLOBAL: SADX 0x05b93488
+volatile signed char save_per_onBtn_flg[4];
+
+// GLOBAL: SADX 0x05b9349c
+volatile unsigned long save_per_onBtn[4];
+
+// GLOBAL: SADX 0x05b934b0
+struct PDS_PERIPHERAL DAT_05b934b0[4];
 
 // GLOBAL: SADX 0x05b93588
 int g_PadReadOnCounter;
@@ -6591,8 +6657,47 @@ int g_PadReadOnCounter;
 // GLOBAL: SADX 0x05b9358c
 signed char softreset;
 
+// GLOBAL: SADX 0x05b93594
+struct PDS_PERIPHERAL per_dummy[1];
+
 // GLOBAL: SADX 0x05b935cc
 int MouseMode;
+
+// GLOBAL: SADX 0x05b935d0
+int mouseconfignum;
+
+// GLOBAL: SADX 0x05b936d8
+int DAT_05b936d8;
+
+// GLOBAL: SADX 0x05b936dc
+int DAT_05b936dc;
+
+// GLOBAL: SADX 0x05b936e0
+int DAT_05b936e0;
+
+// GLOBAL: SADX 0x05b936e4
+int DAT_05b936e4[1];
+
+// GLOBAL: SADX 0x05b936f4
+int DAT_05b936f4;
+
+// GLOBAL: SADX 0x05b936f8
+int DAT_05b936f8;
+
+// GLOBAL: SADX 0x05b936fc
+int DAT_05b936fc;
+
+// GLOBAL: SADX 0x05b93700
+int DAT_05b93700;
+
+// GLOBAL: SADX 0x05b93704
+int DAT_05b93704;
+
+// GLOBAL: SADX 0x05b93708
+int DAT_05b93708;
+
+// GLOBAL: SADX 0x05b9370c
+int DAT_05b9370c;
 
 // GLOBAL: SADX 0x05b93710
 short ssPauseSelect;
@@ -6941,6 +7046,9 @@ struct taskwk *pLandTaskWork;
 
 // GLOBAL: SADX 0x05cbbb50
 struct obj objMobileLandObject[256];
+
+// GLOBAL: SADX 0x05cbef50
+int nowcartmode;
 
 // GLOBAL: SADX 0x05cbef54
 long ri_landcoll_nmb;

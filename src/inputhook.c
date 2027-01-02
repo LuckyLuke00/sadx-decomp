@@ -1,11 +1,11 @@
 #include "decls.h"
+#include <math.h>
 void inputhook_end(struct task *task_p);
 void FUN_0055fa50();
 static void inputhook_exec(struct task *task_p);
 int FUN_0055f9f0(struct task *param_1, struct hook_list **param_2);
 extern struct hook_list *hook_list_p;
 extern struct hook_list *hooking_list_p;
-extern struct motionwk2 *playermwp[8];
 
 // FUNCTION: SADX 0x0055f530
 struct task *InputHookInit()
@@ -97,9 +97,71 @@ void InputHookDelete(struct task *del_task_p)
 	}
 }
 
-// STUB: SADX 0x0055f6f0
+// FUNCTION: SADX 0x0055f6f0
 static void inputhook_exec(struct task *task_p)
 {
+	float local_58;
+	float local_54;
+	long local_50;
+	int local_4cg;
+	struct NJS_POINT3 local_48w;
+	int local_3c;
+	struct playerwk *local_38o;
+	struct NJS_POINT3 local_34q;
+	float local_28;
+	struct hook_list *local_24;
+	float local_20;
+	struct hook_list *local_1c;
+	long player_ang[3];
+	struct hook_list *local_8g;
+
+	if (UNKNOWN_CONDITION)
+	{
+		FUN_0055f9f0(task_p, &local_8g);
+	}
+	if (hook_list_p == 0 || (perG[0].press & hold_button) == 0 || hooking_list_p != 0)
+	{
+		return;
+	}
+	local_1c = hook_list_p;
+	local_24 = 0;
+	local_20 = 10000.0f;
+	local_38o = GetPlayerWorkPointer(0);
+	local_28 = local_38o != 0 ? local_38o->p.rad : 0.0f;
+	GetPlayerPosition(0, 0, &local_34q, player_ang);
+	do
+	{
+		if (local_1c->pos_p == 0)
+		{
+			if (local_24 == 0)
+			{
+				local_24 = local_1c;
+			}
+		}
+		else
+		{
+			local_48w = local_34q;
+			UNKNOWN_VECTOR_SUB_MACRO(local_48w, *local_1c->pos_p);
+			local_50 = (long)(atan2((double)local_48w.x, (double)local_48w.z) * 65536.0 / 6.283184);
+			local_4cg = (local_1c->check_type & 4) != 0 ? (short)(local_50 - (-0x4000 - player_ang[1])) : 0;
+			local_3c = local_1c->ang_y_p != 0 ? (short)(local_50 + 0x4000 - *local_1c->ang_y_p) : 0;
+			if (fabsf((double)local_4cg) < 7281.0f && fabsf((double)local_3c) < 14563.0f)
+			{
+				local_58 = (local_1c->range + local_28) * (local_1c->range + local_28);
+				local_54 = local_48w.x * local_48w.x + local_48w.z * local_48w.z;
+				if (((local_1c->check_type & 2) == 0 || fabsf((double)local_48w.y) < 10.0f) && local_54 < local_58 && local_54 < local_20)
+				{
+					local_20 = local_54;
+					local_24 = local_1c;
+				}
+			}
+		}
+		local_1c = local_1c->next_p;
+	} while (local_1c != 0);
+	if (local_24 != 0)
+	{
+		FUN_0055f990(local_24);
+	}
 }
 
 // FUNCTION: SADX 0x0055f990
