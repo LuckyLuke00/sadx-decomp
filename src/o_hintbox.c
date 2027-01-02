@@ -82,20 +82,20 @@ void ObjectHintbox(struct task *task_p)
 	}
 	if (ssEditorStatus)
 	{
-		struct NJS_POINT3 local_18;
-		UNKNOWN_ADD_POINT_MACRO(&local_18, &hintbox_colli_info[0].center, &local_8g->pos);
-		DispSphere(&local_18, hintbox_colli_info[0].a);
+		struct NJS_POINT3 sphere_pos;
+		UNKNOWN_ADD_POINT_MACRO(&sphere_pos, &hintbox_colli_info[0].center, &local_8g->pos);
+		DispSphere(&sphere_pos, hintbox_colli_info[0].a);
 		FUN_0055f4f0();
 		return;
 	}
 	else
 	{
-		struct HintMessageMemory local_24;
-		if (HintMessageInit((long)local_8g->hint_index, &local_24) && hintbox_getwork(task_p))
+		struct HintMessageMemory tmp_data_p;
+		if (HintMessageInit((long)local_8g->hint_index, &tmp_data_p) && hintbox_getwork(task_p))
 		{
 			struct hint_subwork *local_28;
 			struct playerwk *local_2cg;
-			*local_8g->data_p = local_24;
+			*local_8g->data_p = tmp_data_p;
 			local_8g->mode = 0;
 			local_28 = (struct hint_subwork *)task_p->awp;
 			local_28->set_ang_y = local_8g->ang.y;
@@ -429,16 +429,16 @@ static void hintbox_draw(struct task *task_p)
 	}
 	if (local_8g->model_p != 0)
 	{
-		struct NJS_BGRA *local_10;
-		struct NJS_ARGB local_24;
+		struct NJS_BGRA *local_10l;
+		struct NJS_ARGB argb;
 		late_DrawModelClipMesh(local_8g->model_p, 0, 1.0f);
-		local_10 = &local_8g->model_p->mats[10].diffuse.argb;
-		local_24.r = local_10->r / 255.0;
-		local_24.g = local_10->g / 255.0;
-		local_24.b = local_10->b / 255.0;
-		local_24.a = local_10->a / 255.0;
+		local_10l = &local_8g->model_p->mats[10].diffuse.argb;
+		argb.r = local_10l->r / 255.0;
+		argb.g = local_10l->g / 255.0;
+		argb.b = local_10l->b / 255.0;
+		argb.a = local_10l->a / 255.0;
 		njControl3D(0x10);
-		___njSetConstantMaterial(&local_24);
+		___njSetConstantMaterial(&argb);
 		{
 			struct obj *local_28 = object_hintbox_body_body2;
 			late_DrawModelClipMesh((struct NJS_MODEL *)local_28->model, 0, 1.0f);
