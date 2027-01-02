@@ -6,29 +6,11 @@ int SOCGetVertexSize(int param_1);
 class Magic::RenderCore::InputLayout *SOCGetInputLayout(int param_1);
 extern class Magic::RenderCore::RenderDevice *g_pRenderDevice;
 
-struct FUN_00433e60_0
-{
-	unsigned int field_0x0;
-	unsigned int field_0x4;
-	unsigned long field_0x8;
-	int field_0xc;
-};
-
-struct _sSTVERTEXSTREAM
-{
-	Magic::RenderCore::VertexBuffer *field_0x0;
-	unsigned int field_0x4;
-	unsigned int field_0x8;
-	unsigned int field_0xc;
-	unsigned long field_0x10;
-	FUN_00433e60_0 *field_0x14;
-	int field_0x18;
-	const char *field_0x1c;
-	int field_0x20;
-};
-
 // GLOBAL: SADX 0x00956e50
 static const int DAT_00956e50[4] = { 0, 0, 1, 2 };
+
+// GLOBAL: SADX 0x05ab46c0
+struct _sSTVERTEXSTREAM _st_d3d_vs_[9];
 
 // FUNCTION: SADX 0x00433e60
 void stVSCreate(struct _sSTVERTEXSTREAM *param_1, unsigned int param_2, unsigned int param_3, unsigned long param_4, const char *param_5)
@@ -145,7 +127,7 @@ void stVSDraw(struct _sSTVERTEXSTREAM *param_1)
 	g_pSOCRender->CommitDeviceShader(false);
 	for (var1 = param_1->field_0x18, var2 = param_1->field_0x14; var1 != 0; var1--, var2++)
 	{
-		g_pRenderDevice->FUN_009206c0(2, DAT_00956e50[var2->field_0x8]);
+		g_pRenderDevice->SetRenderState(2, DAT_00956e50[var2->field_0x8]);
 		param_1->field_0x0->SetPrimitiveType(Magic::RenderCore::VertexBuffer::PT_TRIANGLE_STRIP);
 		g_pRenderDevice->DrawPrimitive(SOCGetInputLayout(param_1->field_0x10), param_1->field_0x0, var2->field_0x0, var2->field_0x4 + 2, 0, 0, 0);
 	}
@@ -164,7 +146,7 @@ void stVSDrawList(struct _sSTVERTEXSTREAM *param_1)
 	g_pSOCRender->CommitDeviceShader(false);
 	for (var1 = param_1->field_0x18, var2 = param_1->field_0x14; var1 != 0; var1--, var2++)
 	{
-		g_pRenderDevice->FUN_009206c0(2, DAT_00956e50[var2->field_0x8]);
+		g_pRenderDevice->SetRenderState(2, DAT_00956e50[var2->field_0x8]);
 		param_1->field_0x0->SetPrimitiveType(Magic::RenderCore::VertexBuffer::PT_TRIANGLE_LIST);
 		g_pRenderDevice->DrawPrimitive(SOCGetInputLayout(param_1->field_0x10), param_1->field_0x0, var2->field_0x0, var2->field_0x4 * 3, 0, 0, 0);
 	}

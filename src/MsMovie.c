@@ -1,6 +1,6 @@
 #include "decls.h"
 extern long movie_num;
-void FUN_004a0520(float param_1, float param_2);
+void ___njClipZ(float param_1, float param_2);
 
 // FUNCTION: SADX 0x0059bd50
 long MsMovie(long mn)
@@ -9,7 +9,7 @@ long MsMovie(long mn)
 
 	local_8 = 1;
 	njWaitVSync();
-	FUN_004a0520(-1.0, -2000.0);
+	___njClipZ(-1.0, -2000.0);
 	njSetCamera(&View);
 	njSetWaitVsyncCount(1);
 	local_8 = movie(mn);

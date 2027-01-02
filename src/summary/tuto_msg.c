@@ -1,4 +1,14 @@
 #include "decls.h"
+#include <string>
+float MiTutoGetFade();
+void MSG_LF(struct MSGC *msgc);
+void FUN_007d21b0(...);
+extern struct MISSION_TUTO_MSG MiTutoMsgData;
+extern struct MSGC mission_msg;
+
+// GLOBAL: SADX 0x0234f5cc
+std::string g_mission_msg_buf;
+
 extern void TutorialMsgTask(struct task *tp);
 extern unsigned char mi_tuto_nowpage;
 
@@ -81,6 +91,82 @@ void FUN_00495530(void)
 // STUB: SADX 0x004955a0
 void ReleaseTutorialBookTexture(int advplno)
 {
+}
+
+// DIFF: code: the original loads the saved rounding mode one instruction earlier when it converts the alpha value.
+// FUNCTION: SADX 0x00495830
+void DisplayMissionTutoPage(unsigned char pageno, float scl)
+{
+	float var1 = MiTutoGetFade();
+	struct MISSION_TUTO_PAGE *var2 = &MiTutoMsgData.data[pageno];
+	char **var3 = var2->text;
+	std::string tmp_buf;
+	for (int var4 = 0; var4 < var2->line; var4++)
+	{
+		tmp_buf += var2->text[var4];
+	}
+	if (g_mission_msg_buf != tmp_buf)
+	{
+		MSG_Cls(&mission_msg);
+		for (int var4 = 0; var4 < var2->line; var4++)
+		{
+			MSG_Puts(&mission_msg, *var3);
+			MSG_LF(&mission_msg);
+			var3++;
+		}
+		MSG_LoadTexture2(&mission_msg);
+		g_mission_msg_buf = tmp_buf;
+	}
+	FUN_007d21b0(0);
+	FUN_007d21b0(3);
+	if (mission_msg.texlist.textures != NULL && mission_msg.texlist.nbTexture > 0)
+	{
+		union NJS_COLOR c;
+		struct NJS_ARGB argb;
+		struct NJS_SPRITE spr;
+		if (var1 > 0.9f)
+		{
+			return;
+		}
+		unsigned int var5 = (unsigned int)((1.0f - var1) * 255.0f);
+		if (var5 < 255)
+		{
+			c.color = FUN_004951c0((var5 << 24) | 0xffffff, 0xffffffff);
+		}
+		else
+		{
+			c.color = mission_msg.fc.color;
+		}
+		struct NJS_TEXANIM *var6 = (struct NJS_TEXANIM *)late_alloca(sizeof(struct NJS_TEXANIM));
+		var6->cx = 0;
+		var6->cy = 0;
+		var6->sx = mission_msg.buf_width;
+		var6->sy = mission_msg.buf_height;
+		var6->u1 = 0;
+		var6->v1 = 0;
+		var6->u2 = 255;
+		var6->v2 = mission_msg.buf_height;
+		var6->texid = 0;
+		var6->attr = 0;
+		spr.p.x = ScreenRaitoX * 160.0f;
+		spr.p.y = ScreenRaitoY * 100.0f;
+		spr.sx = ScreenRaitoX;
+		spr.sy = ScreenRaitoY * scl;
+		spr.tlist = &mission_msg.texlist;
+		spr.tanim = var6;
+		argb.a = c.argb.a / 255.0f;
+		argb.r = c.argb.r / 255.0f;
+		argb.g = c.argb.g / 255.0f;
+		argb.b = c.argb.b / 255.0f;
+		___njSetConstantMaterial(&argb);
+		late_DrawSprite2D(&spr, 0, -1.15f, 0x22, 0);
+		argb.a = 0.0f;
+		argb.r = 0.0f;
+		argb.g = 0.0f;
+		argb.b = 0.0f;
+		___njSetConstantMaterial(&argb);
+	}
+	mi_tuto_nowpage = pageno;
 }
 
 // STUB: SADX 0x00495fd0

@@ -22,9 +22,3 @@ double FUN_0092ca10(double param_1)
 {
 	return (double)0;
 }
-
-// STUB: SADX 0x0092caf0
-void* Magic::Base::App::Get(const char* param_1)
-{
-	return 0;
-}

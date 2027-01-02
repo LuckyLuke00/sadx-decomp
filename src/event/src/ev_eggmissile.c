@@ -3,8 +3,7 @@ static void eggmissile_draw(struct task *tp);
 extern "C" double floor(double param_1);
 void FUN_00422560(int param_1);
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
-void FUN_004a0520(float param_1, float param_2);
-float FUN_00500c70(float param_1, float param_2, float param_3);
+void ___njClipZ(float param_1, float param_2);
 extern struct NJS_TEXLIST texlist_egg_missile;
 extern struct obj _object_missile_body_body[];
 extern struct ___stcClip gClipMap;
@@ -30,9 +29,9 @@ static void eggmissile_draw(struct task *tp)
 		njRotateY(NULL, (unsigned short)(short)var1->ang.y);
 	}
 	FUN_0067d2d0((float *)0, var1->scl.x, var1->scl.y, var1->scl.z);
-	FUN_004a0520(-1.0f, -65535.0f);
+	___njClipZ(-1.0f, -65535.0f);
 	ds_DrawObjectClip(_object_missile_body_body, FUN_00500c70(var1->scl.x, var1->scl.y, var1->scl.z));
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 	njPopMatrix(1);
 	npSetZCompare();
 }

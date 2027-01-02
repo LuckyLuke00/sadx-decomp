@@ -10,7 +10,7 @@ void FUN_007d21b0(...);
 void FinalEggDisplayer(struct task *tp)
 {
 	struct taskwk *var1 = tp->twp;
-	FUN_004a0520(-1.0f, -100000.0f);
+	___njClipZ(-1.0f, -100000.0f);
 	___njFogDisable();
 	___njSetTexture((struct NJS_TEXLIST *)((int)___ADV02_TEXLISTS[1]));
 	njPushMatrix(0);
@@ -23,7 +23,7 @@ void FinalEggDisplayer(struct task *tp)
 	ds_ActionClip((struct NJS_ACTION *)((int)___ADV02_ACTIONS[30]), var1->scl.y, 1.0f);
 	njPopMatrix(1);
 	___njFogEnable();
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 }
 
 // FUNCTION: SADX 0x006b2900

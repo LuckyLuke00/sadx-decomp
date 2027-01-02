@@ -133,7 +133,7 @@ void Magic::Base::Directory::GetFileTree(const std::string& path, FileTree_t* pF
 	{
 		return;
 	}
-	for (BOOL var3 = TRUE; var3; var3 = FindNextFileA(var1, &wfd))
+	do
 	{
 		if (strcmp(wfd.cFileName, "..") != 0 && strcmp(wfd.cFileName, ".") != 0)
 		{
@@ -157,6 +157,6 @@ void Magic::Base::Directory::GetFileTree(const std::string& path, FileTree_t* pF
 				pFileTree->m_FileInfoList.push_back(fileInfo);
 			}
 		}
-	}
+	} while (FindNextFileA(var1, &wfd));
 	FindClose(var1);
 }

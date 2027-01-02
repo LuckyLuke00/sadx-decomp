@@ -6,6 +6,7 @@
 
 #include "decls.h"
 #include "../advertise.h"
+#include "../ConfigManager.h"
 extern char DAT_05b42418[0x104];
 struct FUN_004b6590_0
 {
@@ -27,7 +28,6 @@ struct FUN_004b2330_0
 template class std::vector<FUN_004b6590_0 *>;
 template class std::vector<FUN_004b2330_0 *>;
 void FUN_004b5e70(Magic::RenderCore::Texture **param_1);
-void *FUN_0040efd0();
 void FUN_004b38e0(struct FUN_004b2330_0 *param_1);
 struct FUN_004b38e0_0
 {
@@ -36,17 +36,17 @@ struct FUN_004b38e0_0
 	int field_0x108;
 	int field_0x10c;
 	int field_0x110;
-	char *field_0x114;
+	int field_0x114;
 	int field_0x118;
 	int field_0x11c;
 	int field_0x120;
 	int field_0x124;
 	int field_0x128;
 };
-char *FUN_00412260(char *param_1);
+FUN_00412290_0 *FUN_00412260(int param_1);
 int FUN_00922d50(int param_1, int param_2);
 void FUN_004b2740(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
-void FUN_004b28d0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10, int param_11, int param_12);
+void FUN_004b28d0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10, bool param_11, bool param_12);
 void FUN_004b2ab0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
 void FUN_004b2cd0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
 void FUN_004b2e50(Magic::RenderCore::LockedSurface *param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
@@ -210,10 +210,10 @@ void FUN_004b1cb0(Magic::RenderCore::Texture **param_1, Magic::RenderCore::Textu
 			local_5cl->field_0x118 = new Magic::RenderCore::Texture;
 			local_5cl->field_0x118->Create(1, local_60->GetWidth(), local_60->GetHeight(), 1, local_60->GetFormat(), local_60->GetMipmapLevelCount(), 1, local_60->GetTexFlags());
 			FUN_004b1b00(local_5cl->field_0x118, local_60);
-			for (unsigned int local_64 = 0; FUN_0040efd0(), local_64 < DAT_0629948c.field_0x0.size(); local_64++)
+			for (unsigned int local_64 = 0; ConfigManager::FUN_0040efd0(), local_64 < DAT_0629948c.field_0x0.size(); local_64++)
 			{
 				FUN_004b6590_0 *local_68 = new FUN_004b6590_0;
-				FUN_0040efd0();
+				ConfigManager::FUN_0040efd0();
 				local_68->field_0x0 = DAT_0629948c.field_0x0[local_64].field_0x0;
 				local_68->field_0x10 = new Magic::RenderCore::Texture;
 				local_68->field_0x10->Create(1, local_60->GetWidth(), local_60->GetHeight(), 1, local_60->GetFormat(), local_60->GetMipmapLevelCount(), 1, local_60->GetTexFlags());
@@ -260,10 +260,10 @@ void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned 
 			local_dc->field_0x114->Load(param_2, 1, param_3, 2, 1, 0);
 			local_dc->field_0x118 = new Magic::RenderCore::Texture;
 			local_dc->field_0x118->Load(param_2, 1, param_3, 2, 1, 0);
-			for (local_a0 = 0; FUN_0040efd0(), local_a0 < DAT_0629948c.field_0x0.size(); local_a0++)
+			for (local_a0 = 0; ConfigManager::FUN_0040efd0(), local_a0 < DAT_0629948c.field_0x0.size(); local_a0++)
 			{
 				local_9c = new FUN_004b6590_0;
-				FUN_0040efd0();
+				ConfigManager::FUN_0040efd0();
 				local_9c->field_0x0 = DAT_0629948c.field_0x0[local_a0].field_0x0;
 				local_9c->field_0x10 = new Magic::RenderCore::Texture;
 				local_9c->field_0x10->Load(param_2, 1, param_3, 2, 1, 0);
@@ -272,6 +272,52 @@ void FUN_004b23e0(Magic::RenderCore::Texture **param_1, char *param_2, unsigned 
 			FUN_004b38e0(local_dc);
 			DAT_05b422dc.push_back(local_dc);
 			DAT_025addd8 = 1;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2740
+void FUN_004b2740(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	unsigned char *local_38g;
+	int local_34l;
+	unsigned char *local_30j;
+	int local_2cg;
+	int local_28;
+	int local_24;
+	unsigned char *local_20;
+	int local_1c;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1c = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 4 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28 = local_1c / local_14;
+		local_24 = local_10 / local_ci;
+		local_20 = (unsigned char *)param_2;
+		local_20 += 0x80;
+		for (local_2cg = 0; local_2cg < local_8g; local_2cg++)
+		{
+			local_30j = local_20;
+			for (local_34l = 0; local_34l < local_ci; local_34l++)
+			{
+				local_38g = (unsigned char *)param_1->GetTexelAddr(local_34l + param_3, local_2cg + param_4);
+				local_38g[0] = local_30j[0];
+				local_38g[1] = local_30j[1];
+				local_38g[2] = local_30j[2];
+				local_38g[3] = local_30j[3];
+				local_30j += local_24;
+			}
+			local_20 += local_10;
 		}
 	}
 }
@@ -285,14 +331,572 @@ unsigned char FUN_004b2860(unsigned char param_1, unsigned char param_2, unsigne
 	return (unsigned char)(local_10 * local_ci + (1.0f - local_ci) * local_8g);
 }
 
-// FUNCTION: SADX 0x004b3210
-bool FUN_004b3210(int *param_1, int *param_2)
+// FUNCTION: SADX 0x004b28d0
+void FUN_004b28d0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10, bool param_11, bool param_12)
 {
-	if (param_1[0] < param_2[2] && param_1[2] > param_2[0] && param_1[1] < param_2[3] && param_1[3] > param_2[1])
+	unsigned char *local_48;
+	unsigned char *local_44;
+	unsigned char *local_40;
+	unsigned char local_39u;
+	unsigned char *local_38i;
+	int local_34m;
+	unsigned char *local_30g;
+	int local_2c;
+	int local_28g;
+	int local_24g;
+	unsigned char *local_20r;
+	int local_1cm;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1cm = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 4 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28g = local_1cm / local_14;
+		local_24g = local_10 / local_ci;
+		local_20r = (unsigned char *)param_2;
+		local_20r += 0x80;
+		if (param_12)
+		{
+			local_20r = local_20r + (local_10 * local_8g - local_10);
+		}
+		for (local_2c = 0; local_2c < local_8g; local_2c++)
+		{
+			if (param_11)
+			{
+				local_40 = local_20r + (local_10 - local_24g);
+			}
+			else
+			{
+				local_40 = local_20r;
+			}
+			local_30g = local_40;
+			for (local_34m = 0; local_34m < local_ci; local_34m++)
+			{
+				local_38i = (unsigned char *)param_1->GetTexelAddr(local_34m + param_3, local_2c + param_4);
+				local_39u = local_30g[3];
+				local_38i[0] = FUN_004b2860(local_38i[0], local_30g[0], local_39u);
+				local_38i[1] = FUN_004b2860(local_38i[1], local_30g[1], local_39u);
+				local_38i[2] = FUN_004b2860(local_38i[2], local_30g[2], local_39u);
+				if (param_11)
+				{
+					local_30g -= local_24g;
+					local_44 = local_30g;
+				}
+				else
+				{
+					local_30g += local_24g;
+					local_44 = local_30g;
+				}
+			}
+			if (param_12)
+			{
+				local_20r -= local_10;
+				local_48 = local_20r;
+			}
+			else
+			{
+				local_20r += local_10;
+				local_48 = local_20r;
+			}
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2ab0
+void FUN_004b2ab0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_44h;
+	signed char local_43j;
+	signed char local_42w;
+	signed char local_41;
+	signed char local_40;
+	signed char local_3f;
+	signed char local_3ev;
+	unsigned char local_3di;
+	unsigned short *local_3cm;
+	signed char local_35s;
+	int local_34m;
+	unsigned char *local_30g;
+	int local_2c;
+	int local_28g;
+	int local_24g;
+	unsigned char *local_20r;
+	int local_1cm;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1cm = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28g = local_1cm / local_14;
+		local_24g = local_10 / local_ci;
+		local_20r = (unsigned char *)param_2;
+		local_20r += 0x80;
+		for (local_2c = 0; local_2c < local_8g; local_2c++)
+		{
+			local_30g = local_20r;
+			for (local_34m = 0; local_34m < local_ci; local_34m++)
+			{
+				local_3cm = (unsigned short *)param_1->GetTexelAddr(local_34m + param_3, local_2c + param_4);
+				local_3di = local_30g[3];
+				local_41 = *local_3cm >> 0xc & 0xf;
+				local_3f = *local_3cm >> 8 & 0xf;
+				local_35s = *local_3cm >> 4 & 0xf;
+				local_3ev = *local_3cm & 0xf;
+				local_43j = local_41;
+				local_42w = FUN_004b2860(local_3f << 4, local_30g[2], local_3di) >> 4;
+				local_44h = FUN_004b2860(local_35s << 4, local_30g[1], local_3di) >> 4;
+				local_40 = FUN_004b2860(local_3ev << 4, local_30g[0], local_3di) >> 4;
+				*local_3cm = 0;
+				*local_3cm |= (local_43j & 0xf) << 0xc;
+				*local_3cm |= (local_42w & 0xf) << 8;
+				*local_3cm |= (local_44h & 0xf) << 4;
+				*local_3cm |= local_40 & 0xf;
+				local_30g += local_24g;
+			}
+			local_20r += local_10;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2cd0
+void FUN_004b2cd0(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_3cj;
+	signed char local_3bn;
+	signed char local_3am;
+	signed char local_39l;
+	unsigned short *local_38g;
+	int local_34l;
+	unsigned char *local_30j;
+	int local_2cg;
+	int local_28;
+	int local_24;
+	unsigned char *local_20;
+	int local_1c;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1c = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28 = local_1c / local_14;
+		local_24 = local_10 / local_ci;
+		local_20 = (unsigned char *)param_2;
+		local_20 += 0x80;
+		for (local_2cg = 0; local_2cg < local_8g; local_2cg++)
+		{
+			local_30j = local_20;
+			for (local_34l = 0; local_34l < local_ci; local_34l++)
+			{
+				local_38g = (unsigned short *)param_1->GetTexelAddr(local_34l + param_3, local_2cg + param_4);
+				local_3bn = local_30j[3] >> 4;
+				local_3am = local_30j[2] >> 4;
+				local_3cj = local_30j[1] >> 4;
+				local_39l = local_30j[0] >> 4;
+				*local_38g = (local_3bn & 0xf) << 0xc;
+				*local_38g |= (local_3am & 0xf) << 8;
+				*local_38g |= (local_3cj & 0xf) << 4;
+				*local_38g |= local_39l & 0xf;
+				local_30j += local_24;
+			}
+			local_20 += local_10;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2e50
+void FUN_004b2e50(Magic::RenderCore::LockedSurface *param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	int *local_30i;
+	int local_2cg;
+	int local_28;
+	int local_24;
+	int local_20;
+	int local_1c;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1c = param_9;
+	local_ci = param_4;
+	local_8g = param_5;
+	local_10 = param_4 << 2;
+	if (param_10 == 4 && param_2 + local_ci <= local_14 && param_3 + local_8g <= local_18)
+	{
+		local_24 = local_1c / local_14;
+		local_20 = local_10 / local_ci;
+		for (local_28 = 0; local_28 < local_8g; local_28++)
+		{
+			for (local_2cg = 0; local_2cg < local_ci; local_2cg++)
+			{
+				local_30i = (int *)param_1->GetTexelAddr(local_2cg + param_2, local_28 + param_3);
+				local_30i[0] = param_6;
+			}
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b2f10
+void FUN_004b2f10(Magic::RenderCore::LockedSurface *param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_38m;
+	signed char local_37k;
+	signed char local_36j;
+	signed char local_35p;
+	int *local_34l;
+	int local_30j;
+	int local_2cg;
+	int local_28;
+	int local_24;
+	unsigned char *local_20;
+	int local_1c;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1c = param_9;
+	local_ci = param_4;
+	local_8g = param_5;
+	local_10 = param_4 << 2;
+	if (param_10 == 2 && param_2 + local_ci <= local_14 && param_3 + local_8g <= local_18)
+	{
+		local_28 = local_1c / local_14;
+		local_24 = local_10 / local_ci;
+		local_20 = (unsigned char *)&param_6;
+		for (local_2cg = 0; local_2cg < local_8g; local_2cg++)
+		{
+			for (local_30j = 0; local_30j < local_ci; local_30j++)
+			{
+				local_34l = (int *)param_1->GetTexelAddr(local_30j + param_2, local_2cg + param_3);
+				local_37k = local_20[3] >> 4;
+				local_36j = local_20[2] >> 4;
+				local_38m = local_20[1] >> 4;
+				local_35p = local_20[0] >> 4;
+				*local_34l = (local_37k & 0xf) << 0xc;
+				*local_34l |= (local_36j & 0xf) << 8;
+				*local_34l |= (local_38m & 0xf) << 4;
+				*local_34l |= local_35p & 0xf;
+			}
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b3060
+void FUN_004b3060(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_42p;
+	signed char local_41;
+	signed char local_40;
+	signed char local_3f;
+	signed char local_3ev;
+	signed char local_3di;
+	unsigned short *local_3cm;
+	signed char local_35s;
+	int local_34m;
+	unsigned char *local_30g;
+	int local_2c;
+	int local_28g;
+	int local_24g;
+	unsigned char *local_20r;
+	int local_1cm;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1cm = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28g = local_1cm / local_14;
+		local_24g = local_10 / local_ci;
+		local_20r = (unsigned char *)param_2;
+		local_20r += 0x80;
+		for (local_2c = 0; local_2c < local_8g; local_2c++)
+		{
+			local_30g = local_20r;
+			for (local_34m = 0; local_34m < local_ci; local_34m++)
+			{
+				local_3cm = (unsigned short *)param_1->GetTexelAddr(local_34m + param_3, local_2c + param_4);
+				local_40 = *local_3cm >> 0xc & 0xf;
+				local_3ev = *local_3cm >> 8 & 0xf;
+				local_35s = *local_3cm >> 4 & 0xf;
+				local_3di = *local_3cm & 0xf;
+				local_41 = local_30g[2] >> 4;
+				local_42p = local_30g[1] >> 4;
+				local_3f = local_30g[0] >> 4;
+				*local_3cm = local_40 << 0xc;
+				*local_3cm |= (local_41 & 0xf) << 8;
+				*local_3cm |= (local_42p & 0xf) << 4;
+				*local_3cm |= local_3f & 0xf;
+				local_30g += local_24g;
+			}
+			local_20r += local_10;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b3210
+bool FUN_004b3210(struct tagRECT *param_1, struct tagRECT *param_2)
+{
+	if (param_1->left < param_2->right && param_1->right > param_2->left && param_1->top < param_2->bottom && param_1->bottom > param_2->top)
 	{
 		return true;
 	}
 	return false;
+}
+
+// FUNCTION: SADX 0x004b3260
+void FUN_004b3260(Magic::RenderCore::LockedSurface *param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10, int param_11)
+{
+	unsigned short *local_48m;
+	unsigned short *local_44h;
+	int local_40m;
+	int local_3c;
+	RECT local_38o;
+	int local_28;
+	int local_24;
+	RECT local_20;
+	int local_ci;
+	int local_8g;
+
+	SetRect(&local_20, param_2, param_3, param_2 + param_4, param_3 + param_5);
+	SetRect(&local_38o, param_6, param_7, param_6 + param_4, param_7 + param_5);
+	local_24 = param_8;
+	local_28 = param_9;
+	local_ci = param_4;
+	local_8g = param_5;
+	if (param_11 == 2 && param_2 + local_ci <= local_24 && param_3 + local_8g <= local_28 && !FUN_004b3210(&local_20, &local_38o))
+	{
+		for (local_3c = 0; local_3c < local_8g; local_3c++)
+		{
+			for (local_40m = 0; local_40m < local_ci; local_40m++)
+			{
+				local_48m = (unsigned short *)param_1->GetTexelAddr(local_40m + param_6, local_3c + param_7);
+				local_44h = (unsigned short *)param_1->GetTexelAddr(local_40m + param_2, local_3c + param_3);
+				*local_44h = *local_48m;
+			}
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b3390
+void FUN_004b3390(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_42p;
+	signed char local_41;
+	signed char local_40;
+	signed char local_3f;
+	unsigned char local_3ev;
+	unsigned char local_3di;
+	unsigned short *local_3cm;
+	unsigned char local_35s;
+	int local_34m;
+	unsigned char *local_30g;
+	int local_2c;
+	int local_28g;
+	int local_24g;
+	unsigned char *local_20r;
+	int local_1cm;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1cm = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28g = local_1cm / local_14;
+		local_24g = local_10 / local_ci;
+		local_20r = (unsigned char *)param_2;
+		local_20r += 0x80;
+		for (local_2c = 0; local_2c < local_8g; local_2c++)
+		{
+			local_30g = local_20r;
+			for (local_34m = 0; local_34m < local_ci; local_34m++)
+			{
+				local_3cm = (unsigned short *)param_1->GetTexelAddr(local_34m + param_3, local_2c + param_4);
+				local_40 = (*local_3cm >> 0xf & 1) << 7;
+				local_3ev = (*local_3cm >> 0xa & 0x1f) << 3;
+				local_35s = (*local_3cm >> 5 & 0x1f) << 3;
+				local_3di = (*local_3cm & 0x1f) << 3;
+				local_41 = FUN_004b2860(local_3ev, local_30g[2], local_30g[3]);
+				local_42p = FUN_004b2860(local_35s, local_30g[1], local_30g[3]);
+				local_3f = FUN_004b2860(local_3di, local_30g[0], local_30g[3]);
+				*local_3cm = local_3f >> 3 & 0x1f;
+				*local_3cm |= (local_42p >> 3 & 0x1f) << 5;
+				*local_3cm |= (local_41 >> 3 & 0x1f) << 0xa;
+				*local_3cm |= (local_40 >> 7 & 1) << 0xf;
+				local_30g += local_24g;
+			}
+			local_20r += local_10;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b3590
+void FUN_004b3590(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	signed char local_4fu;
+	signed char local_4e;
+	signed char local_4dm;
+	unsigned short local_4cg;
+	unsigned short local_48z;
+	signed char local_41;
+	unsigned short local_40m;
+	unsigned short local_3cq;
+	unsigned short *local_38g;
+	int local_34l;
+	unsigned char *local_30j;
+	int local_2cg;
+	int local_28;
+	int local_24;
+	unsigned char *local_20;
+	int local_1c;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1c = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28 = local_1c / local_14;
+		local_24 = local_10 / local_ci;
+		local_20 = (unsigned char *)param_2;
+		local_20 += 0x80;
+		for (local_2cg = 0; local_2cg < local_8g; local_2cg++)
+		{
+			local_30j = local_20;
+			for (local_34l = 0; local_34l < local_ci; local_34l++)
+			{
+				local_38g = (unsigned short *)param_1->GetTexelAddr(local_34l + param_3, local_2cg + param_4);
+				local_4e = local_30j[3];
+				local_4dm = local_30j[2];
+				local_4fu = local_30j[1];
+				local_41 = local_30j[0];
+				local_48z = local_41 >> 3 & 0x1f;
+				local_40m = (local_4fu >> 3 & 0x1f) << 5;
+				local_3cq = (local_4dm >> 3 & 0x1f) << 0xa;
+				local_4cg = local_4e >> 7 & 0x8000;
+				*local_38g = local_3cq | local_40m | local_48z | local_4cg;
+				local_30j += local_24;
+			}
+			local_20 += local_10;
+		}
+	}
+}
+
+// FUNCTION: SADX 0x004b3710
+void FUN_004b3710(Magic::RenderCore::LockedSurface *param_1, char *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10)
+{
+	unsigned char local_52l;
+	unsigned char local_51h;
+	unsigned short local_50;
+	unsigned char local_49;
+	unsigned short local_48z;
+	unsigned char local_42w;
+	unsigned char local_41;
+	unsigned short local_40;
+	unsigned short *local_3cm;
+	unsigned char local_35s;
+	int local_34m;
+	unsigned char *local_30g;
+	int local_2c;
+	int local_28g;
+	int local_24g;
+	unsigned char *local_20r;
+	int local_1cm;
+	int local_18;
+	int local_14;
+	int local_10;
+	int local_ci;
+	int local_8g;
+
+	local_14 = param_7;
+	local_18 = param_8;
+	local_1cm = param_9;
+	local_ci = param_5;
+	local_8g = param_6;
+	local_10 = param_5 << 2;
+	if (param_10 == 2 && param_3 + local_ci <= local_14 && param_4 + local_8g <= local_18)
+	{
+		local_28g = local_1cm / local_14;
+		local_24g = local_10 / local_ci;
+		local_20r = (unsigned char *)param_2;
+		local_20r += 0x80;
+		for (local_2c = 0; local_2c < local_8g; local_2c++)
+		{
+			local_30g = local_20r;
+			for (local_34m = 0; local_34m < local_ci; local_34m++)
+			{
+				local_3cm = (unsigned short *)param_1->GetTexelAddr(local_34m + param_3, local_2c + param_4);
+				local_42w = (*local_3cm >> 0xb & 0x1f) << 3;
+				local_35s = (*local_3cm >> 5 & 0x3f) << 2;
+				local_41 = (*local_3cm & 0x1f) << 3;
+				local_51h = FUN_004b2860(local_42w, local_30g[2], local_30g[3]);
+				local_52l = FUN_004b2860(local_35s, local_30g[1], local_30g[3]);
+				local_49 = FUN_004b2860(local_41, local_30g[0], local_30g[3]);
+				local_50 = local_49 >> 3 & 0x1f;
+				local_48z = (local_52l >> 2 & 0x3f) << 5;
+				local_40 = (local_51h >> 3 & 0x1f) << 0xb;
+				*local_3cm = local_40 | local_48z | local_50;
+				local_30g += local_24g;
+			}
+			local_20r += local_10;
+		}
+	}
 }
 
 // FUNCTION: SADX 0x004b38e0
@@ -313,7 +917,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 					if (local_30.find(local_48->field_0x4) != std::string::npos && local_48->field_0x108 == param_1->field_0x104)
 					{
-						FUN_00412290_0 *local_4c = (FUN_00412290_0 *)FUN_00412260(local_48->field_0x114);
+						FUN_00412290_0 *local_4c = FUN_00412260(local_48->field_0x114);
 
 						if (local_4c)
 						{
@@ -394,7 +998,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 									Magic::RenderCore::Texture *local_90 = local_40.GetLockedTexture();
 									int local_94g = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_90->GetFormat()), 8);
 
-									FUN_004b28d0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_90->GetWidth(), local_90->GetHeight(), local_40.GetPitch(), local_94g, 0, 0);
+									FUN_004b28d0(&local_40, local_4c->field_0x10, local_48->field_0x10c, local_48->field_0x110, local_4c->field_0x0, local_4c->field_0x4, local_90->GetWidth(), local_90->GetHeight(), local_40.GetPitch(), local_94g, false, false);
 								}
 								break;
 							case 9:
@@ -442,7 +1046,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 					if (local_30.find(local_c4->field_0x4) != std::string::npos && local_c4->field_0x108 == param_1->field_0x104)
 					{
-						FUN_00412290_0 *local_c8 = (FUN_00412290_0 *)FUN_00412260(local_c4->field_0x114);
+						FUN_00412290_0 *local_c8 = FUN_00412260(local_c4->field_0x114);
 
 						if (local_c8)
 						{
@@ -523,7 +1127,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 									Magic::RenderCore::Texture *local_10c = local_bc.GetLockedTexture();
 									int local_110 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_10c->GetFormat()), 8);
 
-									FUN_004b28d0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_10c->GetWidth(), local_10c->GetHeight(), local_bc.GetPitch(), local_110, 0, 0);
+									FUN_004b28d0(&local_bc, local_c8->field_0x18, local_c4->field_0x10c, local_c4->field_0x110, local_c8->field_0x0, local_c8->field_0x4, local_10c->GetWidth(), local_10c->GetHeight(), local_bc.GetPitch(), local_110, false, false);
 								}
 								break;
 							case 9:
@@ -572,7 +1176,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 
 					if (local_30.find(local_144->field_0x4) != std::string::npos && local_144->field_0x108 == param_1->field_0x104)
 					{
-						FUN_00412290_0 *local_148 = (FUN_00412290_0 *)FUN_00412260(local_144->field_0x114);
+						FUN_00412290_0 *local_148 = FUN_00412260(local_144->field_0x114);
 
 						if (local_148)
 						{
@@ -676,7 +1280,7 @@ void FUN_004b38e0(struct FUN_004b2330_0 *param_1)
 									Magic::RenderCore::Texture *local_1a4 = local_13c.GetLockedTexture();
 									int local_1a8 = FUN_00922d50(Magic::RenderCore::DeviceUtility::GetSizeByPixelFormatInBit(local_1a4->GetFormat()), 8);
 
-									FUN_004b28d0(&local_13c, local_148->field_0x20[local_1a0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1a4->GetWidth(), local_1a4->GetHeight(), local_13c.GetPitch(), local_1a8, 0, 0);
+									FUN_004b28d0(&local_13c, local_148->field_0x20[local_1a0].field_0x0, local_144->field_0x10c, local_144->field_0x110, local_148->field_0x0, local_148->field_0x4, local_1a4->GetWidth(), local_1a4->GetHeight(), local_13c.GetPitch(), local_1a8, false, false);
 								}
 								break;
 							}
@@ -867,6 +1471,54 @@ void FUN_004b5e70(Magic::RenderCore::Texture **param_1)
 	}
 }
 
+// FUNCTION: SADX 0x004b6140
+void FUN_004b6140()
+{
+	FUN_004b6590_0 *local_20;
+	unsigned int local_1c;
+	FUN_004b2330_0 *local_18;
+	unsigned int local_14;
+
+	DAT_025addd8 = 0;
+	for (local_14 = 0; local_14 < DAT_05b422dc.size(); local_14++)
+	{
+		local_18 = DAT_05b422dc[local_14];
+		*local_18->field_0x108 = local_18->field_0x10c;
+		if (local_18->field_0x114 != 0)
+		{
+			(local_18->field_0x114)->Unload();
+			delete local_18->field_0x114;
+			local_18->field_0x114 = 0;
+		}
+		if (local_18->field_0x118 != 0)
+		{
+			(local_18->field_0x118)->Unload();
+			delete local_18->field_0x118;
+			local_18->field_0x118 = 0;
+		}
+		if (local_18->field_0x110 != 0)
+		{
+			(local_18->field_0x110)->Unload();
+			delete local_18->field_0x110;
+			local_18->field_0x110 = 0;
+		}
+		for (local_1c = 0; local_1c < local_18->field_0x11c.size(); local_1c++)
+		{
+			local_20 = local_18->field_0x11c[local_1c];
+			if (local_20->field_0x10 != 0)
+			{
+				(local_20->field_0x10)->Unload();
+				delete local_20->field_0x10;
+				local_20->field_0x10 = 0;
+			}
+		}
+		local_18->field_0x11c.clear();
+		delete DAT_05b422dc[local_14];
+		DAT_05b422dc[local_14] = 0;
+	}
+	DAT_05b422dc.clear();
+}
+
 // FUNCTION: SADX 0x004b6460
 void FUN_004b6460(struct NJS_TEXLIST *param_1, char *param_2)
 {
@@ -910,4 +1562,3 @@ void FUN_004b6520(int param_1)
 		}
 	}
 }
-

@@ -5,7 +5,7 @@ extern struct stcWaterSurface gasPoolStat[2];
 // FUNCTION: SADX 0x006c13a0
 void BgDisplayer(struct task *tp)
 {
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 	___njFogDisable();
 	___njSetTexture(&texlist_egm1sora);
 	njPushMatrix(NULL);
@@ -14,7 +14,7 @@ void BgDisplayer(struct task *tp)
 	ds_DrawObjectClip((struct obj *)&object_mra_s_sora_hare_s_sora_hare, FUN_004a1e90((float *)&gSkyScale));
 	njPopMatrix(1);
 	___njFogEnable();
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 	late_SetFunc((void (__cdecl *)(void *))DrawSaltWater3D_20, gasPoolStat, -7952.0f, 1);
 }
 

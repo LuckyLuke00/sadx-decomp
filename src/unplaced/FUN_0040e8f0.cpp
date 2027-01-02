@@ -6,7 +6,6 @@
 #include <guiddef.h>
 #include "../advertise.h"
 extern void __cdecl operator delete(void *param_1);
-extern char DAT_05ab16d8[44][0x30];
 void FUN_004160c0(char *param_1, int param_2, char *param_3, char *param_4);
 void __stdcall FUN_00415a10(int param_1);
 struct FUN_004157e0_0;
@@ -50,59 +49,6 @@ int __fastcall FUN_0040ed80(int *param_1, int param_2)
 	return (int)0;
 }
 
-// STUB: SADX 0x0040edc0
-struct FUN_0040edc0_0* FUN_0040edc0_2::FUN_0040edc0(struct _GUID param_1, int param_2, int param_3)
-{
-	return 0;
-}
-
-// STUB: SADX 0x0040f020
-void __fastcall FUN_0040f020(void *param_1, int param_2)
-{
-}
-
-// STUB: SADX 0x0040f080
-void neExitLibrary(void)
-{
-}
-
-// STUB: SADX 0x004115b0
-void __stdcall FUN_004115b0(void *param_1)
-{
-}
-
-// STUB: SADX 0x00411750
-void __fastcall FUN_00411750(int *param_1)
-{
-}
-
-// STUB: SADX 0x004117d0
-void * __fastcall FUN_004117d0(unsigned int param_1)
-{
-	return (void *)0;
-}
-
-// STUB: SADX 0x00411830
-void __fastcall FUN_00411830(int *param_1)
-{
-}
-
-// STUB: SADX 0x00411ab0
-void * __fastcall FUN_00411ab0(unsigned int param_1)
-{
-	return (void *)0;
-}
-
-// STUB: SADX 0x00411de0
-void FUN_00411de0(char *param_1, char *param_2, char *param_3)
-{
-}
-
-// STUB: SADX 0x00411e00
-void FUN_00411e00(int param_1, char *param_2, const char *param_3)
-{
-}
-
 // STUB: SADX 0x004121c0
 void __fastcall FUN_004121c0(void *param_1)
 {
@@ -124,20 +70,6 @@ void __fastcall FUN_00412230(void *param_1)
 	*(void **)((char *)param_1 + 0x20) = (void *)0;
 	*(void **)((char *)param_1 + 0x24) = (void *)0;
 	*(void **)((char *)param_1 + 0x28) = (void *)0;
-}
-
-// FUNCTION: SADX 0x00412260
-char *FUN_00412260(char *param_1)
-{
-	int var1;
-	for (var1 = 0; var1 < 44; var1++)
-	{
-		if (*(char **)(DAT_05ab16d8[var1] + 0xc) == param_1)
-		{
-			return DAT_05ab16d8[var1];
-		}
-	}
-	return 0;
 }
 
 // STUB: SADX 0x00412290

@@ -1,13 +1,13 @@
 #include "decls.h"
 extern struct ___stcClip gClipMap;
 extern struct ___stcClip gClipSky;
-void FUN_004a0520(float param_1, float param_2);
+void ___njClipZ(float param_1, float param_2);
 void ___njFogEnable();
 void ___njFogDisable();
 void Dsp_Air();
 
 // FUNCTION: SADX 0x006ede20
-void FUN_006ede20(struct task *param_1)
+void FUN_006ede20()
 {
 	unsigned char local_8 = (unsigned char)ssActNumber;
 	gFog = pFogTable_Chaos04[local_8][ClipLevel];
@@ -17,13 +17,27 @@ void FUN_006ede20(struct task *param_1)
 	gSkyScale = pScale_Chaos04[local_8][ClipLevel];
 }
 
+// FUNCTION: SADX 0x006eded0
+static void chaos_gdcontrol(struct task *tp)
+{
+	struct taskwk *var1 = tp->twp;
+
+	var1->wtimer--;
+	if ((short)var1->wtimer < 0)
+	{
+		ADXTaskInit();
+		BGM_Play(var1->mode);
+		DestroyTask(tp);
+	}
+}
+
 // FUNCTION: SADX 0x006edf00
 void RdChaos4_Dsp_Air(struct task *tp)
 {
 	___njFogDisable();
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 	Dsp_Air();
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 	___njFogEnable();
 }
 
@@ -33,7 +47,7 @@ void Bg_Chaos4(struct task *tp)
 	struct taskwk *var1;
 
 	var1 = tp->twp;
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 	switch (var1->mode)
 	{
 	case 0:
@@ -55,5 +69,52 @@ void Bg_Chaos4(struct task *tp)
 		Free(tp);
 		break;
 	}
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
+}
+
+// FUNCTION: SADX 0x006edfe0
+static void RdChaos4Init(struct task *tp)
+{
+	struct taskwk *var1 = tp->twp;
+	struct task *var2;
+
+	FUN_006ede20();
+	SleepTimer();
+	TubeCounterInit();
+	setChaos4();
+	LoadEffectTexture();
+	Chaos4EffectInit();
+	SetDisplayBossName("Chaos 4", -1, 0xf0, 0x78);
+	var1->mode = 2;
+	var2 = CreateElementalTask(2, 0, chaos_gdcontrol);
+	var2->twp->mode = 0x14;
+	var2->twp->wtimer = 5;
+	tp->disp = RdChaos4_Dsp_Air;
+	if (GetCountKilledPlayer() == 0)
+	{
+		Chaos4TikalSet(1);
+	}
+}
+
+// FUNCTION: SADX 0x006ee060
+void Rd_Chaos4(struct task *tp)
+{
+	struct taskwk *var1 = tp->twp;
+
+	SetFreeCameraMode(0);
+	switch (var1->mode)
+	{
+	case 0:
+		var1->mode = 1;
+		break;
+	case 1:
+		RdChaos4Init(tp);
+		break;
+	case 3:
+		ADX_Close();
+		late_suimen_draw_flag = 0;
+		CHAOS_SetChaosNo(0);
+		___njFogDisable();
+		break;
+	}
 }

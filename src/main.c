@@ -129,8 +129,8 @@ void _prolog()
 			input_padUpdate();
 			if (!DAT_05a92378)
 			{
-				FUN_00422e20();
-				FUN_00422e70();
+				_neExecServer();
+				_neWaitVsync();
 				continue;
 			}
 			gc_draw_start();
@@ -141,11 +141,11 @@ void _prolog()
 			if ((gFogEmu.u8Emulation & 2) >> 1 && gFogEmu.u8Emulation & 1 && gu8FogEnbale)
 			{
 				FUN_00573280(0);
-				FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+				___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 			}
 			late_exec();
 			if ((gFogEmu.u8Emulation & 2) >> 1 && gFogEmu.u8Emulation & 1 && gu8FogEnbale)
-				FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+				___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 			if (SaveReady)
 			{
 				SaveCount++;
@@ -317,6 +317,764 @@ void njUserInit()
 	ADX_Init();
 	GD_Door_Open = 0;
 	le_load_stagelight();
+}
+
+// FUNCTION: SADX 0x004ac9b0
+Sint32 njUserMain(void)
+{
+	long local_2cg;
+	int local_28;
+	long local_24;
+	int local_20;
+	long local_1c;
+	long local_18;
+	long local_14;
+	int local_10;
+	int local_ci;
+	long local_8g;
+
+	local_8g = 0;
+	switch (ulGlobalMode)
+	{
+	case 0:
+		StartTheFirstGame();
+		FUN_00573e40();
+		if (FUN_005030e0() == 0 || (dsVMSCheckGame() == 0 && FUN_005030e0() < 1))
+		{
+			ulGlobalMode = 0xd;
+		}
+		else
+		{
+			ulGlobalMode = 0x18;
+		}
+		break;
+	case 0xd:
+		FUN_004c39c0("alertwnd.rel", 0);
+		local_8g = FUN_006411b0();
+		ulGlobalMode++;
+	case 0xe:
+		ulGlobalMode = 0x17;
+		break;
+	case 0x17:
+		if (FUN_005030e0() == 0)
+		{
+			ulGlobalMode = 0xd;
+		}
+		else
+		{
+			ulGlobalMode = 0x18;
+		}
+		break;
+	case 0x18:
+		InitDemoSequence();
+		ulGlobalMode = 1;
+	case 1:
+		local_8g = SegaLogo();
+		if (local_8g == 1)
+		{
+			dsInitInt(1, 1);
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else if (local_8g == 3)
+		{
+			dsInitInt(1, 1);
+			movie_num = 0;
+			ulGlobalMode = 8;
+		}
+		break;
+	case 2:
+		pause_flg = 0;
+		local_8g = Title();
+		if (local_8g == 1)
+		{
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			if (InitGame() == 1)
+			{
+				ulGlobalMode = 5;
+			}
+			else
+			{
+				ulGlobalMode = 4;
+			}
+			local_8g = 0;
+		}
+		else if (local_8g == -1)
+		{
+			ulGlobalMode = 3;
+			local_8g = 0;
+			SelectPlayerInit();
+		}
+		GetSwitchData();
+		PadReadOn();
+		break;
+	case 3:
+		local_8g = SelectPlayer();
+		if (local_8g == 1)
+		{
+			LoadTextureForEachGameMode(0);
+			if (InitGame() == 1)
+			{
+				ulGlobalMode = 5;
+			}
+			else
+			{
+				ulGlobalMode = 4;
+			}
+			local_8g = 0;
+		}
+		break;
+	case 4:
+		if (EndingFlag != 0)
+		{
+			if (now_saving == 0)
+			{
+				Clear();
+				Reset();
+				ulGlobalMode = 0x15;
+				EndingFlag = 0;
+				local_8g = 0;
+			}
+			break;
+		}
+		local_8g = Action();
+		if (local_8g == -2)
+		{
+			SaveReady = 0;
+			Clear();
+			Reset();
+			local_8g = 0;
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else if (local_8g == 1)
+		{
+			ulGlobalMode = 5;
+			local_8g = 0;
+			if (!FUN_0040ae00())
+			{
+				SaveReady = 0;
+				Clear();
+				Reset();
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+				Magic::Base::App::Set("PreMode", 0);
+				Magic::Base::App::Set("NextMode", (void *)5);
+				Magic::Base::App::Set("InitAdvaMode", (void *)0x10);
+			}
+		}
+		else if (local_8g == -1)
+		{
+			if (!FUN_0040ae00() && FUN_00405f00()->GetActiveIndex() != -1)
+			{
+				SaveReady = 0;
+				Clear();
+				Reset();
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+				Magic::Base::App::Set("PreMode", 0);
+				Magic::Base::App::Set("NextMode", (void *)5);
+				Magic::Base::App::Set("InitAdvaMode", (void *)0x10);
+			}
+			else
+			{
+				Clear();
+				Reset();
+				local_8g = 0;
+				DemoInputDestructor();
+				local_ci = dsReturnCheck();
+				if (local_ci == 0)
+				{
+					dsInitTitle();
+					ulGlobalMode = 0xb;
+					TitleArgs.FMode = 0;
+				}
+				else
+				{
+					ulGlobalMode = local_ci;
+				}
+			}
+		}
+		else if (local_8g == 0xa)
+		{
+			EndingFlag = 1;
+		}
+		break;
+	case 5:
+		local_8g = Adventure();
+		if (local_8g == -2)
+		{
+			SaveReady = 0;
+			Clear();
+			Reset();
+			local_8g = 0;
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else if (local_8g == 2)
+		{
+			ulGlobalMode = 4;
+			local_8g = 0;
+		}
+		else if (local_8g == -1)
+		{
+			Clear();
+			Reset();
+			local_8g = 0;
+			local_10 = dsReturnCheck();
+			if (local_10 == 0)
+			{
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+				activeIndex_Pre = FUN_00405f00()->GetActiveIndex();
+			}
+			else
+			{
+				ulGlobalMode = local_10;
+			}
+		}
+		else if (local_8g == 0xa)
+		{
+			Clear();
+			Reset();
+			ulGlobalMode = 0x15;
+			local_8g = 0;
+		}
+		break;
+	case 8:
+		if (MsMovie(movie_num) != 0)
+		{
+			Clear();
+			Reset();
+			local_8g = 0;
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else
+		{
+			Clear();
+			Reset();
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			if (InitGame() == 1)
+			{
+				ulGlobalMode = 5;
+			}
+			else
+			{
+				ulGlobalMode = 4;
+			}
+			local_8g = 0;
+		}
+		break;
+	case 9:
+		local_8g = Action();
+		if (local_8g == -2)
+		{
+			SaveReady = 0;
+			Clear();
+			Reset();
+			local_8g = 0;
+			PadReadOnP(2);
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else if (local_8g == 1)
+		{
+			local_8g = 0;
+			PadReadOnP(2);
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 2;
+		}
+		else if (local_8g == -1)
+		{
+			local_8g = 0;
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 2;
+			PadReadOnP(2);
+		}
+		break;
+	case 0xa:
+		local_8g = Mission();
+		if (local_8g == -2)
+		{
+			SaveReady = 0;
+			Clear();
+			Reset();
+			local_8g = 0;
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+		}
+		else if (local_8g == 1)
+		{
+			ulGlobalMode = 0xa;
+			local_8g = 0;
+		}
+		else if (local_8g == -1)
+		{
+			Clear();
+			Reset();
+			local_8g = 0;
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 1;
+			PadReadOnP(2);
+		}
+		else
+		{
+			local_8g = 0;
+		}
+		break;
+	case 0x1a:
+		___njSetBackColor(0xff000022, 0xff660000, 0xff000000);
+		Reset();
+		local_8g = 0;
+		dsInitTitle();
+		ulGlobalMode = 0xb;
+		TitleArgs.FMode = 0;
+		break;
+	case 0xb:
+		if (TitleArgs.LoadingMode != 2)
+		{
+			ReleaseModule(4);
+			ReleaseModule(0);
+			ReleaseModule(5);
+			ReleaseModule(7);
+			ReleaseModule(6);
+			ReleaseModule(8);
+			ReleaseModule(9);
+			if (mesdatareserve != 0)
+			{
+				syFree(mesdatareserve);
+				mesdatareserve = 0;
+			}
+			ReleaseTextureForEachGameMode();
+			ReleaseAllPlayersTexture();
+			___njReleaseTextureAll();
+			_advertise_prolog();
+			FUN_004c39c0("Advertise.rel", 0);
+			if (TitleArgs.LoadingMode == 1)
+			{
+				FUN_005b5aa0();
+				TitleArgs.LoadingMode = 2;
+				break;
+			}
+		}
+		local_8g = Title2Init(&TitleArgs);
+		njSetWaitVsyncCount(1);
+		ulGlobalMode++;
+		flgPlayingSuperSonic = 0;
+		dsLoadStageSound();
+		if (TitleArgs.LoadingMode == 2)
+		{
+			TitleArgs.LoadingMode = 0;
+			break;
+		}
+	case 0xc:
+		local_8g = Title2Loop(&TitleArgs);
+		switch (local_8g)
+		{
+			break;
+		case -1:
+			Title2Exit(0);
+			ulGlobalMode = 2;
+			InitTitle();
+			break;
+		case -2:
+			Clear();
+			Reset();
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+			local_8g = 0;
+			break;
+			break;
+		case 0x64:
+			Title2Exit(0);
+			InitFadeOut();
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			SetPlayerNumberForGame(GetPlayerNumber());
+			InitGame();
+			InitScore();
+			InitBossTrialScore();
+			ulGlobalMode = 9;
+			local_8g = 0;
+			break;
+		case 1:
+			Title2Exit(0);
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			InitGame();
+			ulGlobalMode = 9;
+			local_8g = 0;
+			break;
+		case 0x65:
+			Title2Exit(0);
+			ulGlobalMode = 0x11;
+			local_8g = 0;
+			break;
+		case 0x68:
+			ulGlobalMode = 0x13;
+			local_8g = 0;
+			break;
+		case 0x6d:
+			Title2Exit(0);
+			ulGlobalMode = 0x2b;
+			local_8g = 0;
+			break;
+			break;
+		case 0x67:
+			Title2Exit(0);
+			ulGlobalMode = 0x15;
+			local_8g = 0;
+			break;
+		case 0x66:
+			Title2Exit(0);
+			InitFadeOut();
+			pause_flg = 1;
+			local_14 = GetPlayerNumber();
+			ExtractLoadData();
+			SeqRun();
+			SetPlayerNumberForGame((unsigned short)local_14);
+			SeqSetPlayer(local_14);
+			SeqSetSection(pCurSequence->sec);
+			switch (GetPlayerNumber())
+			{
+			default:
+				SetStageNumber(0x1a, 3);
+				break;
+			case 2:
+			case 5:
+			case 6:
+				SetStageNumber(0x21, 0);
+				break;
+			}
+			SetEntranceNumber(0);
+			SeqSetTime(0);
+			LoadTextureForEachGameMode(0);
+			SetPlayerNumberForGame(GetPlayerNumber());
+			InitGame();
+			InitScore();
+			ulGlobalMode = 0xa;
+			local_8g = 0;
+			break;
+		case 0x6b:
+			dsGoDemoLoop();
+			LoadTextureForEachGameMode(0);
+			if (InitGame() == 1)
+			{
+				ulGlobalMode = 5;
+			}
+			else
+			{
+				ulGlobalMode = 4;
+			}
+			local_8g = 0;
+		}
+		break;
+	case 0x11:
+		FUN_004c39c0("summary.rel", 0);
+		local_8g = SummaryInit(0);
+		if (local_8g == -1)
+		{
+			local_8g = 0;
+			ulGlobalMode = 5;
+			InitScore();
+			local_18 = GetPlayerNumber();
+			ExtractLoadData();
+			if (local_18 == 3 && SeqCheckFlag(0x4a) == 0 && MsMovie(5) < 0)
+			{
+				Clear();
+				Reset();
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+				local_8g = 0;
+				break;
+			}
+			SeqRun();
+			SetPlayerNumberForGame((unsigned short)local_18);
+			SeqSetPlayer(local_18);
+			SeqSetSection(pCurSequence->sec);
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			break;
+		}
+		else
+		{
+			ulGlobalMode++;
+		}
+	case 0x12:
+		local_8g = SummaryLoop(0);
+		if (local_8g == 1)
+		{
+			local_8g = 0;
+			local_1c = GetPlayerNumber();
+			InitScore();
+			ExtractLoadData();
+			SeqRun();
+			SetPlayerNumberForGame((unsigned short)local_1c);
+			SeqSetPlayer(local_1c);
+			SeqSetSection(pCurSequence->sec);
+			pause_flg = 1;
+			LoadTextureForEachGameMode(0);
+			if (GM_CheckMode() == 2)
+			{
+				ulGlobalMode = 4;
+			}
+			else
+			{
+				ulGlobalMode = 5;
+			}
+		}
+		else if (local_8g == -1)
+		{
+			local_8g = 0;
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 1;
+		}
+		else if (local_8g == -2)
+		{
+			Clear();
+			Reset();
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+			local_8g = 0;
+		}
+		break;
+	case 0x13:
+		FUN_004c39c0("summary.rel", 0);
+		local_8g = TutorialInit(0);
+		ulGlobalMode++;
+	case 0x14:
+		local_20 = 2;
+		local_8g = TutorialLoop(&local_20);
+		if (local_8g == 1)
+		{
+			if (DAT_05cd14ea != 2)
+			{
+				local_8g = 0;
+				ulGlobalMode = 0x11;
+			}
+			else
+			{
+				InitFadeOut();
+				pause_flg = 1;
+				local_24 = GetPlayerNumber();
+				ExtractLoadData();
+				SeqRun();
+				SetPlayerNumberForGame((unsigned short)local_24);
+				SeqSetPlayer(local_24);
+				SeqSetSection(pCurSequence->sec);
+				switch (GetPlayerNumber())
+				{
+				default:
+					SetStageNumber(0x1a, 3);
+					break;
+				case 2:
+				case 5:
+				case 6:
+					SetStageNumber(0x21, 0);
+					break;
+				}
+				SetEntranceNumber(0);
+				SeqSetTime(0);
+				LoadTextureForEachGameMode(0);
+				SetPlayerNumberForGame(GetPlayerNumber());
+				InitGame();
+				InitScore();
+				ulGlobalMode = 0xa;
+				local_8g = 0;
+				break;
+			}
+		}
+		else if (local_8g == -1)
+		{
+			local_8g = 0;
+			if (g_bUsePreMode != 0)
+			{
+				ulGlobalMode = g_preMode;
+				g_bUsePreMode = 0;
+			}
+			else
+			{
+				ulGlobalMode = 0xb;
+			}
+			TitleArgs.FMode = 3;
+		}
+		else if (local_8g == -2)
+		{
+			Clear();
+			Reset();
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+			local_8g = 0;
+		}
+		break;
+	case 0x2b:
+		FUN_004c39c0("summary.rel", 0);
+		local_8g = TutorialInit(0);
+		ulGlobalMode++;
+	case 0x2c:
+		local_28 = 1;
+		local_8g = TutorialLoop(&local_28);
+		if (local_8g == 1)
+		{
+			if (DAT_05cd14ea != 2)
+			{
+				local_8g = 0;
+				ulGlobalMode = 0x11;
+				if (g_bUsePreMode != 0)
+				{
+					ulGlobalMode = g_preMode;
+					g_bUsePreMode = 0;
+				}
+			}
+			else
+			{
+				InitFadeOut();
+				pause_flg = 1;
+				local_2cg = GetPlayerNumber();
+				ExtractLoadData();
+				SeqRun();
+				SetPlayerNumberForGame((unsigned short)local_2cg);
+				SeqSetPlayer(local_2cg);
+				SeqSetSection(pCurSequence->sec);
+				switch (GetPlayerNumber())
+				{
+				default:
+					SetStageNumber(0x1a, 3);
+					break;
+				case 2:
+				case 5:
+				case 6:
+					SetStageNumber(0x21, 0);
+					break;
+				}
+				SetEntranceNumber(0);
+				SeqSetTime(0);
+				LoadTextureForEachGameMode(0);
+				SetPlayerNumberForGame(GetPlayerNumber());
+				InitGame();
+				InitScore();
+				ulGlobalMode = 0xa;
+				if (g_bUsePreMode != 0)
+				{
+					ulGlobalMode = g_preMode;
+					g_bUsePreMode = 0;
+				}
+				local_8g = 0;
+				break;
+			}
+		}
+		else if (local_8g == -1)
+		{
+			if (FUN_004c39c0(0) != 0)
+			{
+				PadReadOff();
+				TutorialExit(0);
+				Clear();
+				Reset();
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+				local_8g = 0;
+			}
+			local_8g = 0;
+			ulGlobalMode = 0xb;
+			if (g_bUsePreMode != 0)
+			{
+				ulGlobalMode = g_preMode;
+				g_bUsePreMode = 0;
+			}
+			TitleArgs.FMode = 1;
+			TitleArgs.LoadingMode = 1;
+		}
+		else if (local_8g == -2)
+		{
+			if (g_bUsePreMode != 0)
+			{
+				ulGlobalMode = g_preMode;
+				g_bUsePreMode = 0;
+			}
+			if (ulGlobalMode == 0x2c || ulGlobalMode == 0x14)
+			{
+				Clear();
+				Reset();
+				dsInitTitle();
+				ulGlobalMode = 0xb;
+				TitleArgs.FMode = 0;
+			}
+			local_8g = 0;
+		}
+		break;
+	case 0x15:
+		FUN_004c39c0("summary.rel", 0);
+		local_8g = StaffRollInit(0);
+		pause_flg = 0;
+		ulGlobalMode++;
+		dsInitInt(1, 1);
+		njSetWaitVsyncCount(1);
+	case 0x16:
+		local_8g = StaffRollLoop(0);
+		switch (local_8g)
+		{
+			break;
+		case 1:
+			InitSegaLogo();
+			ulGlobalMode = 1;
+			break;
+		case -1:
+			dsInitInt(1, 1);
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 1;
+			break;
+		case -2:
+			dsInitInt(1, 1);
+			Clear();
+			Reset();
+			dsInitTitle();
+			ulGlobalMode = 0xb;
+			TitleArgs.FMode = 0;
+			local_8g = 0;
+		}
+		break;
+	default:
+		local_8g = 0;
+	}
+	if (DAT_05cc356c != 0 && AlertFlag != 0 && u8FirstSaveFlag == 0 && now_saving == 0)
+	{
+		pdVibMxStop(0);
+		dsPause_all();
+		if (ulGlobalMode == 0xa && GetMiClearStatus() != 0)
+		{
+			ReleaseMiClearStatus();
+			MSG_Disp(0);
+		}
+		FUN_005b5aa0();
+	}
+	ColorOffset();
+	AdvanceGlobalTime();
+	if (local_8g == -2)
+	{
+		return 0;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 // FUNCTION: SADX 0x004adc90

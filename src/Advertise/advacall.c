@@ -12,7 +12,7 @@ extern volatile int gu32loop_count;
 extern struct NJS_CAMERA View;
 
 void FUN_004bac60();
-void FUN_004a0520(float param_1, float param_2);
+void ___njClipZ(float param_1, float param_2);
 void FUN_005b5aa0(...);
 
 // FUNCTION: SADX 0x004bab70
@@ -24,7 +24,7 @@ long Title2Init(void *Param)
 	gbLoadTexByThread = 1;
 	FUN_004bac60();
 	SetViewAngle(0x31c7);
-	FUN_004a0520(-1.0f, -65535.0f);
+	___njClipZ(-1.0f, -65535.0f);
 	njSetCamera(&View);
 	LoadTextureForEachGameMode(0);
 	LoadPlayerMotionData(0);

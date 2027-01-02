@@ -1,5 +1,4 @@
 #include "decls.h"
-extern void chaos_gdcontrol(struct task *tp);
 extern int late_suimen_draw_flag;
 extern struct NJS_TEXLIST texlist_chaos7_0breath;
 extern void ADX_Close();
@@ -31,7 +30,7 @@ void ChangeSuperSonic(struct task *tp)
 }
 
 // FUNCTION: SADX 0x006fb200
-void chaos_gdcontrol(struct task *tp)
+static void chaos_gdcontrol(struct task *tp)
 {
 	struct taskwk *var1;
 

@@ -17,8 +17,8 @@ void njCnkDrawMotion(const NJS_CNK_OBJECT *param_1, const NJS_MOTION *param_2, F
 	njStartMotionObj(param_2, param_3);
 	DAT_05ada5b8 = 1;
 	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
-	g_pSOCRender->FUN_0041b120(0, 0);
-	g_pSOCRender->FUN_0041b120(1, 0);
+	g_pSOCRender->SetMaterialSourceEnable(0, 0);
+	g_pSOCRender->SetMaterialSourceEnable(1, 0);
 	_njCnkPushPopMotion(param_1);
 }
 
@@ -28,8 +28,8 @@ void njCnkDrawMotionLink(const NJS_CNK_OBJECT *param_1, const NJS_MOTION_LINK *p
 	njStartMotionLink(param_2, param_3);
 	DAT_05ada5b8 = 1;
 	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
-	g_pSOCRender->FUN_0041b120(0, 0);
-	g_pSOCRender->FUN_0041b120(1, 0);
+	g_pSOCRender->SetMaterialSourceEnable(0, 0);
+	g_pSOCRender->SetMaterialSourceEnable(1, 0);
 	_njCnkPushPopMotionLink(param_1);
 }
 
@@ -55,7 +55,7 @@ void njCnkDrawObject(NJS_CNK_OBJECT *param_1)
 {
 	DAT_05ada5b8 = 0;
 	stSetBaseMatrix((float (*)[16])_nj_current_matrix_ptr_);
-	g_pSOCRender->FUN_0041b120(0, 0);
-	g_pSOCRender->FUN_0041b120(1, 0);
+	g_pSOCRender->SetMaterialSourceEnable(0, 0);
+	g_pSOCRender->SetMaterialSourceEnable(1, 0);
 	_njCnkDrawObject(param_1);
 }

@@ -1,9 +1,10 @@
 #include "decls.h"
 #include <string.h>
+#include "advertise.h"
+extern "C" void *memset(void *param_1, int param_2, unsigned int param_3);
 static struct LE_PALIGHT_ENV *le_find_paenv(int stg, int act, int chr);
 static struct LE_PALIGHT_ENV *le_find_paenv(int, int, int);
 
-extern class SOCRender *g_pSOCRender;
 extern struct LE_LIGHT_ENV le_env[4];
 extern struct LE_LIGHT_ENV le_ctrl;
 extern struct LE_PALIGHT_ENV le_paenv;
@@ -13,7 +14,6 @@ extern long c_roty;
 extern int le_mode;
 extern long c_rotz;
 
-int __fastcall FUN_004199f0(void *param_1, float param_2);
 void FUN_007d21b0(...);
 void FUN_005b5aa0(...);
 
@@ -22,10 +22,15 @@ void FUN_0049f4a0(struct task *);
 void FUN_0049f5e0(struct task *);
 static void cnv_stg_act(int *, int *);
 
+extern struct NJS_POINT3 CasinoVector;
+
+// GLOBAL: SADX 0x05b39d40
+struct _D3DLIGHT9 light;
+
 // FUNCTION: SADX 0x0049f2c0
 void ChangePowerMaterial()
 {
-	FUN_004199f0(g_pSOCRender, le_paenv.spow);
+	g_pSOCRender->FUN_004199f0(le_paenv.spow);
 }
 
 // FUNCTION: SADX 0x0049f2e0
@@ -361,6 +366,85 @@ void le_SetLightDirection(int no, float x, float y, float z)
 		local_8->vec.x = x;
 		local_8->vec.y = y;
 		local_8->vec.z = z;
+	}
+}
+
+// FUNCTION: SADX 0x0049faa0
+void SetLight2()
+{
+	struct LE_PALIGHT_ENV *local_24q;
+	struct LE_LIGHT_ENV *local_20j;
+	int local_1cgh;
+	struct NJS_POINT3 v0;
+	int local_8g;
+
+	memset(&light, 0, sizeof(light));
+	light.Type = D3DLIGHT_DIRECTIONAL;
+	local_20j = &le_ctrl;
+	local_24q = &le_paenv;
+	local_1cgh = 0;
+	light.Ambient.r = local_24q->amb.r;
+	light.Ambient.g = local_24q->amb.g;
+	light.Ambient.b = local_24q->amb.b;
+	light.Diffuse.r = local_24q->dif;
+	light.Diffuse.g = local_24q->dif;
+	light.Diffuse.b = local_24q->dif;
+	light.Diffuse.a = 1.0f;
+	light.Specular.r = local_24q->spe.r;
+	light.Specular.g = local_24q->spe.g;
+	light.Specular.b = local_24q->spe.b;
+	if (le_paenv.flgs & 2)
+	{
+		v0 = le_paenv.vec;
+	}
+	else
+	{
+		v0 = le_env[0].vec;
+	}
+	if (ssStageNumber == 9 && ssActNumber == 0)
+	{
+		light.Direction.x = CasinoVector.x;
+		light.Direction.y = CasinoVector.y;
+		light.Direction.z = CasinoVector.z;
+	}
+	else if (le_paenv.flgs & 4)
+	{
+		light.Direction.x = -v0.x;
+		light.Direction.y = -v0.y;
+		light.Direction.z = -v0.z;
+	}
+	else
+	{
+		light.Direction.x = v0.x;
+		light.Direction.y = v0.y;
+		light.Direction.z = v0.z;
+	}
+	g_pSOCRender->SetLight(0, &light);
+	g_pSOCRender->LightEnable(0, true);
+	g_pSOCRender->SetLightEnable(true);
+	g_pSOCRender->SetSpecularEnable(true);
+	g_pRenderDevice->SetRenderState(7, 1);
+	g_pRenderDevice->SetRenderState(1, 1);
+	for (local_8g = 1; local_8g < 4; local_8g++)
+	{
+		if ((ssStageNumber == 8 || (le_paenv.flgs & 8)) && local_8g == 3)
+		{
+			if (ssStageNumber == 8)
+			{
+				light.Specular.r = 0.2f;
+				light.Specular.g = 0.2f;
+				light.Specular.b = 0.2f;
+			}
+			light.Direction.x = -light.Direction.x;
+			light.Direction.y = -light.Direction.y;
+			light.Direction.z = -light.Direction.z;
+			g_pSOCRender->SetLight(local_8g, &light);
+			g_pSOCRender->LightEnable(local_8g, true);
+		}
+		else
+		{
+			g_pSOCRender->LightEnable(local_8g, false);
+		}
 	}
 }
 

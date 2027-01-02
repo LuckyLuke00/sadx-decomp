@@ -1,6 +1,7 @@
 #include "decls.h"
 #include <windows.h>
 #include <string>
+#include "../advertise.h"
 struct FUN_0092a020_0;
 struct FUN_00929fe0_0;
 
@@ -17,11 +18,6 @@ void FUN_00929f30(void *param_1)
 
 // STUB: SADX 0x00929f50
 void FUN_00929f50(int *param_1)
-{
-}
-
-// STUB: SADX 0x00929f70
-void __stdcall FUN_00929f70(char *param_1, char *param_2, int param_3)
 {
 }
 

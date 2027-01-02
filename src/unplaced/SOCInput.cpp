@@ -1,6 +1,7 @@
 #include "decls.h"
 #include <windows.h>
 #include "../advertise.h"
+#include "../ConfigManager.h"
 
 // GLOBAL: SADX 0x01c6e898
 static struct _GUID DAT_01c6e898 = {0x01010101, 0x0101, 0x0101, {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01}};
@@ -14,16 +15,41 @@ struct _GUID DAT_05ad9654 = DAT_05ad9644;
 // GLOBAL: SADX 0x05ad9664
 static int DAT_05ad9664;
 
+extern "C" void pdMouseInit(void);
+extern "C" void pdMouseExit(void);
+extern "C" void pdKbdInit(void);
+extern "C" void pdKbdExit(void);
 extern struct FUN_0040edc0_2 DAT_0629948c;
 extern bool DAT_05ab42ba;
-extern void *FUN_0040efd0();
 
 // GLOBAL: SADX 0x05ad9668
 SOCControllerAll* DAT_05ad9668;
 
-// STUB: SADX 0x00424970
-SOCInput::SOCInput()
+// FUNCTION: SADX 0x00424910
+int SOCInput::WhoPress(SOCController::ControllerButton param_1)
 {
+	int var1;
+
+	for (var1 = 0; var1 < 8; var1++)
+	{
+		if (m_pController[var1]->IsPress(param_1))
+		{
+			return var1;
+		}
+	}
+	return -1;
+}
+
+// FUNCTION: SADX 0x00424970
+SOCInput::SOCInput() : m_Peri(0), m_Keyboard(0), m_MouseInfo(0), m_MouseButton(0), m_MouseAxis(0)
+{
+	m_pInput = new Magic::INPUT::Input;
+	for (int var1 = 0; var1 < 8; var1++)
+	{
+		m_pController[var1] = new SOCController(m_pInput, var1);
+	}
+	m_ActiveIndex = -1;
+	field_0x48 = SOCController::BTN_A;
 }
 
 // FUNCTION: SADX 0x00424a70
@@ -38,13 +64,57 @@ SOCController::ControllerButton SOCInput::FUN_00424a80() const
 	return field_0x48 == SOCController::BTN_A ? SOCController::BTN_B : SOCController::BTN_A;
 }
 
-// STUB: SADX 0x00424a90
+// FUNCTION: SADX 0x00424a90
 void SOCInput::Initialize(void* param_1, void* param_2)
+{
+	m_pInput->Initialize(param_1, param_2);
+	pdKbdInit();
+	pdMouseInit();
+}
+
+// FUNCTION: SADX 0x00424ac0
+void SOCInput::Finalize()
+{
+	pdKbdExit();
+	pdMouseExit();
+	m_pInput->Finalize();
+}
+
+// FUNCTION: SADX 0x00424ae0
+void SOCInput::PeripheralInit(struct PDS_PERIPHERAL* param_1, int param_2)
+{
+	m_Peri = param_1;
+	m_PeriNum = param_2;
+}
+
+// FOLD: the game's link folded this copy into the one of FUN_007d21b0.cpp (0x007d21b0).
+void SOCInput::PeripheralFinish()
 {
 }
 
-// STUB: SADX 0x00424ac0
-void SOCInput::Finalize()
+// FUNCTION: SADX 0x00424b00
+void SOCInput::KeyboardInit(struct PDS_KEYBOARD* param_1, int param_2)
+{
+	m_Keyboard = param_1;
+	m_KeyboardNum = param_2;
+}
+
+// FOLD: the game's link folded this copy into the one of FUN_007d21b0.cpp (0x007d21b0).
+void SOCInput::KeyboardFinish()
+{
+}
+
+// FUNCTION: SADX 0x00424b20
+void SOCInput::MouseInit(struct PDS_MOUSE_INFO* param_1, struct PDS_MOUSE_BUTTON* param_2, struct PDS_MOUSE_AXIS* param_3, int param_4)
+{
+	m_MouseInfo = param_1;
+	m_MouseButton = param_2;
+	m_MouseAxis = param_3;
+	m_MouseNum = param_4;
+}
+
+// FOLD: the game's link folded this copy into the one of FUN_007d21b0.cpp (0x007d21b0).
+void SOCInput::MouseFinish()
 {
 }
 
@@ -133,7 +203,7 @@ void SOCInput::Update()
 		{
 			for (var1 = 0; var1 != 11; var1++)
 			{
-				FUN_0040efd0();
+				ConfigManager::FUN_0040efd0();
 				FUN_0040edc0_0* var5 = DAT_0629948c.FUN_0040edc0(DAT_05ad9644, 0, var3[var1].field_0x0);
 				if (var5 != 0 && var4->IsDown((Magic::INPUT::KEYBTN_CODE)(var5->field_0x0 == 5 ? var5->field_0x4 : -1)))
 				{

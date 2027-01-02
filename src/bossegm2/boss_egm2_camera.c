@@ -74,9 +74,9 @@ void egm2_sky_display()
 	___njSetTexture(&texlist_egm2_sky);
 	njPushMatrix(0);
 	FUN_0067d830(0, camcont_wp->camxpos, camcont_wp->camypos, camcont_wp->camzpos);
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 	ds_DrawObjectClip(&object_boss_em2_sky_n_sky_n[0], 1.0);
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 	njPopMatrix(1);
 }
 

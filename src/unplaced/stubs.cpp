@@ -2,6 +2,9 @@
 
 #include "decls.h"
 
+// No header lays these out. Each stub only needs them complete, so any layout serves.
+struct _GUID { int unknown; };
+
 // STUB: SADX 0x00401040
 void LoadChrmodels()
 {
@@ -48,15 +51,10 @@ int FUN_00407e30()
 	return (int)0;
 }
 
-// STUB: SADX 0x0040efd0
-extern void *FUN_0040efd0()
+// STUB: SADX 0x00413e90
+char *FUN_00413e90(int, int *, int, struct _GUID, int)
 {
-	return (void *)0;
-}
-
-// STUB: SADX 0x00418a70
-extern void FUN_00418a70(void)
-{
+	return (char *)0;
 }
 
 // STUB: SADX 0x00419570
@@ -64,49 +62,13 @@ void SOCCreateDevice(void)
 {
 }
 
-// STUB: SADX 0x004199f0
-int __fastcall FUN_004199f0(void *, float)
-{
-	return (int)0;
-}
-
 // STUB: SADX 0x004211b0
 void _njDirectDrawModel(struct NJS_MODEL *)
 {
 }
 
-// STUB: SADX 0x00421500
-void njQuadTextureStart(Sint32 param_1)
-{
-}
-
-// STUB: SADX 0x004217d0
-void njDrawSprite2D(NJS_SPRITE *param_1, Int param_2, Float param_3, Uint32 param_4)
-{
-}
-
-// STUB: SADX 0x00421b30
-void njDrawSprite3D(NJS_SPRITE *param_1, Int param_2, Uint32 param_3)
-{
-}
-
-// STUB: SADX 0x00422330
-void njDrawPolygon3D(NJS_POINT3COL *, Int, Uint32)
-{
-}
-
-// STUB: SADX 0x004223f0
-void njDrawTriangle3D(NJS_POINT3COL *param_1, Int param_2, Uint32 param_3)
-{
-}
-
 // STUB: SADX 0x00422560
 void FUN_00422560(int)
-{
-}
-
-// STUB: SADX 0x00422730
-void stHWWaitVSync()
 {
 }
 
@@ -132,6 +94,11 @@ void njSetCamera(NJS_CAMERA *param_1)
 {
 }
 
+// STUB: SADX 0x004245d0
+void njInitSystem(Int param_1, Int param_2, Int param_3)
+{
+}
+
 // STUB: SADX 0x00425830
 void njMotionLinkTransformEx(struct obj const *)
 {
@@ -142,8 +109,8 @@ void njInitMatrix(NJS_MATRIX *m, Sint32 n, Int flag)
 {
 }
 
-// STUB: SADX 0x00426490
-void stInitVertex(unsigned long, unsigned long, void *)
+// STUB: SADX 0x004259f0
+void njInitCamera(NJS_CAMERA *c)
 {
 }
 
@@ -152,69 +119,8 @@ void FUN_00426820(void)
 {
 }
 
-// STUB: SADX 0x00426a20
-void stDirect3DFinish(void)
-{
-}
-
 // STUB: SADX 0x00426a60
 void stDrawPlist(short *)
-{
-}
-
-// STUB: SADX 0x00427310
-void stDrawLine3D(struct NJS_POINT3COL *)
-{
-}
-
-// STUB: SADX 0x004295a0
-void stDrawTexture(struct NJS_TEXTURE_VTX *,int)
-{
-}
-
-// STUB: SADX 0x004296f0
-void stDrawLine2D(struct NJS_POINT2COL *,float)
-{
-}
-
-// STUB: SADX 0x00429830
-void stDrawTriangleList2D(struct NJS_POINT2COL *,float)
-{
-}
-
-// STUB: SADX 0x00429ac0
-void stDrawTriangleStrip2D(struct NJS_POINT2COL *,float)
-{
-}
-
-// STUB: SADX 0x00429d40
-void FUN_00429d40(void)
-{
-}
-
-// STUB: SADX 0x00429e30
-void stResetTexture(void)
-{
-}
-
-// STUB: SADX 0x0042afb0
-int stSetTexture(struct NJS_TEXMEMLIST *)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x0042b090
-void FUN_0042b090(long)
-{
-}
-
-// STUB: SADX 0x0042b5b0
-void stPreCalcMatrix(void)
-{
-}
-
-// STUB: SADX 0x0042b610
-extern void stSetBaseMatrix(float (*)[16])
 {
 }
 
@@ -268,6 +174,11 @@ void _gjExecServer(void)
 {
 }
 
+// STUB: SADX 0x004307f0
+void _gjBlendInit(void)
+{
+}
+
 // STUB: SADX 0x004308a0
 void _gjTrans2D(int)
 {
@@ -284,8 +195,19 @@ Bool njPushMatrix(NJS_MATRIX *m)
 	return (Bool)0;
 }
 
-// STUB: SADX 0x00430f80
-void pdExitPeripheral(void)
+// STUB: SADX 0x00431270
+Sint32 gdFsInit(Sint32 max_open, void *gdfs_work, Sint32 max_dirent, void *dirbuf)
+{
+	return (Sint32)0;
+}
+
+// STUB: SADX 0x00432470
+extern void pdMouseInit(void)
+{
+}
+
+// STUB: SADX 0x00432510
+extern void pdMouseExit(void)
 {
 }
 
@@ -305,6 +227,11 @@ Bool njPushMatrixEx(void)
 	return (Bool)0;
 }
 
+// STUB: SADX 0x00434360
+void gjLightInit(void)
+{
+}
+
 // STUB: SADX 0x00434580
 void stFogEnable(void)
 {
@@ -322,6 +249,16 @@ void stFogColor(unsigned long)
 
 // STUB: SADX 0x00434ad0
 void stSetFogTable(float *)
+{
+}
+
+// STUB: SADX 0x00434b50
+void stFogInit(void)
+{
+}
+
+// STUB: SADX 0x00434fd0
+void _gjTextureInit(void)
 {
 }
 
@@ -349,6 +286,26 @@ void njMultiMatrix(NJS_MATRIX *md, NJS_MATRIX *ms)
 Bool njInvertMatrix(NJS_MATRIX *m)
 {
 	return (Bool)0;
+}
+
+// STUB: SADX 0x00436d70
+void SetClip_BossChaos6A(int ClipLevel)
+{
+}
+
+// STUB: SADX 0x00436e50
+void SetClip_BossChaos6B(int ClipLevel)
+{
+}
+
+// STUB: SADX 0x00436f30
+void SetClip_BossChaosE101R(int ClipLevel)
+{
+}
+
+// STUB: SADX 0x00437010
+void SetClip_BossRobo(int ClipLevel)
+{
 }
 
 // STUB: SADX 0x00438140
@@ -1103,8 +1060,42 @@ void ___aftercnk()
 {
 }
 
+// STUB: SADX 0x00494b60
+long SummaryInit(void *Param)
+{
+	return (long)0;
+}
+
+// STUB: SADX 0x00494de0
+long SummaryLoop(void *Param)
+{
+	return (long)0;
+}
+
+// STUB: SADX 0x00496190
+long TutorialLoop(void *Param)
+{
+	return (long)0;
+}
+
 // STUB: SADX 0x00496440
 void TutorialTask(struct task *tp)
+{
+}
+
+// STUB: SADX 0x004966f0
+long TutorialInit(void *Param)
+{
+	return (long)0;
+}
+
+// STUB: SADX 0x00497160
+void SetClip_1002(int ClipLevel)
+{
+}
+
+// STUB: SADX 0x00497240
+void SetClip_0100(int ClipLevel)
 {
 }
 
@@ -1154,46 +1145,6 @@ void GetEmblemofStageClear(struct SAVE_DATA *psd, long chara, long stage, long l
 {
 }
 
-// STUB: SADX 0x004a0520
-void FUN_004a0520(float, float)
-{
-}
-
-// STUB: SADX 0x004a1530
-void DrawObjectClip(struct obj *obj, float clipScl)
-{
-}
-
-// STUB: SADX 0x004a2440
-void ds_DrawBoxFill2D(float x, float y, float x2, float y2, float pri, unsigned long argb)
-{
-}
-
-// STUB: SADX 0x004a2a30
-void late_exec()
-{
-}
-
-// STUB: SADX 0x004a4870
-void lateDrawObject(struct obj *obj, int flgs, float clipScl)
-{
-}
-
-// STUB: SADX 0x004a5110
-void lateDrawModel(struct NJS_MODEL *mdl, int flgs)
-{
-}
-
-// STUB: SADX 0x004a5290
-void DrawObjectClipEx(struct obj *obj, int flgs, float clipScl)
-{
-}
-
-// STUB: SADX 0x004a5b30
-void DrawModelEx(struct NJS_MODEL *mdl, int flgs)
-{
-}
-
 // STUB: SADX 0x004a5d20
 void DrawObjectMS(struct obj *obj, int flgs, float clipScl)
 {
@@ -1204,99 +1155,13 @@ void DrawModelMS(struct NJS_MODEL *mdl, int flgs)
 {
 }
 
-// STUB: SADX 0x004a69e0
-void DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl)
-{
-}
-
-// STUB: SADX 0x004a7280
-void DrawModelMesh(struct NJS_MODEL *mdl, int flgs)
-{
-}
-
-// STUB: SADX 0x004a82e0
-void MotionIntScale(struct obj *obj)
-{
-}
-
 // STUB: SADX 0x004a9df0
 void DrawMotionLink(struct obj *object, struct NJS_MOTION_LINK *motionlink, float frame, int flgs, float clpScl, void *drwMdlFnc)
 {
 }
 
-// STUB: SADX 0x004aac80
-void ActionLink(struct NJS_ACTION_LINK *actionlink, float frame, int flgs, float clpScl, void *drwMdlFnc)
-{
-}
-
-// STUB: SADX 0x004ac9b0
-Sint32 njUserMain(void)
-{
-	return (Sint32)0;
-}
-
 // STUB: SADX 0x004b1940
 void AvaReleaseTexForEachMode(enum AdvaModeEnum mode)
-{
-}
-
-// STUB: SADX 0x004b2740
-void FUN_004b2740(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b28d0
-void FUN_004b28d0(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b2ab0
-void FUN_004b2ab0(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b2cd0
-void FUN_004b2cd0(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b2e50
-void FUN_004b2e50(Magic::RenderCore::LockedSurface *, int, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b2f10
-void FUN_004b2f10(Magic::RenderCore::LockedSurface *, int, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b3060
-void FUN_004b3060(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b3260
-void FUN_004b3260(Magic::RenderCore::LockedSurface *, int, int, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b3390
-void FUN_004b3390(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b3590
-void FUN_004b3590(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b3710
-void FUN_004b3710(Magic::RenderCore::LockedSurface *, char *, int, int, int, int, int, int, int, int)
-{
-}
-
-// STUB: SADX 0x004b6140
-void FUN_004b6140()
 {
 }
 
@@ -1392,6 +1257,12 @@ void input_padUpdate()
 {
 }
 
+// STUB: SADX 0x004c5390
+short Action()
+{
+	return (short)0;
+}
+
 // STUB: SADX 0x004c79b0
 void GameInit()
 {
@@ -1402,9 +1273,10 @@ void SetPlayerInitialPosition(struct taskwk *twp)
 {
 }
 
-// STUB: SADX 0x004cb840
-void FUN_004cb840()
+// STUB: SADX 0x004c9e40
+short Mission()
 {
+	return (short)0;
 }
 
 // STUB: SADX 0x004cbf50
@@ -1930,6 +1802,12 @@ extern void ___dsSetPalette(long)
 {
 }
 
+// STUB: SADX 0x00599c00
+long Title()
+{
+	return (long)0;
+}
+
 // STUB: SADX 0x0059c040
 void SelectPlayerManager(struct task *tp)
 {
@@ -2200,11 +2078,6 @@ void PathworkGoWithHangingDownFromBars(struct task *tp)
 
 // STUB: SADX 0x005df820
 void InitPathworkCamera(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005e0120
-void DrawLensFlare(struct NJS_POINT3 *)
 {
 }
 
@@ -3939,6 +3812,18 @@ void ObjShelterAqusuimen(struct task *tp)
 {
 }
 
+// STUB: SADX 0x008b8270
+long StaffRollLoop(void *Param)
+{
+	return (long)0;
+}
+
+// STUB: SADX 0x008b8b50
+long StaffRollInit(void *Param)
+{
+	return (long)0;
+}
+
 // STUB: SADX 0x008bc650
 void displayToge(struct taskwk *twp)
 {
@@ -4140,6 +4025,22 @@ extern void FUN_0090ccf0(int, int)
 
 // STUB: SADX 0x0090cd20
 void Z80_Write2(unsigned short, unsigned short)
+{
+}
+
+// STUB: SADX 0x0091fa60
+void DeleteRenderDevice(Magic::RenderCore::RenderDevice *)
+{
+}
+
+// STUB: SADX 0x0091fc80
+Magic::RenderCore::VideoDevice* CreateVideoDevice()
+{
+	return (Magic::RenderCore::VideoDevice*)0;
+}
+
+// STUB: SADX 0x00922530
+void FUN_00922530(void)
 {
 }
 

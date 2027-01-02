@@ -1,6 +1,15 @@
 #include "decls.h"
+
+// GLOBAL: SADX 0x05b3df28
+static struct NJS_ARGB black_argb;
+
 #include "../advertise.h"
 #include <math.h>
+#include "___draw.h"
+#include <string.h>
+
+// GLOBAL: SADX 0x05b39e88
+static void (*_nj_motion_callback_)(struct obj *);
 extern int chaos7_model_num;
 extern int chaos7_mesh_num;
 void FUN_004a2800();
@@ -47,16 +56,14 @@ extern float (*DAT_05b3df04)(struct LATE_MDL_RQ *, const struct NJS_MODEL *, flo
 extern int late_suimen_draw_flag;
 extern char late_suimen_draw_chaos4_flag;
 extern int CHAOS_flgs;
-extern float DAT_05b3df0c[3];
-extern float DAT_05b3df10[3];
-extern float DAT_05b3df14[3];
-extern int DAT_05b39eb8[9];
-extern float DAT_05b39dc0[9];
+extern float DAT_05b3df0c[6];
+extern long DAT_05b39eb8[9];
+extern float DAT_05b39dc0[6];
 extern int motlnk_current_data;
 extern void (*DAT_05b39e78[2])(struct obj *);
 extern void (*DAT_05b39e08[2])(struct obj *);
 extern void (*DAT_05b3dee4[2])(struct obj *);
-extern char DAT_05b39e30[2][0x1c];
+extern struct MOTLNK_INFO DAT_05b39e30[2];
 void FUN_0067d2d0(float *param_1, float param_2, float param_3, float param_4);
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
 extern struct MOTIONDATA_INFO _nj_motion_data_info_;
@@ -74,6 +81,16 @@ int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
 void FUN_004a27c0();
 void FUN_004a2960();
 extern unsigned char *late_memEnd;
+extern unsigned short DAT_05b3df08;
+extern float DAT_05b3defc;
+extern int DAT_05b39e8c;
+extern unsigned short DAT_05b39e80;
+extern int DAT_05b39e28;
+extern int DAT_05b39e00;
+extern int DAT_05b39dfc;
+extern int DAT_05b39de0;
+extern int DAT_05b39ddc;
+extern int DAT_05b39dd8;
 void late_DrawObjectClip(struct obj *obj, int flgs, float clipScl);
 int isTextureNG(NJS_TEXLIST *tl, int numChk);
 extern unsigned char *late_memBuf;
@@ -88,13 +105,11 @@ int isTextureNG(struct NJS_TEXLIST *, int);
 long dsSimpleDrawModel(struct NJS_MODEL *);
 extern char lig_dbgFlg;
 extern float late_z_ofs___;
-extern float DAT_05a922f8;
-extern float DAT_05a922fc;
+extern struct NES_LIB_PARAM nesparam;
 extern struct NJS_SCREEN _nj_screen_;
 extern int late_execMode;
 extern int lig_curGjPaletteNo___;
 int isTextureNG(struct NJS_TEXLIST *tl, int numChk);
-extern struct NJS_ARGB black_argb;
 extern float sa_s3_z_ofs;
 
 extern struct NJS_CAMERA View;
@@ -104,6 +119,16 @@ extern int njds_texNum;
 extern unsigned char njds_alpMode;
 extern unsigned char gu8FogEnbale;
 extern int loop_count;
+static __inline void *late_setOdr(int sz, int odr, int no, int flgs);
+
+static __inline float UNKNOWN_PRI_INLINE(float param_1);
+static __inline void LinearMotionF(struct NJS_MKEY_F *key, unsigned long keyno, unsigned long n, float *dst);
+
+static __inline void LinearMotionA(struct NJS_MKEY_A *key, unsigned long keyno, unsigned long n, long *dst);
+static __inline float GetKeyframeData(const struct NJS_MKEY_P *key, unsigned long keyno, unsigned long n, float **dst1, float **dst2);
+
+static __inline void MotLnk_LinearMotionF(struct NJS_MKEY_F *key, unsigned long keyno, unsigned long n, float *dst);
+static __inline void MotLnk_LinearMotionA(struct NJS_MKEY_A *key, unsigned long keyno, unsigned long n, long *dst);
 
 // FUNCTION: SADX 0x004a0220
 void ___njSetPerspective(long a)
@@ -240,8 +265,30 @@ void ___njDrawTexture(struct NJS_TEXTURE_VTX *v, int num, int ind, int tf)
 	}
 }
 
+// FUNCTION: SADX 0x004a0520
+void ___njClipZ(float param_1, float param_2)
+{
+	njClipZ(param_1, param_2);
+	param_1 = -_nj_near_clip_;
+	param_2 = -_nj_far_clip_;
+	clipZ_near = param_1;
+	clipZ_far = param_2;
+	if (View.n_clip != param_1 || View.f_clip != param_2)
+	{
+		View.n_clip = param_1;
+		View.f_clip = param_2;
+		Magic::MATH::Matrix4<float> local_44;
+		param_1 = -param_1;
+		param_2 = -param_2;
+		g_pSOCRender->GetProjectionMatrix(local_44);
+		local_44(2, 2) = param_2 / (param_2 - param_1);
+		local_44(3, 2) = -local_44(2, 2) * param_1;
+		g_pSOCRender->SetProjectionMatrix(local_44);
+	}
+}
+
 // FUNCTION: SADX 0x004a0620
-int FUN_004a0620(int param_1)
+static __inline int FUN_004a0620(int param_1)
 {
 	unsigned int local_ci;
 	unsigned int local_8g;
@@ -337,22 +384,22 @@ int dsCheckViewV(NJS_POINT3 *ft, float radius)
 	}
 	local_20k = -fv.z - radius;
 	local_24 = -1.0f / local_20k;
-	local_ci = (fv.x + radius) * (DAT_05a922f8 * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
+	local_ci = (fv.x + radius) * (nesparam.AspectX * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
 	if (local_ci < 0.0f)
 	{
 		return 0;
 	}
-	local_ci = (fv.x - radius) * (DAT_05a922f8 * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
+	local_ci = (fv.x - radius) * (nesparam.AspectX * _nj_screen_.dist) * local_24 + _nj_screen_.cx;
 	if (local_ci > ScreenRaitoX * 640.0f)
 	{
 		return 0;
 	}
-	local_8g = (fv.y - radius) * (-_nj_screen_.dist * DAT_05a922fc) * local_24 + _nj_screen_.cy;
+	local_8g = (fv.y - radius) * (-_nj_screen_.dist * nesparam.AspectY) * local_24 + _nj_screen_.cy;
 	if (local_8g < 0.0f)
 	{
 		return 0;
 	}
-	local_8g = (fv.y + radius) * (-_nj_screen_.dist * DAT_05a922fc) * local_24 + _nj_screen_.cy;
+	local_8g = (fv.y + radius) * (-_nj_screen_.dist * nesparam.AspectY) * local_24 + _nj_screen_.cy;
 	if (local_8g > ScreenRaitoY * 480.0f)
 	{
 		return 0;
@@ -767,15 +814,174 @@ void ds_DrawObjectClip(struct obj *obj, float clipScl)
 	DrawObjectClip(obj, clipScl);
 }
 
-// FUNCTION: SADX 0x004a1e90
-float FUN_004a1e90(float *param_1)
+// PLACEHOLDER: UNKNOWN_DRAW_MODEL_INLINE: likely an inline function, since the model pointers of DrawObjectClip lie between the bytes that the calls of FUN_004a1e90 reserve.
+static __inline void UNKNOWN_DRAW_MODEL_INLINE(struct NJS_MODEL *param_1)
 {
-	float local_cg = fabsf(param_1[0]);
-	float local_8g = fabsf(param_1[1]);
-	float local_10g = fabsf(param_1[2]);
+	if (((unsigned int)param_1 < 0x100000) == 0)
+	{
+		if (lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
+		{
+			dsSimpleDrawModel(param_1);
+		}
+		else
+		{
+			njDrawModel(param_1);
+		}
+	}
+}
 
-	local_cg = local_cg > local_8g ? (local_cg > local_10g ? local_cg : local_10g) : (local_8g > local_10g ? local_8g : local_10g);
-	return local_cg;
+// FUNCTION: SADX 0x004a1530
+void DrawObjectClip(struct obj *obj, float clipScl)
+{
+	unsigned long local_ci;
+	float local_8g;
+
+	while (obj != 0)
+	{
+		local_ci = obj->evalflags;
+		local_8g = clipScl;
+		switch (local_ci & 7)
+		{
+		case 0:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_ci & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 1:
+			njPushMatrixEx();
+			if ((local_ci & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 2:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 3:
+			njPushMatrixEx();
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 4:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_ci & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 5:
+			njPushMatrixEx();
+			if ((local_ci & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 6:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		default:
+			if ((local_ci & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				UNKNOWN_DRAW_MODEL_INLINE(obj->model);
+			}
+			if ((local_ci & 0x10) == 0)
+			{
+				DrawObjectClip(obj->child, local_8g);
+			}
+		}
+		obj = obj->sibling;
+	}
 }
 
 // FUNCTION: SADX 0x004a1f70
@@ -905,6 +1111,56 @@ void dsDrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr)
 	if (isTextureNG(sp->tlist, 1) != 0)
 		return;
 	njDrawSprite3D(sp, n, atr);
+}
+
+// FUNCTION: SADX 0x004a2440
+void ds_DrawBoxFill2D(float x, float y, float x2, float y2, float pri, unsigned long argb)
+{
+	struct NJS_POINT2COL *local_14;
+	int local_10;
+	struct NJS_POINT2 *local_ci;
+	union NJS_COLOR *local_8g;
+
+	if ((gFogEmu.u8Emulation & 2) >> 1 != 0 && (gFogEmu.u8Emulation & 1) != 0 && gu8FogEnbale == 0)
+	{
+		UNKNOWN_FOG_FLAG_MACRO(0);
+		late_z_ofs___ = -47952.0f;
+		late_DrawBoxFill2D(x, y, x2, y2, pri, argb, 1);
+		UNKNOWN_FOG_FLAG_MACRO(1);
+	}
+	if ((loop_count != 0) == 0)
+	{
+		local_14 = (struct NJS_POINT2COL *)late_alloca(0x10);
+		local_ci = (struct NJS_POINT2 *)late_alloca(0x20);
+		local_8g = (union NJS_COLOR *)late_alloca(0x10);
+		local_10 = 0x22;
+		local_14->p = local_ci;
+		local_14->col = local_8g;
+		local_14->tex = 0;
+		local_14->num = 4;
+		argb = argb;
+		if ((argb & ~0xffffff) != 0xff000000)
+		{
+			local_10 |= 0x40;
+		}
+		local_ci->x = x;
+		local_ci->y = y;
+		local_8g->color = argb;
+		local_ci[1].x = x;
+		local_ci[1].y = y2;
+		local_8g[1].color = argb;
+		local_ci[2].x = x2;
+		local_ci[2].y = y;
+		local_8g[2].color = argb;
+		local_ci[3].x = x2;
+		local_ci[3].y = y2;
+		local_8g[3].color = argb;
+		if (pri > -1.0f)
+		{
+			pri = -1.0f;
+		}
+		___SAnjDrawPolygon2D(local_14, 4, pri, local_10);
+	}
 }
 
 // FUNCTION: SADX 0x004a2660
@@ -1078,6 +1334,415 @@ void late_execCancelNoErase()
 	late_execMode = 1;
 }
 
+// FUNCTION: SADX 0x004a2a30
+void late_exec()
+{
+	struct LATE_LNK *local_e4g;
+	struct LATE_LNK *local_e0l;
+	struct LATE_LNK *local_dcm;
+	struct LATE_LNK *local_d8l;
+	struct LATE_LNK *local_d4i;
+	struct LATE_LNK *local_d0u;
+	struct LATE_LNK *local_cc;
+	struct LATE_LNK *local_c8k;
+	float local_c4g;
+	struct LATE_LNK *local_c0j;
+	struct LATE_LNK *local_bch;
+	struct LATE_LNK *local_b8;
+	float local_b4;
+	struct LATE_LNK *local_b0;
+	struct LATE_LNK *local_ac;
+	float local_a8i;
+	struct LATE_LNK *local_a4z;
+	struct LATE_LNK *local_a0g;
+	struct NJS_MODEL *local_9cl;
+	struct LATE_LNK *local_98m;
+	int local_94p;
+	struct LATE_LNK *local_90l;
+	struct LATE_LNK *local_8cq;
+	int local_88p;
+	int local_84h;
+	int local_80n;
+	struct NJS_TEXLIST *local_7co;
+	long local_78h;
+	long local_74i;
+	int local_70y;
+	unsigned long local_6cl;
+	int local_68;
+	NJS_MATRIX local_64;
+	int local_20g;
+	unsigned long local_1cp;
+	int local_18o;
+	int local_14s;
+	int local_10l;
+	unsigned long local_ci;
+	long local_8g;
+
+	local_14s = -1;
+	local_ci = _nj_control_3d_flag_;
+	local_1cp = _nj_constant_attr_and_;
+	local_6cl = _nj_constant_attr_or_;
+	local_78h = lig_curGjPaletteNo___;
+	local_70y = -1;
+	local_10l = gu8FogEnbale;
+	local_74i = ds_perspective_value;
+	local_8g = local_74i;
+	local_68 = gFogEmu.u8Emulation;
+	ResetMaterial();
+	if (loop_count != 0 || late_execMode != 0)
+	{
+		if (late_execMode == 2)
+		{
+			FUN_00422560(7);
+			ds_DrawBoxFill2D(0.0f, 0.0f, ScreenRaitoX * 640.0f, ScreenRaitoY * 480.0f, -1.0f, 0xff000000);
+			npSetZCompare();
+		}
+		late_execMode = 1;
+		return;
+	}
+	late_execMode = 1;
+	if (chaos7_model_max < chaos7_model_num)
+	{
+		chaos7_model_max = chaos7_model_num;
+	}
+	if (chaos7_mesh_max < chaos7_mesh_num)
+	{
+		chaos7_mesh_max = chaos7_mesh_num;
+	}
+	UNKNOWN_PALETTE_MACRO(0);
+	njGetMatrix(&local_64);
+	for (local_84h = (gFogEmu.u8Emulation & 2) >> 1 != 0 && (gFogEmu.u8Emulation & 1) != 0; local_84h >= 0; local_84h--)
+	{
+		for (local_80n = 0; local_80n < 0x800; local_80n++)
+		{
+			local_90l = late_zentry + local_80n;
+			for (local_8cq = local_90l->lnk; local_8cq != local_90l; local_8cq = local_8cq->lnk)
+			{
+				local_98m = local_8cq;
+				local_94p = *(unsigned char *)((char *)local_98m + 8);
+				_nj_control_3d_flag_ = (unsigned long)local_98m[4].lnk;
+				_nj_constant_attr_and_ = (unsigned long)local_98m[4].last;
+				_nj_constant_attr_or_ = (int)local_98m[5].lnk | 0x800000;
+				local_18o = *(unsigned short *)((char *)local_98m + 0xa);
+				local_88p = *(unsigned char *)((char *)local_98m + 8) >> 6 & 3;
+				if ((local_94p & 0x20) != 0 && (local_18o & 0x8000) == 0)
+				{
+					if ((gFogEmu.u8Emulation & 2) >> 1 != 0 && (gFogEmu.u8Emulation & 1) != 0 && local_84h != 1)
+					{
+						continue;
+					}
+					if (local_70y == 0)
+					{
+						___njFogEnable();
+					}
+					local_70y = 1;
+				}
+				else
+				{
+					if ((gFogEmu.u8Emulation & 2) >> 1 != 0 && (gFogEmu.u8Emulation & 1) != 0 && local_84h == 1)
+					{
+						continue;
+					}
+					if (local_70y != 0)
+					{
+						___njFogDisable();
+					}
+					local_70y = 0;
+				}
+				if (local_88p != local_14s)
+				{
+					if ((local_18o & 0x8000) != 0)
+					{
+						_nj_constant_attr_or_ = _nj_constant_attr_or_ | 0x2080000;
+						local_88p = 0;
+					}
+					UNKNOWN_PALETTE_MACRO(local_88p);
+					lig_setLight4gjpalNo(local_88p);
+				}
+				local_18o &= 0x7fff;
+				local_20g = 1;
+				njds_texList = (struct NJS_TEXLIST *)local_98m[1].last;
+				local_7co = njds_texList;
+				if (local_7co != 0 && isTextureNG(local_7co, 0) != 0)
+				{
+					local_20g = 0;
+					local_7co = 0;
+				}
+				if (local_7co != 0)
+				{
+					njSetTexture(local_7co);
+				}
+				if (local_80n == 0x7ff)
+				{
+					UNKNOWN_ZUPDATE_MACRO(7, 0);
+				}
+				else if ((local_94p & 0x10) == 0)
+				{
+					UNKNOWN_ZUPDATE_MACRO(3, 0);
+				}
+				else
+				{
+					UNKNOWN_ZUPDATE_MACRO(3, 1);
+				}
+				njSetConstantMaterial((struct NJS_ARGB *)(local_98m + 2));
+				njColorBlendingMode(0, *(unsigned char *)((char *)local_98m + 9) & 0xf);
+				njColorBlendingMode(1, *(unsigned char *)((char *)local_98m + 9) >> 4 & 0xf);
+				if ((gFogEmu.u8Emulation & 2) >> 1 != 0 && (gFogEmu.u8Emulation & 1) != 0)
+				{
+					UNKNOWN_FOG_FLAG_MACRO(0);
+				}
+				switch (local_94p & 0xf)
+				{
+				case 1:
+					if (local_7co != 0)
+					{
+						local_a0g = local_98m;
+						local_9cl = (struct NJS_MODEL *)local_a0g[5].last;
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						njSetMatrix(0, (NJS_MATRIX *)(local_a0g + 6));
+						if (((unsigned int)(int)local_9cl < 0x100000) == 0)
+						{
+							if (lig_dbgFlg != 0 && lig_curGjPaletteNo___ <= 0)
+							{
+								dsSimpleDrawModel(local_9cl);
+							}
+							else
+							{
+								njDrawModel(local_9cl);
+							}
+						}
+					}
+					break;
+				case 2:
+					local_a4z = local_98m;
+					local_a8i = *(float *)((char *)local_a4z + 0x54);
+					if (isTextureNG((struct NJS_TEXLIST *)local_a4z[9].lnk, 1) != 0)
+					{
+						break;
+					}
+					if (local_8g != 0x31c7)
+					{
+						local_8g = 0x31c7;
+						njSetPerspective(local_8g);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_a4z + 0xb));
+					if (local_a8i > -1.0f)
+					{
+						local_a8i = -1.0f;
+					}
+					njDrawSprite2D((struct NJS_SPRITE *)(local_a4z + 6), local_18o, local_a8i, (unsigned long)local_a4z[0xa].lnk);
+					break;
+				case 3:
+					local_ac = local_98m;
+					if (isTextureNG((struct NJS_TEXLIST *)local_ac[9].lnk, 1) != 0)
+					{
+						break;
+					}
+					if (local_74i != local_8g)
+					{
+						local_8g = local_74i;
+						njSetPerspective(local_8g);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_ac + 0xb));
+					njDrawSprite3D((struct NJS_SPRITE *)(local_ac + 6), local_18o, (unsigned long)local_ac[0xa].lnk);
+					break;
+				case 0xe:
+					local_b0 = local_98m;
+					local_b4 = *(float *)((char *)local_b0 + 0x88);
+					if (((int)local_b0[0x10].lnk & ~0x7fffffff) != 0 && local_98m[1].last != 0)
+					{
+						njSetTextureNum((unsigned long)local_b0[0x10].last);
+					}
+					if (local_8g != 0x31c7)
+					{
+						local_8g = 0x31c7;
+						njSetPerspective(local_8g);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_b0 + 8));
+					if (local_b4 > -1.0f)
+					{
+						local_b4 = -1.0f;
+					}
+					njDrawLine2D((struct NJS_POINT2COL *)(local_b0 + 6), local_18o, local_b4, (unsigned long)local_b0[0x10].lnk);
+					break;
+				case 4:
+					local_b8 = local_98m;
+					if (local_74i != local_8g)
+					{
+						local_8g = local_74i;
+						njSetPerspective(local_8g);
+					}
+					if (((int)local_b8[0x10].lnk & ~0x7fffffff) != 0 && local_98m[1].last != 0)
+					{
+						njSetTextureNum((unsigned long)local_b8[0x10].last);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_b8 + 8));
+					njDrawLine3D((struct NJS_POINT3COL *)(local_b8 + 6), local_18o, (unsigned long)local_b8[0x10].lnk);
+					break;
+				case 5:
+					local_bch = local_98m;
+					if (local_74i != local_8g)
+					{
+						local_8g = local_74i;
+						njSetPerspective(local_8g);
+					}
+					if (((int)local_bch[0x10].lnk & ~0x7fffffff) != 0 && local_98m[1].last != 0)
+					{
+						njSetTextureNum((unsigned long)local_bch[0x10].last);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_bch + 8));
+					njDrawTriangle3D((struct NJS_POINT3COL *)(local_bch + 6), local_18o, (unsigned long)local_bch[0x10].lnk);
+					break;
+				case 6:
+					local_c0j = local_98m;
+					local_c4g = *(float *)((char *)local_c0j + 0x88);
+					if (((int)local_c0j[0x10].lnk & ~0x7fffffff) != 0 && local_98m[1].last != 0)
+					{
+						njSetTextureNum((unsigned long)local_c0j[0x10].last);
+					}
+					if (local_8g != 0x31c7)
+					{
+						local_8g = 0x31c7;
+						njSetPerspective(local_8g);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_c0j + 8));
+					if (local_c4g > -1.0f)
+					{
+						local_c4g = -1.0f;
+					}
+					___SAnjDrawPolygon2D((struct NJS_POINT2COL *)(local_c0j + 6), local_18o, local_c4g, (unsigned long)local_c0j[0x10].lnk);
+					break;
+				case 7:
+					local_c8k = local_98m;
+					if (local_74i != local_8g)
+					{
+						local_8g = local_74i;
+						njSetPerspective(local_8g);
+					}
+					if (((int)local_c8k[0x10].lnk & ~0x7fffffff) != 0 && local_98m[1].last != 0)
+					{
+						njSetTextureNum((unsigned long)local_c8k[0x10].last);
+					}
+					njSetMatrix(0, (NJS_MATRIX *)(local_c8k + 8));
+					njDrawPolygon3D((struct NJS_POINT3COL *)(local_c8k + 6), local_18o, (unsigned long)local_c8k[0x10].lnk);
+					break;
+				case 8:
+					if (local_7co != 0)
+					{
+						local_cc = local_98m;
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						njSetMatrix(0, (NJS_MATRIX *)(local_cc + 6));
+						FUN_004a88c0((struct NJS_ACTION *)local_cc[0xe].lnk, *(float *)((char *)local_cc + 0x74));
+					}
+					break;
+				case 0xb:
+					if (local_7co != 0)
+					{
+						local_d0u = local_98m;
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						njSetMatrix(0, (NJS_MATRIX *)(local_d0u + 6));
+						___dsActionLink((struct NJS_ACTION_LINK *)&local_d0u[0xe].last, *(float *)((char *)local_d0u + 0x70));
+					}
+					break;
+				case 9:
+					if (local_20g != 0)
+					{
+						local_d4i = local_98m;
+						if (local_8g != 0x31c7)
+						{
+							local_8g = 0x31c7;
+							njSetPerspective(local_8g);
+						}
+						ds_DrawBoxFill2D(*(float *)((char *)local_d4i + 0x30), *(float *)((char *)local_d4i + 0x34), *(float *)((char *)local_d4i + 0x38), *(float *)((char *)local_d4i + 0x3c), *(float *)((char *)local_d4i + 0x40), (unsigned long)local_d4i[8].last);
+					}
+					break;
+				case 0xa:
+					if (local_7co != 0)
+					{
+						local_d8l = local_98m;
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						njSetMatrix(0, (NJS_MATRIX *)(local_d8l + 6));
+						___dsDrawObject((struct obj *)local_d8l[5].last);
+					}
+					break;
+				case 0xf:
+					if (local_7co != 0)
+					{
+						local_dcm = local_98m;
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						njSetMatrix(0, (NJS_MATRIX *)(local_dcm + 6));
+						DrawShapeMotion((struct obj *)local_dcm[0xe].last, (struct NJS_MOTION *)local_dcm[0xf].lnk, (struct NJS_MOTION *)local_dcm[0xf].last, *(float *)((char *)local_dcm + 0x70), (int)local_dcm[0x10].lnk, *(float *)((char *)local_dcm + 0x84), local_dcm[0x11].lnk);
+					}
+					break;
+				case 0xc:
+					local_e0l = local_98m;
+					if (local_e0l[0xe].lnk != 0)
+					{
+						njSetMatrix(0, (NJS_MATRIX *)(local_e0l + 6));
+						if (local_74i != local_8g)
+						{
+							local_8g = local_74i;
+							njSetPerspective(local_8g);
+						}
+						UNKNOWN_ZUPDATE_MACRO(1, 1);
+						((void (*)(struct LATE_LNK *))local_e0l[0xe].lnk)(local_e0l[0xe].last);
+					}
+					break;
+				case 0xd:
+					local_e4g = local_98m;
+					if (local_8g != 0x31c7)
+					{
+						local_8g = 0x31c7;
+						njSetPerspective(local_8g);
+					}
+					njSetMatrix(0, &local_64);
+					njDrawTexture((struct NJS_TEXTURE_VTX *)local_e4g[0xe].lnk, (int)local_e4g[0xe].last, (int)local_e4g[0xf].lnk, (int)local_e4g[0xf].last);
+				}
+				gFogEmu.u8Emulation = (signed char)local_68;
+			}
+		}
+	}
+	njSetMatrix(0, &local_64);
+	njds_texList = 0;
+	___njSetConstantMaterial(&cur_argb);
+	lig_resetGjPaletteNo(local_78h);
+	lig_setLight4gjpalNo(local_78h);
+	UNKNOWN_ZUPDATE_MACRO(1, 1);
+	_nj_control_3d_flag_ = local_ci;
+	_nj_constant_attr_and_ = local_1cp;
+	_nj_constant_attr_or_ = local_6cl;
+	if (local_8g != local_74i)
+	{
+		njSetPerspective(local_74i);
+	}
+	if (local_10l != 0)
+	{
+		___njFogEnable();
+		return;
+	}
+	___njFogDisable();
+}
+
 // FUNCTION: SADX 0x004a3890
 void FUN_004a3890()
 {
@@ -1180,10 +1845,51 @@ static __inline void *late_setOdr(int sz, int odr, int no, int flgs)
 	return local_cg;
 }
 
-// STUB: SADX 0x004a3b80
-int late_setPo2D(struct LATE_PO2D_RQ *s, struct NJS_POINT2COL *p, int n, float pri, unsigned long atr)
+// FUNCTION: SADX 0x004a3b80
+static __inline int late_setPo2D(struct LATE_PO2D_RQ *s, struct NJS_POINT2COL *p, int n, float pri, unsigned long atr)
 {
-	return (int)0;
+	int local_8;
+
+	s->atr = atr;
+	s->texNum = njds_texNum;
+	s->p2c = *p;
+	s->pri = pri;
+	if (p->p != 0)
+	{
+		s->p2c.p = (struct NJS_POINT2 *)late_alloca(n << 3);
+		if (s->p2c.p == 0)
+		{
+			return 0;
+		}
+		memcpy(s->p2c.p, p->p, n << 3);
+	}
+	if (p->col != 0)
+	{
+		s->p2c.col = (union NJS_COLOR *)late_alloca(n << 2);
+		if (s->p2c.col == 0)
+		{
+			return 0;
+		}
+		for (local_8 = 0; local_8 < n; local_8++)
+		{
+			s->p2c.col[local_8].color = p->col[local_8].color;
+		}
+	}
+	if (p->tex != 0)
+	{
+		s->p2c.tex = (union NJS_COLOR *)late_alloca(n << 2);
+		if (s->p2c.tex == 0)
+		{
+			return 0;
+		}
+		memcpy(s->p2c.tex, p->tex, n << 2);
+	}
+	if ((atr & ~0x7fffffff) == 0)
+	{
+		s->cmn.texLst = 0;
+	}
+	njGetMatrix((NJS_MATRIX *)s->mtx);
+	return 1;
 }
 
 // FUNCTION: SADX 0x004a3cf0
@@ -1213,7 +1919,7 @@ void late_DrawLine3D(struct NJS_POINT3COL *p, int n, unsigned long atr, int flgs
 }
 
 // FUNCTION: SADX 0x004a3ea0
-int late_setPo3D(struct LATE_PO3D_RQ *s, struct NJS_POINT3COL *p, int n, unsigned long atr)
+static __inline int late_setPo3D(struct LATE_PO3D_RQ *s, struct NJS_POINT3COL *p, int n, unsigned long atr)
 {
 	int local_8;
 
@@ -1272,19 +1978,155 @@ static void nlateBegin(int flgs)
 	njSetConstantMaterial((flgs & 2) ? &black_argb : &cur_argb);
 }
 
-// STUB: SADX 0x004a4070
+// FUNCTION: SADX 0x004a4070
 void late_DrawTriangle3D(struct NJS_POINT3COL *p, int n, unsigned long atr, int flgs)
 {
+	struct LATE_PO3D_RQ *local_8;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((atr & ~0x7fffffff) != 0)
+	{
+		if (isTextureNG(njds_texList, 0) != 0)
+		{
+			return;
+		}
+		if (isTextureNG(njds_texList, 1) != 0)
+		{
+			return;
+		}
+	}
+	local_8 = (struct LATE_PO3D_RQ *)late_setOdr(0x88, 5, n, flgs);
+	if (local_8 != 0)
+	{
+		if (late_setPo3D(local_8, p, n + 2, atr) == 0)
+		{
+			goto LAB_004a4121;
+		}
+		late_addZEntry((-local_8->mtx[0xe]), (struct LATE_LNK *)local_8, 0);
+		return;
+	}
+LAB_004a4121:
+	nlateBegin(flgs);
+	njDrawTriangle3D(p, n, atr);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
 }
 
-// STUB: SADX 0x004a4160
+// FUNCTION: SADX 0x004a4160
 void late_DrawBoxFill2D(float x, float y, float x2, float y2, float pri, unsigned long argb, int flgs)
 {
+	float local_cg;
+	struct LATE_LNK *local_8g;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	local_cg = pri;
+	if (local_cg >= -2.0f && local_cg < 10000.0f)
+	{
+		local_cg += 12048.0f;
+	}
+	pri = local_cg;
+	local_8g = (struct LATE_LNK *)late_setOdr(0x48, 9, 0, flgs);
+	if (local_8g != 0)
+	{
+		*(float *)((char *)local_8g + 0x30) = x;
+		*(float *)((char *)local_8g + 0x34) = y;
+		*(float *)((char *)local_8g + 0x38) = x2;
+		*(float *)((char *)local_8g + 0x3c) = y2;
+		*(float *)((char *)local_8g + 0x40) = pri;
+		local_8g[8].last = (struct LATE_LNK *)argb;
+		local_8g[1].last = 0;
+		late_addZEntry(pri, local_8g, 1);
+		return;
+	}
+	pri = nlateBegin2D(flgs, pri);
+	ds_DrawBoxFill2D(x, y, x2, y2, pri, argb);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
 }
 
-// STUB: SADX 0x004a43c0
+// FUNCTION: SADX 0x004a4280
+void late_DrawPolygon2D(struct NJS_POINT2COL *p, int n, float pri, unsigned long atr, int flgs)
+{
+	struct LATE_PO2D_RQ *local_8g;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((atr & ~0x7fffffff) != 0)
+	{
+		if (isTextureNG(njds_texList, 0) != 0)
+		{
+			return;
+		}
+		if (isTextureNG(njds_texList, 1) != 0)
+		{
+			return;
+		}
+	}
+	pri = UNKNOWN_PRI_INLINE(pri);
+	local_8g = (struct LATE_PO2D_RQ *)late_setOdr(0x8c, 6, n, flgs);
+	if (local_8g != 0)
+	{
+		if (late_setPo2D(local_8g, p, n, pri, atr) == 0)
+		{
+			goto LAB_004a4368;
+		}
+		late_addZEntry(pri, (struct LATE_LNK *)local_8g, 1);
+		return;
+	}
+LAB_004a4368:
+	pri = nlateBegin2D(flgs, pri);
+	___SAnjDrawPolygon2D(p, n, pri, atr);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
+}
+
+// FUNCTION: SADX 0x004a43c0
 void late_DrawPolygon3D(struct NJS_POINT3COL *p, int n, unsigned long atr, int flgs)
 {
+	struct LATE_PO3D_RQ *local_8;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((atr & ~0x7fffffff) != 0)
+	{
+		if (isTextureNG(njds_texList, 0) != 0)
+		{
+			return;
+		}
+		if (isTextureNG(njds_texList, 1) != 0)
+		{
+			return;
+		}
+	}
+	local_8 = (struct LATE_PO3D_RQ *)late_setOdr(0x88, 7, n, flgs);
+	if (local_8 != 0)
+	{
+		if (late_setPo3D(local_8, p, n, atr) == 0)
+		{
+			goto LAB_004a446e;
+		}
+		late_addZEntry((-local_8->mtx[0xe]), (struct LATE_LNK *)local_8, 0);
+		return;
+	}
+LAB_004a446e:
+	nlateBegin(flgs);
+	njDrawPolygon3D(p, n, atr);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
 }
 
 // PLACEHOLDER: UNKNOWN_PRI_INLINE: likely an inline function, since the frame of late_DrawSprite2D has room for its argument.
@@ -1359,9 +2201,37 @@ void late_DrawSprite3D(NJS_SPRITE *sp, int n, unsigned long atr, int flgs)
 	}
 }
 
-// STUB: SADX 0x004a4710
+// FUNCTION: SADX 0x004a4710
 void late_SetFunc(void (*fnc)(void *), void *arg, float zprio, int flgs)
 {
+	struct LATE_LNK *local_8;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((unsigned int)(int)fnc < 0x100000)
+	{
+		return;
+	}
+	local_8 = (struct LATE_LNK *)late_setOdr(0x78, 0xc, 0, flgs);
+	if (local_8 != 0)
+	{
+		local_8[0xe].lnk = (struct LATE_LNK *)fnc;
+		local_8[0xe].last = (struct LATE_LNK *)arg;
+		njGetMatrix((NJS_MATRIX *)(local_8 + 6));
+		if (zprio == -100000.0f)
+		{
+			zprio = -(*(float *)((char *)local_8 + 0x68));
+		}
+		late_addZEntry(zprio, local_8, 1);
+		return;
+	}
+	nlateBegin(flgs);
+	fnc(arg);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
 }
 
 // FUNCTION: SADX 0x004a47d0
@@ -1388,9 +2258,175 @@ void late_DrawObject(struct obj *obj, int flgs)
 	lateDrawObject(obj, flgs, late_modelClipScl);
 }
 
-// STUB: SADX 0x004a4ff0
+// FUNCTION: SADX 0x004a4870
+void lateDrawObject(struct obj *obj, int flgs, float clipScl)
+{
+	unsigned long local_cg;
+	float local_8g;
+
+	while (obj != 0)
+	{
+		local_cg = obj->evalflags;
+		local_8g = clipScl;
+		switch (local_cg & 7)
+		{
+		case 0:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 1:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 2:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 3:
+			njPushMatrixEx();
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 4:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 5:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 6:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		default:
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				lateDrawModel(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				lateDrawObject(obj->child, flgs, local_8g);
+			}
+		}
+		obj = obj->sibling;
+	}
+}
+
+// FUNCTION: SADX 0x004a4ff0
 void late_DrawModelClip(struct NJS_MODEL *mdl, int flgs, float clipScl)
 {
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	if (mdl != 0 && (clipScl == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * clipScl) != 0))
+	{
+		lateDrawModel(mdl, flgs);
+	}
 }
 
 // FUNCTION: SADX 0x004a5080
@@ -1411,6 +2447,39 @@ void late_DrawModel(struct NJS_MODEL *mdl, int flgs)
 			lateDrawModel(mdl, flgs);
 		}
 	}
+}
+
+// FUNCTION: SADX 0x004a5110
+void lateDrawModel(struct NJS_MODEL *mdl, int flgs)
+{
+	float local_cg;
+	struct LATE_LNK *local_8g;
+
+	local_8g = (struct LATE_LNK *)late_setOdr(0x70, 1, 0, flgs);
+	if (local_8g != 0)
+	{
+		local_8g[5].last = (struct LATE_LNK *)mdl;
+		njGetMatrix((NJS_MATRIX *)(local_8g + 6));
+		local_cg = -(*(float *)((char *)local_8g + 0x68));
+		if (local_cg > late_far_z.nor || (flgs & 1) == 0)
+		{
+			late_addZEntry(local_cg, local_8g, 0);
+		}
+		else
+		{
+			nlateBegin(flgs);
+			___dsDrawModel(mdl);
+			npSetZCompare();
+			njSetZUpdateMode(1);
+			ResetMaterial();
+		}
+		return;
+	}
+	nlateBegin(flgs);
+	___dsDrawModel(mdl);
+	npSetZCompare();
+	njSetZUpdateMode(1);
+	ResetMaterial();
 }
 
 // FUNCTION: SADX 0x004a51f0
@@ -1437,14 +2506,231 @@ void late_DrawObjectEx(struct obj *obj, int flgs)
 	DrawObjectClipEx(obj, flgs, late_modelClipScl);
 }
 
+// FUNCTION: SADX 0x004a5290
+void DrawObjectClipEx(struct obj *obj, int flgs, float clipScl)
+{
+	unsigned long local_cg;
+	float local_8g;
+
+	while (obj != 0)
+	{
+		local_cg = obj->evalflags;
+		local_8g = clipScl;
+		switch (local_cg & 7)
+		{
+		case 0:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 1:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 2:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 3:
+			njPushMatrixEx();
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 4:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 5:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 6:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		default:
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelEx(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipEx(obj->child, flgs, local_8g);
+			}
+		}
+		obj = obj->sibling;
+	}
+}
+
 // STUB: SADX 0x004a5a10
 void late_DrawModelEx(struct NJS_MODEL *mdl, int flgs)
 {
 }
 
-// STUB: SADX 0x004a5aa0
+// FUNCTION: SADX 0x004a5aa0
 void late_DrawModelClipEx(struct NJS_MODEL *mdl, int flgs, float clipScl)
 {
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	if (mdl != 0 && (clipScl == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * clipScl) != 0))
+	{
+		DrawModelEx(mdl, flgs);
+	}
+}
+
+// FUNCTION: SADX 0x004a5b30
+void DrawModelEx(struct NJS_MODEL *mdl, int flgs)
+{
+	float local_10;
+	struct LATE_LNK *local_ci;
+	float local_8g;
+
+	local_8g = FUN_004a0620((int)mdl);
+	if (local_8g != 0.0f)
+	{
+		if (local_8g == 1.0f)
+		{
+			flgs |= 1;
+		}
+		else if (local_8g == 2.0f)
+		{
+			flgs |= 4;
+		}
+		local_ci = (struct LATE_LNK *)late_setOdr(0x70, 1, 0, flgs);
+		if (local_ci != 0)
+		{
+			njGetMatrix((NJS_MATRIX *)(local_ci + 6));
+			local_10 = -(*(float *)((char *)local_ci + 0x68));
+			if (local_10 >= late_far_z.ex || (flgs & 1) == 0)
+			{
+				local_ci[5].last = (struct LATE_LNK *)mdl;
+				late_addZEntry(local_10, local_ci, 0);
+			}
+			else
+			{
+				FUN_004a2780(0x70);
+				nlateBegin(flgs);
+				___dsDrawModel(mdl);
+				npSetZCompare();
+				njSetZUpdateMode(1);
+				ResetMaterial();
+			}
+		}
+		else
+		{
+			nlateBegin(flgs);
+			___dsDrawModel(mdl);
+			npSetZCompare();
+			njSetZUpdateMode(1);
+			ResetMaterial();
+		}
+		return;
+	}
+	___dsDrawModel(mdl);
 }
 
 // FUNCTION: SADX 0x004a5c80
@@ -1482,7 +2768,7 @@ void late_DrawModelClipMS(struct NJS_MODEL *mdl, int flgs, float clipScl)
 }
 
 // FUNCTION: SADX 0x004a6900
-float FUN_004a6900(void *param_1, float *param_2)
+static __inline float FUN_004a6900(void *param_1, float *param_2)
 {
 	float local_8 = *(float *)((char *)param_1 + 8) * *param_2 + *(float *)((char *)param_1 + 0x18) * param_2[1] + *(float *)((char *)param_1 + 0x28) * param_2[2] + *(float *)((char *)param_1 + 0x38);
 	return -local_8;
@@ -1512,14 +2798,318 @@ void late_DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl)
 	DrawObjectClipMesh(obj, flgs, clipScl);
 }
 
-// STUB: SADX 0x004a7160
-void late_DrawModelMesh(struct NJS_MODEL *mdl, int flgs)
+// FUNCTION: SADX 0x004a69e0
+void DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl)
 {
+	unsigned long local_cg;
+	float local_8g;
+
+	while (obj != 0)
+	{
+		local_cg = obj->evalflags;
+		local_8g = clipScl;
+		switch (local_cg & 7)
+		{
+		case 0:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 1:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 2:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 3:
+			njPushMatrixEx();
+			local_8g = FUN_004a1e90(obj->scl) * local_8g;
+			njScaleEx((struct NJS_POINT3 *)obj->scl);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 4:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 5:
+			njPushMatrixEx();
+			if ((local_cg & 0x20) != 0)
+			{
+				njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			else
+			{
+				njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+			}
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		case 6:
+			njPushMatrixEx();
+			njTranslateEx((struct NJS_POINT3 *)obj->pos);
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+			njPopMatrixEx();
+			break;
+		default:
+			if ((local_cg & 8) == 0 && obj->model != 0 && (local_8g == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * local_8g) != 0))
+			{
+				DrawModelMesh(obj->model, flgs);
+			}
+			if ((local_cg & 0x10) == 0)
+			{
+				DrawObjectClipMesh(obj->child, flgs, local_8g);
+			}
+		}
+		obj = obj->sibling;
+	}
 }
 
-// STUB: SADX 0x004a71f0
+// FUNCTION: SADX 0x004a7160
+void late_DrawModelMesh(struct NJS_MODEL *mdl, int flgs)
+{
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	if (mdl != 0 && (late_modelClipScl == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * late_modelClipScl) != 0))
+	{
+		DrawModelMesh(mdl, flgs);
+	}
+}
+
+// FUNCTION: SADX 0x004a71f0
 void late_DrawModelClipMesh(struct NJS_MODEL *mdl, int flgs, float clipScl)
 {
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	if (mdl != 0 && (clipScl == 0.0f || mdl->r == 0.0f || dsCheckViewV(&mdl->center, mdl->r * clipScl) != 0))
+	{
+		DrawModelMesh(mdl, flgs);
+	}
+}
+
+// FUNCTION: SADX 0x004a7280
+void DrawModelMesh(struct NJS_MODEL *mdl, int flgs)
+{
+	struct LATE_MDL_RQ *local_88j;
+	float local_84i;
+	struct NJS_MODEL *local_80p;
+	int local_7c;
+	struct NJS_MODEL *local_78k;
+	int local_74t;
+	struct NJS_POINT3 *local_70m;
+	struct NJS_MATERIAL *local_6cj;
+	short *local_68o;
+	struct NJS_MESHSET *local_64j;
+	int local_60j;
+	float mtx[16];
+	long local_14s;
+	float local_10l;
+	int local_ci;
+	int local_8g;
+
+	njGetMatrix((NJS_MATRIX *)mtx);
+	local_10l = -mtx[0xe];
+	if (local_10l < late_far_z.mesh)
+	{
+		DrawModelEx(mdl, flgs);
+		return;
+	}
+	for (local_ci = 0; local_ci < mdl->nbMeshset; local_ci++)
+	{
+		local_70m = mdl->points;
+		local_64j = mdl->meshsets + local_ci;
+		local_68o = local_64j->meshes;
+		local_6cj = mdl->mats + (local_64j->type_matId & 0x3fff);
+		local_74t = 0;
+		if ((local_6cj->attrflags & ~0x3efffff) == 0x94000000 && (flgs & 0x8000) == 0)
+		{
+			local_78k = (struct NJS_MODEL *)late_alloca(0x48);
+			if (local_78k == 0)
+			{
+				return;
+			}
+			*local_78k = *mdl;
+			local_78k->nbMeshset = 1;
+			*(struct NJS_MESHSET *)(local_78k + 1) = *local_64j;
+			local_78k->meshsets = (struct NJS_MESHSET *)(local_78k + 1);
+			___dsDrawModel(local_78k);
+		}
+		else
+		{
+			local_7c = flgs;
+			if ((local_6cj->attrflags & 0x1c000000) == 0x4000000)
+			{
+				local_7c |= 4;
+			}
+			njTranslateEx(&mdl->center);
+			for (local_60j = 0; local_60j < local_64j->nbMesh; local_60j++)
+			{
+				local_80p = (struct NJS_MODEL *)late_alloca(0x48);
+				if (local_80p == 0)
+				{
+					break;
+				}
+				*local_80p = *mdl;
+				local_80p->nbMeshset = 1;
+				*(struct NJS_MESHSET *)(local_80p + 1) = *local_64j;
+				((struct NJS_MESHSET *)(local_80p + 1))->nbMesh = 1;
+				local_80p->meshsets = (struct NJS_MESHSET *)(local_80p + 1);
+				((struct NJS_MESHSET *)(local_80p + 1))->meshes = local_68o;
+				if (((struct NJS_MESHSET *)(local_80p + 1))->attrs != 0)
+				{
+					((struct NJS_MESHSET *)(local_80p + 1))->normals += local_74t;
+				}
+				if (((struct NJS_MESHSET *)(local_80p + 1))->normals != 0)
+				{
+					((struct NJS_MESHSET *)(local_80p + 1))->normals += local_74t;
+				}
+				if (((struct NJS_MESHSET *)(local_80p + 1))->vertcolor != 0)
+				{
+					((struct NJS_MESHSET *)(local_80p + 1))->vertcolor += local_74t;
+				}
+				if (((struct NJS_MESHSET *)(local_80p + 1))->vertuv != 0)
+				{
+					((struct NJS_MESHSET *)(local_80p + 1))->vertuv += local_74t;
+				}
+				switch (local_64j->type_matId >> 0xe & 3)
+				{
+				case 0:
+					local_8g = 3;
+					break;
+				case 1:
+					local_8g = 4;
+					break;
+				case 2:
+				case 3:
+					local_8g = *local_68o & 0x3fff;
+					local_68o++;
+				}
+				local_14s = local_8g;
+				local_10l = 0.0f;
+				while (--local_14s >= 0)
+				{
+					local_84i = FUN_004a6900(mtx, &(local_70m + *local_68o)->x);
+					if (local_10l > local_84i)
+					{
+						local_10l = local_84i;
+					}
+					local_68o++;
+				}
+				local_74t += local_8g;
+				local_88j = (struct LATE_MDL_RQ *)late_setOdr(0x70, 1, 0, local_7c);
+				if (local_88j != 0)
+				{
+					local_88j->cmn.etc = (unsigned long)local_80p;
+					njSetMatrix((NJS_MATRIX *)local_88j->mtx, (NJS_MATRIX *)mtx);
+					late_addZEntry(local_10l, (struct LATE_LNK *)local_88j, 2);
+				}
+				else
+				{
+					break;
+				}
+			}
+			njSetMatrix(0, (NJS_MATRIX *)mtx);
+		}
+	}
 }
 
 // FUNCTION: SADX 0x004a7620
@@ -1780,9 +3370,44 @@ void DrawMotion(struct obj *object, struct NJS_MOTION *motion, float frame, int 
 	___DrawModel_scl = 0.0f;
 }
 
-// STUB: SADX 0x004a7db0
+// FUNCTION: SADX 0x004a7db0
 void dsPushPopMotion(struct obj *obj)
 {
+	njPushMatrixEx();
+	if ((obj->evalflags & 0x40) == 0)
+	{
+		_nj_motion_data_func_(obj);
+	}
+	else
+	{
+		FUN_0067d830(0, obj->pos[0], obj->pos[1], obj->pos[2]);
+		if ((obj->evalflags & 0x20) != 0)
+		{
+			njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		else
+		{
+			njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		FUN_0067d2d0(0, obj->scl[0], obj->scl[1], obj->scl[2]);
+	}
+	if (_nj_motion_callback_ != 0)
+	{
+		_nj_motion_callback_(obj);
+	}
+	if (obj->model != 0 && (obj->evalflags & 8) == 0 && obj->model != 0 && (___DrawModel_scl == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * ___DrawModel_scl) != 0))
+	{
+		___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	}
+	if (obj->child != 0)
+	{
+		dsPushPopMotion(obj->child);
+	}
+	njPopMatrixEx();
+	if (obj->sibling != 0)
+	{
+		dsPushPopMotion(obj->sibling);
+	}
 }
 
 // FUNCTION: SADX 0x004a7f60
@@ -1855,29 +3480,214 @@ void set_motion_func(struct obj *object)
 	}
 }
 
-// STUB: SADX 0x004a80d0
+// FUNCTION: SADX 0x004a80d0
 void MotionIntTranslate(struct obj *obj)
 {
+	unsigned int local_30i;
+	unsigned long local_2cg;
+	unsigned long local_28;
+	unsigned long local_24;
+	struct NJS_POINT3 local_20;
+	unsigned long local_10;
+	struct NJS_MKEY_F *local_ci;
+	unsigned long local_8g;
+
+	local_ci = (struct NJS_MKEY_F *)_nj_motion_data_info_.key[_nj_motion_data_info_.cnt];
+	if (local_ci != 0)
+	{
+		local_8g = _nj_motion_data_info_.nbkeys[_nj_motion_data_info_.cnt];
+		local_28 = 0;
+		local_2cg = local_8g;
+		local_24 = (unsigned long)_nj_motion_data_info_.frame;
+		while (local_2cg - local_28 > 1)
+		{
+			local_30i = local_28 + local_2cg >> 1;
+			if (local_24 >= local_ci[local_30i].keyframe)
+			{
+				local_28 = local_30i;
+			}
+			else
+			{
+				local_2cg = local_30i;
+			}
+		}
+		local_10 = local_28;
+		LinearMotionF(local_ci, local_10, local_8g, &local_20.x);
+		FUN_0067d830(0, local_20.x, local_20.y, local_20.z);
+	}
+	else
+	{
+		FUN_0067d830(0, obj->pos[0], obj->pos[1], obj->pos[2]);
+	}
+	_nj_motion_data_info_.cnt++;
 }
 
-// STUB: SADX 0x004a8200
-void LinearMotionF(struct NJS_MKEY_F *key, unsigned long keyno, unsigned long n, float *dst)
+// FUNCTION: SADX 0x004a8200
+static __inline void LinearMotionF(struct NJS_MKEY_F *key, unsigned long keyno, unsigned long n, float *dst)
 {
+	float local_1c;
+	float local_18;
+	struct NJS_MKEY_F *local_14;
+	float step[2];
+	struct NJS_MKEY_F *local_8g;
+
+	step[0] = 1.0f;
+	step[1] = 1.0f;
+	local_8g = key + keyno;
+	local_14 = key + (keyno + 1) % n;
+	step[1] = local_14->keyframe - local_8g->keyframe;
+	local_18 = (_nj_motion_data_info_.frame - local_8g->keyframe) / step[((int)(local_14->keyframe - local_8g->keyframe) > 0)];
+	local_1c = 1.0f - local_18;
+	*dst = local_8g->key[0] * local_1c + local_14->key[0] * local_18;
+	dst[1] = local_8g->key[1] * local_1c + local_14->key[1] * local_18;
+	dst[2] = local_8g->key[2] * local_1c + local_14->key[2] * local_18;
 }
 
-// STUB: SADX 0x004a8410
+// FUNCTION: SADX 0x004a82e0
+void MotionIntScale(struct obj *obj)
+{
+	unsigned int local_30i;
+	unsigned long local_2cg;
+	unsigned long local_28;
+	unsigned long local_24;
+	unsigned long local_20;
+	struct NJS_MKEY_F *local_1c;
+	struct NJS_POINT3 local_18;
+	unsigned long local_8g;
+
+	local_1c = (struct NJS_MKEY_F *)_nj_motion_data_info_.key[_nj_motion_data_info_.cnt];
+	if (local_1c != 0)
+	{
+		local_8g = _nj_motion_data_info_.nbkeys[_nj_motion_data_info_.cnt];
+		local_28 = 0;
+		local_2cg = local_8g;
+		local_24 = (unsigned long)_nj_motion_data_info_.frame;
+		while (local_2cg - local_28 > 1)
+		{
+			local_30i = local_28 + local_2cg >> 1;
+			if (local_24 >= local_1c[local_30i].keyframe)
+			{
+				local_28 = local_30i;
+			}
+			else
+			{
+				local_2cg = local_30i;
+			}
+		}
+		local_20 = local_28;
+		LinearMotionF(local_1c, local_20, local_8g, &local_18.x);
+		FUN_0067d2d0(0, local_18.x, local_18.y, local_18.z);
+	}
+	else
+	{
+		FUN_0067d2d0(0, obj->scl[0], obj->scl[1], obj->scl[2]);
+	}
+	_nj_motion_data_info_.cnt++;
+}
+
+// FUNCTION: SADX 0x004a8410
 void MotionIntRotateXYZ(struct obj *obj)
 {
+	unsigned int local_30i;
+	unsigned long local_2cg;
+	unsigned long local_28;
+	unsigned long local_24;
+	unsigned long local_20;
+	struct NJS_MKEY_A *local_1c;
+	unsigned long local_18;
+	long ang[3];
+
+	local_1c = (struct NJS_MKEY_A *)_nj_motion_data_info_.key[_nj_motion_data_info_.cnt];
+	if (local_1c != 0)
+	{
+		local_18 = _nj_motion_data_info_.nbkeys[_nj_motion_data_info_.cnt];
+		local_28 = 0;
+		local_2cg = local_18;
+		local_24 = (unsigned long)_nj_motion_data_info_.frame;
+		while (local_2cg - local_28 > 1)
+		{
+			local_30i = local_28 + local_2cg >> 1;
+			if (local_24 >= local_1c[local_30i].keyframe)
+			{
+				local_28 = local_30i;
+			}
+			else
+			{
+				local_2cg = local_30i;
+			}
+		}
+		local_20 = local_28;
+		LinearMotionA(local_1c, local_20, local_18, ang);
+		njRotateXYZ(0, ang[0], ang[1], ang[2]);
+	}
+	else
+	{
+		njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+	}
+	_nj_motion_data_info_.cnt++;
 }
 
-// STUB: SADX 0x004a8530
-void LinearMotionA(struct NJS_MKEY_A *key, unsigned long keyno, unsigned long n, long *dst)
+// FUNCTION: SADX 0x004a8530
+static __inline void LinearMotionA(struct NJS_MKEY_A *key, unsigned long keyno, unsigned long n, long *dst)
 {
+	float local_1c;
+	float local_18;
+	struct NJS_MKEY_A *local_14;
+	float step[2];
+	struct NJS_MKEY_A *local_8g;
+
+	step[0] = 1.0f;
+	step[1] = 1.0f;
+	local_8g = key + keyno;
+	local_14 = key + (keyno + 1) % n;
+	step[1] = local_14->keyframe - local_8g->keyframe;
+	local_18 = (_nj_motion_data_info_.frame - local_8g->keyframe) / step[((int)(local_14->keyframe - local_8g->keyframe) > 0)];
+	local_1c = 1.0f - local_18;
+	*dst = (long)(local_8g->key[0] * local_1c + local_14->key[0] * local_18);
+	dst[1] = (long)(local_8g->key[1] * local_1c + local_14->key[1] * local_18);
+	dst[2] = (long)(local_8g->key[2] * local_1c + local_14->key[2] * local_18);
 }
 
-// STUB: SADX 0x004a8620
+// FUNCTION: SADX 0x004a8620
 void MotionIntRotateZXY(struct obj *obj)
 {
+	unsigned int local_30i;
+	unsigned long local_2cg;
+	unsigned long local_28;
+	unsigned long local_24;
+	unsigned long local_20;
+	struct NJS_MKEY_A *local_1c;
+	unsigned long local_18;
+	long ang[3];
+
+	local_1c = (struct NJS_MKEY_A *)_nj_motion_data_info_.key[_nj_motion_data_info_.cnt];
+	if (local_1c != 0)
+	{
+		local_18 = _nj_motion_data_info_.nbkeys[_nj_motion_data_info_.cnt];
+		local_28 = 0;
+		local_2cg = local_18;
+		local_24 = (unsigned long)_nj_motion_data_info_.frame;
+		while (local_2cg - local_28 > 1)
+		{
+			local_30i = local_28 + local_2cg >> 1;
+			if (local_24 >= local_1c[local_30i].keyframe)
+			{
+				local_28 = local_30i;
+			}
+			else
+			{
+				local_2cg = local_30i;
+			}
+		}
+		local_20 = local_28;
+		LinearMotionA(local_1c, local_20, local_18, ang);
+		njRotateZXY(0, ang[0], ang[1], ang[2]);
+	}
+	else
+	{
+		njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+	}
+	_nj_motion_data_info_.cnt++;
 }
 
 // FUNCTION: SADX 0x004a8740
@@ -2015,15 +3825,99 @@ void late_ActionClipMesh(NJS_ACTION *action, float frame, int flgs, float clipSc
 	DrawAction(action, frame, flgs, clipScl, (void *)DrawModelMesh);
 }
 
-// STUB: SADX 0x004a8b70
+// FUNCTION: SADX 0x004a8b70
 void njShapeData0(struct obj *obj)
 {
+	if (obj->model != 0 && (obj->evalflags & 8) == 0 && obj->model != 0 && (___DrawModel_scl == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * ___DrawModel_scl) != 0))
+	{
+		___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	}
 }
 
-// STUB: SADX 0x004a8de0
-float GetKeyframeData(const struct NJS_MKEY_P *key, unsigned long keyno, unsigned long n, float **dst1, float **dst2)
+// FUNCTION: SADX 0x004a8c10
+void njShapeData1p(struct obj *obj)
 {
-	return (float)0;
+	unsigned int local_44h;
+	unsigned long local_40m;
+	unsigned long local_3cq;
+	unsigned long local_38g;
+	float *local_34l;
+	float local_30j;
+	float *local_2cg;
+	struct NJS_POINT3 *local_28;
+	unsigned long local_24;
+	struct NJS_POINT3 *local_20;
+	struct NJS_MKEY_P *local_1c;
+	struct NJS_MDATA1 *local_18;
+	int local_14;
+	long local_10;
+	int local_ci;
+	unsigned long local_8g;
+
+	local_30j = 0.0f;
+	local_14 = 0;
+	local_18 = _nj_shape_data_info_.mdata;
+	if (obj->model == 0 || (obj->evalflags & 8) != 0)
+	{
+		local_18++;
+		_nj_shape_data_info_.mdata = local_18;
+		return;
+	}
+	local_20 = obj->model->points;
+	local_10 = obj->model->nbPoint;
+	local_28 = (struct NJS_POINT3 *)late_alloca(local_10 * 3);
+	local_1c = (struct NJS_MKEY_P *)local_18->p[0];
+	if (local_1c != 0 && local_28 != 0)
+	{
+		local_8g = local_18->nb[0];
+		local_3cq = 0;
+		local_40m = local_8g;
+		local_38g = (unsigned long)_nj_shape_data_info_.frame;
+		while (local_40m - local_3cq > 1)
+		{
+			local_44h = local_3cq + local_40m >> 1;
+			if (local_38g >= local_1c[local_44h].keyframe)
+			{
+				local_3cq = local_44h;
+			}
+			else
+			{
+				local_40m = local_44h;
+			}
+		}
+		local_24 = local_3cq;
+		local_30j = GetKeyframeData(local_1c, local_24, local_8g, &local_34l, &local_2cg);
+		local_14 = 1;
+		for (local_ci = 0; local_ci < local_10; local_ci++)
+		{
+			FUN_004a8e90(local_34l + local_ci * 3, local_2cg + local_ci * 3, (float *)((char *)local_28 + local_ci * 3 * 4), local_30j);
+		}
+		obj->model->points = local_28;
+	}
+	___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	obj->model->points = local_20;
+	local_18++;
+	_nj_shape_data_info_.mdata = local_18;
+}
+
+// FUNCTION: SADX 0x004a8de0
+static __inline float GetKeyframeData(const struct NJS_MKEY_P *key, unsigned long keyno, unsigned long n, float **dst1, float **dst2)
+{
+	unsigned int local_1c;
+	const struct NJS_MKEY_P *local_18;
+	float step[2];
+	const struct NJS_MKEY_P *local_ci;
+	float local_8g;
+
+	local_ci = key + keyno;
+	local_18 = key + (keyno + 1) % n;
+	step[0] = _nj_shape_data_info_.nbframes - local_18->keyframe;
+	local_1c = local_18->keyframe - local_ci->keyframe;
+	step[1] = local_1c;
+	local_8g = (_nj_shape_data_info_.frame - local_ci->keyframe) / step[(0 < local_1c)];
+	*dst1 = (float *)local_ci->key;
+	*dst2 = (float *)local_18->key;
+	return local_8g;
 }
 
 // FUNCTION: SADX 0x004a8e90
@@ -2034,13 +3928,74 @@ void FUN_004a8e90(float *param_1, float *param_2, float *param_3, float param_4)
 	param_3[2] = (1.0 - param_4) * param_1[2] + param_2[2] * param_4;
 }
 
-// STUB: SADX 0x004a8ef0
+// FUNCTION: SADX 0x004a8ef0
 void njShapeData1n(struct obj *obj)
 {
+	unsigned int local_44h;
+	unsigned long local_40m;
+	unsigned long local_3cq;
+	unsigned long local_38g;
+	struct NJS_POINT3 *local_34l;
+	struct NJS_POINT3 *local_30j;
+	float local_2cg;
+	unsigned long local_28;
+	struct NJS_MKEY_P *local_24;
+	struct NJS_MDATA1 *local_20;
+	float *local_1c;
+	float *local_18;
+	int local_14;
+	long local_10;
+	int local_ci;
+	unsigned long local_8g;
+
+	local_2cg = 0.0f;
+	local_14 = 0;
+	local_20 = _nj_shape_data_info_.mdata;
+	if (obj->model == 0 || (obj->evalflags & 8) != 0)
+	{
+		local_20++;
+		_nj_shape_data_info_.mdata = local_20;
+		return;
+	}
+	local_30j = obj->model->normals;
+	local_10 = obj->model->nbPoint;
+	local_34l = (struct NJS_POINT3 *)late_alloca(local_10 * 3);
+	local_24 = (struct NJS_MKEY_P *)local_20->p[0];
+	if (local_24 != 0 && local_34l != 0)
+	{
+		local_8g = local_20->nb[0];
+		local_3cq = 0;
+		local_40m = local_8g;
+		local_38g = (unsigned long)_nj_shape_data_info_.frame;
+		while (local_40m - local_3cq > 1)
+		{
+			local_44h = local_3cq + local_40m >> 1;
+			if (local_38g >= local_24[local_44h].keyframe)
+			{
+				local_3cq = local_44h;
+			}
+			else
+			{
+				local_40m = local_44h;
+			}
+		}
+		local_28 = local_3cq;
+		local_2cg = GetKeyframeData(local_24, local_28, local_8g, &local_1c, &local_18);
+		local_14 = 2;
+		for (local_ci = 0; local_ci < local_10; local_ci++)
+		{
+			InterpolatesNormal(local_1c + local_ci * 3, local_18 + local_ci * 3, (float *)((char *)local_34l + local_ci * 3 * 4), local_2cg);
+		}
+		obj->model->normals = local_34l;
+	}
+	___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	obj->model->normals = local_30j;
+	local_20++;
+	_nj_shape_data_info_.mdata = local_20;
 }
 
 // FUNCTION: SADX 0x004a90c0
-void InterpolatesNormal(const float *srca, const float *srcb, float *dst, float t)
+__inline void InterpolatesNormal(const float *srca, const float *srcb, float *dst, float t)
 {
 	float local_8g;
 	float local_cg;
@@ -2064,9 +4019,244 @@ void InterpolatesNormal(const float *srca, const float *srcb, float *dst, float 
 	}
 }
 
-// STUB: SADX 0x004a9660
+// PLACEHOLDER: UNKNOWN_SHAPE_KEY_INLINE: likely an inline function, since its locals lie between the bytes that the two calls of GetKeyframeData reserve in njShapeData2.
+static __inline unsigned long UNKNOWN_SHAPE_KEY_INLINE(const struct NJS_MKEY_P *param_1, unsigned long param_2)
+{
+	unsigned int local_84;
+	unsigned long local_80;
+	unsigned long local_7cu;
+	unsigned long local_78;
+
+	local_7cu = 0;
+	local_80 = param_2;
+	local_78 = (unsigned long)_nj_shape_data_info_.frame;
+	while (local_80 - local_7cu > 1)
+	{
+		local_84 = local_7cu + local_80 >> 1;
+		if (local_78 >= param_1[local_84].keyframe)
+		{
+			local_7cu = local_84;
+		}
+		else
+		{
+			local_80 = local_84;
+		}
+	}
+	return local_7cu;
+}
+
+// FUNCTION: SADX 0x004a91c0
+void njShapeData2(struct obj *obj)
+{
+	int local_4cq;
+	float local_48;
+	void *local_44;
+	int local_40;
+	float local_3cm;
+	void *local_38n;
+	unsigned long local_34m;
+	struct NJS_MDATA1 *local_30g;
+	void *local_2c;
+	void *local_28g;
+	struct NJS_MKEY_P *local_24g;
+	int local_20r;
+	int local_1cm;
+	int local_18;
+	long local_14;
+	int local_10;
+	int local_ci;
+	void *local_8g;
+
+	local_28g = 0;
+	local_48 = 0.0f;
+	local_3cm = 0.0f;
+	local_18 = 0;
+	local_30g = _nj_shape_data_info_.mdata;
+	if (obj->model == 0 || (obj->evalflags & 8) != 0)
+	{
+		local_30g = local_30g + 2;
+		_nj_shape_data_info_.mdata = local_30g;
+		return;
+	}
+	local_14 = obj->model->nbPoint;
+	local_24g = (struct NJS_MKEY_P *)local_30g->p[0];
+	if (local_24g != 0)
+	{
+		local_8g = local_30g[1].p[0];
+		local_34m = UNKNOWN_SHAPE_KEY_INLINE(local_24g, (unsigned long)local_8g);
+		local_48 = GetKeyframeData(local_24g, local_34m, (unsigned long)local_8g, (float **)&local_4cq, (float **)&local_40);
+		local_18++;
+	}
+	local_24g = (struct NJS_MKEY_P *)local_30g->nb[0];
+	if (local_24g != 0)
+	{
+		local_8g = (void *)local_30g[1].nb[0];
+		local_34m = UNKNOWN_SHAPE_KEY_INLINE(local_24g, (unsigned long)local_8g);
+		local_3cm = GetKeyframeData(local_24g, local_34m, (unsigned long)local_8g, (float **)&local_20r, (float **)&local_1cm);
+		local_18 += 2;
+	}
+	local_44 = 0;
+	local_38n = local_44;
+	local_ci = local_14 * 3;
+	local_2c = obj->model;
+	switch (local_18)
+	{
+		break;
+	case 1:
+		local_28g = late_alloca(0x2c);
+		if (local_28g == 0)
+		{
+			break;
+		}
+		local_2c = local_28g;
+		*(struct NJS_MODEL *)((char *)local_2c) = *obj->model;
+		local_38n = late_alloca(local_ci << 2);
+		if (local_38n != 0)
+		{
+			for (local_10 = 0; local_10 < local_ci; local_10 += 3)
+			{
+				FUN_004a8e90((float *)(local_4cq + local_10 * 4), (float *)(local_40 + local_10 * 4), (float *)((char *)local_38n + local_10 * 4), local_48);
+			}
+			*(int *)local_2c = (int)local_38n;
+		}
+		break;
+	case 2:
+		local_28g = late_alloca(0x2c);
+		if (local_28g == 0)
+		{
+			break;
+		}
+		local_2c = local_28g;
+		*(struct NJS_MODEL *)((char *)local_2c) = *obj->model;
+		local_44 = late_alloca(local_ci << 2);
+		if (local_44 != 0)
+		{
+			for (local_10 = 0; local_10 < local_ci; local_10 += 3)
+			{
+				InterpolatesNormal((float *)(local_20r + local_10 * 4), (float *)(local_1cm + local_10 * 4), (float *)((char *)local_44 + local_10 * 4), local_3cm);
+			}
+			*(int *)((char *)local_2c + 4) = (int)local_44;
+		}
+		break;
+	case 3:
+		local_28g = late_alloca(0x2c);
+		if (local_28g == 0)
+		{
+			break;
+		}
+		local_2c = local_28g;
+		*(struct NJS_MODEL *)((char *)local_2c) = *obj->model;
+		local_38n = late_alloca(local_ci << 2);
+		local_44 = late_alloca(local_ci << 2);
+		if (local_38n != 0 && local_44 != 0)
+		{
+			for (local_10 = 0; local_10 < local_ci; local_10 += 3)
+			{
+				FUN_004a8e90((float *)(local_4cq + local_10 * 4), (float *)(local_40 + local_10 * 4), (float *)((char *)local_38n + local_10 * 4), local_48);
+				InterpolatesNormal((float *)(local_20r + local_10 * 4), (float *)(local_1cm + local_10 * 4), (float *)((char *)local_44 + local_10 * 4), local_3cm);
+			}
+			*(int *)local_2c = (int)local_38n;
+			*(int *)((char *)local_2c + 4) = (int)local_44;
+		}
+	}
+	___DrawModel_func((struct NJS_MODEL *)local_2c, DAT_05b3df24, ___DrawModel_scl);
+	local_30g = local_30g + 2;
+	_nj_shape_data_info_.mdata = local_30g;
+}
+
+// FUNCTION: SADX 0x004a9660
 void DrawShapeMotion(struct obj *object, struct NJS_MOTION *motion, struct NJS_MOTION *shape, float frame, int flgs, float clpScl, void *drawModel)
 {
+	float local_8;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((unsigned int)(int)object < 0x100000 || (unsigned int)(int)motion < 0x100000 || (unsigned int)(int)shape < 0x100000)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	___DrawModel_func = (void (*)(const struct NJS_MODEL *, int, float))drawModel;
+	DAT_05b3df24 = flgs;
+	___DrawModel_scl = clpScl;
+	motion_init_param(motion, frame);
+	local_8 = frame;
+	if (shape != 0)
+	{
+		local_8 -= (unsigned int)frame / shape->nbFrame * shape->nbFrame;
+		DAT_05b3df08 = shape->type;
+		_nj_shape_data_info_.mdata = (struct NJS_MDATA1 *)shape->mdata;
+		_nj_shape_data_info_.nbframes = shape->nbFrame;
+	}
+	else
+	{
+		_nj_shape_data_info_.mdata = 0;
+		_nj_shape_data_info_.nbframes = 0;
+		DAT_05b3df08 = 0;
+	}
+	_nj_shape_data_info_.frame = local_8;
+	_nj_shape_data_info_.mtrx = 0;
+	DAT_05b39e80 = 0;
+	if ((DAT_05b3df08 & 0x10) != 0)
+	{
+		DAT_05b39e80 += 1;
+	}
+	if ((DAT_05b3df08 & 0x20) != 0)
+	{
+		DAT_05b39e80 += 2;
+	}
+	_nj_shape_data_func_ = shape_data_func_table[DAT_05b39e80];
+	set_motion_func(object);
+	dsPushPopShape(object);
+}
+
+// FUNCTION: SADX 0x004a97f0
+void dsPushPopShape(struct obj *obj)
+{
+	njPushMatrixEx();
+	if ((obj->evalflags & 0x40) == 0)
+	{
+		_nj_motion_data_func_(obj);
+	}
+	else
+	{
+		FUN_0067d830(0, obj->pos[0], obj->pos[1], obj->pos[2]);
+		if ((obj->evalflags & 0x20) != 0)
+		{
+			njRotateZXY(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		else
+		{
+			njRotateXYZ(0, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		FUN_0067d2d0(0, obj->scl[0], obj->scl[1], obj->scl[2]);
+	}
+	if (_nj_motion_callback_ != 0)
+	{
+		_nj_motion_callback_(obj);
+	}
+	if ((obj->evalflags & 0x80) == 0)
+	{
+		_nj_shape_data_func_(obj);
+	}
+	else if (obj->model != 0 && (obj->evalflags & 8) == 0 && obj->model != 0 && (___DrawModel_scl == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * ___DrawModel_scl) != 0))
+	{
+		___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	}
+	if (obj->child != 0)
+	{
+		dsPushPopShape(obj->child);
+	}
+	njPopMatrixEx();
+	if (obj->sibling != 0)
+	{
+		dsPushPopShape(obj->sibling);
+	}
 }
 
 // FUNCTION: SADX 0x004a99c0
@@ -2110,62 +4300,62 @@ void MotLnkData0(struct obj *obj)
 // FUNCTION: SADX 0x004a9b00
 void MotLnkData1(struct obj *obj)
 {
-	int local_8;
-	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 4;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	void **local_8;
+	local_8 = (void **)DAT_05b39e30[motlnk_current_data].mdata;
+	DAT_05b39e30[motlnk_current_data].key = local_8;
+	DAT_05b39e30[motlnk_current_data].nbkeys = (unsigned long *)(local_8 + 1);
+	DAT_05b39e30[motlnk_current_data].cnt = 0;
 	DAT_05b39e78[motlnk_current_data](obj);
 	DAT_05b39e08[motlnk_current_data](obj);
 	DAT_05b3dee4[motlnk_current_data](obj);
-	local_8 += 8;
-	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
+	local_8 += 2;
+	DAT_05b39e30[motlnk_current_data].mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a9bb0
 void MotLnkData2(struct obj *obj)
 {
-	int local_8;
-	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 8;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	void **local_8;
+	local_8 = (void **)DAT_05b39e30[motlnk_current_data].mdata;
+	DAT_05b39e30[motlnk_current_data].key = local_8;
+	DAT_05b39e30[motlnk_current_data].nbkeys = (unsigned long *)(local_8 + 2);
+	DAT_05b39e30[motlnk_current_data].cnt = 0;
 	DAT_05b39e78[motlnk_current_data](obj);
 	DAT_05b39e08[motlnk_current_data](obj);
 	DAT_05b3dee4[motlnk_current_data](obj);
-	local_8 = local_8 + 0x10;
-	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
+	local_8 = local_8 + 4;
+	DAT_05b39e30[motlnk_current_data].mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a9c60
 void MotLnkData3(struct obj *obj)
 {
-	int local_8;
-	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 0xc;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	void **local_8;
+	local_8 = (void **)DAT_05b39e30[motlnk_current_data].mdata;
+	DAT_05b39e30[motlnk_current_data].key = local_8;
+	DAT_05b39e30[motlnk_current_data].nbkeys = (unsigned long *)(local_8 + 3);
+	DAT_05b39e30[motlnk_current_data].cnt = 0;
 	DAT_05b39e78[motlnk_current_data](obj);
 	DAT_05b39e08[motlnk_current_data](obj);
 	DAT_05b3dee4[motlnk_current_data](obj);
-	local_8 += 0x18;
-	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
+	local_8 += 6;
+	DAT_05b39e30[motlnk_current_data].mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a9d10
 void MotLnkData4(struct obj *obj)
 {
-	int local_8;
+	void **local_8;
 
-	local_8 = *(int *)DAT_05b39e30[motlnk_current_data];
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x14) = local_8;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 0x18) = local_8 + 0x10;
-	*(int *)(DAT_05b39e30[motlnk_current_data] + 8) = 0;
+	local_8 = (void **)DAT_05b39e30[motlnk_current_data].mdata;
+	DAT_05b39e30[motlnk_current_data].key = local_8;
+	DAT_05b39e30[motlnk_current_data].nbkeys = (unsigned long *)(local_8 + 4);
+	DAT_05b39e30[motlnk_current_data].cnt = 0;
 	DAT_05b39e78[motlnk_current_data](obj);
 	DAT_05b39e08[motlnk_current_data](obj);
 	DAT_05b3dee4[motlnk_current_data](obj);
-	local_8 = local_8 + 0x20;
-	*(int *)DAT_05b39e30[motlnk_current_data] = local_8;
+	local_8 = local_8 + 8;
+	DAT_05b39e30[motlnk_current_data].mdata = local_8;
 }
 
 // FUNCTION: SADX 0x004a9dc0
@@ -2174,48 +4364,310 @@ void ___dsDrawMotionLink(struct obj *object, struct NJS_MOTION_LINK *motionlink,
 	DrawMotionLink(object, motionlink, frame, 0, 0.0f, ___DrawModel);
 }
 
-// STUB: SADX 0x004aa160
-void FUN_004aa160(int param_1)
+// FUNCTION: SADX 0x004aa160
+void MotLnk_IntTranslateData(struct obj *obj)
 {
+	unsigned int local_24;
+	unsigned long local_20;
+	unsigned long local_1c;
+	unsigned long local_18;
+	unsigned long local_14;
+	struct NJS_MKEY_F *local_10;
+	struct MOTLNK_INFO *local_ci;
+	unsigned long local_8g;
+
+	local_ci = &DAT_05b39e30[motlnk_current_data];
+	local_10 = (struct NJS_MKEY_F *)local_ci->key[local_ci->cnt];
+	if (local_10 != 0)
+	{
+		local_8g = local_ci->nbkeys[local_ci->cnt];
+		local_1c = 0;
+		local_20 = local_8g;
+		local_18 = (unsigned long)local_ci->frame;
+		while (local_20 - local_1c > 1)
+		{
+			local_24 = local_1c + local_20 >> 1;
+			if (local_18 >= local_10[local_24].keyframe)
+			{
+				local_1c = local_24;
+			}
+			else
+			{
+				local_20 = local_24;
+			}
+		}
+		local_14 = local_1c;
+		MotLnk_LinearMotionF(local_10, local_14, local_8g, &DAT_05b39dc0[motlnk_current_data * 3]);
+		DAT_05b39e8c = (unsigned short)(motlnk_current_data + 1) | DAT_05b39e8c;
+	}
+	else
+	{
+		DAT_05b39dc0[motlnk_current_data * 3] = obj->pos[0];
+		DAT_05b39dc0[motlnk_current_data * 3 + 1] = obj->pos[1];
+		DAT_05b39dc0[motlnk_current_data * 3 + 2] = obj->pos[2];
+	}
+	local_ci->cnt++;
 }
 
-// STUB: SADX 0x004aa2b0
-void FUN_004aa2b0(int param_1, int param_2, unsigned int param_3, float *param_4)
+// FUNCTION: SADX 0x004aa2b0
+static __inline void MotLnk_LinearMotionF(struct NJS_MKEY_F *key, unsigned long keyno, unsigned long n, float *dst)
 {
+	float local_1c;
+	float local_18;
+	struct NJS_MKEY_F *local_14;
+	float step[2];
+	struct NJS_MKEY_F *local_8g;
+
+	step[0] = 1.0f;
+	step[1] = 1.0f;
+	local_8g = key + keyno;
+	local_14 = key + (keyno + 1) % n;
+	step[1] = local_14->keyframe - local_8g->keyframe;
+	local_18 = (DAT_05b39e30[motlnk_current_data].frame - local_8g->keyframe) / step[((int)(local_14->keyframe - local_8g->keyframe) > 0)];
+	local_1c = 1.0f - local_18;
+	*dst = local_8g->key[0] * local_1c + local_14->key[0] * local_18;
+	dst[1] = local_8g->key[1] * local_1c + local_14->key[1] * local_18;
+	dst[2] = local_8g->key[2] * local_1c + local_14->key[2] * local_18;
 }
 
-// STUB: SADX 0x004aa390
-void FUN_004aa390(void *param_1)
+// FUNCTION: SADX 0x004aa390
+void MotLnk_IntScaleData(struct obj *obj)
 {
+	unsigned int local_24;
+	unsigned long local_20;
+	unsigned long local_1c;
+	unsigned long local_18;
+	unsigned long local_14;
+	struct NJS_MKEY_F *local_10;
+	struct MOTLNK_INFO *local_ci;
+	unsigned long local_8g;
+
+	local_ci = &DAT_05b39e30[motlnk_current_data];
+	local_10 = (struct NJS_MKEY_F *)local_ci->key[local_ci->cnt];
+	if (local_10 != 0)
+	{
+		local_8g = local_ci->nbkeys[local_ci->cnt];
+		local_1c = 0;
+		local_20 = local_8g;
+		local_18 = (unsigned long)local_ci->frame;
+		while (local_20 - local_1c > 1)
+		{
+			local_24 = local_1c + local_20 >> 1;
+			if (local_18 >= local_10[local_24].keyframe)
+			{
+				local_1c = local_24;
+			}
+			else
+			{
+				local_20 = local_24;
+			}
+		}
+		local_14 = local_1c;
+		MotLnk_LinearMotionF(local_10, local_14, local_8g, &DAT_05b3df0c[motlnk_current_data * 3]);
+		DAT_05b39dd8 = (unsigned short)(motlnk_current_data + 1) | DAT_05b39dd8;
+	}
+	else
+	{
+		DAT_05b3df0c[motlnk_current_data * 3] = obj->scl[0];
+		DAT_05b3df0c[motlnk_current_data * 3 + 1] = obj->scl[1];
+		DAT_05b3df0c[motlnk_current_data * 3 + 2] = obj->scl[2];
+	}
+	local_ci->cnt++;
 }
 
-// STUB: SADX 0x004aa630
-void FUN_004aa630(int *param_1, int *param_2, int param_3, int param_4, int *param_5)
+// FUNCTION: SADX 0x004aa4e0
+void MotLnk_IntRotateData(struct obj *obj)
 {
+	unsigned int local_24;
+	unsigned long local_20;
+	unsigned long local_1c;
+	unsigned long local_18;
+	unsigned long local_14;
+	struct NJS_MKEY_A *local_10;
+	struct MOTLNK_INFO *local_ci;
+	unsigned long local_8g;
+
+	local_ci = &DAT_05b39e30[motlnk_current_data];
+	local_10 = (struct NJS_MKEY_A *)local_ci->key[local_ci->cnt];
+	if (local_10 != 0)
+	{
+		local_8g = local_ci->nbkeys[local_ci->cnt];
+		local_1c = 0;
+		local_20 = local_8g;
+		local_18 = (unsigned long)local_ci->frame;
+		while (local_20 - local_1c > 1)
+		{
+			local_24 = local_1c + local_20 >> 1;
+			if (local_18 >= local_10[local_24].keyframe)
+			{
+				local_1c = local_24;
+			}
+			else
+			{
+				local_20 = local_24;
+			}
+		}
+		local_14 = local_1c;
+		MotLnk_LinearMotionA(local_10, local_14, local_8g, &DAT_05b39eb8[motlnk_current_data * 3]);
+		DAT_05b39e28 = (unsigned short)(motlnk_current_data + 1) | DAT_05b39e28;
+	}
+	else
+	{
+		DAT_05b39eb8[motlnk_current_data * 3] = obj->ang[0];
+		DAT_05b39eb8[motlnk_current_data * 3 + 1] = obj->ang[1];
+		DAT_05b39eb8[motlnk_current_data * 3 + 2] = obj->ang[2];
+	}
+	local_ci->cnt++;
+}
+
+// FUNCTION: SADX 0x004aa630
+static __inline void MotLnk_LinearMotionA(struct NJS_MKEY_A *key, unsigned long keyno, unsigned long n, long *dst)
+{
+	float local_1c;
+	float local_18;
+	struct NJS_MKEY_A *local_14;
+	float step[2];
+	struct NJS_MKEY_A *local_8g;
+
+	step[0] = 1.0f;
+	step[1] = 1.0f;
+	local_8g = key + keyno;
+	local_14 = key + (keyno + 1) % n;
+	step[1] = local_14->keyframe - local_8g->keyframe;
+	local_18 = (DAT_05b39e30[motlnk_current_data].frame - local_8g->keyframe) / step[((int)(local_14->keyframe - local_8g->keyframe) > 0)];
+	local_1c = 1.0f - local_18;
+	*dst = (long)(local_8g->key[0] * local_1c + local_14->key[0] * local_18);
+	dst[1] = (long)(local_8g->key[1] * local_1c + local_14->key[1] * local_18);
+	dst[2] = (long)(local_8g->key[2] * local_1c + local_14->key[2] * local_18);
 }
 
 // FUNCTION: SADX 0x004aa720
-void FUN_004aa720(float *param_1)
+void MotLnk_ObjTranslateData(struct obj *obj)
 {
-	DAT_05b39dc0[motlnk_current_data * 3] = param_1[2];
-	DAT_05b39dc0[motlnk_current_data * 3 + 1] = param_1[3];
-	DAT_05b39dc0[motlnk_current_data * 3 + 2] = param_1[4];
+	DAT_05b39dc0[motlnk_current_data * 3] = obj->pos[0];
+	DAT_05b39dc0[motlnk_current_data * 3 + 1] = obj->pos[1];
+	DAT_05b39dc0[motlnk_current_data * 3 + 2] = obj->pos[2];
 }
 
 // FUNCTION: SADX 0x004aa770
-void FUN_004aa770(struct NJS_POINT3 *param_1)
+void MotLnk_ObjRotateData(struct obj *obj)
 {
-	DAT_05b39eb8[motlnk_current_data * 3] = *(int *)((char *)param_1 + 0x14);
-	DAT_05b39eb8[motlnk_current_data * 3 + 1] = *(int *)((char *)param_1 + 0x18);
-	DAT_05b39eb8[motlnk_current_data * 3 + 2] = *(int *)((char *)param_1 + 0x1c);
+	DAT_05b39eb8[motlnk_current_data * 3] = obj->ang[0];
+	DAT_05b39eb8[motlnk_current_data * 3 + 1] = obj->ang[1];
+	DAT_05b39eb8[motlnk_current_data * 3 + 2] = obj->ang[2];
 }
 
 // FUNCTION: SADX 0x004aa7c0
-void FUN_004aa7c0(float *param_1)
+void MotLnk_ObjScaleData(struct obj *obj)
 {
-	DAT_05b3df0c[motlnk_current_data * 3] = param_1[8];
-	DAT_05b3df10[motlnk_current_data * 3] = param_1[9];
-	DAT_05b3df14[motlnk_current_data * 3] = param_1[10];
+	DAT_05b3df0c[motlnk_current_data * 3] = obj->scl[0];
+	DAT_05b3df0c[motlnk_current_data * 3 + 1] = obj->scl[1];
+	DAT_05b3df0c[motlnk_current_data * 3 + 2] = obj->scl[2];
+}
+
+// FUNCTION: SADX 0x004aa810
+void MotLnk_PushPop(struct obj *obj)
+{
+	njPushMatrixEx();
+	if ((obj->evalflags & 0x40) == 0)
+	{
+		DAT_05b39e8c = 0;
+		DAT_05b39e28 = 0;
+		DAT_05b39dd8 = 0;
+		motlnk_current_data = 0;
+		motlnk_data_fnc[0](obj);
+		motlnk_current_data = 1;
+		motlnk_data_fnc[1](obj);
+		MotLnk_Make();
+	}
+	else
+	{
+		FUN_0067d830((float *)_nj_motion_data_info_.mtrx, obj->pos[0], obj->pos[1], obj->pos[2]);
+		if ((obj->evalflags & 0x20) != 0)
+		{
+			njRotateZXY((NJS_MATRIX *)_nj_motion_data_info_.mtrx, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		else
+		{
+			njRotateXYZ((NJS_MATRIX *)_nj_motion_data_info_.mtrx, obj->ang[0], obj->ang[1], obj->ang[2]);
+		}
+		FUN_0067d2d0((float *)_nj_motion_data_info_.mtrx, obj->scl[0], obj->scl[1], obj->scl[2]);
+	}
+	if (_nj_motion_callback_ != 0)
+	{
+		_nj_motion_callback_(obj);
+	}
+	if (obj->model != 0 && (obj->evalflags & 8) == 0 && obj->model != 0 && (___DrawModel_scl == 0.0f || obj->model->r == 0.0f || dsCheckViewV(&obj->model->center, obj->model->r * ___DrawModel_scl) != 0))
+	{
+		___DrawModel_func(obj->model, DAT_05b3df24, ___DrawModel_scl);
+	}
+	if (obj->child != 0)
+	{
+		MotLnk_PushPop(obj->child);
+	}
+	njPopMatrixEx();
+	if (obj->sibling != 0)
+	{
+		MotLnk_PushPop(obj->sibling);
+	}
+}
+
+// FUNCTION: SADX 0x004aaa10
+void MotLnk_Make()
+{
+	float local_34l;
+	float local_30j;
+	float local_2cg;
+	float local_28;
+	float local_24;
+	float local_20;
+	float local_1c;
+	float local_18;
+	struct Angle3 local_14;
+
+	if (DAT_05b39e8c > 0)
+	{
+		local_24 = DAT_05b3defc;
+		local_28 = 1.0f - DAT_05b3defc;
+		local_34l = DAT_05b39dc0[0] * local_28 + DAT_05b39dc0[3] * local_24;
+		local_30j = DAT_05b39dc0[1] * local_28 + DAT_05b39dc0[4] * local_24;
+		local_2cg = DAT_05b39dc0[2] * local_28 + DAT_05b39dc0[5] * local_24;
+	}
+	else
+	{
+		local_34l = DAT_05b39dc0[0];
+		local_30j = DAT_05b39dc0[1];
+		local_2cg = DAT_05b39dc0[2];
+	}
+	if (DAT_05b39e28 > 0)
+	{
+		local_24 = DAT_05b3defc;
+		local_28 = 1.0f - DAT_05b3defc;
+		local_14.x = (long)(DAT_05b39eb8[0] * local_28 + DAT_05b39eb8[3] * local_24);
+		local_14.y = (long)(DAT_05b39eb8[1] * local_28 + DAT_05b39eb8[4] * local_24);
+		local_14.z = (long)(DAT_05b39eb8[2] * local_28 + DAT_05b39eb8[5] * local_24);
+	}
+	else
+	{
+		local_14 = *(struct Angle3 *)DAT_05b39eb8;
+	}
+	if (DAT_05b39dd8 > 0)
+	{
+		local_24 = DAT_05b3defc;
+		local_28 = 1.0f - DAT_05b3defc;
+		local_20 = DAT_05b3df0c[0] * local_28 + DAT_05b3df0c[3] * local_24;
+		local_1c = DAT_05b3df0c[1] * local_28 + DAT_05b3df0c[4] * local_24;
+		local_18 = DAT_05b3df0c[2] * local_28 + DAT_05b3df0c[5] * local_24;
+	}
+	else
+	{
+		local_20 = DAT_05b3df0c[0];
+		local_1c = DAT_05b3df0c[1];
+		local_18 = DAT_05b3df0c[2];
+	}
+	FUN_0067d830(0, local_34l, local_30j, local_2cg);
+	motlnk_rotate_func(0, local_14.x, local_14.y, local_14.z);
+	FUN_0067d2d0(0, local_20, local_1c, local_18);
 }
 
 // FUNCTION: SADX 0x004aac20
@@ -2228,6 +4680,140 @@ void late_DrawMotionLinkEx(struct obj *object, struct NJS_MOTION_LINK *motionlin
 void ___dsActionLink(NJS_ACTION_LINK *actionlink, float frame)
 {
 	ActionLink(actionlink, frame, 0, 0.0f, ___DrawModel);
+}
+
+// FUNCTION: SADX 0x004aac80
+void ActionLink(struct NJS_ACTION_LINK *actionlink, float frame, int flgs, float clpScl, void *drwMdlFnc)
+{
+	unsigned int local_14;
+	unsigned int local_10;
+	struct obj *local_ci;
+	struct NJS_MOTION_LINK *local_8g;
+
+	if (loop_count != 0)
+	{
+		return;
+	}
+	if ((unsigned int)(int)actionlink < 0x100000)
+	{
+		return;
+	}
+	if (isTextureNG(njds_texList, 0) != 0)
+	{
+		return;
+	}
+	if (frame > 1.0f)
+	{
+		return;
+	}
+	local_8g = actionlink->motionlink;
+	local_ci = actionlink->object;
+	___DrawModel_func = (void (*)(const struct NJS_MODEL *, int, float))drwMdlFnc;
+	DAT_05b3df24 = flgs;
+	___DrawModel_scl = clpScl;
+	motlnk_current_data = 0;
+	DAT_05b3defc = frame;
+	if (local_8g->motion[0] != 0)
+	{
+		local_10 = (unsigned int)local_8g->frame[0] / local_8g->motion[0]->nbFrame;
+		local_8g->frame[0] -= local_10 * local_8g->motion[0]->nbFrame;
+		DAT_05b39ddc = local_8g->motion[0]->inp_fn & ~0xc0;
+		DAT_05b39dfc = local_8g->motion[0]->type;
+		DAT_05b39e30[0].mdata = local_8g->motion[0]->mdata;
+		DAT_05b39e30[0].nbframes = local_8g->motion[0]->nbFrame;
+		DAT_05b39e30[0].frame = local_8g->frame[0];
+	}
+	else
+	{
+		DAT_05b39ddc = 0;
+		DAT_05b39dfc = 0;
+	}
+	DAT_05b39e30[0].cnt = 0;
+	DAT_05b39e30[0].mtrx = 0;
+	if (local_8g->motion[1] != 0)
+	{
+		local_14 = (unsigned int)local_8g->frame[1] / local_8g->motion[1]->nbFrame;
+		local_8g->frame[1] -= local_14 * local_8g->motion[1]->nbFrame;
+		DAT_05b39de0 = local_8g->motion[1]->inp_fn & ~0xc0;
+		DAT_05b39e00 = local_8g->motion[1]->type;
+		DAT_05b39e30[1].mdata = local_8g->motion[1]->mdata;
+		DAT_05b39e30[1].nbframes = local_8g->motion[1]->nbFrame;
+		DAT_05b39e30[1].frame = local_8g->frame[1];
+	}
+	else
+	{
+		DAT_05b39de0 = 0;
+		DAT_05b39e00 = 0;
+	}
+	DAT_05b39e30[1].cnt = 0;
+	DAT_05b39e30[1].mtrx = 0;
+	motlnk_data_fnc[0] = motlnk_data_func_table[DAT_05b39ddc];
+	if ((local_ci->evalflags & 0x20) != 0)
+	{
+		motlnk_rotate_func = (void (*)(float (*)[16], long, long, long))njRotateZXY;
+	}
+	else
+	{
+		motlnk_rotate_func = (void (*)(float (*)[16], long, long, long))njRotateXYZ;
+	}
+	if ((DAT_05b39dfc & 1) != 0)
+	{
+		DAT_05b39e78[0] = MotLnk_IntTranslateData;
+	}
+	else
+	{
+		DAT_05b39e78[0] = MotLnk_ObjTranslateData;
+	}
+	if ((DAT_05b39dfc & 2) != 0)
+	{
+		DAT_05b39e08[0] = MotLnk_IntRotateData;
+	}
+	else
+	{
+		DAT_05b39e08[0] = MotLnk_ObjRotateData;
+	}
+	if ((DAT_05b39dfc & 4) != 0)
+	{
+		DAT_05b3dee4[0] = MotLnk_IntScaleData;
+	}
+	else
+	{
+		DAT_05b3dee4[0] = MotLnk_ObjScaleData;
+	}
+	motlnk_data_fnc[1] = motlnk_data_func_table[DAT_05b39de0];
+	if ((local_ci->evalflags & 0x20) != 0)
+	{
+		motlnk_rotate_func = (void (*)(float (*)[16], long, long, long))njRotateZXY;
+	}
+	else
+	{
+		motlnk_rotate_func = (void (*)(float (*)[16], long, long, long))njRotateXYZ;
+	}
+	if ((DAT_05b39e00 & 1) != 0)
+	{
+		DAT_05b39e78[1] = MotLnk_IntTranslateData;
+	}
+	else
+	{
+		DAT_05b39e78[1] = MotLnk_ObjTranslateData;
+	}
+	if ((DAT_05b39e00 & 2) != 0)
+	{
+		DAT_05b39e08[1] = MotLnk_IntRotateData;
+	}
+	else
+	{
+		DAT_05b39e08[1] = MotLnk_ObjRotateData;
+	}
+	if ((DAT_05b39e00 & 4) != 0)
+	{
+		DAT_05b3dee4[1] = MotLnk_IntScaleData;
+	}
+	else
+	{
+		DAT_05b3dee4[1] = MotLnk_ObjScaleData;
+	}
+	MotLnk_PushPop(local_ci);
 }
 
 // FUNCTION: SADX 0x004aaff0

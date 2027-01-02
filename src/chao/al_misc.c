@@ -1,11 +1,5 @@
 #include "decls.h"
 
-// STUB: SADX 0x00437c40
-float ___njUnitVector(struct NJS_POINT3 *p)
-{
-	return (float)0;
-}
-
 // FUNCTION: SADX 0x00438030
 void AL_DrawRectangle2(int x1, int y1, int x2, int y2, unsigned long color, float depth)
 {

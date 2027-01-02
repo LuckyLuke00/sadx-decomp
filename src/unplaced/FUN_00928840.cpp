@@ -3,23 +3,38 @@
 #include "../advertise.h"
 void __stdcall FUN_00929140(int *param_1);
 
-// FUNCTION: SADX 0x00928840
-void __fastcall FUN_00928840(int *param_1)
+namespace Magic
 {
-	if (*(int *)*param_1 != 0)
+namespace Base
+{
+class MutexImpl
+{
+public:
+	MutexImpl() : m_hObject(NULL) {}
+	void* m_hObject;
+};
+}
+}
+
+// FUNCTION: SADX 0x00928840
+Magic::Base::Mutex::~Mutex()
+{
+	if (m_pImpl->m_hObject != NULL)
 	{
-		CloseHandle(*(HANDLE *)*param_1);
-		*(int *)*param_1 = 0;
+		CloseHandle(m_pImpl->m_hObject);
+		m_pImpl->m_hObject = NULL;
 	}
-	if (*param_1 != 0)
+	if (m_pImpl != NULL)
 	{
-		operator delete((void *)*param_1);
+		delete m_pImpl;
 	}
 }
 
-// STUB: SADX 0x00928870
-void __fastcall FUN_00928870(int *param_1, int param_2, int param_3)
+// FUNCTION: SADX 0x00928870
+Magic::Base::Mutex::Mutex(const std::string& param_1, bool param_2)
 {
+	m_pImpl = new MutexImpl;
+	m_pImpl->m_hObject = CreateMutexA(NULL, param_2, param_1.c_str());
 }
 
 namespace Magic
@@ -182,14 +197,4 @@ void __fastcall FUN_00929210(struct FUN_009289c0_0 *param_1)
 // STUB: SADX 0x009292e0
 void __fastcall FUN_009292e0(char *param_1, char *param_2, int param_3, char *param_4)
 {
-}
-
-// FUNCTION: SADX 0x009297a0
-void __fastcall FUN_009297a0(int *param_1)
-{
-	int var1 = *param_1;
-	if (var1 != 0)
-	{
-		operator delete((void *)var1);
-	}
 }

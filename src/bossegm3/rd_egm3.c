@@ -1,6 +1,6 @@
 #include "decls.h"
 void FUN_006cc5e0();
-void FUN_004a0520(float, float);
+void ___njClipZ(float, float);
 extern struct ___stcClip gClipSky;
 
 // FUNCTION: SADX 0x006cc9a0
@@ -24,7 +24,7 @@ void Bg_Bossegm3(struct task *tp)
 		Free(tp);
 		break;
 	}
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 }
 
 // STUB: SADX 0x006cca10

@@ -72,16 +72,21 @@ bool Magic::RenderCore::Texture::Lock(int param_1, LockedSurface* param_2, GRect
 	return m_IsLocked;
 }
 
-// STUB: SADX 0x00922710
+// FUNCTION: SADX 0x00922710
 bool Magic::RenderCore::Texture::IsLocked() const
 {
-	return false;
+	return m_IsLocked;
 }
 
-// STUB: SADX 0x00922720
+// FUNCTION: SADX 0x00922720
 bool Magic::RenderCore::Texture::CopyFromTexture(Texture* param_1)
 {
-	return false;
+	if (this == param_1)
+	{
+		return true;
+	}
+	RenderDevice* var1 = DAT_062992fc;
+	return var1->CopyTextureFromTexture(this, param_1);
 }
 
 // FUNCTION: SADX 0x00922750
@@ -227,6 +232,36 @@ bool Magic::RenderCore::Texture::Load(void* param_1, int param_2, int param_3, i
 		return IsLoaded();
 	}
 	return false;
+}
+
+// FUNCTION: SADX 0x00922a00
+bool Magic::RenderCore::Texture::CreateRenderTarget(int param_1, int param_2, int param_3, int param_4)
+{
+	if (IsLoaded())
+	{
+		return false;
+	}
+	if (param_1 <= 0 || param_2 <= 0 || param_4 < 0)
+	{
+		return false;
+	}
+	int local_8 = 0;
+	int local_c = 0;
+	if (DAT_062992fc->CreateRenderTarget(this, param_1, param_2, param_3, local_8, local_c))
+	{
+		m_TexType = 1;
+		m_Usage = 3;
+		SetWidth(param_1);
+		SetHeight(param_2);
+		SetFormat(param_3);
+		SetMipmapLevelCount(1);
+		if (local_8 >= 0 || local_8 < 3)
+		{
+			m_ResPool = local_8;
+		}
+		SetTexFlags(local_c);
+	}
+	return IsLoaded();
 }
 
 // FUNCTION: SADX 0x00922ac0

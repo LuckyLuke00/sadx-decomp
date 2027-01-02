@@ -7,7 +7,7 @@ void DisplaySky(struct taskwk *twp)
 	{
 		return;
 	}
-	FUN_004a0520(gClipSky.f32Near, gClipSky.f32Far);
+	___njClipZ(gClipSky.f32Near, gClipSky.f32Far);
 	SaveControl3D();
 	OffControl3D(0x40);
 	___njFogDisable();
@@ -20,7 +20,7 @@ void DisplaySky(struct taskwk *twp)
 	njPopMatrix(1);
 	___njFogEnable();
 	LoadControl3D();
-	FUN_004a0520(gClipMap.f32Near, gClipMap.f32Far);
+	___njClipZ(gClipMap.f32Near, gClipMap.f32Far);
 }
 
 // STUB: SADX 0x006f4980

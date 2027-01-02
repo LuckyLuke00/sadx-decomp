@@ -13,6 +13,9 @@ struct _al_status;
 struct _AWAINFO;
 struct _camcontwk;
 struct _CameraSystemWork;
+struct _D3DCOLORVALUE;
+struct _D3DLIGHT9;
+struct _D3DVECTOR;
 struct _emtnjvwk;
 struct _eventobjwk;
 struct _GUID;
@@ -38,6 +41,7 @@ struct _OBJ_SLEEPCON;
 struct _OptionSelWk;
 struct _SC_NUMBERS;
 struct _SEcallbuf;
+struct _SOCViewport;
 struct _sSTVERTEXSTREAM;
 union _UNION_STATUS;
 struct ActionParam;
@@ -51,6 +55,7 @@ struct ADV1_AL_MOTION_CTRL;
 struct ADV1_AL_PERCEPTION;
 struct ADV1_AL_SHADOW;
 struct ADV1_AL_TMP_STATUS;
+struct AdvaArgType;
 struct ADVERTISE_WORK;
 struct AI_MAGNI_WK;
 struct AI_POS;
@@ -194,6 +199,7 @@ struct CtrlActParam;
 struct CUSTOM_OBJ;
 struct CUSTUM_PRINT_NUMBER;
 struct DAT_0044e380_0;
+struct DAT_05ab4600_0;
 struct DDlgType;
 struct DEMOPICTUREINFO;
 struct DialogPrmType;
@@ -235,14 +241,14 @@ struct Flicky;
 struct FlickyData;
 struct forcewk;
 struct FrameParam;
+struct FUN_0040e8f0_0;
 struct FUN_0040edc0_2;
+struct FUN_00412290_0;
 struct FUN_00420960_0;
+struct FUN_004353b0_0;
 struct FUN_004b2330_0;
 struct FUN_004fbd10_0;
-struct FUN_0091e260_0;
-struct FUN_0091f110_0;
 struct FUN_0091fda0_0;
-struct FUN_00920060_0;
 struct FUN_00924ae0_0;
 struct FUN_0092a0e0_0;
 struct gacha_cmd;
@@ -262,6 +268,7 @@ struct GHSPRITE_INIT_INFO;
 struct GM_EVENT_TABLE;
 struct GM_START_POSANG;
 struct HamonPower;
+struct HINSTANCE__;
 struct hint_subwork;
 struct hint_taskwk;
 struct HintMessageMemory;
@@ -271,6 +278,7 @@ struct HOLE_DATA;
 struct hook_list;
 struct htsystemstr;
 struct htunitstr;
+struct HWND__;
 struct InetDemoWk;
 struct ITEM_INFOMATION;
 struct ITEM_MANAGER;
@@ -290,6 +298,7 @@ struct LBTexture;
 struct LE_LIGHT_ENV;
 struct LE_PALIGHT_ENV;
 struct LegModel;
+struct lens_info;
 struct LensFlareParam;
 struct LEV_TIKAL;
 struct LEV_TUBU;
@@ -308,6 +317,8 @@ struct MiniGameSelWk;
 struct MirrorInfo;
 struct MirrorPlane;
 struct MISSILE_WK;
+struct MISSION_TUTO_MSG;
+struct MISSION_TUTO_PAGE;
 struct MIZUIKIINFO;
 struct MJOIN_VERTEX;
 struct MLT_DATA;
@@ -323,11 +334,13 @@ struct MOTION_TABLE;
 struct MOTIONDATA_INFO;
 struct motionwk;
 struct motionwk2;
+struct MOTLNK_INFO;
 struct MOUSEMOVEDATA;
 struct MOVE_WORK;
 struct MSGC;
 struct mtnjvwk;
 struct neon_info;
+struct NES_LIB_PARAM;
 struct NEXT_ADVENTURE;
 struct NJS_ACTION;
 struct NJS_ACTION_LINK;
@@ -342,6 +355,7 @@ struct NJS_LIGHT;
 struct NJS_LIGHT_ATTR;
 struct NJS_LIGHT_CAL;
 struct NJS_MATERIAL;
+struct NJS_MDATA1;
 struct NJS_MESHSET;
 struct NJS_MKEY_A;
 struct NJS_MKEY_F;
@@ -355,6 +369,7 @@ struct NJS_POINT2COL;
 struct NJS_POINT3;
 struct NJS_POINT3COL;
 struct NJS_QUAD_TEXTURE;
+struct NJS_QUAD_TEXTURE_EX;
 struct NJS_RGB;
 struct NJS_SCREEN;
 struct NJS_SPRITE;
@@ -431,6 +446,7 @@ struct SEQ_SECTIONTBL;
 struct SeqPrmType;
 struct SEQUENCE;
 struct shadowwk;
+struct SHAPEDATA_INFO;
 struct sMobleCtrl;
 struct sMRacePath;
 struct SNAKE_PARTS;
@@ -452,6 +468,7 @@ struct stcWaterSurface;
 struct strCamCartData;
 struct SuimenTask;
 struct SWork;
+struct tagRECT;
 struct task;
 struct TaskCommunication;
 struct TaskInfo;
@@ -5673,6 +5690,22 @@ static_assert(offsetof(forcewk, call_back) == 0x0, "forcewk::call_back");
 static_assert(offsetof(forcewk, ang_spd) == 0x4, "forcewk::ang_spd");
 static_assert(offsetof(forcewk, pos_spd) == 0x10, "forcewk::pos_spd");
 
+struct lens_info {
+    int tex_num;
+    float pos;
+    float scale;
+    float scale_add;
+    float alpha;
+    float depth;
+};
+static_assert(sizeof(lens_info) == 0x18, "sizeof lens_info");
+static_assert(offsetof(lens_info, tex_num) == 0x0, "lens_info::tex_num");
+static_assert(offsetof(lens_info, pos) == 0x4, "lens_info::pos");
+static_assert(offsetof(lens_info, scale) == 0x8, "lens_info::scale");
+static_assert(offsetof(lens_info, scale_add) == 0xc, "lens_info::scale_add");
+static_assert(offsetof(lens_info, alpha) == 0x10, "lens_info::alpha");
+static_assert(offsetof(lens_info, depth) == 0x14, "lens_info::depth");
+
 struct motionwk {
     union {
         signed char b[4];
@@ -8661,6 +8694,13 @@ enum Voice_Mode {
     VOICE_MODE_MAX = 3,
 };
 
+enum _D3DLIGHTTYPE {
+    D3DLIGHT_POINT = 1,
+    D3DLIGHT_SPOT = 2,
+    D3DLIGHT_DIRECTIONAL = 3,
+    D3DLIGHT_FORCE_DWORD = 2147483647,
+};
+
 enum bubble_mode {
     BUBBLE_MODE_SMALL = 0,
     BUBBLE_MODE_LARGE = 1,
@@ -8957,6 +8997,15 @@ static_assert(offsetof(al_perception_link, InSightFlag) == 0xc, "al_perception_l
 static_assert(offsetof(al_perception_link, HearFlag) == 0x10, "al_perception_link::HearFlag");
 static_assert(offsetof(al_perception_link, SmellFlag) == 0x14, "al_perception_link::SmellFlag");
 static_assert(offsetof(al_perception_link, pEntry) == 0x18, "al_perception_link::pEntry");
+
+// Offsets not checked against the code yet.
+struct AdvaArgType {
+    unsigned char FMode;
+    unsigned char LoadingMode;
+};
+static_assert(sizeof(AdvaArgType) == 0x2, "sizeof AdvaArgType");
+static_assert(offsetof(AdvaArgType, FMode) == 0x0, "AdvaArgType::FMode");
+static_assert(offsetof(AdvaArgType, LoadingMode) == 0x1, "AdvaArgType::LoadingMode");
 
 // Offsets not checked against the code yet.
 struct AlrEffData {
@@ -9348,6 +9397,24 @@ static_assert(sizeof(LensFlareParam) == 0xc, "sizeof LensFlareParam");
 static_assert(offsetof(LensFlareParam, pos) == 0x0, "LensFlareParam::pos");
 
 // Offsets not checked against the code yet.
+struct MISSION_TUTO_MSG {
+    int page;
+    struct MISSION_TUTO_PAGE *data;
+};
+static_assert(sizeof(MISSION_TUTO_MSG) == 0x8, "sizeof MISSION_TUTO_MSG");
+static_assert(offsetof(MISSION_TUTO_MSG, page) == 0x0, "MISSION_TUTO_MSG::page");
+static_assert(offsetof(MISSION_TUTO_MSG, data) == 0x4, "MISSION_TUTO_MSG::data");
+
+// Offsets not checked against the code yet.
+struct MISSION_TUTO_PAGE {
+    int line;
+    char * *text;
+};
+static_assert(sizeof(MISSION_TUTO_PAGE) == 0x8, "sizeof MISSION_TUTO_PAGE");
+static_assert(offsetof(MISSION_TUTO_PAGE, line) == 0x0, "MISSION_TUTO_PAGE::line");
+static_assert(offsetof(MISSION_TUTO_PAGE, text) == 0x4, "MISSION_TUTO_PAGE::text");
+
+// Offsets not checked against the code yet.
 struct MORPHWK {
     signed char mode;
     short objNum;
@@ -9518,6 +9585,64 @@ static_assert(offsetof(ModeSelPrmType, NextMode) == 0x4, "ModeSelPrmType::NextMo
 static_assert(offsetof(ModeSelPrmType, NextModeSub) == 0x8, "ModeSelPrmType::NextModeSub");
 
 // Offsets not checked against the code yet.
+struct NES_LIB_PARAM {
+    const char *Company;
+    const char *AppName;
+    const char *DVDRoot;
+    const char *BUPRoot;
+    long Windowed;
+    long GraphMode;
+    long Frame;
+    long Count;
+    float AspectX;
+    float AspectY;
+    unsigned long PolyBuff_QUAD;
+    unsigned long PolyBuff_CS;
+    unsigned long PolyBuff_CS_N;
+    unsigned long PolyBuff_CS_UVN;
+    unsigned long PolyBuff_CS_UVN_N;
+    unsigned long PolyBuff_CS_D8;
+    unsigned long PolyBuff_CS_N_D8;
+    unsigned long PolyBuff_CS_UVN_D8;
+    unsigned long PolyBuff_CS_UVN_N_D8;
+    long ZSearchMode;
+    unsigned long Width;
+    unsigned long Height;
+};
+static_assert(sizeof(NES_LIB_PARAM) == 0x58, "sizeof NES_LIB_PARAM");
+static_assert(offsetof(NES_LIB_PARAM, Company) == 0x0, "NES_LIB_PARAM::Company");
+static_assert(offsetof(NES_LIB_PARAM, AppName) == 0x4, "NES_LIB_PARAM::AppName");
+static_assert(offsetof(NES_LIB_PARAM, DVDRoot) == 0x8, "NES_LIB_PARAM::DVDRoot");
+static_assert(offsetof(NES_LIB_PARAM, BUPRoot) == 0xc, "NES_LIB_PARAM::BUPRoot");
+static_assert(offsetof(NES_LIB_PARAM, Windowed) == 0x10, "NES_LIB_PARAM::Windowed");
+static_assert(offsetof(NES_LIB_PARAM, GraphMode) == 0x14, "NES_LIB_PARAM::GraphMode");
+static_assert(offsetof(NES_LIB_PARAM, Frame) == 0x18, "NES_LIB_PARAM::Frame");
+static_assert(offsetof(NES_LIB_PARAM, Count) == 0x1c, "NES_LIB_PARAM::Count");
+static_assert(offsetof(NES_LIB_PARAM, AspectX) == 0x20, "NES_LIB_PARAM::AspectX");
+static_assert(offsetof(NES_LIB_PARAM, AspectY) == 0x24, "NES_LIB_PARAM::AspectY");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_QUAD) == 0x28, "NES_LIB_PARAM::PolyBuff_QUAD");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS) == 0x2c, "NES_LIB_PARAM::PolyBuff_CS");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_N) == 0x30, "NES_LIB_PARAM::PolyBuff_CS_N");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_UVN) == 0x34, "NES_LIB_PARAM::PolyBuff_CS_UVN");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_UVN_N) == 0x38, "NES_LIB_PARAM::PolyBuff_CS_UVN_N");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_D8) == 0x3c, "NES_LIB_PARAM::PolyBuff_CS_D8");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_N_D8) == 0x40, "NES_LIB_PARAM::PolyBuff_CS_N_D8");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_UVN_D8) == 0x44, "NES_LIB_PARAM::PolyBuff_CS_UVN_D8");
+static_assert(offsetof(NES_LIB_PARAM, PolyBuff_CS_UVN_N_D8) == 0x48, "NES_LIB_PARAM::PolyBuff_CS_UVN_N_D8");
+static_assert(offsetof(NES_LIB_PARAM, ZSearchMode) == 0x4c, "NES_LIB_PARAM::ZSearchMode");
+static_assert(offsetof(NES_LIB_PARAM, Width) == 0x50, "NES_LIB_PARAM::Width");
+static_assert(offsetof(NES_LIB_PARAM, Height) == 0x54, "NES_LIB_PARAM::Height");
+
+// Offsets not checked against the code yet.
+struct NJS_MDATA1 {
+    void *p[1];
+    unsigned long nb[1];
+};
+static_assert(sizeof(NJS_MDATA1) == 0x8, "sizeof NJS_MDATA1");
+static_assert(offsetof(NJS_MDATA1, p) == 0x0, "NJS_MDATA1::p");
+static_assert(offsetof(NJS_MDATA1, nb) == 0x4, "NJS_MDATA1::nb");
+
+// Offsets not checked against the code yet.
 struct OBJ_UNIT {
     float mat[16];
     struct NJS_POINT3 pos;
@@ -9603,6 +9728,19 @@ static_assert(offsetof(SAlMsgTelop, mStrNum) == 0x18, "SAlMsgTelop::mStrNum");
 static_assert(offsetof(SAlMsgTelop, mStrIndex) == 0x1a, "SAlMsgTelop::mStrIndex");
 static_assert(offsetof(SAlMsgTelop, mSpeed) == 0x1c, "SAlMsgTelop::mSpeed");
 static_assert(offsetof(SAlMsgTelop, mScroll) == 0x20, "SAlMsgTelop::mScroll");
+
+// Offsets not checked against the code yet.
+struct SHAPEDATA_INFO {
+    struct NJS_MDATA1 *mdata;
+    float frame;
+    unsigned long nbframes;
+    float (*mtrx)[16];
+};
+static_assert(sizeof(SHAPEDATA_INFO) == 0x10, "sizeof SHAPEDATA_INFO");
+static_assert(offsetof(SHAPEDATA_INFO, mdata) == 0x0, "SHAPEDATA_INFO::mdata");
+static_assert(offsetof(SHAPEDATA_INFO, frame) == 0x4, "SHAPEDATA_INFO::frame");
+static_assert(offsetof(SHAPEDATA_INFO, nbframes) == 0x8, "SHAPEDATA_INFO::nbframes");
+static_assert(offsetof(SHAPEDATA_INFO, mtrx) == 0xc, "SHAPEDATA_INFO::mtrx");
 
 struct SeqPrmType {
     enum AdvaFirstEnum Sequence;
@@ -9738,6 +9876,58 @@ static_assert(offsetof(_AWAINFO, nowscl) == 0x24, "_AWAINFO::nowscl");
 static_assert(offsetof(_AWAINFO, sclmax) == 0x28, "_AWAINFO::sclmax");
 static_assert(offsetof(_AWAINFO, pprev) == 0x2c, "_AWAINFO::pprev");
 static_assert(offsetof(_AWAINFO, pnext) == 0x30, "_AWAINFO::pnext");
+
+struct _D3DCOLORVALUE {
+    float r;
+    float g;
+    float b;
+    float a;
+};
+static_assert(sizeof(_D3DCOLORVALUE) == 0x10, "sizeof _D3DCOLORVALUE");
+static_assert(offsetof(_D3DCOLORVALUE, r) == 0x0, "_D3DCOLORVALUE::r");
+static_assert(offsetof(_D3DCOLORVALUE, g) == 0x4, "_D3DCOLORVALUE::g");
+static_assert(offsetof(_D3DCOLORVALUE, b) == 0x8, "_D3DCOLORVALUE::b");
+static_assert(offsetof(_D3DCOLORVALUE, a) == 0xc, "_D3DCOLORVALUE::a");
+
+struct _D3DVECTOR {
+    float x;
+    float y;
+    float z;
+};
+static_assert(sizeof(_D3DVECTOR) == 0xc, "sizeof _D3DVECTOR");
+static_assert(offsetof(_D3DVECTOR, x) == 0x0, "_D3DVECTOR::x");
+static_assert(offsetof(_D3DVECTOR, y) == 0x4, "_D3DVECTOR::y");
+static_assert(offsetof(_D3DVECTOR, z) == 0x8, "_D3DVECTOR::z");
+
+struct _D3DLIGHT9 {
+    enum _D3DLIGHTTYPE Type;
+    struct _D3DCOLORVALUE Diffuse;
+    struct _D3DCOLORVALUE Specular;
+    struct _D3DCOLORVALUE Ambient;
+    struct _D3DVECTOR Position;
+    struct _D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+static_assert(sizeof(_D3DLIGHT9) == 0x68, "sizeof _D3DLIGHT9");
+static_assert(offsetof(_D3DLIGHT9, Type) == 0x0, "_D3DLIGHT9::Type");
+static_assert(offsetof(_D3DLIGHT9, Diffuse) == 0x4, "_D3DLIGHT9::Diffuse");
+static_assert(offsetof(_D3DLIGHT9, Specular) == 0x14, "_D3DLIGHT9::Specular");
+static_assert(offsetof(_D3DLIGHT9, Ambient) == 0x24, "_D3DLIGHT9::Ambient");
+static_assert(offsetof(_D3DLIGHT9, Position) == 0x34, "_D3DLIGHT9::Position");
+static_assert(offsetof(_D3DLIGHT9, Direction) == 0x40, "_D3DLIGHT9::Direction");
+static_assert(offsetof(_D3DLIGHT9, Range) == 0x4c, "_D3DLIGHT9::Range");
+static_assert(offsetof(_D3DLIGHT9, Falloff) == 0x50, "_D3DLIGHT9::Falloff");
+static_assert(offsetof(_D3DLIGHT9, Attenuation0) == 0x54, "_D3DLIGHT9::Attenuation0");
+static_assert(offsetof(_D3DLIGHT9, Attenuation1) == 0x58, "_D3DLIGHT9::Attenuation1");
+static_assert(offsetof(_D3DLIGHT9, Attenuation2) == 0x5c, "_D3DLIGHT9::Attenuation2");
+static_assert(offsetof(_D3DLIGHT9, Theta) == 0x60, "_D3DLIGHT9::Theta");
+static_assert(offsetof(_D3DLIGHT9, Phi) == 0x64, "_D3DLIGHT9::Phi");
 
 struct __HPPOS {
     struct NJS_POINT3 pos;
@@ -10089,6 +10279,50 @@ static_assert(offsetof(sMobleCtrl, tgt_path_pos) == 0xc, "sMobleCtrl::tgt_path_p
 static_assert(offsetof(sMobleCtrl, speed) == 0x18, "sMobleCtrl::speed");
 static_assert(offsetof(sMobleCtrl, ang_y_vib) == 0x24, "sMobleCtrl::ang_y_vib");
 static_assert(offsetof(sMobleCtrl, spd_y_vib) == 0x28, "sMobleCtrl::spd_y_vib");
+
+struct MOTLNK_INFO {
+    void *mdata;
+    float (*mtrx)[16];
+    int cnt;
+    unsigned long nbframes;
+    float frame;
+    void **key;
+    unsigned long *nbkeys;
+};
+static_assert(sizeof(MOTLNK_INFO) == 0x1c, "sizeof MOTLNK_INFO");
+static_assert(offsetof(MOTLNK_INFO, mdata) == 0x0, "MOTLNK_INFO::mdata");
+static_assert(offsetof(MOTLNK_INFO, mtrx) == 0x4, "MOTLNK_INFO::mtrx");
+static_assert(offsetof(MOTLNK_INFO, cnt) == 0x8, "MOTLNK_INFO::cnt");
+static_assert(offsetof(MOTLNK_INFO, nbframes) == 0xc, "MOTLNK_INFO::nbframes");
+static_assert(offsetof(MOTLNK_INFO, frame) == 0x10, "MOTLNK_INFO::frame");
+static_assert(offsetof(MOTLNK_INFO, key) == 0x14, "MOTLNK_INFO::key");
+static_assert(offsetof(MOTLNK_INFO, nbkeys) == 0x18, "MOTLNK_INFO::nbkeys");
+
+struct DAT_05ab4600_0
+{
+	int field_0x0;
+	int field_0x4;
+	int field_0x8;
+	int field_0xc;
+	int field_0x10;
+	int field_0x14;
+	int field_0x18;
+	int field_0x1c;
+	float field_0x20;
+	float field_0x24;
+	float field_0x28;
+	float field_0x2c;
+};
+
+struct _SOCViewport
+{
+	unsigned long X;
+	unsigned long Y;
+	unsigned long Width;
+	unsigned long Height;
+	float MinZ;
+	float MaxZ;
+};
 
 union NJS_CLIP_BUF
 {
