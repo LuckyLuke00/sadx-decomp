@@ -199,7 +199,7 @@ def check_listed() -> list[str]:
     """A listed copy folds into the function at its row's game address, though the names differ and another matched
     function has the same code. A listed copy with other code does not fold, and not_folded() names it. A row whose
     copy the image lacks is no problem."""
-    listed = {EMPTY_HELPER[1]: ORIGINAL + 0x401100, "?Gone@@YAXXZ": ORIGINAL + 0x401000}
+    listed = {EMPTY_HELPER[1]: [ORIGINAL + 0x401100], "?Gone@@YAXXZ": [ORIGINAL + 0x401000]}
     failures = []
     for case, copy_code, wanted in (("the same code", reads(DATA), ({0x402000: 0x401100}, "FUN_00401100(1)", [])),
                                     ("other code", reads(DATA + 4), ({}, EMPTY_HELPER[0], [EMPTY_HELPER[1]]))):
@@ -217,7 +217,7 @@ def check_listed_static() -> list[str]:
     """A static copy is listed by its name. With the same code it folds into its row's function, though the names
     differ and a matched function of its own name has the same code. With other code it does not fold, and
     not_folded() names it. A global function whose name is a listed name does not fold."""
-    listed = {"KasyaDestruct": ORIGINAL + 0x401100}
+    listed = {"KasyaDestruct": [ORIGINAL + 0x401100]}
     kept = [(0x401000, "KasyaDestruct", reads(DATA), True, None),
             (0x401100, "DeadJumpdai", reads(DATA), True, None)]
     cases = (("a static copy with the same code", reads(DATA), None,
@@ -234,11 +234,29 @@ def check_listed_static() -> list[str]:
     return failures
 
 
+def check_listed_twice() -> list[str]:
+    """The static copies of one name in two files, each with a row, fold into the one of the rows' functions that is
+    the same code. A copy that is the same code as neither, or as both, does not fold, and not_folded() names it."""
+    first, second = 0x401000, 0x401100
+    listed = {"End": [ORIGINAL + first, ORIGINAL + second]}
+    cases = (("its own function each", reads(DATA + 4), {0x402000: first, 0x402100: second}, []),
+             ("one of the same code as both", reads(DATA), {}, ["End", "End"]))
+    failures = []
+    for case, second_code, wanted, left in cases:
+        db, image = database([(first, "Die", reads(DATA), True, None), (second, "Term", second_code, True, None),
+                              (0x402000, "End", reads(DATA), False, None), (0x402100, "End", second_code, False, None)])
+        folded = folds.alias_folds(db, image, listed)
+        found = (folded, folds.not_folded(db, listed, folded))
+        if found != (wanted, left):
+            failures.append(failure("alias_folds", found, f"two rows of one name with {case}", (wanted, left)))
+    return failures
+
+
 def check_listed_stub() -> list[str]:
     """A listed copy whose kept function is a stub folds when it is the same code as the game's own function, whose
     call may go to another address than ours. With other code, or without the game's image, it does not fold."""
     kept, copy = 0x401000, 0x402000
-    listed = {"sdServer": ORIGINAL + kept}
+    listed = {"sdServer": [ORIGINAL + kept]}
     given = [(kept, "FUN_10401000", b"\xc3", True, None), (CALLEE, "Callee", b"\xc3", True, None),
              (copy, "sdServer", calls(copy, CALLEE), False, None)]
     game = {"the game's code": calls(ORIGINAL + kept, ORIGINAL + CALLEE),
@@ -263,7 +281,7 @@ def check_constants() -> list[str]:
     not_folded() names it. A constant without a row does not fold."""
     kept, copy = 0x403000, 0x403010
     zeros, others = bytes(12), bytes([1, *bytes(11)])
-    listed = {"speed": ORIGINAL + kept}
+    listed = {"speed": [ORIGINAL + kept]}
     cases = (("the same bytes", zeros, (kept, copy), listed, ({copy: kept}, "angle", [])),
              ("other bytes", others, (kept, copy), listed, ({}, "speed", ["speed"])),
              ("a copy that can change", zeros, (kept,), listed, ({}, "speed", ["speed"])),
@@ -287,6 +305,7 @@ def run() -> list[str]:
     """Every check of the fold rule, in order: the failures of all."""
     failures = []
     for check in (check_copy, check_same_code, check_template, check_not_folded, check_chain,
-                  check_exception_handler, check_listed, check_listed_static, check_listed_stub, check_constants):
+                  check_exception_handler, check_listed, check_listed_static, check_listed_twice, check_listed_stub,
+                  check_constants):
         failures += check()
     return failures

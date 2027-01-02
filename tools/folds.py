@@ -30,8 +30,9 @@ lists them: `copy`, the decorated name of our copy, or its name for a static
 copy, which has no decorated name, `kept`, the game address of the function
 that the game's link kept, and `evidence`, the game code that calls the kept
 function where the source calls the copy. A listed copy folds into that
-function alone, and only when it is the same code. A name has one row, so the
-static copies of one name can fold into one function only.
+function alone, and only when it is the same code. The static copies of one name
+in several files can each have a row of their own: a copy folds into the one
+listed function that is the same code.
 The kept function can be a stub, as when the link kept the copy of a library that is not decompiled. Our stub's code
 says nothing then, so the copy must be the same code as the game's own function.
 
@@ -61,9 +62,10 @@ TEMPLATE_INSTANCE = "?$"  # in the decorated name of each instance of a template
 LISTED_FOLDS = Path("data") / "folds.csv"  # under the tree's root
 
 
-def listed_folds(root: Path) -> dict[str, int]:
-    """{copy_key() of our copy: game address of the kept function or constant} for each row of ROOT's data/folds.csv. A
-    tree without the file has none. A row with no evidence or a copy with two rows stops the run."""
+def listed_folds(root: Path) -> dict[str, list[int]]:
+    """{copy_key() of our copy: game addresses of the kept functions or constants} from the rows of ROOT's
+    data/folds.csv. A tree without the file has none. A row with no evidence or a row that is there twice stops the
+    run."""
     path = root / LISTED_FOLDS
     if not path.exists():
         return {}
@@ -73,9 +75,10 @@ def listed_folds(root: Path) -> dict[str, int]:
     for row in rows:
         if not row["evidence"].strip():
             raise SystemExit(f"{LISTED_FOLDS.as_posix()}: the row of {row['copy']} needs its evidence")
-        if row["copy"] in listed:
-            raise SystemExit(f"{LISTED_FOLDS.as_posix()}: {row['copy']} has two rows")
-        listed[row["copy"]] = int(row["kept"], 16)
+        kept = int(row["kept"], 16)
+        if kept in listed.setdefault(row["copy"], []):
+            raise SystemExit(f"{LISTED_FOLDS.as_posix()}: {row['copy']} has two rows for {row['kept']}")
+        listed[row["copy"]].append(kept)
     return listed
 
 
@@ -86,7 +89,7 @@ def copy_key(entity) -> str | None:
     return entity.name if symbol is None else symbol
 
 
-def alias_folds(db, image, listed: dict[str, int] | None = None, original=None) -> dict[int, int]:
+def alias_folds(db, image, listed: dict[str, list[int]] | None = None, original=None) -> dict[int, int]:
     """Name each fold copy in our IMAGE after the copy the game kept. LISTED: listed_folds(). ORIGINAL: the game's
     image, for a listed copy whose kept function is a stub. Returns {copy: kept copy}, our addresses."""
     listed = listed or {}
@@ -103,7 +106,7 @@ def alias_folds(db, image, listed: dict[str, int] | None = None, original=None) 
         symbol = entity.get("symbol")
         key = copy_key(entity)
         if key in listed:
-            named = [matched_at[listed[key]]] if listed[key] in matched_at else []
+            named = [matched_at[address] for address in listed[key] if address in matched_at]
         elif symbol is None:
             named = matched.get(entity.name, [])
         elif TEMPLATE_INSTANCE in symbol:
@@ -141,7 +144,7 @@ def alias_folds(db, image, listed: dict[str, int] | None = None, original=None) 
     return folds
 
 
-def alias_constants(db, image, listed: dict[str, int]) -> dict[int, int]:
+def alias_constants(db, image, listed: dict[str, list[int]]) -> dict[int, int]:
     """Name each LISTED constant in our IMAGE that the game has no copy of after the constant the game kept. LISTED:
     listed_folds(). Returns {copy: kept constant}, our addresses."""
     read_only = [region.range for region in image.get_const_regions()]
@@ -155,16 +158,19 @@ def alias_constants(db, image, listed: dict[str, int]) -> dict[int, int]:
 
     kept_copies = {}
     for copy in constants:
-        kept = matched_at.get(listed.get(copy_key(copy)))
-        if kept is not None and not copy.matched and content(copy) == content(kept):
-            kept_copies[copy.recomp_addr] = kept
+        if copy.matched:
+            continue
+        same = [matched_at[address] for address in listed.get(copy_key(copy), [])
+                if address in matched_at and content(copy) == content(matched_at[address])]
+        if len(same) == 1:
+            kept_copies[copy.recomp_addr] = same[0]
     with db.batch() as batch:
         for address, kept in kept_copies.items():
             batch.set(ImageId.RECOMP, address, computed_name=kept.best_name())
     return {address: kept.recomp_addr for address, kept in kept_copies.items()}
 
 
-def not_folded(db, listed: dict[str, int], folds: dict[int, int]) -> list[str]:
+def not_folded(db, listed: dict[str, list[int]], folds: dict[int, int]) -> list[str]:
     """The copies of LISTED, by copy_key(), that a function or constant in our image is and that FOLDS (alias_folds and
     alias_constants) lacks: rows that name the wrong one or a copy with other code or bytes. A row whose copy our image
     does not hold is left out."""
@@ -231,7 +237,8 @@ def install() -> None:
             listed = listed_folds(Path(__file__).resolve().parent.parent)
             folded = alias_folds(db, binfile, listed, images[ImageId.ORIG]) | alias_constants(db, binfile, listed)
             for copy in not_folded(db, listed, folded):
-                print(f"[WARNING] {LISTED_FOLDS.as_posix()}: {copy} does not fold into 0x{listed[copy]:08x}: "
+                kept = " or ".join(f"0x{address:08x}" for address in listed[copy])
+                print(f"[WARNING] {LISTED_FOLDS.as_posix()}: {copy} does not fold into {kept}: "
                       "no matched function or constant is there, or its code or bytes differ", file=sys.stderr)
 
     then_alias_folds.folds = True
