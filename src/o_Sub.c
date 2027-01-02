@@ -10,10 +10,44 @@ extern struct obj object_Arrow_Z[];
 extern int loop_count;
 extern struct obj object_sphere01[];
 
-// STUB: SADX 0x0056e3d0
+// FUNCTION: SADX 0x0056e3d0
 unsigned long ChkCollisionSpeed(struct taskwk *twp, struct anywk *awp)
 {
-	return (unsigned long)0;
+	struct colliwk *local_cg;
+	struct CCL_INFO *local_8g;
+
+	if ((twp->flag & 4) == 0)
+	{
+		twp->btimer &= ~1;
+		return 0;
+	}
+	else
+	{
+		local_cg = twp->cwp->hit_cwp;
+		local_8g = local_cg->info + twp->cwp->hit_num;
+		if ((twp->btimer & 1) == 0)
+		{
+			twp->btimer |= 1;
+			awp->work.f[0] = local_8g->center.x;
+			awp->work.f[1] = local_8g->center.y;
+			awp->work.f[2] = local_8g->center.z;
+			awp->work.ul[3] = (unsigned long)local_8g;
+			return 0;
+		}
+		else
+		{
+			if ((int)local_8g != awp->work.ul[3])
+			{
+				twp->btimer &= ~1;
+				return 0;
+			}
+			awp->work.f[0] = local_8g->center.x - awp->work.f[0];
+			awp->work.f[1] = local_8g->center.y - awp->work.f[1];
+			awp->work.f[2] = local_8g->center.z - awp->work.f[2];
+			awp->work.ul[3] = (unsigned long)local_cg->mytask;
+			return 1 << local_cg->mytask->twp->counter.b[1];
+		}
+	}
 }
 
 // FUNCTION: SADX 0x0056e500
@@ -78,10 +112,22 @@ void DispSphere(struct NJS_POINT3 *bp, float scale)
 	njPopMatrix(1);
 }
 
-// STUB: SADX 0x0056e810
+// FUNCTION: SADX 0x0056e810
 long ChkItemInPercent(float *tbl)
 {
-	return (long)0;
+	float local_ci;
+	float local_8g;
+
+	for (local_8g = (float)((float)(rand() / 32768.0)); (local_ci = *tbl++) != 0.0f; tbl++)
+	{
+		local_8g -= local_ci;
+		if (local_8g >= 0.0f)
+		{
+			continue;
+		}
+		return (long)*tbl;
+	}
+	return 0;
 }
 
 // FUNCTION: SADX 0x0056e890
@@ -207,10 +253,37 @@ void LoopAnimation(struct NJS_ACTION *anm, float *fnum, float anm_speed)
 	}
 }
 
-// STUB: SADX 0x0056ec80
+// FUNCTION: SADX 0x0056ec80
 long csnDistPlayer(struct NJS_POINT3 *my_pos, float rad)
 {
-	return (long)0;
+	float local_18;
+	int local_14;
+	int local_10;
+	float *local_ci;
+	struct task *local_8g;
+
+	local_14 = 0;
+	for (local_10 = 0; local_10 < 2; local_10++)
+	{
+		local_8g = GetPlayerTaskPointer((unsigned char)local_10);
+		if (local_8g == 0)
+		{
+			continue;
+		}
+		local_ci = &local_8g->twp->cwp->info->center.x;
+		VecTemp0.x = *local_ci - my_pos->x;
+		local_ci++;
+		VecTemp0.y = *local_ci - my_pos->y;
+		local_ci++;
+		VecTemp0.z = *local_ci - my_pos->z;
+		local_ci++;
+		local_18 = njScalor2(&VecTemp0.x);
+		if (rad > local_18)
+		{
+			local_14 = 1 << local_10 | local_14;
+		}
+	}
+	return local_14;
 }
 
 // STUB: SADX 0x0056ed60
