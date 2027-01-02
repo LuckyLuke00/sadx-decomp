@@ -91,7 +91,6 @@ src/st/           st_direct3d.cpp, st_file.cpp, st_vertexstream.cpp
 src/soc/          SOCAudioSystem.cpp, SOCFileStream.cpp
 src/lss/          2014 Littlestone layer (see below)
 src/unplaced/     functions whose file is not known yet
-src/main.cpp      entry-point placeholder: a STUB named WinMain, the name the CRT calls
 src/header-functions.h  LIBRARY annotations for header functions in game code
 ```
 
@@ -126,7 +125,7 @@ Method for the table: find every source-path string in the exe. Then scan the co
 
 The table shows:
 
-- Only groups B3 and F hold any of these files. The other 13 game groups have no source-path string, so this check says nothing about their file names. That includes I, the largest group.
+- Only groups B3 and F hold any of these files. The other 19 game groups have no source-path string, so this check says nothing about their file names. That includes I, the largest group.
 - Group F mixes both extensions, interleaved by address: `.cpp`, `.c`, `.cpp`, `.cpp`, `.c`, `.c`. Group B3 puts `sg_maloc.c` between `.cpp` files.
 - This fits the research: gameplay files are `.c`, later additions are `.cpp` [official for the extensions, inference for the layers]. RTTI holds 20 `T` classes. Some name menus (`TAdvertise*`) and game flow (`TMainTask`, `TModeCtrl`). Others name the Game Gear emulator (`TGameGear*`) [official for the names, inference for their role].
 - Sega's own SDK headers carry `__cplusplus` guards for C++ callers, for example `sg_maloc.h` (1998) [official]. So C++ was possible on Dreamcast too, which weakens the layer reading above. The PC build compiled all of it as C++ anyway.
@@ -190,7 +189,7 @@ A scratch build of the two examples shows that the repo's VC++ 2010 SP1 compiler
   | fold | `// FOLD: the game's link folded this copy into the one of <file> (<0x address>).` | `tools/llm.py` |
   | placeholder | `// PLACEHOLDER: <NAME>: <one sentence, lower-case start, full stop>` | hand |
 
-  A fold note sits right above the copy's definition. A placeholder note also names an inline function that has no address of its own, such as `UNKNOWN_PRI_INLINE`, and sits right above its definition.
+  A fold note sits right above the copy's definition. A placeholder note also names an inline function, a template or a class method that has no address of its own, such as `UNKNOWN_PRI_INLINE`, and sits right above its definition.
 
   Find all notes of one kind with `grep -rn "// DIFF: frame:" src`, and the same for each tag.
 - **Unexplained frame bytes.** Never declare locals to fill a frame. A callee marked `__inline` that the compiler doesn't inline still adds the size of its locals to the frame of each caller, once for each call. So mark a function `__inline` when two things hold in the exe: every caller has exactly those extra bytes, and other callees with locals in the same file add none, which rules out a compile flag. In every other case the code can't show where the bytes come from. Leave the frame smaller and write the frame note.
