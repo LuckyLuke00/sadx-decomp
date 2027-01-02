@@ -1249,16 +1249,6 @@ void E102AddSecTotalNew(struct task *)
 {
 }
 
-// STUB: SADX 0x005ba4d0
-void ObjectEmeraldPRegular(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005ba7b0
-void ObjectEmeraldDisplay(struct NJS_POINT3 *pos, long *angy)
-{
-}
-
 // STUB: SADX 0x005be3b0
 void RoboDraw(struct taskwk *, struct enemywk *)
 {

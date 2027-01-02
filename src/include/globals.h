@@ -1940,7 +1940,7 @@ extern int DAT_05a7fb88;
 extern struct NJS_MODEL DAT_05a7fd5c;
 extern struct NJS_MODEL DAT_05a8005c;
 extern struct NJS_MODEL DAT_05a80684;
-extern void *DAT_05a8167c;
+extern struct obj DAT_05a8167c;
 extern int DAT_05a82450;
 extern struct NJS_MODEL DAT_05a82608;
 extern struct NJS_MODEL DAT_05a8279c;
