@@ -1,7 +1,6 @@
 #include "decls.h"
 extern struct NJS_TEXLIST texlist_fountain[4];
 extern int loop_count;
-float FUN_004a1e90(float *param_1);
 void late_DrawObjectClipMesh(struct obj *obj, int flgs, float clipScl);
 
 // FUNCTION: SADX 0x00825350

@@ -23,7 +23,7 @@ void EffectSSStartHomingDisplay(struct task *tp)
 	struct taskwk *var1 = tp->twp;
 	struct NJS_ARGB argb;
 	SaveConstantAttr();
-	OnConstantAttr(0, 0x2100000);
+	OnConstantAttr(0, 0x2000000 | 0x100000);
 	argb.b = 0.0;
 	argb.g = 0.0;
 	argb.r = 0.0;

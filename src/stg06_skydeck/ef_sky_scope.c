@@ -1,7 +1,6 @@
 #include "decls.h"
 extern int loop_count;
 void FUN_0067d830(float *param_1, float param_2, float param_3, float param_4);
-float FUN_004a1e90(float *param_1);
 void ds_DrawObjectClip(struct obj *obj, float clipScl);
 long SetObjectTexture();
 

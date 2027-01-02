@@ -7,7 +7,6 @@ void MirenEffSaveState();
 void MirenEffLoadState();
 void MirenEffChangeAlpha(float alpha);
 void FUN_0067d2d0(float *, float, float, float);
-float FUN_004a1e90(float *);
 void late_DrawObjectClip(struct obj *, int, float);
 void ___njSetTexture(struct NJS_TEXLIST *);
 

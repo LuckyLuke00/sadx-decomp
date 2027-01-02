@@ -1,5 +1,4 @@
 #include "decls.h"
-float FUN_00500c70(float param_1, float param_2, float param_3);
 void egm2_leg_hide_set();
 extern unsigned char leg_mode;
 
