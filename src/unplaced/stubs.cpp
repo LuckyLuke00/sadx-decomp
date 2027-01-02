@@ -2402,16 +2402,6 @@ void ObjectBeachYurehasi(struct task *tp)
 {
 }
 
-// STUB: SADX 0x00803550
-void ObjectBeachAttackoruka(struct task *tp)
-{
-}
-
-// STUB: SADX 0x00803a60
-void ObjectBeachPathoruka(struct task *tp)
-{
-}
-
 // STUB: SADX 0x00804e80
 void ObjectWindyTorLeaf(struct task *tp)
 {

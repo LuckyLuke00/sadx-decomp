@@ -4076,6 +4076,9 @@ struct ___stcClip *pClipMap_Stg01[3];
 // GLOBAL: SADX 0x0388cab8
 struct ___stcFog *pFogTable_Stg01[3];
 
+// GLOBAL: SADX 0x03975f88
+struct pathtag pathtag_sakana01;
+
 // GLOBAL: SADX 0x0397f1e8
 struct obj object_sea_nbg_nbg[1];
 
@@ -4102,6 +4105,39 @@ struct obj object_col_hasi_a_hasi_a[1];
 
 // GLOBAL: SADX 0x0398dd0c
 struct obj object_col_hasi_b_hasi_b[1];
+
+// GLOBAL: SADX 0x0398ff84
+struct obj object_seaobj_dolphin_dolphin[1];
+
+// GLOBAL: SADX 0x03990168
+struct NJS_MOTION motion_seaobj_dol_swim[1];
+
+// GLOBAL: SADX 0x03997c10
+struct NJS_MOTION motion_seaobj_dol_jump[1];
+
+// GLOBAL: SADX 0x039a25a8
+struct NJS_MOTION shape_seaobj_dol_jump[1];
+
+// GLOBAL: SADX 0x039a2988
+struct NJS_MOTION motion_seaobj_dol_jump2[1];
+
+// GLOBAL: SADX 0x039ad320
+struct NJS_MOTION shape_seaobj_dol_jump2[1];
+
+// GLOBAL: SADX 0x039afac4
+struct obj object_seaobj_oruka_oruka[1];
+
+// GLOBAL: SADX 0x039afaf8
+struct NJS_MOTION motion_seaobj_oruka_swim[1];
+
+// GLOBAL: SADX 0x039b8170
+struct NJS_MOTION shape_seaobj_oruka_swim[1];
+
+// GLOBAL: SADX 0x039b817c
+struct NJS_MOTION motion_seaobj_jump_1[1];
+
+// GLOBAL: SADX 0x039c77d0
+struct NJS_MOTION shape_seaobj_jump_1[1];
 
 // GLOBAL: SADX 0x039cafc4
 struct obj object_seaobj_parasol03_parasol03[1];
@@ -4156,6 +4192,15 @@ struct obj object_seaobj_sekichuu_sekichuu[1];
 
 // GLOBAL: SADX 0x039eca98
 struct obj object_seaobj_kusa7_kusa7[1];
+
+// GLOBAL: SADX 0x039f11b0
+struct NJS_MKEY_A rot_seaobj_oruka_attack_oruka_attack[32];
+
+// GLOBAL: SADX 0x039f13c0
+struct NJS_MOTION motion_seaobj_oruka_attack[1];
+
+// GLOBAL: SADX 0x039fdd48
+struct NJS_MOTION shape_seaobj_oruka_attack[1];
 
 // GLOBAL: SADX 0x039fe4d0
 struct obj object_seaobj_rock2_rock2[1];
@@ -10409,6 +10454,9 @@ long MoguraEndScoreFlag;
 
 // GLOBAL: SADX 0x060ce9fc
 long pier_se_flag;
+
+// GLOBAL: SADX 0x060cea00
+struct NJS_POINT3 attackoruka_vector;
 
 // GLOBAL: SADX 0x060cea0c
 long OrukaFlag;
