@@ -1154,29 +1154,6 @@ long Title()
 	return (long)0;
 }
 
-// STUB: SADX 0x0059d540
-void sequence_init(struct task *tp, struct SeqPrmType *prmp)
-{
-}
-
-// STUB: SADX 0x0059e230
-int AvaCheckMetalSonic()
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x0059e430
-unsigned long GetFadeInColFromT(float t)
-{
-	return (unsigned long)0;
-}
-
-// STUB: SADX 0x0059e460
-unsigned long GetFadeOutColFromT(float t)
-{
-	return (unsigned long)0;
-}
-
 // STUB: SADX 0x0059e8b0
 void DrawBCharName(enum AvaCharEnum chnum, unsigned long col, float x, float y, float z)
 {

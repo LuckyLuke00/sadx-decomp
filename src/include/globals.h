@@ -799,6 +799,8 @@ extern unsigned short nset_player[6];
 extern char *nset_player_name[6];
 extern struct NJS_TEXLIST texlist_selectplayer;
 extern struct NJS_TEXANIM anim_selectplayer[];
+extern struct FUN_0059d540_0 *DAT_026189f8[3];
+extern struct task *(*DAT_02618a08[24])(struct ModeSelPrmType *);
 extern void (*DAT_02618a68[1])(void);
 extern struct NJS_TEXLIST texlist_ava_title_sub;
 extern int DAT_026313a4;
