@@ -2594,6 +2594,12 @@ struct GHSPRITE_ANIM_TABLE animtable_part[1];
 // GLOBAL: SADX 0x0263f7a8
 struct NJS_SPRITE sprite_digit;
 
+// GLOBAL: SADX 0x0263f828
+struct NJS_TEXLIST texlist_big_kaeru;
+
+// GLOBAL: SADX 0x0264177c
+struct obj object_big_kaeru[1];
+
 // GLOBAL: SADX 0x0264494c
 struct NJS_ACTION action_f_f0021_frog[1];
 

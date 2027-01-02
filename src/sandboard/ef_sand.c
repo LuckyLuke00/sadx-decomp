@@ -4,9 +4,28 @@ extern struct particle_entry SandParticleEntry;
 extern "C" int rand(void);
 void effectSand(struct sp_task *task_p, struct sp_link *link_p);
 
-// STUB: SADX 0x007e6ff0
+// FUNCTION: SADX 0x007e6ff0
 void effectSand(struct sp_task *task_p, struct sp_link *link_p)
 {
+	task_p->no = (short)task_p->frame;
+	if (task_p->no > 7)
+	{
+		task_p->no = 7;
+		SpFreeTask(task_p);
+		return;
+	}
+	struct particle_info *var1 = (struct particle_info *)task_p->work[0].ptr;
+	float var2 = 1.0f - var1->friction;
+	task_p->frame += var1->animspd;
+	task_p->scl += var1->sclspd;
+	struct NJS_POINT3 *var3 = &task_p->spd;
+	var3->x *= var2;
+	var3->y = var3->y * var2 + var1->yacc;
+	var3->z *= var2;
+	struct NJS_POINT3 *var4 = &task_p->pos;
+	var4->x += var3->x;
+	var4->y += var3->y;
+	var4->z += var3->z;
 }
 
 // FUNCTION: SADX 0x007e7090

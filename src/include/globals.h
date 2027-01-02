@@ -875,6 +875,8 @@ extern struct NJS_TEXLIST texlist_e102hit;
 extern struct GHSPRITE_ANIM_TABLE animtable_hit[1];
 extern struct GHSPRITE_ANIM_TABLE animtable_part[1];
 extern struct NJS_SPRITE sprite_digit;
+extern struct NJS_TEXLIST texlist_big_kaeru;
+extern struct obj object_big_kaeru[];
 extern struct NJS_ACTION action_f_f0021_frog[];
 extern struct NJS_ACTION action_f_f0023_frog[1];
 extern struct NJS_SPRITE sprite_eme_kiran;
