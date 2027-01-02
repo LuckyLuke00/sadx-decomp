@@ -2,6 +2,15 @@
 
 #include "decls.h"
 
+// GLOBAL: SADX 0x00956a14
+int DAT_00956a14[2];
+
+// GLOBAL: SADX 0x00956a1c
+int DAT_00956a1c[12];
+
+// GLOBAL: SADX 0x00956a4c
+int DAT_00956a4c[8];
+
 // GLOBAL: SADX 0x00956b1c
 short DAT_00956b1c[13];
 
@@ -5442,20 +5451,17 @@ void *DAT_05ad95e8;
 // GLOBAL: SADX 0x05ad95ec
 int DAT_05ad95ec;
 
+// GLOBAL: SADX 0x05ad95f0
+int DAT_05ad95f0;
+
 // GLOBAL: SADX 0x05ad95f4
 struct NJS_POINT2COL _nj_system_bg_p2c_;
 
 // GLOBAL: SADX 0x05ad9604
-unsigned long DAT_05ad9604;
+union NJS_COLOR DAT_05ad9604[4];
 
-// GLOBAL: SADX 0x05ad9608
-unsigned long DAT_05ad9608;
-
-// GLOBAL: SADX 0x05ad960c
-unsigned long DAT_05ad960c;
-
-// GLOBAL: SADX 0x05ad9610
-unsigned long DAT_05ad9610;
+// GLOBAL: SADX 0x05ad9614
+struct NJS_POINT2 DAT_05ad9614[4];
 
 // GLOBAL: SADX 0x05ad9634
 int DAT_05ad9634;
@@ -9796,6 +9802,9 @@ float *_nj_shape_buf_;
 // GLOBAL: SADX 0x0629c444
 float _nj_motionlink_info_;
 
+// GLOBAL: SADX 0x0629c460
+float _nj_camera_matrix_[16];
+
 // GLOBAL: SADX 0x0629c4a0
 int _nj_texture_memory_size;
 
@@ -9820,6 +9829,9 @@ struct NJS_ARGB _nj_constant_material_;
 // GLOBAL: SADX 0x0629c500
 float _nj_scr_aspect_x_;
 
+// GLOBAL: SADX 0x0629c504
+int _nj_frame_mode_;
+
 // GLOBAL: SADX 0x0629c508
 float _nj_near_clip_;
 
@@ -9829,11 +9841,20 @@ unsigned long _nj_texmemsize;
 // GLOBAL: SADX 0x0629c510
 unsigned long _nj_texture_buffer_max_size;
 
+// GLOBAL: SADX 0x0629c514
+int _nj_waitvsync_count;
+
 // GLOBAL: SADX 0x0629c518
 int _nj_current_matrix_ptr_;
 
+// GLOBAL: SADX 0x0629c520
+float _nj_2d_clip_[4];
+
 // GLOBAL: SADX 0x0629c530
 int _nj_tex_count;
+
+// GLOBAL: SADX 0x0629c538
+int _nj_frame_size_h;
 
 // GLOBAL: SADX 0x0629c53c
 signed char *_nj_texture_buffer_st;
@@ -9850,8 +9871,14 @@ signed char _nj_current_texture_path[256];
 // GLOBAL: SADX 0x0629c660
 int _nj_loadtexreq_i_;
 
+// GLOBAL: SADX 0x0629c664
+int _nj_display_mode_;
+
 // GLOBAL: SADX 0x0629c668
 float _nj_far_clip_;
+
+// GLOBAL: SADX 0x0629c680
+float _nj_view_matrix_[16];
 
 // GLOBAL: SADX 0x0629c6c0
 float _nj_scr_aspect_y_;
@@ -9876,6 +9903,9 @@ int _nj_current_texture_bank;
 
 // GLOBAL: SADX 0x0629c71c
 NJS_MATRIX *_nj_base_matrix_ptr_;
+
+// GLOBAL: SADX 0x0629c720
+int _nj_frame_size_w;
 
 // GLOBAL: SADX 0x0629c724
 struct NJS_TEXLIST *_nj_current_texlist;

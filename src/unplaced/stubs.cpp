@@ -18,28 +18,8 @@ int FUN_00407e30()
 	return (int)0;
 }
 
-// STUB: SADX 0x00422560
-void FUN_00422560(int)
-{
-}
-
-// STUB: SADX 0x00424240
-void njSetCamera(NJS_CAMERA *param_1)
-{
-}
-
-// STUB: SADX 0x004245d0
-void njInitSystem(Int param_1, Int param_2, Int param_3)
-{
-}
-
 // STUB: SADX 0x00425830
 void njMotionLinkTransformEx(struct obj const *)
-{
-}
-
-// STUB: SADX 0x004259f0
-void njInitCamera(NJS_CAMERA *c)
 {
 }
 
