@@ -5374,7 +5374,7 @@ int DAT_05ad95c4;
 int DAT_05ad95c8;
 
 // GLOBAL: SADX 0x05ad95cc
-int DAT_05ad95cc;
+__int64 DAT_05ad95cc;
 
 // GLOBAL: SADX 0x05ad95d4
 int DAT_05ad95d4;
@@ -5451,9 +5451,6 @@ struct PDS_PERIPHERAL DAT_05ad9db8[4];
 // GLOBAL: SADX 0x05ad9e88
 struct PDS_PERIPHERALINFO DAT_05ad9e88[4];
 
-// GLOBAL: SADX 0x05ada118
-int _sg_pdms_button_;
-
 // GLOBAL: SADX 0x05ada1d0
 struct PDS_KEYBOARD _sg_pdkbd_data_[4];
 
@@ -5471,9 +5468,6 @@ struct _D3DLIGHT9 _gj_light_[5];
 
 // GLOBAL: SADX 0x05ada440
 int DAT_05ada440;
-
-// GLOBAL: SADX 0x05ada448
-int DAT_05ada448[24];
 
 // GLOBAL: SADX 0x05ada5b4
 int DAT_05ada5b4;
@@ -9771,6 +9765,9 @@ int DAT_0629c4d8;
 
 // GLOBAL: SADX 0x0629c4dc
 int DAT_0629c4dc;
+
+// GLOBAL: SADX 0x0629c4e8
+GDFS_WORK *_sg_gd_gdfs_work_;
 
 // GLOBAL: SADX 0x0629c4f0
 struct NJS_ARGB _nj_constant_material_;

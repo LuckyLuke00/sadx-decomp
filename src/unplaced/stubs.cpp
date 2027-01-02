@@ -140,22 +140,6 @@ void _gjTrans3D(enum GJ_DEV_BLEND)
 {
 }
 
-// STUB: SADX 0x00431270
-Sint32 gdFsInit(Sint32 max_open, void *gdfs_work, Sint32 max_dirent, void *dirbuf)
-{
-	return (Sint32)0;
-}
-
-// STUB: SADX 0x00432470
-extern void pdMouseInit(void)
-{
-}
-
-// STUB: SADX 0x00432510
-extern void pdMouseExit(void)
-{
-}
-
 // STUB: SADX 0x00434fd0
 void _gjTextureInit(void)
 {

@@ -4,7 +4,7 @@ extern int DAT_05ad95b8;
 extern int DAT_05ad95bc;
 extern int DAT_05ad95c0;
 extern int DAT_05ad95c8;
-extern int DAT_05ad95cc;
+extern __int64 DAT_05ad95cc;
 extern int DAT_05ad95d4;
 extern int DAT_05ad95c4;
 extern int DAT_05ad95d8;
@@ -22,16 +22,24 @@ void syTmrInit(void)
 	DAT_05ad95d4 = 0;
 }
 
-// STUB: SADX 0x004230a0
+// FUNCTION: SADX 0x004230a0
 Uint32 syTmrGetCount(void)
 {
-	return (Uint32)0;
+	__int64 var1;
+
+	QueryPerformanceCounter((LARGE_INTEGER *)&var1);
+	var1 = var1 * 1000000 / DAT_05ad95cc;
+	return (Uint32)var1;
 }
 
-// STUB: SADX 0x004230e0
-int syTmrDiffCount(int count1, int count2)
+// FUNCTION: SADX 0x004230e0
+Uint32 syTmrDiffCount(Uint32 count1, Uint32 count2)
 {
-	return (int)0;
+	if (count1 > count2)
+	{
+		return 0xffffffff - count1 + count2 + 1;
+	}
+	return count2 - count1;
 }
 
 // FUNCTION: SADX 0x004230f0

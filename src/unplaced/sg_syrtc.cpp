@@ -2,7 +2,7 @@
 #include <time.h>
 
 // FUNCTION: SADX 0x00430fc0
-long syRtcGetDate(struct _SYS_RTC_DATE *date)
+Sint32 syRtcGetDate(SYS_RTC_DATE *date)
 {
 	__time64_t var1;
 	struct tm *var2;
@@ -13,39 +13,39 @@ long syRtcGetDate(struct _SYS_RTC_DATE *date)
 		var2 = _localtime64(&var1);
 		if (var2 != NULL)
 		{
-			*(short *)date = (short)(var2->tm_year + 0x76c);
-			*(char *)((char *)date + 2) = (char)(var2->tm_mon + 1);
-			*(char *)((char *)date + 3) = (char)var2->tm_mday;
-			*(char *)((char *)date + 4) = (char)var2->tm_hour;
-			*(char *)((char *)date + 5) = (char)var2->tm_min;
-			*(char *)((char *)date + 6) = (char)var2->tm_sec;
-			*(char *)((char *)date + 7) = (char)var2->tm_wday;
-			*(char *)((char *)date + 8) = 0;
+			date->year = (short)(var2->tm_year + 0x76c);
+			date->month = (char)(var2->tm_mon + 1);
+			date->day = (char)var2->tm_mday;
+			date->hour = (char)var2->tm_hour;
+			date->minute = (char)var2->tm_min;
+			date->second = (char)var2->tm_sec;
+			date->dayofweek = (char)var2->tm_wday;
+			date->ageofmoon = 0;
 		}
 	}
 	return 1;
 }
 
 // FUNCTION: SADX 0x00431030
-void syRtcDateToCount(struct _SYS_RTC_DATE const *date, unsigned long *count)
+void syRtcDateToCount(const SYS_RTC_DATE *date, Uint32 *count)
 {
 	struct tm var1;
 
 	if (date != 0 && count != 0)
 	{
-		var1.tm_year = *(unsigned short *)date - 0x76c;
-		var1.tm_mon = *(unsigned char *)((char *)date + 2) - 1;
-		var1.tm_mday = *(unsigned char *)((char *)date + 3);
-		var1.tm_hour = *(unsigned char *)((char *)date + 4);
-		var1.tm_min = *(unsigned char *)((char *)date + 5);
-		var1.tm_sec = *(unsigned char *)((char *)date + 6);
-		var1.tm_wday = *(unsigned char *)((char *)date + 7);
+		var1.tm_year = date->year - 0x76c;
+		var1.tm_mon = date->month - 1;
+		var1.tm_mday = date->day;
+		var1.tm_hour = date->hour;
+		var1.tm_min = date->minute;
+		var1.tm_sec = date->second;
+		var1.tm_wday = date->dayofweek;
 		*count = _mktime64(&var1);
 	}
 }
 
 // FUNCTION: SADX 0x004310b0
-long syRtcInit(void)
+Sint32 syRtcInit(void)
 {
 	njEntryWaitVSyncFunc((void (__cdecl *)(void))FUN_007d21b0);
 	return 0;
