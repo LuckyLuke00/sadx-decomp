@@ -1,6 +1,13 @@
 kind,function,name,evidence
 volatile_global,,gu32loop_count,"At /Od each int to float read copies the value to a frame slot before the fild (0x004c06f0, 0x004b6d90). A plain int gives a fild on the global. Every function that uses it keeps or gains its score with volatile."
+volatile_global,,vsync_const,"calcvsyncsyoriochi at 0x00494750 loads it into ecx at 0x00494759 before it loads the dividend, and then divides by ecx. A plain int gives an idiv on the global."
 unused_local,0x005f1320,local_ci,"The frame has an unused 4-byte slot at [ebp-8]. 0x004c0970, which this function copies, has a 3-byte array there and fills it."
 unused_local,0x005f25a0,local_cj,"The frame has an unused 4-byte slot at [ebp-8]. 0x004c0970, which this function copies, has a 3-byte array there and fills it."
 unused_local,0x005f37e0,local_cj,"The frame has an unused 4-byte slot at [ebp-8]. 0x004c0970, which this function copies, has a 3-byte array there and fills it."
 unused_local,0x005fa460,local_ci,"The frame has an unused 4-byte slot at [ebp-8]. 0x004c0970, which this function copies, has a 3-byte array there and fills it."
+address_pun,0x008003a0,*vecnearpath = *(struct NJS_POINT3 *)&line.vx;,"From 0x00800663 on the code copies the last three floats of the line through integer registers, as for one struct. Three float assignments go through the float stack."
+address_pun,0x00800690,*vecnearpath = *(struct NJS_POINT3 *)&line.vx;,"From 0x00800999 on the code copies the last three floats of the line through integer registers, as for one struct. Three float assignments go through the float stack."
+address_pun,0x00826790,*vecnearpath = *(struct NJS_POINT3 *)&line.vx;,"From 0x00826af3 on the code copies the last three floats of the line through integer registers, as for one struct. Three float assignments go through the float stack."
+address_pun,0x00888490,*vecnearpath = *(struct NJS_POINT3 *)&line.vx;,"From 0x0088883a on the code copies the last three floats of the line through integer registers, as for one struct. Three float assignments go through the float stack."
+lone_conditional,0x00576220,gu32loop_count == 1 ? (local_ci->Cnt += 1) : (local_ci->Cnt += gu32loop_count / 2);,"Both branches, at 0x00576307 and 0x00576329, store the counter and then copy it to the same unused 2-byte slot at [ebp-0x3a], which is the result of a ?:. An if makes no such copy. 0x005768fa does the same at [ebp-0x56]."
+lone_conditional,0x005778c0,gu32loop_count == 0 ? (local_8g->lp = 1) : (local_8g->lp = gu32loop_count);,"Both branches store the value in the member and then copy it to the same unused slot at [ebp-8], which is the result of a ?:. An if makes no such copy."
