@@ -4874,6 +4874,22 @@ static_assert(offsetof(_OBJ_LANDTABLE, pTexList) == 0x18, "_OBJ_LANDTABLE::pTexL
 static_assert(offsetof(_OBJ_LANDTABLE, pBinaryFileName) == 0x1c, "_OBJ_LANDTABLE::pBinaryFileName");
 static_assert(offsetof(_OBJ_LANDTABLE, pLoadBinary) == 0x20, "_OBJ_LANDTABLE::pLoadBinary");
 
+struct _OBJ_MOTLANDENTRY {
+    float fFrame;
+    float fStep;
+    float fMaxFrame;
+    struct obj *pObject;
+    struct NJS_MOTION *pMotion;
+    struct NJS_TEXLIST *pTexList;
+};
+static_assert(sizeof(_OBJ_MOTLANDENTRY) == 0x18, "sizeof _OBJ_MOTLANDENTRY");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, fFrame) == 0x0, "_OBJ_MOTLANDENTRY::fFrame");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, fStep) == 0x4, "_OBJ_MOTLANDENTRY::fStep");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, fMaxFrame) == 0x8, "_OBJ_MOTLANDENTRY::fMaxFrame");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, pObject) == 0xc, "_OBJ_MOTLANDENTRY::pObject");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, pMotion) == 0x10, "_OBJ_MOTLANDENTRY::pMotion");
+static_assert(offsetof(_OBJ_MOTLANDENTRY, pTexList) == 0x14, "_OBJ_MOTLANDENTRY::pTexList");
+
 struct _OptionSelWk {
     enum AdvaStatEnum Stat;
     enum AdvaModeEnum PrevMode;

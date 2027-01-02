@@ -1031,26 +1031,6 @@ void PlayerFaceMotionExec(struct task *tp)
 {
 }
 
-// STUB: SADX 0x004fdb00
-void ListGroundForDrawing()
-{
-}
-
-// STUB: SADX 0x004fe050
-void ListGroundForCollision(float xPosition, float yPosition, float zPosition, float fRadius)
-{
-}
-
-// STUB: SADX 0x004fe3d0
-void MakeLandCollLandEntryRangeIn()
-{
-}
-
-// STUB: SADX 0x004ff320
-void FUN_004ff320(int)
-{
-}
-
 // STUB: SADX 0x004ff450
 void ExtraDisplayExecutor(struct task *tp)
 {
@@ -1175,28 +1155,6 @@ void SonicDirectAhead(struct task *tp)
 
 // STUB: SADX 0x0054ffb0
 void drawEffectKiran2(struct task *tp)
-{
-}
-
-// STUB: SADX 0x00551690
-float GetShadowPos(float x, float y, float z, struct Angle3 *ang)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x00551cf0
-void StaticShadow(struct taskwk *twp, float ypos)
-{
-}
-
-// STUB: SADX 0x00551e00
-float Shadow(struct taskwk *twp, float scl)
-{
-	return (float)0;
-}
-
-// STUB: SADX 0x00551f70
-void DrawShadow(struct Angle3 *ang, struct NJS_POINT3 *pos, float scl)
 {
 }
 

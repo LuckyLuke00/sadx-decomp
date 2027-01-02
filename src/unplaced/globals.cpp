@@ -101,6 +101,12 @@ PDS_MOUSE_AXIS DAT_00987320;
 // GLOBAL: SADX 0x00987334
 PDS_MOUSE_BUTTON DAT_00987334;
 
+// GLOBAL: SADX 0x00989450
+char DAT_00989450;
+
+// GLOBAL: SADX 0x00989474
+char DAT_00989474;
+
 // GLOBAL: SADX 0x0098aca4
 struct BEST3_SCORE DAT_0098aca4;
 
@@ -1756,6 +1762,9 @@ long boolLandDisplay;
 
 // GLOBAL: SADX 0x025dcc90
 long boolLandCollision;
+
+// GLOBAL: SADX 0x025dcc94
+float clipline;
 
 // GLOBAL: SADX 0x025dd510
 struct TEX_PVMTABLE *ListofPvmList[43];
@@ -7485,6 +7494,12 @@ unsigned char boolMobileLandObject[256];
 // GLOBAL: SADX 0x05cb5730
 short numMobileEntry;
 
+// GLOBAL: SADX 0x05cb5738
+struct _OBJ_LANDENTRY *pDisplayEntry[1024];
+
+// GLOBAL: SADX 0x05cb6738
+struct _OBJ_LANDENTRY ri_landentry_buf[128];
+
 // GLOBAL: SADX 0x05cb7938
 struct _OBJ_LANDTABLE *pObjLandTable;
 
@@ -7500,11 +7515,17 @@ short numLandCollList;
 // GLOBAL: SADX 0x05cba944
 float DAT_05cba944;
 
+// GLOBAL: SADX 0x05cba948
+struct _OBJ_LANDCOLL DAT_05cba948[128];
+
 // GLOBAL: SADX 0x05cbaf48
 short numDisplayEntry;
 
 // GLOBAL: SADX 0x05cbaf4c
 struct taskwk *pLandTaskWork;
+
+// GLOBAL: SADX 0x05cbaf50
+struct _OBJ_LANDCOLL MobileEntry[256];
 
 // GLOBAL: SADX 0x05cbbb50
 struct obj objMobileLandObject[256];
@@ -7527,6 +7548,18 @@ signed char ssLandAct;
 // GLOBAL: SADX 0x05cbef64
 int MaskBlock;
 
+// GLOBAL: SADX 0x05cbef6c
+float DAT_05cbef6c;
+
+// GLOBAL: SADX 0x05cbef70
+int DAT_05cbef70;
+
+// GLOBAL: SADX 0x05cbef74
+float DAT_05cbef74;
+
+// GLOBAL: SADX 0x05cbef78
+int DAT_05cbef78;
+
 // GLOBAL: SADX 0x05cbef80
 struct EXTRA extra_list[1];
 
@@ -7538,6 +7571,9 @@ unsigned char nbExtra;
 
 // GLOBAL: SADX 0x05cbf194
 struct _al_status *warp_status;
+
+// GLOBAL: SADX 0x05cbf198
+int DAT_05cbf198;
 
 // GLOBAL: SADX 0x05cc25a4
 struct obj *pObjectForDrawing;
