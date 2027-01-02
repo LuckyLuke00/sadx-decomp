@@ -1919,6 +1919,9 @@ long boolLandCollision;
 // GLOBAL: SADX 0x025dcc94
 float clipline;
 
+// GLOBAL: SADX 0x025dcf04
+struct NJS_SPRITE sprite_extra;
+
 // GLOBAL: SADX 0x025dd510
 struct TEX_PVMTABLE *ListofPvmList[43];
 
@@ -2452,6 +2455,27 @@ struct CCL_INFO relbox_colli_info[5];
 
 // GLOBAL: SADX 0x0263cba8
 struct CCL_INFO relbox_switch_colli_info[1];
+
+// GLOBAL: SADX 0x0263ceb8
+struct STAGENAME_DATA stagedata[6];
+
+// GLOBAL: SADX 0x0263cee8
+struct STAGENAME_DATA AdventureStageData[1];
+
+// GLOBAL: SADX 0x0263cef0
+struct STAGENAME_DATA MiniGameStageData[1];
+
+// GLOBAL: SADX 0x0263cef8
+struct STAGENAME_DATA stagedataE[6];
+
+// GLOBAL: SADX 0x0263cf28
+struct STAGENAME_DATA AdventureStageDataE[1];
+
+// GLOBAL: SADX 0x0263cf30
+struct STAGENAME_DATA MiniGameStageDataE[1];
+
+// GLOBAL: SADX 0x0263cf38
+struct NJS_TEXLIST texlist_stagename;
 
 // GLOBAL: SADX 0x0263cf50
 struct MIZUIKIINFO mizuikiinfos[15];
@@ -8059,19 +8083,34 @@ float DAT_05cbef74;
 int DAT_05cbef78;
 
 // GLOBAL: SADX 0x05cbef80
-struct EXTRA extra_list[1];
+struct EXTRA extra_list[10];
+
+// GLOBAL: SADX 0x05cbeff8
+signed char DAT_05cbeff8;
 
 // GLOBAL: SADX 0x05cbeff9
 signed char WarpFlag;
 
+// GLOBAL: SADX 0x05cbeffa
+signed char DAT_05cbeffa;
+
 // GLOBAL: SADX 0x05cbeffb
 unsigned char nbExtra;
+
+// GLOBAL: SADX 0x05cbeffc
+signed char DAT_05cbeffc[10];
+
+// GLOBAL: SADX 0x05cbf008
+unsigned char DAT_05cbf008[384];
 
 // GLOBAL: SADX 0x05cbf194
 struct _al_status *warp_status;
 
 // GLOBAL: SADX 0x05cbf198
 int DAT_05cbf198;
+
+// GLOBAL: SADX 0x05cbf1a0
+signed char DAT_05cbf1a0[1];
 
 // GLOBAL: SADX 0x05cc25a4
 struct obj *pObjectForDrawing;

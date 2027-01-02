@@ -936,11 +936,6 @@ long __GetFileSize(const char *fname)
 	return (long)0;
 }
 
-// STUB: SADX 0x004ff450
-void ExtraDisplayExecutor(struct task *tp)
-{
-}
-
 // STUB: SADX 0x004ffab0
 void ObjectMovableSRegularExecute(struct task *tp)
 {
@@ -1210,18 +1205,6 @@ void SetSerifuChar()
 // STUB: SADX 0x005ab5b0
 void late_DispMilesMeter2P(struct task *tp)
 {
-}
-
-// STUB: SADX 0x005adfc0
-long StageNameModeInit(long time)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x005ae2f0
-long StageNameMode(void *Param)
-{
-	return (long)0;
 }
 
 // STUB: SADX 0x005b2660

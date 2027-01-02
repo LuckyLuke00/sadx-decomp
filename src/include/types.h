@@ -486,6 +486,8 @@ struct sSonicCtrl;
 struct sStageFuncTbl;
 struct STAFF_DATA;
 struct STAFFROLL_DATA;
+struct STAGENAME_DATA;
+struct STAGENAME_PVR;
 struct StartBgmParam;
 struct stCAMERABACKUPMI;
 struct stcMiMessage;
@@ -4390,6 +4392,22 @@ struct STAFFROLL_DATA {
 static_assert(sizeof(STAFFROLL_DATA) == 0x8, "sizeof STAFFROLL_DATA");
 static_assert(offsetof(STAFFROLL_DATA, StaffTbl) == 0x0, "STAFFROLL_DATA::StaffTbl");
 static_assert(offsetof(STAFFROLL_DATA, nbStaff) == 0x4, "STAFFROLL_DATA::nbStaff");
+
+struct STAGENAME_DATA {
+    int nbStage;
+    struct STAGENAME_PVR *PvrTbl;
+};
+static_assert(sizeof(STAGENAME_DATA) == 0x8, "sizeof STAGENAME_DATA");
+static_assert(offsetof(STAGENAME_DATA, nbStage) == 0x0, "STAGENAME_DATA::nbStage");
+static_assert(offsetof(STAGENAME_DATA, PvrTbl) == 0x4, "STAGENAME_DATA::PvrTbl");
+
+struct STAGENAME_PVR {
+    unsigned char StageNo;
+    char *pvrname;
+};
+static_assert(sizeof(STAGENAME_PVR) == 0x8, "sizeof STAGENAME_PVR");
+static_assert(offsetof(STAGENAME_PVR, StageNo) == 0x0, "STAGENAME_PVR::StageNo");
+static_assert(offsetof(STAGENAME_PVR, pvrname) == 0x4, "STAGENAME_PVR::pvrname");
 
 struct SndTestWk {
     enum AdvaStatEnum Stat;

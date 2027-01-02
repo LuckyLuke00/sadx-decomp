@@ -1,4 +1,30 @@
 #include "decls.h"
+#include "advertise.h"
+extern struct STAGENAME_DATA stagedata[];
+extern struct STAGENAME_DATA AdventureStageData[];
+extern struct STAGENAME_DATA MiniGameStageData[];
+extern struct STAGENAME_DATA stagedataE[];
+extern struct STAGENAME_DATA AdventureStageDataE[];
+extern struct STAGENAME_DATA MiniGameStageDataE[];
+extern struct NJS_TEXLIST texlist_stagename;
+void ___njClipZ(float param_1, float param_2);
+char *FUN_005ae2a0(struct STAGENAME_DATA *param_1, int param_2);
+
+struct STAGENAME_WORK {
+	unsigned char mode;
+	unsigned char timer;
+	unsigned char StageNo;
+	unsigned char StageType;
+	unsigned short DispTime;
+	struct NJS_TEXLIST *texlist;
+};
+
+// GLOBAL: SADX 0x05edbde8
+static struct STAGENAME_WORK StageNameWork;
+
+// GLOBAL: SADX 0x05edbe00
+static int startTime;
+
 extern int NpcMilesStandByFlag;
 extern "C" double atan2(double v, double u);
 void SetInputP(unsigned char pno, signed char mode);
@@ -159,7 +185,7 @@ void NpcGetAnalogForBrake(struct NJS_POINT3 *spd, float *stroke, long *angle)
 		}
 		if (angle != 0)
 		{
-			*angle = (long)(atan2(spd->z, spd->x) * 65536.0 / 6.283184) + 0x8000;
+			*angle = (long)(atan2((double)spd->z, (double)spd->x) * 65536.0 / 6.283184) + 0x8000;
 		}
 	}
 }
@@ -233,8 +259,165 @@ void NpcMilesSetStandByFlag(long flag)
 	NpcMilesStandByFlag = flag;
 }
 
-// STUB: SADX 0x005ae2a0
-void * FUN_005ae2a0(void *param_1, unsigned char param_2)
+// FUNCTION: SADX 0x005adfc0
+long StageNameModeInit(long time)
 {
-	return (void *)0;
+	// GLOBAL: SADX 0x0263cf40
+	static signed char plnotbl[9] = { 0, -1, 1, 2, -1, 3, 5, 4, 6 };
+
+	char *local_1c;
+	struct STAGENAME_WORK *local_18;
+	int local_14;
+	int local_10;
+	long local_ci;
+	unsigned short local_8g;
+
+	local_18 = &StageNameWork;
+	local_10 = 0;
+	ADX_Close();
+	pause_flg = 0;
+	ghInitPvrTexture();
+	dsInitInt(1, 1);
+	ghDefaultBlendingMode();
+	___njFogDisable();
+	___njSetBackColor(0xff000000, 0xff000000, 0xff000000);
+	___njClipZ(-1.0f, -3000.0f);
+	local_18->mode = 2;
+	local_18->timer = 0;
+	if (time == 0)
+	{
+		local_18->DispTime = 0xb4;
+	}
+	else
+	{
+		local_18->DispTime = (short)time;
+	}
+	if (local_18->DispTime < 0x78)
+	{
+		local_18->DispTime = 0x78;
+	}
+	startTime = FUN_0041a800()->TimeGetTime();
+	local_18->texlist = &texlist_stagename;
+	local_8g = ssStageNumber << 8 | ssActNumber;
+	local_18->StageNo = (local_8g & 0xff00) >> 8;
+	if (local_18->StageNo == 0)
+	{
+		if (Language == 0)
+		{
+			local_1c = FUN_005ae2a0(MiniGameStageData, local_18->StageNo);
+		}
+		else
+		{
+			local_1c = FUN_005ae2a0(MiniGameStageDataE, local_18->StageNo);
+		}
+		local_18->StageType = 2;
+	}
+	else if (local_18->StageNo > 0 && local_18->StageNo <= 0xc)
+	{
+		local_14 = plnotbl[GetPlayerNumber()];
+		if (local_14 == -1)
+		{
+			return -1;
+		}
+		if (Language == 0)
+		{
+			local_1c = FUN_005ae2a0(&stagedata[local_14], local_18->StageNo);
+		}
+		else
+		{
+			local_1c = FUN_005ae2a0(&stagedataE[local_14], local_18->StageNo);
+		}
+		local_18->StageType = 0;
+	}
+	else if (local_18->StageNo >= 0x1a && local_18->StageNo <= 0x22)
+	{
+		if (Language == 0)
+		{
+			local_1c = FUN_005ae2a0(AdventureStageData, local_18->StageNo);
+		}
+		else
+		{
+			local_1c = FUN_005ae2a0(AdventureStageDataE, local_18->StageNo);
+		}
+		local_18->StageType = 1;
+	}
+	else if (local_18->StageNo >= 0x23 && local_18->StageNo <= 0x26)
+	{
+		if (Language == 0)
+		{
+			local_1c = FUN_005ae2a0(MiniGameStageData, local_18->StageNo);
+		}
+		else
+		{
+			local_1c = FUN_005ae2a0(MiniGameStageDataE, local_18->StageNo);
+		}
+		local_18->StageType = 2;
+	}
+	else
+	{
+		return -1;
+	}
+	if (local_1c != 0)
+	{
+		local_18->texlist->textures->filename = local_1c;
+		local_ci = NeonuLoadTexture(local_18->texlist);
+		if (local_ci == -1)
+		{
+			return -1;
+		}
+	}
+	else
+	{
+		return -1;
+	}
+	return local_10;
+}
+
+// FUNCTION: SADX 0x005ae2a0
+char *FUN_005ae2a0(struct STAGENAME_DATA *param_1, int param_2)
+{
+	struct STAGENAME_PVR *local_cg;
+	int local_8g;
+
+	local_cg = param_1->PvrTbl;
+	for (local_8g = 0; local_8g < param_1->nbStage; local_8g++)
+	{
+		if (local_cg->StageNo == param_2)
+		{
+			return local_cg->pvrname;
+		}
+		local_cg++;
+	}
+	return 0;
+}
+
+// FUNCTION: SADX 0x005ae2f0
+long StageNameMode(void *Param)
+{
+	struct STAGENAME_WORK *local_8g;
+
+	local_8g = &StageNameWork;
+	if (FUN_0041a800()->TimeGetTime() - startTime > local_8g->DispTime * 0x3e8 / 0x3c)
+	{
+		local_8g->timer = local_8g->DispTime + 1;
+	}
+	if (local_8g->timer++ > local_8g->DispTime && now_saving == 0)
+	{
+		late_ReleaseTexture(local_8g->texlist);
+		pause_flg = 1;
+		return 1;
+	}
+	___njSetTexture(local_8g->texlist);
+	switch (local_8g->StageType)
+	{
+	case 0:
+		ghDrawPvrTextureS(0x4000000, ScreenRaitoX * 352.0f, ScreenRaitoY * 240.0f, 1.0f, ScreenRaitoX, ScreenRaitoY);
+		break;
+	case 1:
+		ghDrawPvrTextureS(0x4000000, ScreenRaitoX * 320.0f, ScreenRaitoY * 240.0f, 1.0f, ScreenRaitoX, ScreenRaitoY);
+		break;
+	case 2:
+		ghDrawPvrTextureS(0x4000000, ScreenRaitoX * 328.0f, ScreenRaitoY * 240.0f, 1000.0f, ScreenRaitoX, ScreenRaitoY);
+	}
+	return 0;
 }

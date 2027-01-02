@@ -2876,6 +2876,7 @@ long FreeNpcMilesPlayerTask();
 struct task *CreateNpcMilesPlayerTask();
 void NpcMilesSetStandByFlag(long flag);
 long StageNameModeInit(long time);
+char *FUN_005ae2a0(struct STAGENAME_DATA *param_1, int param_2);
 long StageNameMode(void *Param);
 void ObjectMizuiki(struct task *tp);
 void FUN_005ae4f0(struct task *param_1);
