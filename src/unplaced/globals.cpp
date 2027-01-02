@@ -4097,8 +4097,17 @@ struct obj object_seaobj_bungalow_bungalow[1];
 // GLOBAL: SADX 0x03986914
 struct obj object_seaobj_floot_floot[1];
 
+// GLOBAL: SADX 0x0398a39c
+struct obj object_seaobj_hasi_a_hasi_a[1];
+
+// GLOBAL: SADX 0x0398cca4
+struct obj object_seaobj_hasi_a2_hasi_a2[1];
+
 // GLOBAL: SADX 0x0398d994
 struct obj object_seaobj_hasi_b_hasi_b[1];
+
+// GLOBAL: SADX 0x0398db1c
+struct obj object_seaobj_hasi_c_hasi_c[1];
 
 // GLOBAL: SADX 0x0398dc14
 struct obj object_col_hasi_a_hasi_a[1];
@@ -4145,6 +4154,9 @@ struct obj object_seaobj_parasol03_parasol03[1];
 // GLOBAL: SADX 0x039d064c
 struct obj object_seaobj_beachbed_beachbed[1];
 
+// GLOBAL: SADX 0x039d5e64
+struct obj object_col_pier_pier[1];
+
 // GLOBAL: SADX 0x039df2cc
 struct obj object_seaobj_tesuri_tesuri[1];
 
@@ -4178,6 +4190,15 @@ struct obj object_seaobj_sanngo00_sanngo00[1];
 // GLOBAL: SADX 0x039e50dc
 struct obj object_seaobj_sanngo01_sanngo01[1];
 
+// GLOBAL: SADX 0x039e5524
+struct obj object_seaobj_jumpdai_hashira[1];
+
+// GLOBAL: SADX 0x039e58ec
+struct obj object_seaobj_jumpdai_roller[1];
+
+// GLOBAL: SADX 0x039e6904
+struct obj object_seaobj_jumpdai_jumpdai[1];
+
 // GLOBAL: SADX 0x039e7068
 struct obj object_seaobj_iwapole_iwapole[1];
 
@@ -4201,6 +4222,9 @@ struct obj object_seaobj_komorebi_komorebi[1];
 
 // GLOBAL: SADX 0x039e9a1c
 struct obj object_seaobj_sekichuu_sekichuu[1];
+
+// GLOBAL: SADX 0x039eaa3c
+struct obj object_seaobj_gomubane_gomubane[1];
 
 // GLOBAL: SADX 0x039eca98
 struct obj object_seaobj_kusa7_kusa7[1];
@@ -4240,6 +4264,9 @@ struct NJS_POINT3 act3_pos;
 
 // GLOBAL: SADX 0x03a0c380
 struct CCL_INFO object_seki_info[2];
+
+// GLOBAL: SADX 0x03a0c4b0
+struct CCL_INFO object_beach_gomubane_info[3];
 
 // GLOBAL: SADX 0x03a0caf8
 struct PATHCAMERAWORK pathparam_umicam;
@@ -10491,8 +10518,14 @@ struct task *OrukaTask;
 // GLOBAL: SADX 0x060ceab0
 struct ripple_source rs_buf[30];
 
+// GLOBAL: SADX 0x060ced88
+float hasi_b_posy[25];
+
 // GLOBAL: SADX 0x060cedec
 float hasi_a_posy[2];
+
+// GLOBAL: SADX 0x060cedf8
+long hasi_b_angz[25];
 
 // GLOBAL: SADX 0x060cee5c
 struct task *yurehasi_tp;

@@ -2387,16 +2387,6 @@ void FUN_007f25b0()
 {
 }
 
-// STUB: SADX 0x007f74c0
-void Object_beach_asiato(struct task *tp)
-{
-}
-
-// STUB: SADX 0x00802ae0
-void ObjectBeachYurehasi(struct task *tp)
-{
-}
-
 // STUB: SADX 0x00804e80
 void ObjectWindyTorLeaf(struct task *tp)
 {

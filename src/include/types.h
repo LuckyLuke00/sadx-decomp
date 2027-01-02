@@ -132,6 +132,7 @@ struct amyhndlstr;
 struct Angle3;
 struct ANIMDATA;
 struct anywk;
+struct ASIEXECINFO;
 struct AvaCmnPrmT;
 struct AvaStgActPrmT;
 struct AvaStgActT;
@@ -1530,6 +1531,26 @@ struct AL_ST_POS {
 static_assert(sizeof(AL_ST_POS) == 0x10, "sizeof AL_ST_POS");
 static_assert(offsetof(AL_ST_POS, pos) == 0x0, "AL_ST_POS::pos");
 static_assert(offsetof(AL_ST_POS, angy) == 0xc, "AL_ST_POS::angy");
+
+struct ASIEXECINFO {
+    struct obj *plobj;
+    struct obj *probj;
+    struct obj *pclobj;
+    struct obj *pcrobj;
+    void (*exec)(struct task *);
+    float asirange;
+    float asiypos;
+    struct NJS_POINT3 asiofs;
+};
+static_assert(sizeof(ASIEXECINFO) == 0x28, "sizeof ASIEXECINFO");
+static_assert(offsetof(ASIEXECINFO, plobj) == 0x0, "ASIEXECINFO::plobj");
+static_assert(offsetof(ASIEXECINFO, probj) == 0x4, "ASIEXECINFO::probj");
+static_assert(offsetof(ASIEXECINFO, pclobj) == 0x8, "ASIEXECINFO::pclobj");
+static_assert(offsetof(ASIEXECINFO, pcrobj) == 0xc, "ASIEXECINFO::pcrobj");
+static_assert(offsetof(ASIEXECINFO, exec) == 0x10, "ASIEXECINFO::exec");
+static_assert(offsetof(ASIEXECINFO, asirange) == 0x14, "ASIEXECINFO::asirange");
+static_assert(offsetof(ASIEXECINFO, asiypos) == 0x18, "ASIEXECINFO::asiypos");
+static_assert(offsetof(ASIEXECINFO, asiofs) == 0x1c, "ASIEXECINFO::asiofs");
 
 struct ActionParam {
     float speed;
