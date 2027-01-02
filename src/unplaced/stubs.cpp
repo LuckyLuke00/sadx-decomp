@@ -1118,11 +1118,6 @@ void MirenObjEditDrawCollision(const struct colliwk *)
 {
 }
 
-// STUB: SADX 0x00587810
-void FUN_00587810()
-{
-}
-
 // STUB: SADX 0x00588110
 void DrawButtonAVXCBB()
 {
@@ -1262,12 +1257,6 @@ void ExecEventPath(struct taskwk *twp)
 // STUB: SADX 0x005b3390
 void EventObject(struct task *tp)
 {
-}
-
-// STUB: SADX 0x005b37c0
-long ExecutePlayerPanelJump(struct taskwk *ptwp, struct motionwk2 *pmwp, struct playerwk *ppwp)
-{
-	return (long)0;
 }
 
 // STUB: SADX 0x005b5bd0

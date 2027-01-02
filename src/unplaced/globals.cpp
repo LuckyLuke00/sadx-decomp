@@ -5474,6 +5474,15 @@ struct CCL_INFO baloon_colli_info[3];
 // GLOBAL: SADX 0x04c2e778
 float CmnKusaRanItemTbl[12];
 
+// GLOBAL: SADX 0x04c2e868
+struct CCL_INFO cci_gap[1];
+
+// GLOBAL: SADX 0x04c2e898
+struct CCL_INFO spr_colli_info[1];
+
+// GLOBAL: SADX 0x04c2e8c8
+struct CCL_INFO spr_colli_info_b[1];
+
 // GLOBAL: SADX 0x04c2ea78
 float DAT_04c2ea78;
 
@@ -5706,8 +5715,29 @@ struct NJS_MODEL DAT_05a79e44;
 // GLOBAL: SADX 0x05a7b20c
 struct NJS_MODEL model_obj_ring_ring[1];
 
+// GLOBAL: SADX 0x05a7c4c8
+int DAT_05a7c4c8;
+
+// GLOBAL: SADX 0x05a7c91c
+int DAT_05a7c91c;
+
+// GLOBAL: SADX 0x05a7ca14
+struct NJS_MODEL DAT_05a7ca14;
+
+// GLOBAL: SADX 0x05a7ce7c
+int DAT_05a7ce7c;
+
+// GLOBAL: SADX 0x05a7d480
+int DAT_05a7d480;
+
+// GLOBAL: SADX 0x05a7d6ac
+int DAT_05a7d6ac;
+
 // GLOBAL: SADX 0x05a7ecc0
 struct obj DAT_05a7ecc0;
+
+// GLOBAL: SADX 0x05a7fb88
+int DAT_05a7fb88;
 
 // GLOBAL: SADX 0x05a7fd5c
 struct NJS_MODEL DAT_05a7fd5c;

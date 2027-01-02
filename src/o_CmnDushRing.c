@@ -119,15 +119,111 @@ long CreateChkDashPlayer(struct task *tp, long pl_num, float dist)
 	return 1;
 }
 
-// STUB: SADX 0x008bb570
+// FUNCTION: SADX 0x008bb570
 void ChkDashPlayer(struct task *tp)
 {
+	struct motionwk2 *local_18;
+	struct playerwk *local_14;
+	struct taskwk *local_10;
+	long local_ci;
+	long local_8g;
+
+	local_10 = tp->twp;
+	switch (local_10->mode)
+	{
+	case 0:
+		local_ci = csnDistPlayer(&local_10->pos, 900.0f);
+		switch (local_ci)
+		{
+		case 0:
+			return;
+		case 1:
+			local_8g = 0;
+			break;
+		case 2:
+			local_8g = 1;
+			break;
+		case 3:
+			local_8g = local_10->value.l;
+		}
+		if (local_8g == local_10->value.l)
+		{
+			local_18 = playermwp[local_8g];
+			local_14 = GetPlayerWorkPointer((unsigned char)local_8g);
+			local_10->mode = 1;
+			local_10->counter.l = (unsigned long)GetPlayerTaskPointer((unsigned char)local_8g);
+			PClearSpeed(local_18, local_14);
+			dsPlay_oneshot(0x303, 0, 0, 0);
+			switch (GetPlayerNumber())
+			{
+			case 2:
+				SetInputP((unsigned char)local_8g, 0x31);
+				break;
+			case 3:
+				SetInputP((unsigned char)local_8g, 0xc);
+			}
+		}
+		break;
+	case 1:
+		if (CalcDashPosition(tp) != 0)
+		{
+			local_10->mode = 0;
+			SetInputP((unsigned char)local_10->value.b[0], 0x18);
+			local_10->scl.y = 0.0f;
+			local_10->timer.l = 0;
+			switch (GetPlayerNumber())
+			{
+			case 2:
+				SetInputP(0, 0x30);
+			}
+		}
+	}
 }
 
-// STUB: SADX 0x008bb700
+// FUNCTION: SADX 0x008bb700
 long CalcDashPosition(struct task *tp)
 {
-	return (long)0;
+	struct taskwk *local_2cg;
+	void *local_28;
+	long local_24;
+	long local_20;
+	float local_1c;
+	struct NJS_POINT3 _last_pos;
+	void *local_8g;
+
+	local_2cg = tp->twp;
+	local_8g = (void *)local_2cg->counter.l;
+	local_28 = (void *)*(int *)((char *)local_8g + 0x20);
+	local_20 = local_2cg->value.l;
+	local_24 = local_2cg->timer.l;
+	local_24 += 0x200;
+	local_1c = -(njSin(local_24) * local_2cg->scl.x);
+	local_2cg->timer.l = local_24;
+	VecTemp0.x = 0.0f;
+	VecTemp0.y = 0.0f;
+	VecTemp0.z = local_1c;
+	njPushMatrix((NJS_MATRIX *)_nj_unit_matrix_);
+	if (local_2cg->ang.x != 0)
+	{
+		njRotateX(0, (unsigned short)local_2cg->ang.x);
+	}
+	if (local_2cg->ang.y != 0)
+	{
+		njRotateY(0, (unsigned short)local_2cg->ang.y);
+	}
+	njCalcVector(0, &VecTemp0, &VecTemp1);
+	njPopMatrix(1);
+	if (local_1c - local_2cg->scl.y > -3.0f || (local_24 & 0xffff) > 0x4000)
+	{
+		return 1;
+	}
+	local_2cg->scl.y = local_1c;
+	SetPositionP((unsigned char)local_20, local_2cg->pos.x + VecTemp1.x, local_2cg->pos.y + VecTemp1.y, local_2cg->pos.z + VecTemp1.z);
+	GetPlayerPosition((unsigned char)local_20, 1, &_last_pos, 0);
+	playermwp[local_20]->spd.x = *(float *)((char *)local_28 + 0x20) - _last_pos.x;
+	playermwp[local_20]->spd.y = *(float *)((char *)local_28 + 0x24) - _last_pos.y;
+	playermwp[local_20]->spd.z = *(float *)((char *)local_28 + 0x28) - _last_pos.z;
+	return 0;
 }
 
 // FUNCTION: SADX 0x008bb8e0

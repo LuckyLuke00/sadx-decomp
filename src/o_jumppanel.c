@@ -1,4 +1,5 @@
 #include "decls.h"
+#include "___now/___draw.h"
 extern struct NJS_TEXLIST texlist_eff_jp[5];
 extern struct NJS_SPRITE spr_eff_jp;
 
@@ -88,9 +89,154 @@ void RefreshJumpPanel(void)
 	}
 }
 
-// STUB: SADX 0x005b3730
+// FUNCTION: SADX 0x005b3730
 void StartPlayerPanelJump(struct taskwk *ptwp)
 {
+	short local_10;
+	struct taskwk *local_ci;
+	struct colliwk *local_8g;
+
+	RefreshJumpPanel();
+	local_8g = ptwp->cwp->hit_cwp;
+	local_ci = local_8g->mytask->twp;
+	local_10 = local_ci->wtimer;
+	local_ci->mode = 1;
+	if (local_10 == 9)
+	{
+		local_10 = 0;
+	}
+	else if (jumppanel_tp_list[local_10 + 1] == 0)
+	{
+		local_10 = 0;
+	}
+	else
+	{
+		local_10 += 1;
+	}
+	jumppanel_tp_list[local_10]->twp->mode = 2;
+}
+
+// FUNCTION: SADX 0x005b37c0
+long ExecutePlayerPanelJump(struct taskwk *ptwp, struct motionwk2 *pmwp, struct playerwk *ppwp)
+{
+	struct task *local_5cs;
+	struct NJS_POINT3 local_58i;
+	struct NJS_POINT3 local_4cg;
+	struct NJS_POINT3 local_40m;
+	long local_34l;
+	short local_30j;
+	float local_2cg;
+	long local_28;
+	struct taskwk *local_24;
+	float local_20;
+	long local_1c;
+	struct NJS_POINT3 local_18;
+	short local_8g;
+
+	local_30j = 0;
+	for (local_24 = 0; local_30j < 0xa; local_30j++)
+	{
+		if (jumppanel_tp_list[local_30j] == 0)
+		{
+			return 0;
+		}
+		if (jumppanel_tp_list[local_30j]->twp->mode == 2)
+		{
+			local_8g = local_30j;
+			local_24 = jumppanel_tp_list[local_30j]->twp;
+			break;
+		}
+	}
+	if (local_24 == 0)
+	{
+		return 0;
+	}
+	local_40m.z = 0.0f;
+	local_40m.x = local_40m.z;
+	local_40m.y = ppwp->p.center_height + 3.8f;
+	njPushMatrix((NJS_MATRIX *)_nj_unit_matrix_);
+	if (local_24->ang.z != 0)
+	{
+		njRotateZ(0, (unsigned short)local_24->ang.z);
+	}
+	if (local_24->ang.x != 0)
+	{
+		njRotateX(0, (unsigned short)local_24->ang.x);
+	}
+	if (local_24->ang.y != 0)
+	{
+		njRotateY(0, (unsigned short)local_24->ang.y);
+	}
+	njCalcVector(0, &local_40m, &local_18);
+	njPopMatrix(1);
+	local_18.x = local_24->pos.x - ptwp->cwp->info->center.x + local_18.x;
+	local_18.y = local_24->pos.y - ptwp->cwp->info->center.y + local_18.y;
+	local_18.z = local_24->pos.z - ptwp->cwp->info->center.z + local_18.z;
+	local_2cg = njScalor(&local_18);
+	local_20 = njScalor(&pmwp->spd);
+	___njUnitVector(&local_18);
+	local_1c = local_24->ang.x;
+	local_28 = local_24->ang.z;
+	if (local_2cg <= local_20)
+	{
+		local_58i.z = 0.0f;
+		local_58i.x = local_58i.z;
+		local_58i.y = 3.3f;
+		njPushMatrix((NJS_MATRIX *)_nj_unit_matrix_);
+		if (local_24->ang.z != 0)
+		{
+			njRotateZ(0, (unsigned short)local_24->ang.z);
+		}
+		if (local_24->ang.x != 0)
+		{
+			njRotateX(0, (unsigned short)local_24->ang.x);
+		}
+		njCalcVector(0, &local_58i, &local_4cg);
+		njPopMatrix(1);
+		ptwp->pos.x = local_24->pos.x + local_4cg.x;
+		ptwp->pos.y = local_24->pos.y + local_4cg.y;
+		ptwp->pos.z = local_24->pos.z + local_4cg.z;
+		ptwp->ang.x = local_1c;
+		ptwp->ang.y = -local_24->ang.y;
+		ptwp->ang.z = local_28;
+		PClearSpeed(pmwp, ppwp);
+		ptwp->flag |= 2;
+		RefreshJumpPanel();
+		local_2cg = 0.0f;
+		local_5cs = CreateElementalTask(2, 6, EffectJumpPannel);
+		if (local_5cs != 0)
+		{
+			local_5cs->twp->pos = ptwp->pos;
+			local_5cs->twp->ang = local_24->ang;
+		}
+	}
+	else
+	{
+		if (local_20 < 9.0f)
+		{
+			local_20 = 9.0f;
+		}
+		else if (local_20 < 15.0f)
+		{
+			local_20 += 0.5f;
+		}
+		local_18.x *= local_20;
+		local_18.y *= local_20;
+		local_18.z *= local_20;
+		pmwp->spd = local_18;
+		ptwp->pos.x += local_18.x;
+		ptwp->pos.y += local_18.y;
+		ptwp->pos.z += local_18.z;
+		local_28 = -((int)(atan2((double)local_18.x, (double)local_18.y) * 65536.0 / 6.283184));
+		local_1c = (long)(asin((double)local_18.z) * 65536.0 / 6.283184);
+		local_34l = (long)(atan2((double)local_18.x, (double)-local_18.z) * 65536.0 / 6.283184);
+		ptwp->ang.x = AdjustAngle(ptwp->ang.x, local_1c, 0x1000);
+		ptwp->ang.y = AdjustAngle(ptwp->ang.y, local_34l, 0x1000);
+		ptwp->ang.z = AdjustAngle(ptwp->ang.z, local_28, 0x1000);
+		PConvertVector_G2P(ptwp, &local_18);
+		ppwp->spd = local_18;
+	}
+	return (long)(local_2cg / 9.0f);
 }
 
 // FUNCTION: SADX 0x005b3c80
@@ -141,9 +287,17 @@ void ObjectJumpPanel(struct task *tp)
 	tp->exec = ObjectJumpPanelRegular;
 }
 
-// STUB: SADX 0x005b3db0
+// FUNCTION: SADX 0x005b3db0
 void ObjectJumpPanelSetNumber(struct task *tp)
 {
+	struct taskwk *local_8;
+
+	local_8 = tp->twp;
+	if (local_8->scl.x >= 10.0f || local_8->scl.x < 0.0f)
+	{
+		local_8->scl.x = 0.0f;
+	}
+	local_8->wtimer = (int)njRoundOff(local_8->scl.x);
 }
 
 // FUNCTION: SADX 0x005b3e10
@@ -176,9 +330,27 @@ void ObjectJumpPanelRegular(struct task *tp)
 	ObjectJumpPanelDisplay(tp);
 }
 
-// STUB: SADX 0x005b3ee0
+// FUNCTION: SADX 0x005b3ee0
 void FUN_005b3ee0(struct task *param_1)
 {
+	struct taskwk *local_cg;
+	struct colliwk *local_8g;
+
+	local_cg = param_1->twp;
+	if (local_cg->cwp == 0)
+	{
+		return;
+	}
+	local_8g = param_1->twp->cwp->hit_cwp;
+	if (local_8g != 0 && local_8g->id == 0 && local_8g->mytask->twp->counter.b[0] == 0 && local_cg->wtimer != 0 && local_cg->wtimer != 1)
+	{
+		if (local_cg->timer.l++ >= 0xe10)
+		{
+			local_cg->timer.l = 0xe10;
+		}
+		return;
+	}
+	local_cg->timer.l = 0;
 }
 
 // FUNCTION: SADX 0x005b3f80
@@ -296,7 +468,16 @@ void EffJPDisp(struct task *tp)
 	___njColorBlendingMode(1, 6);
 }
 
-// STUB: SADX 0x005b42f0
+// FUNCTION: SADX 0x005b42f0
 void EffJPExec(struct task *tp)
 {
+	struct taskwk *local_8;
+
+	local_8 = tp->twp;
+	if (++local_8->btimer >= 9)
+	{
+		FreeTask(tp);
+		return;
+	}
+	EffJPDisp(tp);
 }
