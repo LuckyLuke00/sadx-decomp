@@ -84,9 +84,25 @@ void NextThread()
 	cThread = (struct thread *)local_8;
 }
 
-// STUB: SADX 0x005a4d70
-void TH_Wait()
+// FUNCTION: SADX 0x005a4d70
+__declspec(naked) void TH_Wait()
 {
+	__asm
+	{
+		pushfd
+		pushad
+		mov edx, cThread
+		or edx, edx
+		je LAB_005a4d8d
+		mov [edx]thread.sp, esp
+		call NextThread
+		mov edx, cThread
+		mov esp, [edx]thread.sp
+	LAB_005a4d8d:
+		popad
+		popfd
+		ret
+	}
 }
 
 // FUNCTION: SADX 0x005a4d90
@@ -112,9 +128,17 @@ void FUN_005a4db0(void *param_1)
 	}
 }
 
-// STUB: SADX 0x005a4e00
-void FUN_005a4e00()
+// FUNCTION: SADX 0x005a4e00
+__declspec(naked) void FUN_005a4e00()
 {
+	__asm
+	{
+		mov edx, cThread
+		mov esp, [edx]thread.sp
+		popad
+		popfd
+		ret
+	}
 }
 
 // FUNCTION: SADX 0x005a4e10
@@ -187,9 +211,21 @@ void TH_SetFunc(struct thread *tp, void (*func)(void *), void *pParam)
 	}
 }
 
-// STUB: SADX 0x005a4f80
+// FUNCTION: SADX 0x005a4f80
 void TH_SetStack(struct thread *tp, void (*func)(void *), void *pParam)
 {
+	__asm
+	{
+		mov edx, tp
+		mov esp, [edx]thread.spbase
+		push pParam
+		push offset FUN_005a4d90
+		push func
+		pushfd
+		pushad
+		mov [edx]thread.sp, esp
+		mov esp, ebp
+	}
 }
 
 // FUNCTION: SADX 0x005a4fa0

@@ -1685,6 +1685,9 @@ signed char DAT_025d9b74[10];
 // GLOBAL: SADX 0x025d9b80
 signed char DAT_025d9b80[1];
 
+// GLOBAL: SADX 0x025d9fb0
+struct PL_KILLCOLLI * *KillingCollisionModelsListList[43];
+
 // GLOBAL: SADX 0x025da4b0
 long slSeqRunning;
 
@@ -7299,6 +7302,9 @@ void *pDispSave[8];
 // GLOBAL: SADX 0x05baf4d0
 struct task *btp[8];
 
+// GLOBAL: SADX 0x05baf4f0
+int DAT_05baf4f0;
+
 // GLOBAL: SADX 0x05baf4f4
 struct mhead *fmp;
 
@@ -7313,6 +7319,15 @@ void *pExecute;
 
 // GLOBAL: SADX 0x05baf524
 void *makethread;
+
+// GLOBAL: SADX 0x05baf528
+long *g_IntPtr;
+
+// GLOBAL: SADX 0x05baf52c
+struct task *g_TaskPtr;
+
+// GLOBAL: SADX 0x05baf530
+int g_Index;
 
 // GLOBAL: SADX 0x05baf538
 int plboss_type;
@@ -7335,11 +7350,17 @@ char evExecFlag[512];
 // GLOBAL: SADX 0x05bafb00
 unsigned char seqVars[512];
 
+// GLOBAL: SADX 0x05bafd00
+int DAT_05bafd00;
+
 // GLOBAL: SADX 0x05bafd08
 int evno;
 
 // GLOBAL: SADX 0x05bafd0c
 signed char scPlayableFlag[8];
+
+// GLOBAL: SADX 0x05bafd14
+long slSeqSleepCounter;
 
 // GLOBAL: SADX 0x05bafd18
 short ssSceneNo;
@@ -7350,11 +7371,23 @@ struct BOSSPLAYER_CREATE_PARAM DAT_05bafd1c;
 // GLOBAL: SADX 0x05bafd4c
 struct SEQ_SECTION *pCurSection;
 
+// GLOBAL: SADX 0x05bafd50
+int DAT_05bafd50;
+
+// GLOBAL: SADX 0x05baff50
+int DAT_05baff50;
+
 // GLOBAL: SADX 0x05bb00a8
 unsigned char flgPlayingSuperSonic;
 
 // GLOBAL: SADX 0x05bb00a9
 unsigned char gu8flgPlayingMetalSonic;
+
+// GLOBAL: SADX 0x05bb00ac
+unsigned int DAT_05bb00ac;
+
+// GLOBAL: SADX 0x05bb00b0
+unsigned int DAT_05bb00b0;
 
 // GLOBAL: SADX 0x05bb00b4
 int SerifStat;

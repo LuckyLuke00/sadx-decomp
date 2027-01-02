@@ -424,6 +424,7 @@ struct pheadeyewk;
 struct PL_ACTION;
 struct PL_FACE;
 struct PL_JOIN_VERTEX;
+struct PL_KILLCOLLI;
 struct PL_LANDPOSI;
 struct PLAYER_CONTINUE_DATA;
 struct player_parameter;
@@ -4211,6 +4212,14 @@ static_assert(offsetof(PL_JOIN_VERTEX, srcdepth) == 0xe, "PL_JOIN_VERTEX::srcdep
 static_assert(offsetof(PL_JOIN_VERTEX, dstdepth) == 0xf, "PL_JOIN_VERTEX::dstdepth");
 static_assert(offsetof(PL_JOIN_VERTEX, org) == 0x10, "PL_JOIN_VERTEX::org");
 static_assert(offsetof(PL_JOIN_VERTEX, pnum) == 0x14, "PL_JOIN_VERTEX::pnum");
+
+struct PL_KILLCOLLI {
+    long character;
+    struct obj *object;
+};
+static_assert(sizeof(PL_KILLCOLLI) == 0x8, "sizeof PL_KILLCOLLI");
+static_assert(offsetof(PL_KILLCOLLI, character) == 0x0, "PL_KILLCOLLI::character");
+static_assert(offsetof(PL_KILLCOLLI, object) == 0x4, "PL_KILLCOLLI::object");
 
 struct RAINEFF {
     int num;

@@ -15,6 +15,7 @@ void FreeTask(struct task *tp);
 void FUN_004f3d40(void *param_1);
 extern struct task *btp[8];
 extern struct task *btp_Pre[8];
+extern int DAT_05baf4f0;
 
 // GLOBAL: SADX 0x05baf51c
 static struct mhead *memory;
@@ -90,9 +91,54 @@ long checkdestroytask(struct task *tp)
 	return 0;
 }
 
-// STUB: SADX 0x004f3600
+// FUNCTION: SADX 0x004f3600
 void InitTask()
 {
+	struct task *local_14;
+	struct task *local_10;
+	struct task *local_ci;
+	int local_8g;
+
+	ECPcInitInit();
+	DAT_05baf4f0 = (int)MAlloc(0x34000);
+	DAT_05baf518 = (struct task *)DAT_05baf4f0;
+	makethread = 0;
+	if (DAT_05baf518 == 0)
+	{
+		return;
+	}
+	local_8g = 0;
+	while (local_8g < 8)
+	{
+		btp[local_8g] = 0;
+		local_8g++;
+	}
+	local_14 = DAT_05baf518;
+	local_10 = local_14;
+	local_ci = 0;
+	for (local_8g = 0; local_8g < 0x1000; local_8g++)
+	{
+		local_10++;
+		if (local_8g >= 0xfff)
+		{
+			local_10 = 0;
+		}
+		local_14->next = local_10;
+		local_14->last = local_ci;
+		local_14->ocp = 0;
+		local_14->twp = 0;
+		local_14->mwp = 0;
+		local_14->fwp = 0;
+		local_14->awp = 0;
+		local_14->ctp = 0;
+		local_14->ptp = 0;
+		local_14->exec = 0;
+		local_14->disp = 0;
+		local_14->dest = 0;
+		local_14->thp = 0;
+		local_ci = local_14;
+		local_14 = local_10;
+	}
 }
 
 // FUNCTION: SADX 0x004f3750
@@ -468,9 +514,27 @@ void FUN_004f3db0(int param_1)
 	}
 }
 
-// STUB: SADX 0x004f3e20
+// DIFF: frame: the original frame has 12 more bytes; their source is unknown.
+// FUNCTION: SADX 0x004f3e20
 void LoopTask()
 {
+	int local_8;
+
+	ExecTask(8);
+	for (local_8 = 0; local_8 < 7; local_8++)
+	{
+		if (local_8 == 8)
+		{
+			local_8 = 7;
+		}
+		g_TaskPtr = btp[local_8];
+		if (g_TaskPtr != 0 && g_TaskPtr->exec == (void (*)( task *))SummaryTask && g_TaskPtr->dest == (void (*)( task *))SummaryTaskDestructor)
+		{
+			g_IntPtr = (long *)&local_8;
+			g_Index++;
+		}
+		ExecTask(local_8);
+	}
 }
 
 // FUNCTION: SADX 0x004f3ec0
@@ -623,10 +687,85 @@ void InitMemory()
 	local_8->last_block = fmp;
 }
 
-// STUB: SADX 0x004f41f0
+// FUNCTION: SADX 0x004f41f0
 void *MAlloc(unsigned int size)
 {
-	return (void *)0;
+	unsigned int local_1c;
+	struct mhead *local_18;
+	struct mhead *local_14;
+	struct mhead *local_10;
+	struct mhead *local_ci;
+	unsigned int local_8g;
+
+	if (size == 0)
+	{
+		return 0;
+	}
+	if (fmp == 0)
+	{
+		return 0;
+	}
+	if (fmp->next_block == 0)
+	{
+		return 0;
+	}
+	local_1c = size + 0x3f & ~0x1f;
+	local_18 = fmp;
+	while (local_18 != 0 && local_18->next_block != 0)
+	{
+		local_8g = (int)local_18->next_block - (int)local_18;
+		if (local_8g == local_1c)
+		{
+			local_14 = local_18->next_free;
+			local_ci = local_18->last_free;
+			if (local_14 != 0)
+			{
+				local_14->last_free = local_ci;
+			}
+			if (local_ci != 0)
+			{
+				local_ci->next_free = local_14;
+			}
+			else
+			{
+				fmp = local_14;
+			}
+			local_18->next_free = 0;
+			local_18->last_free = 0;
+			local_18 += 2;
+			return local_18;
+		}
+		else if (local_8g > local_1c)
+		{
+			local_14 = local_18->next_free;
+			local_ci = local_18->last_free;
+			local_10 = (struct mhead *)((char *)local_18 + local_1c);
+			local_10->next_free = local_14;
+			local_10->last_free = local_ci;
+			local_10->next_block = local_18->next_block;
+			local_10->last_block = local_18;
+			local_18->next_block->last_block = local_10;
+			local_18->next_block = local_10;
+			if (local_14 != 0)
+			{
+				local_14->last_free = local_10;
+			}
+			if (local_ci != 0)
+			{
+				local_ci->next_free = local_10;
+			}
+			else
+			{
+				fmp = local_10;
+			}
+			local_18->next_free = 0;
+			local_18->last_free = 0;
+			local_18 += 2;
+			return local_18;
+		}
+		local_18 = local_18->next_free;
+	}
+	return 0;
 }
 
 // FUNCTION: SADX 0x004f4390
@@ -651,26 +790,247 @@ void *CAlloc(unsigned int num, unsigned int size)
 	return (void *)local_cj;
 }
 
-// STUB: SADX 0x004f4400
+// FUNCTION: SADX 0x004f4400
 void Free(void *mp)
 {
+	struct mhead *local_18;
+	struct mhead *local_14;
+	struct mhead *local_10;
+	struct mhead *local_ci;
+	struct mhead *local_8g;
+
+	if (mp == 0)
+	{
+		return;
+	}
+	local_18 = (struct mhead *)((char *)mp - 0x20);
+	if (UNKNOWN_CONDITION)
+	{
+		UNKNOWN_NO_CODE();
+	}
+	if (UNKNOWN_CONDITION)
+	{
+		UNKNOWN_NO_CODE();
+	}
+	local_10 = local_18->last_block;
+	local_8g = local_18->next_block;
+	if (local_10 != 0 && (local_10->next_free != 0 || local_10->last_free != 0) && (local_8g->next_free != 0 || local_8g->last_free != 0) && local_8g->next_block != 0)
+	{
+		local_8g->last_block = local_10;
+		local_10->next_block = local_8g;
+		local_14 = local_8g->next_free;
+		local_ci = local_8g->last_free;
+		if (local_14 != 0)
+		{
+			local_14->last_free = local_ci;
+		}
+		if (local_ci != 0)
+		{
+			local_ci->next_free = local_14;
+		}
+		else
+		{
+			fmp = local_14;
+		}
+		local_8g->next_block->last_block = local_10;
+		local_10->next_block = local_8g->next_block;
+		return;
+	}
+	if (local_10 != 0 && (local_10->next_free != 0 || local_10->last_free != 0))
+	{
+		local_8g->last_block = local_10;
+		local_10->next_block = local_8g;
+		return;
+	}
+	if ((local_8g->next_free != 0 || local_8g->last_free != 0) && local_8g->next_block != 0)
+	{
+		local_14 = local_8g->next_free;
+		local_ci = local_8g->last_free;
+		local_18->next_free = local_14;
+		local_18->last_free = local_ci;
+		if (local_14 != 0)
+		{
+			local_8g->next_free->last_free = local_18;
+		}
+		if (local_ci != 0)
+		{
+			local_8g->last_free->next_free = local_18;
+		}
+		else
+		{
+			fmp = local_18;
+		}
+		local_18->next_block = local_8g->next_block;
+		local_8g->next_block->last_block = local_18;
+		return;
+	}
+	local_14 = fmp;
+	fmp = local_18;
+	if (local_14 != 0)
+	{
+		local_14->last_free = local_18;
+	}
+	local_18->next_free = local_14;
+	local_18->last_free = 0;
 }
 
-// STUB: SADX 0x004f45c0
+// FUNCTION: SADX 0x004f45c0
 struct task *CreateChildTask(unsigned short im, void (*exec)(struct task *), struct task *tp)
 {
-	return (struct task *)0;
+	struct taskwk *local_10;
+	struct task *local_ci;
+	struct taskwk *local_8g;
+
+	local_ci = CreateElementalTask(im, 7, exec);
+	if (local_ci != 0)
+	{
+		local_ci->next = tp->ctp;
+		if (tp->ctp != 0)
+		{
+			tp->ctp->last = local_ci;
+		}
+		tp->ctp = local_ci;
+		local_ci->last = 0;
+		local_ci->ptp = tp;
+		local_8g = local_ci->twp;
+		local_10 = tp->twp;
+		if (local_8g != 0 && local_10 != 0)
+		{
+			local_8g->pos = local_10->pos;
+			local_8g->ang = local_10->ang;
+		}
+		local_ci->thp = tp->thp;
+	}
+	else
+	{
+		return 0;
+	}
+	return local_ci;
 }
 
-// STUB: SADX 0x004f46a0
+// FUNCTION: SADX 0x004f46a0
 struct task *CreateChildrenTask(struct childtaskset *ctsp, struct task *tp)
 {
-	return (struct task *)0;
+	struct NJS_POINT3 v;
+	struct taskwk *local_1cp;
+	struct task *local_18o;
+	struct task *local_14s;
+	struct task *local_10l;
+	unsigned short local_ci;
+	struct taskwk *local_8g;
+
+	local_1cp = tp->twp;
+	local_18o = 0;
+	local_14s = local_18o;
+	njPushMatrix((NJS_MATRIX *)_nj_unit_matrix_);
+	if (local_1cp != 0)
+	{
+		njTranslateV(0, &local_1cp->pos);
+		if (local_1cp->ang.z != 0)
+		{
+			njRotateZ(0, (unsigned short)local_1cp->ang.z);
+		}
+		if (local_1cp->ang.x != 0)
+		{
+			njRotateX(0, (unsigned short)local_1cp->ang.x);
+		}
+		if (local_1cp->ang.y != 0)
+		{
+			njRotateY(0, (unsigned short)local_1cp->ang.y);
+		}
+	}
+	while (ctsp->exec != 0)
+	{
+		local_ci = ctsp->initmode;
+		local_10l = CreateElementalTask(local_ci, 7, ctsp->exec);
+		if (local_10l != 0)
+		{
+			local_10l->last = local_18o;
+			if (local_18o != 0)
+			{
+				local_18o->next = local_10l;
+			}
+			else
+			{
+				local_14s = local_10l;
+			}
+			local_10l->next = 0;
+			local_10l->ptp = tp;
+			local_8g = local_10l->twp;
+			if (local_8g != 0)
+			{
+				local_8g->flag = ctsp->flag;
+				njCalcVector(0, &ctsp->pos_offset, &v);
+				njAddVector(&v, &local_1cp->pos);
+				njAddVector(&local_8g->pos, &v);
+				local_8g->ang.x = local_1cp->ang.x + ctsp->ang_offset.x;
+				local_8g->ang.y = local_1cp->ang.y + ctsp->ang_offset.y;
+				local_8g->ang.z = local_1cp->ang.z + ctsp->ang_offset.z;
+				local_8g->counter.l = (unsigned long)ctsp->ptr;
+			}
+			local_18o = local_10l;
+		}
+		ctsp++;
+	}
+	njPopMatrix(1);
+	if (local_14s != 0)
+	{
+		if (tp->ctp != 0)
+		{
+			tp->ctp->last = local_18o;
+			local_18o->next = tp->ctp;
+		}
+		tp->ctp = local_14s;
+	}
+	return local_14s;
 }
 
-// STUB: SADX 0x004f48b0
+// FUNCTION: SADX 0x004f48b0
 void FreeTaskC(struct task *tp)
 {
+	struct task *local_10;
+	struct task *local_ci;
+	struct task *local_8g;
+
+	if (tp->exec == (void (*)( task *))FreeTaskC)
+	{
+		LoopTaskC(tp);
+		if (tp->ctp == 0)
+		{
+			tp->exec = DestroyTask;
+		}
+		return;
+	}
+	while (tp->ctp != 0)
+	{
+		if (checkdestroytask(tp) != 0)
+		{
+			DestroyTask(tp->ctp);
+		}
+		else
+		{
+			local_8g = tp->ctp;
+			local_10 = local_8g->next;
+			local_ci = local_8g->next;
+			if (local_10 != 0 && local_ci != 0)
+			{
+				local_10->last = local_ci;
+				local_ci->next = local_10;
+			}
+			else if (local_10 == 0 && local_ci != 0)
+			{
+				local_ci->next = 0;
+			}
+			else if (local_8g->ptp != 0)
+			{
+				if (local_10 != 0)
+				{
+					local_10->last = 0;
+				}
+				local_8g->ptp->ctp = local_10;
+			}
+		}
+	}
 }
 
 // FUNCTION: SADX 0x004f49a0

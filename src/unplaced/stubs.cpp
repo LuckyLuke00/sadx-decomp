@@ -780,6 +780,11 @@ void ___aftercnk()
 {
 }
 
+// STUB: SADX 0x004947f0
+void SummaryTask(struct task *tp)
+{
+}
+
 // STUB: SADX 0x00494b60
 long SummaryInit(void *Param)
 {
@@ -1118,6 +1123,12 @@ long CL_ListUpPolygonsInObject(struct obj *obp, unsigned long ulattr, struct CL_
 	return (long)0;
 }
 
+// STUB: SADX 0x004fc6b0
+long GetZxShadowOnFDPolygon(struct zxsdwstr *carry, struct obj *object)
+{
+	return (long)0;
+}
+
 // STUB: SADX 0x004fdb00
 void ListGroundForDrawing()
 {
@@ -1140,17 +1151,6 @@ void ObjectMovableSRegularExecute(struct task *tp)
 
 // STUB: SADX 0x004ffef0
 void ObjectMovableMRegularExecute(struct task *tp)
-{
-}
-
-// STUB: SADX 0x00501060
-long ObjectGCollision(struct task *tp)
-{
-	return (long)0;
-}
-
-// STUB: SADX 0x005015e0
-void FUN_005015e0(void *)
 {
 }
 

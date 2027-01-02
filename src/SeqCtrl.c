@@ -52,10 +52,74 @@ extern char evExecFlag[512];
 // GLOBAL: SADX 0x05baf6a0
 struct SEQUENCE seqTable[8];
 extern struct SEQ_SECTION *pCurSection;
+extern int DAT_05bafd00;
+extern int DAT_05bafd50;
+extern int DAT_05baff50;
 
-// STUB: SADX 0x004f49f0
+// FUNCTION: SADX 0x004f49f0
 void SeqInit()
 {
+	int local_3cj;
+	struct SEQUENCE *local_38g;
+	int local_34l;
+	int *local_30j;
+	int local_2cg;
+	int *local_28;
+	int local_24;
+	int *local_20;
+	int local_1c;
+	char *local_18;
+	int local_14;
+	unsigned char *local_10;
+	int local_ci;
+	struct SEQUENCE *local_8g;
+
+	local_8g = seqTable;
+	for (local_ci = 0x60; local_ci != 0; local_ci--)
+	{
+		local_8g->time = 0;
+		local_8g = (struct SEQUENCE *)&local_8g->emerald;
+	}
+	local_10 = seqVars;
+	for (local_14 = 0x200; local_14 != 0; local_14--)
+	{
+		*local_10 = 0;
+		local_10++;
+	}
+	local_18 = flgCompletedActionStage[0];
+	for (local_1c = 0x158; local_1c != 0; local_1c--)
+	{
+		*local_18 = 0;
+		local_18++;
+	}
+	local_20 = &DAT_05bafd00;
+	for (local_24 = 0x60; local_24 != 0; local_24--)
+	{
+		*(signed char *)local_20 = 0;
+		local_20 = (int *)((char *)local_20 + 1);
+	}
+	local_28 = &DAT_05bafd50;
+	for (local_2cg = 0x200; local_2cg != 0; local_2cg--)
+	{
+		*(signed char *)local_28 = 0;
+		local_28 = (int *)((char *)local_28 + 1);
+	}
+	local_30j = &DAT_05baff50;
+	for (local_34l = 0x158; local_34l != 0; local_34l--)
+	{
+		*(signed char *)local_30j = 0;
+		local_30j = (int *)((char *)local_30j + 1);
+	}
+	local_38g = &seqTable[8];
+	for (local_3cj = 0x200; local_3cj != 0; local_3cj--)
+	{
+		local_38g->time = 0;
+		local_38g = (struct SEQUENCE *)&local_38g->emerald;
+	}
+	FUN_004f4b70();
+	SeqPlayable(0);
+	EV_Init();
+	evfade = 0;
 }
 
 // FUNCTION: SADX 0x004f4b70
@@ -150,9 +214,52 @@ void SeqSetSection(int sec)
 	}
 }
 
-// STUB: SADX 0x004f4e10
+// FUNCTION: SADX 0x004f4e10
 void SeqInitStage()
 {
+	struct SEQ_SECTIONTBL *local_10;
+	int local_ci;
+	unsigned char *local_8g;
+
+	local_8g = seqVars;
+	for (local_ci = 0; local_ci < 0x40; local_ci++)
+	{
+		*local_8g = 0;
+		local_8g++;
+	}
+	slSeqSleepCounter = 0;
+	pCurSection = 0;
+	if (FUN_004f4bb0() == 0)
+	{
+		return;
+	}
+	if (pCurSequence == 0)
+	{
+		return;
+	}
+	if (pCurSequence->sec < 0)
+	{
+		return;
+	}
+	if (chk_advstage() == 0)
+	{
+		return;
+	}
+	local_10 = pCurSectionList + pCurSequence->sec;
+	pCurSection = local_10->psec;
+	if (pCurSequence->seqno < 0)
+	{
+		pCurSequence->seqno = 0;
+		pCurSequence->destination = local_10->stg << 8 | local_10->act;
+	}
+	if (slEventBossName != -1)
+	{
+		CreateElementalTask(2, 1, EventBossExecutor);
+	}
+	if (pCurSection->init != 0)
+	{
+		pCurSection->init();
+	}
 }
 
 // FUNCTION: SADX 0x004f4f20
@@ -176,9 +283,87 @@ int chk_advstage()
 	return 0;
 }
 
-// STUB: SADX 0x004f4fe0
+// FUNCTION: SADX 0x004f4fe0
 void SeqCtrl()
 {
+	int *local_10;
+	int local_ci;
+	int local_8g;
+
+	seqReturnedValue = 0;
+	if (slSeqSleepCounter++ < 2)
+	{
+		return;
+	}
+	if (FUN_004f4bb0() == 0)
+	{
+		return;
+	}
+	if (pCurSequence == 0)
+	{
+		return;
+	}
+	if (pCurSection == 0)
+	{
+		return;
+	}
+	if (PlayableWait() != 0)
+	{
+		return;
+	}
+	if (EV_CheckCansel() != 0)
+	{
+		return;
+	}
+	if (pCurSequence->destination != 0xffff && (ssStageNumber << 8 | ssActNumber) != pCurSequence->destination)
+	{
+		return;
+	}
+	else
+	{
+		pCurSequence->destination = 0xffff;
+	}
+	if (pCurSequence->sec == -1)
+	{
+		seqReturnedValue = 1;
+	}
+	if (evfade != 0)
+	{
+		evfade--;
+		if (evfade == 1)
+		{
+			EV_Load2(evno);
+			EV_Exec2();
+			local_ci = 0;
+			local_10 = evfadeintbl;
+			while (*local_10 >= 0 || local_ci != 0)
+			{
+				if (evno == *local_10)
+				{
+					local_ci = -1;
+					break;
+				}
+				local_10++;
+			}
+			if (local_ci != 0)
+			{
+				CreateElementalTask(2, 5, SeqTaskFadeIn);
+			}
+			else
+			{
+				pause_flg = 0;
+			}
+			evfade = 0;
+			local_8g = pCurSequence->seqno;
+			pCurSection->main(pCurSequence->seqno);
+			if (pCurSequence->seqno != -1 && local_8g == pCurSequence->seqno)
+			{
+				SeqNext();
+			}
+		}
+		return;
+	}
+	pCurSection->main(pCurSequence->seqno);
 }
 
 // FUNCTION: SADX 0x004f51d0
@@ -565,9 +750,21 @@ void SeqTaskFadeIn(struct task *tp)
 	}
 }
 
-// STUB: SADX 0x004f5a10
+// FUNCTION: SADX 0x004f5a10
 void DisplayFade(struct task *tp)
 {
+	float local_14;
+	float local_10;
+	int local_ci;
+	struct taskwk *local_8g;
+
+	local_8g = tp->twp;
+	___njColorBlendingMode(0, 8);
+	___njColorBlendingMode(1, 6);
+	local_14 = ScreenRaitoX * 640.0f;
+	local_10 = ScreenRaitoY * 480.0f;
+	local_ci = (unsigned char)local_8g->value.f << 0x18;
+	late_DrawBoxFill2D(0.0f, 0.0f, local_14, local_10, 22047.0f, local_ci, 4);
 }
 
 // FUNCTION: SADX 0x004f5ac0
