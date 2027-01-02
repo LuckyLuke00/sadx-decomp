@@ -104,7 +104,7 @@ def signature_after(text: str, pos: int) -> str:
 def declared_name(sig: str) -> str | None:
     """The name a declaration or definition declares. A __declspec(...) is not a name."""
     sig = re.sub(r"__declspec\s*\([^()]*\)", "", sig)
-    m = re.search(r"\(\s*\*\s*(\w+)", sig)
+    m = re.search(r"\(\s*(?:\*\s*)+(\w+)", sig)
     if m and re.match(r"[^(]*\(\s*\*", sig):
         return m.group(1)
     head = sig.split("=")[0]
@@ -245,11 +245,24 @@ def context_sources(context: Path | None, sources: dict[str, str]) -> dict[str, 
     return {rel: text for rel, text in read_sources(context).items() if rel not in sources}
 
 
+def enclosing_class(text: str, position: int) -> str | None:
+    """The class whose body holds POSITION, without its namespaces, or None outside a class."""
+    code = blank_literals(text[:position])
+    opened = []  # the class name of each open brace, None for another block
+    for m in re.finditer(r"(?:\b(?:class|struct)\s+([\w:]+)[^;{}()]*)?\{|\}", code):
+        if m.group(0) != "}":
+            opened.append(m.group(1))
+        elif opened:
+            opened.pop()
+    return opened[-1] if opened else None
+
+
 def parse_annotations(text: str) -> list[tuple[str, int, str]]:
     """(kind, address, signature) of each annotation: the signature is the first code line after it, without
     `__declspec(naked)`, which only a definition may carry: declared from it, the name fails every file. A GLOBAL
     whose first line after its markers is a `//` comment is left out: reccmp reads that comment as the name to look
-    up, such as a template's static member, so no line here defines it."""
+    up, such as a template's static member, so no line here defines it. A method that its class body defines reads as
+    `Class::Name(...)`, as outside the class."""
     found = []
     for m in annotation().finditer(text):
         kind, address = m.group(1), int(m.group(2), 16)
@@ -273,6 +286,11 @@ def parse_annotations(text: str) -> list[tuple[str, int, str]]:
         if by_name:
             continue
         sig = re.sub(r"__declspec\s*\(\s*naked\s*\)\s*", "", signature_after(rest, 0))
+        if kind in FUNCTION_KINDS and text[text.rfind("\n", 0, m.start(1)) + 1].isspace():
+            owner, name = enclosing_class(text, m.start(1)), declared_name(sig)
+            if owner and name:
+                sig = re.sub(rf"^virtual\s+|(?<![\w:]){re.escape(name)}(?=\s*\()",
+                             lambda part: "" if part.group(0) != name else f"{owner}::{name}", sig)
         found.append((kind, address, sig))
     return found
 
@@ -281,6 +299,14 @@ def static_variables(text: str) -> set[str]:
     """The names of the static variables that TEXT defines at file scope."""
     return {m.group(1) for m in re.finditer(r"^static\b[^;{}=()]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*[;=]",
                                             strip_code(text), re.M)}
+
+
+def file_variables(text: str) -> set[str]:
+    """The names that TEXT uses for a variable: its static ones, its `extern` lines and its GLOBAL definitions. In
+    that file such a name never means a function of another file."""
+    globals_ = {declared_name(sig.split("=")[0].strip())
+                for kind, _, sig in parse_annotations(text) if kind == "GLOBAL"}
+    return static_variables(text) | globals_ | {name for name, _ in local_declarations(text)[1]}
 
 
 def unannotated_statics(text: str) -> set[str]:
@@ -302,9 +328,10 @@ def local_declarations(text: str) -> tuple[list[tuple[str, str]], list[tuple[str
         funcs.append((m.group(2), without_parameter_names(" ".join(m.group(1).split()))))
     for m in re.finditer(r"^extern\s+([^;{}]+);", strip_code(text), re.M):
         decl = " ".join(m.group(1).split())
-        if "(" in decl and not re.search(r"\(\s*\*", decl):
+        name = declared_name(decl)
+        if re.search(rf"\b{re.escape(name)}\s*\(", decl):  # a function, also one with a parameter such as int (*p)[4]
             continue
-        vars_.append((declared_name(decl), decl))
+        vars_.append((name, decl))
     return funcs, vars_
 
 

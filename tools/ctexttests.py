@@ -42,6 +42,7 @@ def check_declared_name() -> list[str]:
              ("extern short DAT_00501000;", "DAT_00501000"),
              ("int DAT_00501000[4] = {1, 2};", "DAT_00501000"),
              ("void (*f)(int)", "f"),
+             ("void (**f[8])(int) =", "f"),
              ("void Foo::Bar(int a)", "Foo::Bar"),
              ("SOCFileStream::~SOCFileStream()", "SOCFileStream::~SOCFileStream"),
              ("Magic::RenderCore::Texture::~Texture()", "Magic::RenderCore::Texture::~Texture"),

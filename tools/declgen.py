@@ -122,7 +122,8 @@ class Types(names.Types):
 
     def write(self, defined, forward):
         lines = [HEADER, "#pragma once", "#pragma warning(disable: 4480)", "#include <stddef.h>", ""]
-        fwd = sorted((n for n in forward | defined if self.kind.get(n, "struct") != "enum"), key=str.lower)
+        fwd = sorted((n for n in forward | defined if self.kind.get(n, "struct") != "enum"),
+                     key=lambda n: (n.lower(), n))
         for n in fwd:
             lines.append(f"{self.kind.get(n, 'struct')} {n};")
         lines.append("")
@@ -195,7 +196,7 @@ def write(context: Path | None, tables: Path | None) -> int:
     local_vars = collections.defaultdict(set)
     own_decls = set()  # (name, declaration) pairs from this tree's files, not the context's
     free_decls = collections.defaultdict(set)  # name: (file, declaration) of this tree's file-scope function ones
-    own_copies = {}  # file: the names of its static variables and of the static functions it defines unannotated
+    own_copies = {}  # file: the names of its variables and of the static functions it defines unannotated
     header_funcs = set()  # LIBRARY addresses: a use by name gets the library header's own declaration, as swprintf
     file_tokens = {}
     member_tokens = {}  # file: the names it writes after . or ->, as counts
@@ -217,7 +218,7 @@ def write(context: Path | None, tables: Path | None) -> int:
         found = re.findall(r"[A-Za-z_]\w*", code)
         file_tokens[rel] = collections.Counter(found)
         member_tokens[rel] = collections.Counter(re.findall(r"(?:\.|->)\s*([A-Za-z_]\w*)", code))
-        own_copies[rel] = names.unannotated_statics(text) | names.static_variables(text)
+        own_copies[rel] = names.unannotated_statics(text) | names.file_variables(text)
         tokens |= set(found)
         counts.update(found)
         pure_slots.update(PURE_SLOT.findall(code))
@@ -284,7 +285,7 @@ def write(context: Path | None, tables: Path | None) -> int:
         if a in funcs and funcs[a]["name"].startswith("FUN_") and dname and not dname.startswith("FUN_"):
             funcs[a] = dict(funcs[a], name=dname)
             fnames.setdefault(dname, []).append(a)
-        if tables is None and a in funcs and not funcs[a]["scope"]:
+        if a in funcs and not funcs[a]["scope"]:
             funcs[a] = dict(funcs[a], scope="L" if d[2] else "G", file=d[0])
     if tables is None:
         gnames = global_names(defined_globals, context_globals, before, fnames)
@@ -322,7 +323,8 @@ def write(context: Path | None, tables: Path | None) -> int:
     for tok in tokens:
         if re.fullmatch(r"FUN_[0-9a-f]{8}", tok):
             a = int(tok[4:], 16)
-            if a in funcs and (a not in defined_funcs or counts[tok] > 1) and counts[tok] > pure_slots[tok]:
+            slot_uses = pure_slots[tok] and pure_slots[tok] + sum(found[tok] for found in member_tokens.values())
+            if a in funcs and (a not in defined_funcs or counts[tok] > 1) and counts[tok] > slot_uses:
                 used_funcs.add(a)
                 library_name = runtime.get(a, "")  # a library function such as memset: the tables may not name it
                 name = library_name if re.fullmatch(r"[A-Za-z_]\w*", library_name) else funcs[a]["name"]
@@ -343,11 +345,11 @@ def write(context: Path | None, tables: Path | None) -> int:
         row = funcs[a]
         name = row["name"]
         d = defined_funcs.get(a)
-        if d and (d[2] or "::" in (names.declared_name(d[1]) or "")):
+        if d and (d[2] or not d[1] or "::" in (names.declared_name(d[1]) or "")):
             others = sorted(users[a] - {d[0]})
             if d[2] and others:
                 problems.append(f"{name} is static in {d[0]} but {', '.join(others)} use it: drop the static")
-            continue  # static or a method: its file declares it
+            continue  # static, a method or an instance of a template: its file or its header declares it
         c = context_funcs.get(a)
         chosen_locally = False
         if d:
@@ -363,6 +365,8 @@ def write(context: Path | None, tables: Path | None) -> int:
             sig = row["proto"].rstrip(";")
         elif a in before.stubs:
             sig = before.stubs[a]
+        elif all(name in own_copies[rel] for rel, found in file_tokens.items() if name in found):
+            continue  # each file that names it has its own folded copy
         else:
             fatal.append(f"{name} (0x{a:08x}): no known prototype. Declare it at the top of the file that calls it.")
             continue
@@ -394,12 +398,13 @@ def write(context: Path | None, tables: Path | None) -> int:
     # these files. A global function that the original made static may still share one while functions.h leaves it
     # out (see left_out), as when its caller is not ported yet.
     def left_out(name, group):
-        """Whether the global functions of GROUP are of scope L, defined in this tree or the context, and left out of
-        functions.h: no file but its own names each one, and that one only in its definition. Two or more take
-        different parameters, so the linker tells them apart. Each other function is static, and each other file that
-        names it defines one of them or a folded copy, so every file means its own."""
+        """Whether the global functions of GROUP are defined in this tree or the context, and left out of functions.h:
+        no file but its own names each one, and that one only in its definition. In a context they must be of scope L
+        too, for a file to come may call another one. Two or more take different parameters, so the linker tells them
+        apart. Each other function is static, and each other file that names it defines one of them or a folded copy,
+        so every file means its own."""
         outside = [a for a in group if not (defined_funcs.get(a) or context_funcs.get(a) or ("", "", False))[2]]
-        if not outside or any(a in decls or funcs[a]["scope"] != "L" for a in outside):
+        if not outside or any(a in decls or (context_sources and funcs[a]["scope"] != "L") for a in outside):
             return False
         found_in = {a: defined_funcs.get(a) or context_funcs[a] for a in group}
         if len({names.declaration_key(found_in[a][1]) for a in outside}) != len(outside):

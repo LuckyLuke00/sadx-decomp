@@ -31,6 +31,18 @@ def check_signature_index() -> list[str]:
     return failures
 
 
+def check_class_annotations() -> list[str]:
+    """A method that its class body defines reads with its class, so functions.h leaves it out. A function in a
+    namespace or after the class reads as it stands."""
+    text = ("namespace Magic\n{\nclass Base;\nclass Pad : public Base // {\n{\npublic:\n\tPad() {}\n"
+            "\t// FUNCTION: SADX 0x00401000\n\tvirtual bool IsDown(int code) const { return false; }\n"
+            "\t// FUNCTION: SADX 0x00401010\n\tint Count() { return 1; }\n};\n"
+            "\t// FUNCTION: SADX 0x00401020\n\tint Count(int a)\n{\n}\n}\n")
+    wanted = ["bool Pad::IsDown(int code) const", "int Pad::Count()", "int Count(int a)"]
+    found = [sig for _, _, sig in names.parse_annotations(text)]
+    return [] if found == wanted else [f"parse_annotations reads {found} in and after a class, not {wanted}"]
+
+
 def check_without_static() -> list[str]:
     """`static` goes from the signature line only, also when a comment or a blank line sits between the annotation
     and the signature. The result is None when the signature has no `static`, when SHARED is None, or when the
@@ -622,6 +634,16 @@ def check_static_variables() -> list[str]:
     return [] if found == wanted else [f"static_variables gives {sorted(found)}, not {sorted(wanted)}"]
 
 
+def check_file_variables() -> list[str]:
+    """file_variables adds the `extern` lines and the GLOBAL definitions of a file to its static variables: not a
+    function, a local or a name in a comment."""
+    text = ("extern struct Lamp lamp;\nstatic int Count;\n// extern int Note;\nextern int Bar(void);\n"
+            "extern void Fill(float (*rows)[4]);\nextern void (*Hook)(int);\n\n"
+            "// GLOBAL: SADX 0x00000010\nstruct Lamp sun = {1};\n\nvoid Foo(int a)\n{\n\tint local;\n}\n")
+    found, wanted = names.file_variables(text), {"lamp", "Count", "sun", "Hook"}
+    return [] if found == wanted else [f"file_variables gives {sorted(found)}, not {sorted(wanted)}"]
+
+
 def check_name_line() -> list[str]:
     """Only a pointer to an array needs its name in a comment for reccmp."""
     cases = {"struct Point (*Lines)[20][2]": ["// Lines"], "struct Point Lines[20][2]": [], "void (*Hook)(int)": [],
@@ -646,13 +668,12 @@ def check_names_only() -> list[str]:
 
 def run() -> list[str]:
     """Every check of this module, in order."""
-    checks = [check_signature_index, check_without_static, check_kept_alive, check_wrapped_stubs,
-              check_definition_block, check_name_line, check_stub_functions_wrap, check_stub_functions_keeps_globals,
-              check_stub_functions_whole_structs,
-              check_cast_calls, check_one_edit_apart,
-              check_short_globals, check_ftol_casts, check_with_renames_names, check_with_renames_order,
-              check_with_renames_ftol, check_cast_globals, check_runtime_line, check_undeclared, check_with_runtime,
-              check_with_earlier, check_without_declarations, check_tool_lines, check_about_reply, check_build_errors,
-              check_error_count, check_own_types, check_static_variables,
-              check_names_only]
+    checks = [check_signature_index, check_class_annotations, check_without_static, check_kept_alive,
+              check_wrapped_stubs, check_definition_block, check_name_line, check_stub_functions_wrap,
+              check_stub_functions_keeps_globals, check_stub_functions_whole_structs, check_cast_calls,
+              check_one_edit_apart, check_short_globals, check_ftol_casts, check_with_renames_names,
+              check_with_renames_order, check_with_renames_ftol, check_cast_globals, check_runtime_line,
+              check_undeclared, check_with_runtime, check_with_earlier, check_without_declarations, check_tool_lines,
+              check_about_reply, check_build_errors, check_error_count, check_own_types, check_static_variables,
+              check_file_variables, check_names_only]
     return [failure for check in checks for failure in check()]

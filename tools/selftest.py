@@ -424,7 +424,9 @@ def check_decls_trees() -> list[str]:
                  ("0x00405000", "Helper", "L", "src/z.c", "o_z.obj"),
                  ("0x00406000", "Exec", "L", "src/z.c", "o_z.obj"),
                  ("0x00407000", "Kill", "L", "src/x.c", "o_x.obj"),
-                 ("0x00408000", "Kill", "L", "src/y.c", "o_y.obj")]
+                 ("0x00408000", "Kill", "L", "src/y.c", "o_y.obj"),
+                 ("0x00409000", "FUN_00409000", "", "", "", ""),
+                 ("0x0040a000", "Fill", "", "", "o_f.obj"), ("0x0040b000", "Fill", "", "", "o_f.obj")]
     globals_ = [("0x00501000", "obj_c_info", "o_x.obj"), ("0x00502000", "obj_c_info", "o_y.obj"),
                 ("0x00503000", "DAT_00503000", "o_z.obj")]
     own_static = f"// GLOBAL: {target} 0x00502000\nstatic int obj_c_info[2];\n\n"
@@ -455,6 +457,8 @@ def check_decls_trees() -> list[str]:
               {"src/x.c": exec_here + "\n" + disp_x_int},
               {"src/emblem.c": exec_there, "src/y.c": "void DispX(struct task *tp);\n" + disp_y_calls}, 1,
               "share the name", None),
+             ("a static function and a global one that only its definition names",
+              {"src/x.c": exec_here, "src/emblem.c": exec_there}, {}, 0, "", []),
              ("a static function with no context", {"src/x.c": exec_here}, {}, 0, "", []),
              ("a static function and a file-local global one that only its definition names",
               {"src/x.c": kill_here, "src/y.c": kill_there}, {}, 0, "", []),
@@ -468,6 +472,21 @@ def check_decls_trees() -> list[str]:
                "src/y.c": kill_there}, {}, 0, "", []),
              ("an interface slot with an address name",
               {"src/x.cpp": "class Device\n{\npublic:\n\tvirtual void FUN_00406000() = 0;\n};\n"}, {}, 0, "", []),
+             ("an interface slot with an address name and a call through it",
+              {"src/x.cpp": "class Device\n{\npublic:\n\tvirtual void FUN_00409000() = 0;\n};\n"
+                            + disp_x_int.replace("{\n}", "{\n\tdevice->FUN_00409000();\n}")}, {}, 0, "", []),
+             ("an address name that each file has its own copy of",
+              {"src/x.c": "static void FUN_00409000()\n{\n}\n\n"
+                          + disp_x_int.replace("{\n}", "{\n\tFUN_00409000();\n}")}, {}, 0, "", []),
+             ("an address name that no file declares",
+              {"src/x.c": disp_x_int.replace("{\n}", "{\n\tFUN_00409000();\n}")}, {}, 1, "no known prototype", None),
+             ("an instance of a template",
+              {"src/t.h": f"// TEMPLATE: {target} 0x00409000\n// ??$FUN_00409000@H@@YAXH@Z\n",
+               "src/u.h": "template <class T> void FUN_00409000(T value)\n{\n}\n",
+               "src/x.c": disp_x_int.replace("{\n}", "{\n\tFUN_00409000(1);\n}")}, {}, 0, "", []),
+             ("two overloads with no scope in the tables",
+              {"src/x.c": f"// FUNCTION: {target} 0x0040a000\nvoid Fill(int a)\n{{\n\tFill(1.0f);\n}}\n\n"
+                          f"// FUNCTION: {target} 0x0040b000\nvoid Fill(float a)\n{{\n}}\n"}, {}, 0, "", []),
              ("two file-local global functions with the same parameters",
               {"src/x.c": kill_global.replace("int mode", "struct task *tp"), "src/y.c": kill_there}, {}, 2,
               "share the name", None),
