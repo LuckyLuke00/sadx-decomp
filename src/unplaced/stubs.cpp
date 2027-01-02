@@ -1000,18 +1000,6 @@ void MJoinVertexes(struct obj *pobj, struct NJS_MOTION *pmot, float frame, struc
 {
 }
 
-// STUB: SADX 0x004cdea0
-int LoadFile(char *fname, void *buff)
-{
-	return (int)0;
-}
-
-// STUB: SADX 0x004ce110
-int LoadFileWithMalloc(char *, void **)
-{
-	return (int)0;
-}
-
 // STUB: SADX 0x004cf6a0
 long __GetFileSize(const char *fname)
 {
@@ -3211,6 +3199,11 @@ void EffectJetBomb(struct task *tp)
 
 // STUB: SADX 0x0086a1e0
 void late_DisplayBalls()
+{
+}
+
+// STUB: SADX 0x0086a350
+void InitInitCasino()
 {
 }
 
