@@ -9,18 +9,23 @@ match.
 renaming() gives such an operand the array's name with its offset, on both sides. An operand counts only when both
 sides have it at the same place next to the same matched array: past the end as an immediate, before the start as a
 scaled index. A scale of the element size takes one element, also of the innermost array: a[row][n - 1] starts one
-element of a row before a. For another scale, the array is the nearest one after the operand that holds the distance as
-a number of its elements, and the game has no global that starts at the operand. A scale of the element size may start
-further away: a table that starts at type 32 is indexed with type - 32. A pointer that walks one field of each element
-ends past the end plus the field offset; that counts when both sides also start the pointer at the array plus the same
-offset. A function that matches stays as it is. Any other function is compared again with the names, and the better
-result counts.
+element of a row before a. `lea ebx, [ecx + ecx*2]` and then ebx*8 is ecx*24, so such an index also counts with the
+scale 24. For another scale, the array is the nearest one after the operand that holds the distance as a number of its
+elements, and the game has no global that starts at the operand. A scale of the element size may start further away: a
+table that starts at type 32 is indexed with type - 32. With that scale, the operand may also mean one field of the
+element before the array: pairs[n - 1][1]. When both sides also refer to the same place inside the array, any other
+immediate or scaled index whole elements away from it counts: a table of a quarter of a sine wave is read from both
+ends, as table[2048 - n] and table[n - 2048]. A pointer that walks one field of each element ends past the
+end plus the field offset; that counts when both sides also start the pointer at the array plus the same offset. A
+function that matches stays as it is. Any other function is compared again with the names, and the better result
+counts.
 
 install() makes reccmp compare each function through renaming(). Needs reccmp and capstone, so it runs in .venv.
 """
 
 import copy
 import functools
+from collections.abc import Iterator
 from typing import NamedTuple
 
 import capstone
@@ -36,13 +41,28 @@ MAX_BEFORE = 0x400  # how far before an array row_before looks
 
 class Operands(NamedTuple):
     immediates: set[int]
-    indexed: set[tuple[int, int]]  # (address, scale) of each memory operand with an index register
+    indexed: set[tuple[int, int]]  # (address, scale) of each memory operand with an index register; see scales()
 
 
 class Layout(NamedTuple):
     size: int
     element: int | None  # the size of one element: a row of an array of arrays
     item: int | None  # the size of one element of the innermost array
+
+
+def multiple(ins) -> tuple[int, int] | None:
+    """(register, factor) if INS is a lea that makes a register a multiple of one register, as [ecx + ecx*2] does."""
+    if ins.id != capstone.x86.X86_INS_LEA:
+        return None
+    target, source = ins.operands[0].reg, ins.operands[1].mem
+    if source.base != source.index or not source.index or source.disp:
+        return None
+    return target, source.scale + 1
+
+
+def scales(mem, factors: dict[int, int]) -> set[int]:
+    """The scales of the memory operand MEM: its own, and with the factor its index register was made with."""
+    return {mem.scale, mem.scale * factors.get(mem.index, 1)}
 
 
 @functools.cache
@@ -52,13 +72,18 @@ def operands(code: bytes, start: int) -> Operands:
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     md.detail = True
     found = Operands(set(), set())
+    factors: dict[int, int] = {}  # register: the factor of the last multiple() that wrote it
     for ins in md.disasm(code, start):
         branches = ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP)
         for op in ins.operands:
             if op.type == capstone.x86.X86_OP_IMM and not branches:
                 found.immediates.add(op.imm & 0xFFFFFFFF)
             elif op.type == capstone.x86.X86_OP_MEM and op.mem.index:
-                found.indexed.add((op.mem.disp & 0xFFFFFFFF, op.mem.scale))
+                found.indexed.update((op.mem.disp & 0xFFFFFFFF, scale) for scale in scales(op.mem, factors))
+        for register in ins.regs_access()[1]:
+            factors.pop(register, None)
+        if made := multiple(ins):
+            factors[made[0]] = made[1]
     return found
 
 
@@ -93,8 +118,44 @@ def row_before(db, types, value: int, scale: int):
     return None
 
 
+def field_before(db, types, value: int, scale: int):
+    """The matched array of SCALE-byte elements that the index at VALUE in the game means with one field of the element
+    before it, else None. A global that starts at VALUE is what the operand means."""
+    array = db.get(ImageId.ORIG, value + scale, exact=False)
+    layout = array_layout(array, types)
+    if (db.get(ImageId.ORIG, value) is None and layout and layout.element == scale
+            and 0 < value + scale - array.orig_addr < scale):
+        return array
+    return None
+
+
+def far_operands(db, types, orig: Operands, recomp: Operands) -> Iterator[tuple[int, int, str]]:
+    """(game address, our address, name) of each operand whole elements outside a matched array that both sides also
+    refer to at the same place inside it. A variable of the game that starts there is what the operand means."""
+    def offsets(side: Operands, start: int) -> set[tuple[int, int]]:
+        """(distance from START, scale) of each operand of SIDE; an immediate has the scale 0."""
+        return ({(value - start, 0) for value in side.immediates}
+                | {(value - start, scale) for value, scale in side.indexed})
+
+    values = orig.immediates | {value for value, _ in orig.indexed}
+    arrays = {array.orig_addr: array for value in values if (array := db.get(ImageId.ORIG, value, exact=False))}
+    for array in arrays.values():
+        layout = array_layout(array, types)
+        if not layout or not layout.item:
+            continue
+        shared = offsets(orig, array.orig_addr) & offsets(recomp, array.recomp_addr)
+        if not any(0 <= offset < layout.size for offset, _ in shared):
+            continue
+        for offset, scale in shared:
+            there = db.get(ImageId.ORIG, array.orig_addr + offset)
+            if (not 0 <= offset < layout.size and offset % layout.item == 0
+                    and scale in (0, layout.element, layout.item)
+                    and (there is None or there.entity_type != EntityType.DATA)):
+                yield array.orig_addr + offset, array.recomp_addr + offset, array.match_name(f"{offset:+}")
+
+
 def renames(db, types, orig: Operands, recomp: Operands) -> tuple[dict[int, str], dict[int, str]]:
-    """The names of the operands just past the end or whole elements before the start of a matched array, on each side:
+    """The names of the operands outside a matched array that mean one of its elements or its end, on each side:
     ({game address: name}, {our address: name}). ORIG and RECOMP are the operands of the function on each side."""
     orig_names, recomp_names = {}, {}
     for value in orig.immediates:
@@ -111,6 +172,10 @@ def renames(db, types, orig: Operands, recomp: Operands) -> tuple[dict[int, str]
             before = array.orig_addr - value
             if (array.recomp_addr - before, scale) in recomp.indexed:
                 orig_names[value] = recomp_names[array.recomp_addr - before] = array.match_name(f"-{before}")
+        elif array := field_before(db, types, value, scale):
+            before = array.orig_addr - value
+            if (array.recomp_addr - before, scale) in recomp.indexed:
+                orig_names[value] = recomp_names[array.recomp_addr - before] = array.match_name(f"-{before}")
     for start in orig.immediates:
         array = db.get(ImageId.ORIG, start, exact=False)
         layout = array_layout(array, types)
@@ -122,6 +187,8 @@ def renames(db, types, orig: Operands, recomp: Operands) -> tuple[dict[int, str]
                 and array.recomp_addr + layout.size + field in recomp.immediates):
             orig_names[end] = recomp_names[array.recomp_addr + layout.size + field] = array.match_name(
                 f"+{layout.size + field}")
+    for value, ours, name in far_operands(db, types, orig, recomp):
+        orig_names[value] = recomp_names[ours] = name
     return orig_names, recomp_names
 
 

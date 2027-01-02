@@ -23,10 +23,13 @@ PAIRS_AT = 0x00610000  # a game array of three 8-byte elements
 OURS = 0x00700000  # where our build puts the arrays: LIST at OURS, OTHER at OURS + 0x100
 INT6, INT, PAIRS, PAIR = CvdumpTypeKey(0x1000), CvdumpTypeKey(0x74), CvdumpTypeKey(0x1001), CvdumpTypeKey(0x1002)
 INT1, ROWS = CvdumpTypeKey(0x1003), CvdumpTypeKey(0x1004)
+WIDES, WIDE = CvdumpTypeKey(0x1005), CvdumpTypeKey(0x1006)
 TYPES = {INT6: TypeInfo(INT6, TypeKind.ARRAY, 24, None), INT: TypeInfo(INT, TypeKind.SCALAR, 4, None),
          PAIRS: TypeInfo(PAIRS, TypeKind.ARRAY, 24, None), PAIR: TypeInfo(PAIR, TypeKind.SCALAR, 8, None),
-         INT1: TypeInfo(INT1, TypeKind.ARRAY, 4, None), ROWS: TypeInfo(ROWS, TypeKind.ARRAY, 48, None)}
-ELEMENTS = {INT6: INT, PAIRS: PAIR, INT1: INT, ROWS: INT6}  # PAIRS has three 8-byte elements, ROWS is int[2][6]
+         INT1: TypeInfo(INT1, TypeKind.ARRAY, 4, None), ROWS: TypeInfo(ROWS, TypeKind.ARRAY, 48, None),
+         WIDES: TypeInfo(WIDES, TypeKind.ARRAY, 72, None), WIDE: TypeInfo(WIDE, TypeKind.SCALAR, 24, None)}
+# PAIRS has three 8-byte elements, ROWS is int[2][6], WIDES has three 24-byte elements
+ELEMENTS = {INT6: INT, PAIRS: PAIR, INT1: INT, ROWS: INT6, WIDES: WIDE}
 
 
 class FakeTypes:
@@ -190,6 +193,25 @@ def check_before_start() -> list[str]:
     return failures
 
 
+def check_made_scale() -> list[str]:
+    """An index that a lea multiplied by 3 before the scale of 8 steps over 24-byte elements. From one element before
+    the list it shows the same name on both sides, though the game has a short global there. Not with another
+    register, nor when something else wrote the register in between."""
+    globals_ = [(LIST, OURS, "wide", {"recomp_size": 72, "data_type": WIDES}),
+                (LIST - 24, OURS + 0x300, "flags", {"recomp_size": 8})]
+    times3, times3_ecx = b"\x8d\x04\x40", b"\x8d\x0c\x40"  # lea eax, [eax + eax*2] and lea ecx, [eax + eax*2]
+    clear = b"\x31\xc0"  # xor eax, eax
+    result, _ = compared(globals_, times3 + lea(LIST - 24, 8), times3 + lea(OURS - 24, 8))
+    shown = result.diff.orig_inst[1][1]
+    failures = [] if (result.match_ratio, shown) == (1.0, "lea ecx, [eax*8 + wide-24 (OFFSET)]") else [
+        f"an index of 3 * 8 before the start gives {result.match_ratio}, {shown}"]
+    for case, first in (("another register", times3_ecx), ("a register written since", times3 + clear)):
+        result, _ = compared(globals_, first + lea(LIST - 24, 8), first + lea(OURS - 24, 8))
+        if result.match_ratio == 1.0:
+            failures.append(f"an index of 3 * 8 matches with {case}")
+    return failures
+
+
 def check_inner_element() -> list[str]:
     """An index of an array of arrays from one innermost element before it, a[row][n - 1], shows the same name on both
     sides. An index from two such elements before it, no whole row, keeps its names."""
@@ -243,10 +265,54 @@ def check_row_before() -> list[str]:
     return failures
 
 
+def check_field_before() -> list[str]:
+    """An index of the element's scale that means one field of the element before the list, pairs[n - 1][1], shows the
+    same name on both sides. Not with another scale or another field in our build, nor where the game has a global."""
+    globals_ = [(PAIRS_AT, OURS, "pairs", {"recomp_size": 24, "data_type": PAIRS}),
+                (PAIRS_AT - 0x40, None, "block", {"orig_size": 0x40})]
+    result, before = compared(globals_, lea(PAIRS_AT - 4, 8), lea(OURS - 4, 8))
+    found = (before.match_ratio < 1.0, result.match_ratio, first_lines(result))
+    wanted = (True, 1.0, ("lea ecx, [eax*8 + pairs-4 (OFFSET)]",) * 2)
+    failures = [] if found == wanted else [f"an index of a field before the start gives {found}, not {wanted}"]
+    starts = [(PAIRS_AT - 4, None, "flag", {"orig_size": 4})]
+    for case, extra, orig, recomp in (("another scale", [], lea(PAIRS_AT - 4), lea(OURS - 4)),
+                                      ("another field", [], lea(PAIRS_AT - 4, 8), lea(OURS - 6, 8)),
+                                      ("a global there", starts, lea(PAIRS_AT - 4, 8), lea(OURS - 4, 8))):
+        result, _ = compared(globals_ + extra, orig, recomp)
+        if case != "another scale" and result.match_ratio == 1.0:
+            failures.append(f"an index of a field before the start matches with {case}")
+        if case == "another scale" and "pairs-4" in first_lines(result)[0]:
+            failures.append(f"an index of a field before the start gets a name with {case}")
+    return failures
+
+
+def check_far_operands() -> list[str]:
+    """A function that refers to a place inside the list on both sides may also hold addresses far outside it, whole
+    elements away: both sides show the same name. Not without the place inside, for a part of an element, with another
+    distance in our build, or where the game has a variable."""
+    globals_ = arrays() + [(LIST + 0x2000, None, "far", {"orig_size": 4}),
+                           (None, OURS - 0x2000, "low", {"recomp_size": 4})]
+    inside, ours = immediate(LIST + 8), immediate(OURS + 8)
+    failures = []
+    for case, orig, recomp, wanted in (
+            ("far past the end", inside + immediate(LIST + 0x3000), ours + immediate(OURS + 0x3000), True),
+            ("far before the start", inside + lea(LIST - 0x2000), ours + lea(OURS - 0x2000), True),
+            ("no place inside", immediate(LIST + 0x3000), immediate(OURS + 0x3000), False),
+            ("another place inside", inside + immediate(LIST + 0x3000),
+             immediate(OURS + 4) + immediate(OURS + 0x3000), False),
+            ("a variable there", inside + immediate(LIST + 0x2000), ours + immediate(OURS + 0x2000), False),
+            ("a part of an element", inside + immediate(LIST + 0x3002), ours + immediate(OURS + 0x3002), False),
+            ("another distance", inside + immediate(LIST + 0x3000), ours + immediate(OURS + 0x3004), False)):
+        result, _ = compared(globals_, orig, recomp)
+        if (result.match_ratio == 1.0) != wanted:
+            failures.append(f"an address {case} gives {result.match_ratio}, {result.diff.orig_inst[-1][1]}")
+    return failures
+
+
 def check_field_walk() -> list[str]:
     """A pointer that starts at the list plus a field offset ends at the end of the list plus that offset: both
     sides show the same name for the end, though our build has another global there. No rename without the start
-    on both sides, with another offset on each side, or with an offset of a whole element or more."""
+    on both sides or with another offset on each side."""
     globals_ = arrays(key=PAIRS) + [(None, OURS + 28, "extra", {"recomp_size": 4})]
     start, end = LIST + 4, LIST + 24 + 4
     result, before = compared(globals_, immediate(start) + cmp(end), immediate(OURS + 4) + cmp(OURS + 28))
@@ -257,9 +323,7 @@ def check_field_walk() -> list[str]:
     for case, orig, recomp in (("no start in the game", cmp(end), immediate(OURS + 4) + cmp(OURS + 28)),
                                ("no start in our build", immediate(start) + cmp(end), cmp(OURS + 28)),
                                ("another offset on each side", immediate(start) + cmp(end),
-                                immediate(OURS + 2) + cmp(OURS + 26)),
-                               ("a whole element", immediate(LIST + 8) + cmp(LIST + 32),
-                                immediate(OURS + 8) + cmp(OURS + 32))):
+                                immediate(OURS + 2) + cmp(OURS + 26))):
         renamed = endrefs.renames(compare.db, compare.types, endrefs.operands(orig, ORIG_CODE),
                                   endrefs.operands(recomp, RECOMP_CODE))
         if renamed != ({}, {}):
@@ -307,7 +371,7 @@ def run() -> list[str]:
     """Every check of the rename rule, in order: the failures of all."""
     failures = []
     for check in (check_past_end, check_real_neighbour, check_neighbour_and_end, check_other_array,
-                  check_before_start, check_inner_element, check_row_before, check_field_walk, check_guards,
-                  check_worse, check_perfect):
+                  check_before_start, check_made_scale, check_inner_element, check_row_before, check_field_before,
+                  check_far_operands, check_field_walk, check_guards, check_worse, check_perfect):
         failures += check()
     return failures
