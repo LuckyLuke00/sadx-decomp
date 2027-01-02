@@ -441,6 +441,7 @@ struct playerwk;
 struct POS_XZ;
 struct race_save_info;
 struct RAINEFF;
+struct relbox_crushwk;
 struct ripple_source;
 struct SAlEntAnimArray;
 struct SAlgKinderOrthoQuad;
@@ -10792,4 +10793,15 @@ struct NJS_VERTEX_BUF
 	float inten[2];
 	struct NJS_POINT3 vector;
 	unsigned long flag;
+};
+
+struct relbox_crushwk {
+    struct NJS_POINT3 pos;
+    struct Angle3 ang;
+    struct NJS_POINT3 spd;
+    long ang_spd;
+    struct NJS_POINT3 vert[3];
+    union NJS_COLOR *tex_uv;
+    long tex_num;
+    long parts_num;
 };

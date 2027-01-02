@@ -2240,6 +2240,9 @@ const char* DAT_02606b8c[5] = {};
 // GLOBAL: SADX 0x02606ba0
 const char* DAT_02606ba0[5] = {};
 
+// GLOBAL: SADX 0x02606c1c
+struct NJS_MODEL model_switch_body_button2[1];
+
 // GLOBAL: SADX 0x02606c90
 struct _OBJ_ITEMTABLE *objItemTable[43][8];
 
@@ -2333,6 +2336,9 @@ struct _OBJ_CAMERAMODE *DAT_02631abc;
 // GLOBAL: SADX 0x02631ac0
 int DAT_02631ac0;
 
+// GLOBAL: SADX 0x02639a94
+struct CCL_INFO cci_savepoint[1];
+
 // GLOBAL: SADX 0x02639ac4
 struct CUSTOM_OBJ ball_model[3];
 
@@ -2383,6 +2389,9 @@ const long *MPT_MRaceEachStage[10] = {};
 
 // GLOBAL: SADX 0x0263ca84
 struct CCL_INFO CLI_MobleDamageCsn[1];
+
+// GLOBAL: SADX 0x0263cab8
+struct CCL_INFO relbox_colli_info[5];
 
 // GLOBAL: SADX 0x0263cba8
 struct CCL_INFO relbox_switch_colli_info[1];
@@ -5784,6 +5793,15 @@ void *DAT_05a8167c;
 // GLOBAL: SADX 0x05a82450
 int DAT_05a82450;
 
+// GLOBAL: SADX 0x05a82608
+struct NJS_MODEL DAT_05a82608;
+
+// GLOBAL: SADX 0x05a8279c
+struct NJS_MODEL DAT_05a8279c;
+
+// GLOBAL: SADX 0x05a82b84
+struct NJS_MODEL DAT_05a82b84;
+
 // GLOBAL: SADX 0x05a83f08
 struct obj DAT_05a83f08;
 
@@ -5844,11 +5862,11 @@ struct obj DAT_05a8c05c;
 // GLOBAL: SADX 0x05a8c248
 struct obj DAT_05a8c248;
 
-// GLOBAL: SADX 0x05a8de70
-struct CUSTOM_OBJ *DAT_05a8de70;
+// GLOBAL: SADX 0x05a8de6c
+struct obj DAT_05a8de6c;
 
-// GLOBAL: SADX 0x05a8e650
-struct CUSTOM_OBJ *DAT_05a8e650;
+// GLOBAL: SADX 0x05a8e64c
+struct obj DAT_05a8e64c;
 
 // GLOBAL: SADX 0x05a8f6b4
 void *DAT_05a8f6b4;
@@ -8685,8 +8703,8 @@ int DAT_05cd285c;
 // GLOBAL: SADX 0x05cd2860
 int DAT_05cd2860;
 
-// GLOBAL: SADX 0x05cd290c
-unsigned char SwitchFlg[48];
+// GLOBAL: SADX 0x05cd293c
+struct NJS_POINT3 DAT_05cd293c;
 
 // GLOBAL: SADX 0x05cd2948
 struct _OBJ_EDITTABLE *objEditTable[8];
@@ -9023,6 +9041,9 @@ struct NJS_SPRITE Spr_MRaceDisp;
 
 // GLOBAL: SADX 0x05edbdd0
 long MRaceLevel;
+
+// GLOBAL: SADX 0x05edbdd4
+struct NJS_POINT3 releasebox_pos;
 
 // GLOBAL: SADX 0x05edbde0
 long set_flag;

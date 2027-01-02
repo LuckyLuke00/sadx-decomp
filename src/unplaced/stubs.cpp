@@ -1123,21 +1123,6 @@ void DrawButtonAVXCBB()
 {
 }
 
-// STUB: SADX 0x0058ac40
-void FUN_0058ac40(struct task *)
-{
-}
-
-// STUB: SADX 0x0058b190
-void FUN_0058b190(struct task *)
-{
-}
-
-// STUB: SADX 0x0058b270
-void FUN_0058b270(struct task *)
-{
-}
-
 // STUB: SADX 0x0058c5d0
 void fishingLureCtrl(struct task *tp)
 {
@@ -1224,11 +1209,6 @@ void SetSerifuChar()
 
 // STUB: SADX 0x005ab5b0
 void late_DispMilesMeter2P(struct task *tp)
-{
-}
-
-// STUB: SADX 0x005abe80
-extern void relbox_switch_exec(struct task *)
 {
 }
 
