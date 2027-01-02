@@ -153,6 +153,7 @@ struct bosswk;
 struct bridge_model_info;
 struct bridge_param;
 struct BUBBLE_DATA;
+struct bubble_data;
 struct BUBBLE_LIST;
 struct BUBBLE_TABLE;
 struct ButtonInfo;
@@ -5414,6 +5415,24 @@ static_assert(offsetof(bridge_param, y_friction) == 0x14, "bridge_param::y_frict
 static_assert(offsetof(bridge_param, rot_friction) == 0x18, "bridge_param::rot_friction");
 static_assert(offsetof(bridge_param, width) == 0x1c, "bridge_param::width");
 static_assert(offsetof(bridge_param, min_spd) == 0x20, "bridge_param::min_spd");
+
+struct bubble_data {
+    float radius_min;
+    float radius_max;
+    long yuragi_angspd;
+    float yuragi_min;
+    float yuragi_max;
+    float y_spd_min;
+    float y_spd_max;
+};
+static_assert(sizeof(bubble_data) == 0x1c, "sizeof bubble_data");
+static_assert(offsetof(bubble_data, radius_min) == 0x0, "bubble_data::radius_min");
+static_assert(offsetof(bubble_data, radius_max) == 0x4, "bubble_data::radius_max");
+static_assert(offsetof(bubble_data, yuragi_angspd) == 0x8, "bubble_data::yuragi_angspd");
+static_assert(offsetof(bubble_data, yuragi_min) == 0xc, "bubble_data::yuragi_min");
+static_assert(offsetof(bubble_data, yuragi_max) == 0x10, "bubble_data::yuragi_max");
+static_assert(offsetof(bubble_data, y_spd_min) == 0x14, "bubble_data::y_spd_min");
+static_assert(offsetof(bubble_data, y_spd_max) == 0x18, "bubble_data::y_spd_max");
 
 // Offsets not checked against the code yet.
 struct c_colli_hit_info {

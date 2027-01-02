@@ -389,6 +389,9 @@ void (*DAT_00a34538[5])(struct task *);
 // GLOBAL: SADX 0x00a34568
 void (*DAT_00a34568[4])(struct task *);
 
+// GLOBAL: SADX 0x00a353f0
+const struct bubble_data bubble_data_tbl[2] = {};
+
 // GLOBAL: SADX 0x00a356a0
 const char DAT_00a356a0[1] = {};
 
@@ -5471,6 +5474,12 @@ long ring_kiran;
 // GLOBAL: SADX 0x04c2e598
 struct CCL_INFO baloon_colli_info[3];
 
+// GLOBAL: SADX 0x04c2e628
+struct CCL_INFO CLI_CmnKusa[1];
+
+// GLOBAL: SADX 0x04c2e658
+struct childtaskset CTS_CmnKusaParts[8];
+
 // GLOBAL: SADX 0x04c2e778
 float CmnKusaRanItemTbl[12];
 
@@ -5630,6 +5639,9 @@ struct NJS_MODEL *sai_model[13];
 
 // GLOBAL: SADX 0x04c6a464
 struct NJS_ARGB default_argb;
+
+// GLOBAL: SADX 0x04c6a4b0
+struct CCL_INFO bubble_colli_info[1];
 
 // GLOBAL: SADX 0x04c6a4e0
 struct CCL_INFO head_colli_info[1];
@@ -5801,6 +5813,15 @@ struct NJS_MODEL *DAT_05a86a68;
 
 // GLOBAL: SADX 0x05a86ed4
 struct NJS_MODEL DAT_05a86ed4;
+
+// GLOBAL: SADX 0x05a8b514
+int DAT_05a8b514;
+
+// GLOBAL: SADX 0x05a8b7c0
+int DAT_05a8b7c0;
+
+// GLOBAL: SADX 0x05a8b8cc
+int DAT_05a8b8cc;
 
 // GLOBAL: SADX 0x05a8c05c
 struct obj DAT_05a8c05c;
@@ -10566,6 +10587,9 @@ long checkGoodLuck;
 
 // GLOBAL: SADX 0x060e0178
 struct NJS_POINT3 DAT_060e0178;
+
+// GLOBAL: SADX 0x060e2978
+struct NJS_ARGB DAT_060e2978;
 
 // GLOBAL: SADX 0x060e3a90
 struct task *eggman_taskptr;

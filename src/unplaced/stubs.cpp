@@ -3230,16 +3230,6 @@ void FUN_008d69e0(struct taskwk *, struct enemywk *)
 {
 }
 
-// STUB: SADX 0x008d8db0
-void bubble_child_exec(struct task *task_p)
-{
-}
-
-// STUB: SADX 0x008d9be0
-void FUN_008d9be0(void *, float, float)
-{
-}
-
 // STUB: SADX 0x008db920
 void BridgeCrash(struct taskwk *twp)
 {
