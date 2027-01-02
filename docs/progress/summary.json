@@ -36484,9 +36484,9 @@
   {
    "address": "0x0059d540",
    "name": "sequence_init",
-   "accuracy": 0.09195402298850575,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36500,25 +36500,25 @@
   {
    "address": "0x0059d6b0",
    "name": "FUN_0059d6b0",
-   "accuracy": 0.25806451612903225,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059d700",
    "name": "FUN_0059d700",
-   "accuracy": 0.1951219512195122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059d770",
    "name": "sequence_exec",
-   "accuracy": 0.0326530612244898,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36580,17 +36580,17 @@
   {
    "address": "0x0059db20",
    "name": "FUN_0059db20",
-   "accuracy": 0.10810810810810811,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059dc20",
    "name": "FUN_0059dc20",
-   "accuracy": 0.18604651162790697,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36612,17 +36612,17 @@
   {
    "address": "0x0059dd40",
    "name": "GetTrialActNowAvaStgActPrm",
-   "accuracy": 0.07017543859649122,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059deb0",
    "name": "GetMiniGameNowAvaStgActPrm",
-   "accuracy": 0.15384615384615385,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36636,9 +36636,9 @@
   {
    "address": "0x0059e040",
    "name": "FUN_0059e040",
-   "accuracy": 0.1568627450980392,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36652,41 +36652,41 @@
   {
    "address": "0x0059e110",
    "name": "AvaGetTrialEnable",
-   "accuracy": 0.20833333333333334,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059e1a0",
    "name": "AvaGetMissionEnable",
-   "accuracy": 0.29411764705882354,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059e1f0",
    "name": "AvaGetPutiEnable",
-   "accuracy": 0.38461538461538464,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059e230",
    "name": "AvaCheckMetalSonic",
-   "accuracy": 0.2222222222222222,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059e2a0",
    "name": "SetGblPlayerAndStage",
-   "accuracy": 0.09302325581395349,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -36732,17 +36732,17 @@
   {
    "address": "0x0059e430",
    "name": "GetFadeInColFromT",
-   "accuracy": 0.42105263157894735,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
    "address": "0x0059e460",
    "name": "GetFadeOutColFromT",
-   "accuracy": 0.24390243902439024,
+   "accuracy": 1.0,
    "effective": false,
-   "stub": true,
+   "stub": false,
    "library": false
   },
   {
@@ -97847,6 +97847,13 @@
    "library": false
   },
   {
+   "address": "0x00990e2c",
+   "name": "DAT_00990e2c",
+   "size": 56,
+   "match": false,
+   "library": false
+  },
+  {
    "address": "0x00990ebc",
    "name": "PlayerNoTbl",
    "size": 14,
@@ -105795,6 +105802,20 @@
    "address": "0x02618980",
    "name": "anim_selectplayer",
    "size": 120,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x026189f8",
+   "name": "DAT_026189f8",
+   "size": 12,
+   "match": false,
+   "library": false
+  },
+  {
+   "address": "0x02618a08",
+   "name": "DAT_02618a08",
+   "size": 96,
    "match": false,
    "library": false
   },
@@ -117540,5 +117561,5 @@
  ],
  "data_bytes": 85341574,
  "exe": "Sonic Adventure DX.exe",
- "inputs_sha256": "85fbf5277cfc1e4edbe208a83c3904bcbbf37c986fe8a7824477fcf89ea45a2e"
+ "inputs_sha256": "8d1b90abf3935bf8600fcff59c5fd4e58a605af02f9f83808094a90c27ca05f6"
 }

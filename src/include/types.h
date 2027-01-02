@@ -256,6 +256,7 @@ struct FUN_00412290_0;
 struct FUN_00420960_0;
 struct FUN_004353b0_0;
 struct FUN_004b2330_0;
+struct FUN_0059d540_0;
 struct FUN_0091fda0_0;
 struct FUN_00924ae0_0;
 struct FUN_0092a0e0_0;

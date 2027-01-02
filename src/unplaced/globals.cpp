@@ -2366,6 +2366,12 @@ struct NJS_TEXLIST texlist_selectplayer;
 // GLOBAL: SADX 0x02618980
 struct NJS_TEXANIM anim_selectplayer[6];
 
+// GLOBAL: SADX 0x026189f8
+struct FUN_0059d540_0 *DAT_026189f8[3];
+
+// GLOBAL: SADX 0x02618a08
+struct task *(*DAT_02618a08[24])(struct ModeSelPrmType *);
+
 // GLOBAL: SADX 0x02618a68
 void (*DAT_02618a68[1])(void);
 
