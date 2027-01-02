@@ -278,8 +278,20 @@ const long seq_item_flag[18] = {};
 // GLOBAL: SADX 0x0099b0a8
 const struct OptCsrPrmT OptCsrPrmsN[7] = {};
 
+// GLOBAL: SADX 0x0099b5d8
+const struct CCL_INFO flicky_info[2] = {};
+
+// GLOBAL: SADX 0x0099b638
+const struct CCL_INFO flicky_info_garden[2] = {};
+
 // GLOBAL: SADX 0x0099b698
 const struct FlickyData flickydata[15] = {};
+
+// GLOBAL: SADX 0x0099c9dc
+struct NJS_SPRITE sprite_particle_tama;
+
+// GLOBAL: SADX 0x0099ca10
+struct NJS_SPRITE sprite_particle_ehen;
 
 // GLOBAL: SADX 0x0099ca80
 struct NJS_SPRITE sprite_particle_waka;
@@ -2011,6 +2023,51 @@ struct NJS_TEXLIST texlist_al_barria;
 
 // GLOBAL: SADX 0x025e001c
 struct obj object_al_barria_barria[1];
+
+// GLOBAL: SADX 0x02601024
+struct NJS_ACTION action_goma_move_goma[1];
+
+// GLOBAL: SADX 0x0260102c
+struct NJS_ACTION action_pen_move_pen[1];
+
+// GLOBAL: SADX 0x02601034
+struct NJS_ACTION action_tuba_move_tuba[1];
+
+// GLOBAL: SADX 0x0260103c
+struct NJS_ACTION action_kuja_move_kuja[1];
+
+// GLOBAL: SADX 0x02601044
+struct NJS_ACTION action_oum_move_oum[1];
+
+// GLOBAL: SADX 0x0260104c
+struct NJS_ACTION action_koar_move_koar[1];
+
+// GLOBAL: SADX 0x02601054
+struct NJS_ACTION action_wara_move_wara[1];
+
+// GLOBAL: SADX 0x0260105c
+struct NJS_ACTION action_banb_move_banb[1];
+
+// GLOBAL: SADX 0x02601064
+struct NJS_ACTION action_usa_move_usa[1];
+
+// GLOBAL: SADX 0x0260106c
+struct NJS_ACTION action_mogu_move_mogu[1];
+
+// GLOBAL: SADX 0x02601074
+struct NJS_ACTION action_zou_move_zou[1];
+
+// GLOBAL: SADX 0x0260107c
+struct NJS_ACTION action_lion_move_lion[1];
+
+// GLOBAL: SADX 0x02601084
+struct NJS_ACTION action_gori_move_gori[1];
+
+// GLOBAL: SADX 0x0260108c
+struct NJS_ACTION action_suka_move_suka[1];
+
+// GLOBAL: SADX 0x02601094
+struct NJS_ACTION action_rako_move_rako[1];
 
 // GLOBAL: SADX 0x0260109c
 unsigned char gu8Vibration;

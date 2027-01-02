@@ -1561,11 +1561,6 @@ void EggrobForEvent0_Exe(struct task *tp)
 {
 }
 
-// STUB: SADX 0x0061a820
-void Flicky_transformBaloon(struct Flicky *, struct taskwk *)
-{
-}
-
 // STUB: SADX 0x0061ab70
 struct task *EventBossE102Set(struct BOSSPLAYER_CREATE_PARAM *Param)
 {
@@ -1585,16 +1580,6 @@ void DispCharMdls(struct CharMdlWk *wkp)
 
 // STUB: SADX 0x0061e610
 void FUN_0061e610(unsigned short)
-{
-}
-
-// STUB: SADX 0x0061e7f0
-void FlickyEff_Particle_New(struct NJS_POINT3 *trans, int colormode, int onthefloor)
-{
-}
-
-// STUB: SADX 0x0061ea50
-void FUN_0061ea50(struct NJS_POINT3 *, unsigned short)
 {
 }
 
