@@ -1331,8 +1331,20 @@ long boolLandDisplay;
 // GLOBAL: SADX 0x025dcc90
 long boolLandCollision;
 
+// GLOBAL: SADX 0x025dd510
+struct TEX_PVMTABLE *ListofPvmList[43];
+
+// GLOBAL: SADX 0x025dd5bc
+struct TEX_PVMTABLE *ListofFixedPvmList[3];
+
 // GLOBAL: SADX 0x025dd6f8
 struct TEX_PVMTABLE *ListofPlayersPvmList[9];
+
+// GLOBAL: SADX 0x025dd71c
+struct LANGDEPENDPVRINF langdepend_pvrlist[1];
+
+// GLOBAL: SADX 0x025dd9b0
+struct TEX_ACTTABLE *ListofTexActTable[61];
 
 // GLOBAL: SADX 0x025ddb78
 struct NJS_TEXLIST texlist_ava_dlg;
@@ -2249,6 +2261,9 @@ struct NJS_TEXLIST texlist_ec_sky;
 // GLOBAL: SADX 0x026e0f18
 struct NJS_TEXLIST texlist_ec_ikada;
 
+// GLOBAL: SADX 0x026e0f48
+struct TEX_PVMTABLE PvmListEggCarrierAB_Sea[6];
+
 // GLOBAL: SADX 0x026ed2f0
 struct CCL_INFO cinfo_palm[1];
 
@@ -3043,6 +3058,9 @@ struct NJS_SPRITE LapBoardSprite;
 
 // GLOBAL: SADX 0x03528004
 struct NJS_SPRITE LapNumberSprite;
+
+// GLOBAL: SADX 0x03528024
+struct TEX_PVMTABLE DAT_03528024;
 
 // GLOBAL: SADX 0x035280e8
 struct particle_entry SandParticleEntry;

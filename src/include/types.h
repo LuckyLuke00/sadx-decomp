@@ -287,6 +287,7 @@ struct ITEM_SAVE_INFO;
 struct KARATE_SAVE_INFO;
 struct KINDER_SAVE_INFO;
 struct LAND_ATTR_INDEX;
+struct LANGDEPENDPVRINF;
 struct LATE_FAR_Z_T;
 struct LATE_LNK;
 struct LATE_MDL_RQ;
@@ -478,6 +479,7 @@ struct TaskCommunication;
 struct TaskInfo;
 struct taskwk;
 struct TENSHOUSEINFO;
+struct TEX_ACTTABLE;
 struct Tex_anim_land_work;
 struct Tex_anim_obj_work;
 struct TEX_PVMTABLE;
@@ -4438,6 +4440,18 @@ static_assert(offsetof(TEXUVINFO2, uvnum) == 0x4, "TEXUVINFO2::uvnum");
 static_assert(offsetof(TEXUVINFO2, addu) == 0x6, "TEXUVINFO2::addu");
 static_assert(offsetof(TEXUVINFO2, addv) == 0x8, "TEXUVINFO2::addv");
 static_assert(offsetof(TEXUVINFO2, oldvertuv) == 0xc, "TEXUVINFO2::oldvertuv");
+
+struct TEX_ACTTABLE {
+    unsigned short stageact;
+    signed char num;
+    signed char flags;
+    struct TEX_PVMTABLE *ppvmtable;
+};
+static_assert(sizeof(TEX_ACTTABLE) == 0x8, "sizeof TEX_ACTTABLE");
+static_assert(offsetof(TEX_ACTTABLE, stageact) == 0x0, "TEX_ACTTABLE::stageact");
+static_assert(offsetof(TEX_ACTTABLE, num) == 0x2, "TEX_ACTTABLE::num");
+static_assert(offsetof(TEX_ACTTABLE, flags) == 0x3, "TEX_ACTTABLE::flags");
+static_assert(offsetof(TEX_ACTTABLE, ppvmtable) == 0x4, "TEX_ACTTABLE::ppvmtable");
 
 struct TEX_PVMTABLE {
     char *pname;
@@ -9352,6 +9366,17 @@ static_assert(sizeof(HamonPower) == 0x14, "sizeof HamonPower");
 static_assert(offsetof(HamonPower, pos) == 0x0, "HamonPower::pos");
 static_assert(offsetof(HamonPower, distance) == 0xc, "HamonPower::distance");
 static_assert(offsetof(HamonPower, power) == 0x10, "HamonPower::power");
+
+// Offsets not checked against the code yet.
+struct LANGDEPENDPVRINF {
+    long langnum;
+    char *porgfile;
+    char *pnewfile;
+};
+static_assert(sizeof(LANGDEPENDPVRINF) == 0xc, "sizeof LANGDEPENDPVRINF");
+static_assert(offsetof(LANGDEPENDPVRINF, langnum) == 0x0, "LANGDEPENDPVRINF::langnum");
+static_assert(offsetof(LANGDEPENDPVRINF, porgfile) == 0x4, "LANGDEPENDPVRINF::porgfile");
+static_assert(offsetof(LANGDEPENDPVRINF, pnewfile) == 0x8, "LANGDEPENDPVRINF::pnewfile");
 
 struct LATE_LNK {
     struct LATE_LNK *lnk;
