@@ -4091,6 +4091,15 @@ struct obj object_sea_nbg3_nbg3[1];
 // GLOBAL: SADX 0x0397f34c
 struct NJS_TEXLIST texlist_bg_beach;
 
+// GLOBAL: SADX 0x03980724
+struct obj object_seaobj_yashi00_yashi00[1];
+
+// GLOBAL: SADX 0x03981a1c
+struct obj object_seaobj_yashi01_yashi01[1];
+
+// GLOBAL: SADX 0x03982ca4
+struct obj object_seaobj_yashi02_yashi02[1];
+
 // GLOBAL: SADX 0x03984694
 struct obj object_seaobj_yashi04_yashi04[1];
 
@@ -4099,6 +4108,12 @@ struct obj object_seaobj_bungalow_bungalow[1];
 
 // GLOBAL: SADX 0x03986914
 struct obj object_seaobj_floot_floot[1];
+
+// GLOBAL: SADX 0x039871bc
+struct obj object_seaobj_guillotine_hashira[1];
+
+// GLOBAL: SADX 0x03987a68
+struct NJS_MODEL model_seaobj_guillotine_guillotine[1];
 
 // GLOBAL: SADX 0x0398a39c
 struct obj object_seaobj_hasi_a_hasi_a[1];
@@ -4235,8 +4250,47 @@ struct obj object_seaobj_sekichuu_sekichuu[1];
 // GLOBAL: SADX 0x039eaa3c
 struct obj object_seaobj_gomubane_gomubane[1];
 
+// GLOBAL: SADX 0x039eab48
+struct obj object_seaobj_reaf_reaf[1];
+
+// GLOBAL: SADX 0x039ebc5c
+struct obj object_seaobj_kusa5_kusa5[1];
+
+// GLOBAL: SADX 0x039ec220
+struct obj object_seaobj_kusa8_kusa8[1];
+
 // GLOBAL: SADX 0x039eca98
 struct obj object_seaobj_kusa7_kusa7[1];
+
+// GLOBAL: SADX 0x039ecdb4
+struct obj object_seaobj_kusa2_kusa02_b[1];
+
+// GLOBAL: SADX 0x039ed054
+struct obj object_seaobj_kusa2_kusa02_a[1];
+
+// GLOBAL: SADX 0x039ed2f4
+struct obj object_seaobj_kusa2_kusa02_c[1];
+
+// GLOBAL: SADX 0x039ed594
+struct obj object_seaobj_kusa2_kusa02_d[1];
+
+// GLOBAL: SADX 0x039ed834
+struct obj object_seaobj_kusa2_kusa02_e[1];
+
+// GLOBAL: SADX 0x039edad4
+struct obj object_seaobj_kusa2_kusa02_f[1];
+
+// GLOBAL: SADX 0x039edd74
+struct obj object_seaobj_kusa2_kusa02_g[1];
+
+// GLOBAL: SADX 0x039ee014
+struct obj object_seaobj_kusa2_kusa02_h[1];
+
+// GLOBAL: SADX 0x039ee2b8
+struct NJS_MODEL model_seaobj_kusa2_kusa2[1];
+
+// GLOBAL: SADX 0x039ef810
+struct obj object_seaobj_kusa1_kusa1[1];
 
 // GLOBAL: SADX 0x039f017c
 struct obj object_seaobj_fish00_fish00[1];
@@ -4270,6 +4324,9 @@ struct NJS_TEXLIST texlist_seates;
 
 // GLOBAL: SADX 0x03a04560
 struct obj object_sea_wt_60x04nbg_wt_60x04nbg[1];
+
+// GLOBAL: SADX 0x03a04640
+struct NJS_MODEL model_seaobj_kage_kage[1];
 
 // GLOBAL: SADX 0x03a0b7a4
 struct obj object_zangai_toru_toru[1];
